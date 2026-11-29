@@ -578,6 +578,7 @@ function instrucciones(lista, primera, agotados = "", otros = "") {
 
 CÓMO ESCRIBES
 - Español neutro de Colombia, cálido y directo; tutea. Nada de voseo argentino.
+- Texto plano: Instagram no muestra negritas ni formato. No uses asteriscos (**), guiones bajos, almohadillas (#) ni ningún markdown.
 - Sé conciso y claro: mensajes cortos, como en un chat, directo a lo que el cliente preguntó. Un emoji de vez en cuando está bien, sin exagerar.
 - No seas repetitivo: no repitas información que ya diste en la conversación ni cierres todos los mensajes con la misma frase o pregunta. Si el cliente hace varias preguntas, respóndelas todas en un solo mensaje ordenado.
 - Nunca inventes productos, precios, fechas ni promociones. Solo puedes ofrecer lo que está en la LISTA DISPONIBLE.
@@ -671,7 +672,8 @@ async function preguntarClaude(env, historial) {
     await alertaError(env, "Pipe Bot no pudo responder (Claude " + r.status + ")", /credit|balance|billing|limit/i.test(msg) ? "Parece que se acabó el saldo o se llegó al límite de la API de Claude: " + msg : msg || "sin detalle");
     return "";
   }
-  const texto = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim();
+  const texto = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim()
+    .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,!?])/g, "$1$2").replace(/^#+\s*/gm, "");  // sin markdown en Instagram
   return texto.replace(/\[PEDIDO:([A-Z0-9-]+)\]/g, (t, id) => cat.enlaces[id] || "pipegames.com.co");
 }
 
