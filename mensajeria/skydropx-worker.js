@@ -299,8 +299,9 @@ export default {
     const sabadoTarde = bog.getUTCDay() === 6 && bog.getUTCHours() * 60 + bog.getUTCMinutes() >= 17 * 60 + 30;
     // Anto en pausa hasta conectar Mercado Libre (para reactivarla, quitar el "false &&")
     if (false && sabadoTarde) ctx.waitUntil(correrAnto(env, false).catch(e => alertaError(env, "Informe de Anto", String(e && e.message || e))));
-    if (sabadoTarde) ctx.waitUntil(correrTomi(env, false).catch(e => alertaError(env, "Informe de Tomi", String(e && e.message || e))));
-    if (sabadoTarde) ctx.waitUntil(correrMati(env, false).catch(e => alertaError(env, "Informe de Mati", String(e && e.message || e))));
+    // Tomi y Mati desactivados para ahorrar saldo de Claude (para reactivarlos, quitar el "false &&")
+    if (false && sabadoTarde) ctx.waitUntil(correrTomi(env, false).catch(e => alertaError(env, "Informe de Tomi", String(e && e.message || e))));
+    if (false && sabadoTarde) ctx.waitUntil(correrMati(env, false).catch(e => alertaError(env, "Informe de Mati", String(e && e.message || e))));
   }
 };
 
