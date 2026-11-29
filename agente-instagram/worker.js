@@ -717,7 +717,10 @@ async function enviar(env, cliente, texto) {
     .replace(/[ \t]*:[ \t]*(?=\n|$)/g, ".").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   // el aviso del enlace va siempre al final del texto (el enlace se manda justo después, en su propio mensaje)
   if (enlaces.length) limpio = (limpio ? limpio + "\n\n" : "") + (enlaces.length > 1 ? "Aquí van los enlaces 👇" : "Aquí va el enlace 👇");
-  const partes = partir(limpio, 600).concat(enlaces);
+  // Instagram a veces bloquea temporalmente los enlaces de la cuenta ("Link can't be shared"): mientras tanto no se envían
+  const sinLinks = enlaces.length && await env.AGENTE.get("links_bloqueados");
+  if (sinLinks) limpio = limpio.replace(/\n*Aquí van? (el|los) enlaces? 👇$/, "") + "\n\nPara comprarlo entra a nuestra tienda web (el enlace está en nuestro perfil), busca el producto y agrégalo al carrito 🛒";
+  const partes = partir(limpio, 600).concat(sinLinks ? [] : enlaces);
   for (const parte of partes) {
     const r = await fetch(destino, {
       method: "POST",
@@ -729,9 +732,12 @@ async function enviar(env, cliente, texto) {
     else {
       console.log("Instagram", r.status, JSON.stringify(j).slice(0, 300));
       await alertaError(env, "Pipe Bot no pudo enviar un mensaje en Instagram", (j.error && j.error.message) || ("HTTP " + r.status));
-      // si lo que falló fue un enlace, se manda un respaldo en texto para que el cliente no quede esperando
-      if (/^https?:\/\//.test(parte)) await fetch(destino, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-        body: JSON.stringify({ recipient: { id: cliente }, message: { text: "Si el enlace no te abre, entra a pipegames.com.co, busca el producto y agrégalo al carrito 🛒" } }) }).catch(() => {});
+      // si lo que falló fue un enlace, se manda un respaldo en texto (sin dominio: Instagram también lo tomaría como enlace)
+      if (/^https?:\/\//.test(parte)) {
+        if (j.error && (j.error.error_subcode === 2534122 || /link/i.test(j.error.error_user_title || ""))) await env.AGENTE.put("links_bloqueados", "1", { expirationTtl: 86400 });
+        await fetch(destino, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          body: JSON.stringify({ recipient: { id: cliente }, message: { text: "Instagram no me deja enviarte el enlace 😅 Entra a nuestra tienda web (el enlace está en nuestro perfil), busca el producto y agrégalo al carrito 🛒" } }) }).catch(() => {});
+      }
     }
   }
 }
