@@ -6350,6 +6350,7 @@ function pcAbrirPedidoLink() {
     const base = corto.replace(/(-2)+$/, '');
     const g = simCatalogo().find(x => pcIdProducto(x) === base);
     if (g) raw = JSON.stringify([{ n: g.name, p: g.platform, q: 1 }]);
+    else return false;   // aún no está listo (o se activa al llegar el stock): se reintenta
   }
   if (!raw) return;
   let lista = [];
@@ -6359,6 +6360,7 @@ function pcAbrirPedidoLink() {
   const norm = t => String(t || '').toUpperCase().replace(/\s+/g, ' ').trim();
   const todos = simCatalogo();
   const ok = lista.map(x => ({ g: todos.find(g => norm(g.name) === norm(x.n) && norm(g.platform) === norm(x.p)), q: Math.min(Math.max(parseInt(x.q) || 1, 1), 10) })).filter(x => x.g);
+  if (!ok.length && !pcPedidoFin) return false;   // se reintenta mientras carga el stock
   history.replaceState(null, '', location.pathname);
   if (!ok.length) return;
   try { closePhysicalModal(); } catch {}
@@ -6370,7 +6372,16 @@ function pcAbrirPedidoLink() {
   if (pago) simMetodo = pago;
   simIrACheckout();
 }
-window.addEventListener('load', () => setTimeout(pcAbrirPedidoLink, 600));
+// Se abre apenas están los datos del catálogo (sin esperar a que carguen todas las imágenes, que en el
+// navegador de Instagram puede tardar mucho la primera vez). Si el producto aún no aparece, reintenta hasta 12 s.
+let pcPedidoFin = false;
+function pcIntentarPedido(n) {
+  pcPedidoFin = n >= 24;
+  let r; try { r = pcAbrirPedidoLink(); } catch (e) { r = false; }
+  if (r === false && n < 24) setTimeout(() => pcIntentarPedido(n + 1), 500);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => pcIntentarPedido(0), 200));
+else setTimeout(() => pcIntentarPedido(0), 200);
 /* Pipe Bot (asistente/widget.js): compra guiada desde el chat */
 window.pbIrSeccion = function (tab) {
   try { closePhysicalModal(); } catch {}
