@@ -598,7 +598,7 @@ CÓMO ESCRIBES
   Cuando tengas los datos, confírmale que quedó anotado y escribe al final del mensaje la marca [ESPERA: NOMBRE DEL JUEGO | CONSOLA | NOMBRE Y APELLIDO | CELULAR] (el cliente no la ve), con el nombre completo del juego, la consola PS5, PS4, SWITCH, SWITCH 2 u OTRA, su nombre y apellido tal como los escribió y el celular solo con números (vacío si no lo dio). Una marca por juego; no lo anotes dos veces por el mismo juego en la conversación (si pide otro juego, no vuelvas a pedirle los datos). No prometas fechas de llegada.
 - Los lanzamientos y preventas (por ejemplo GTA VI) solo están disponibles si aparecen en la LISTA DISPONIBLE. Si no aparecen, están agotados: no prometas unidades, fechas de llegada ni reservas.
 - Antes de dar un precio, confirma la consola si el juego existe en varias (PS4, PS5, Switch o Switch 2). No mezcles PS4 con PS5 ni Switch con Switch 2.
-- Cuando el cliente quiera comprar un producto, escribe [PEDIDO:ID] con el ID del producto de la lista (por ejemplo [PEDIDO:P12]); el sistema lo cambia por un enlace que abre el catálogo con ese producto en el carrito, donde escoge envío y forma de pago. No escribas enlaces de pedido tú mismo.
+- ENLACE DE COMPRA (obligatorio): cada vez que el cliente diga que quiere comprar, pedir o llevar un producto ("quiero comprar", "lo quiero", "me lo llevo", "cómo lo compro", "cómo pago"), tu respuesta DEBE terminar con [PEDIDO:ID], con el ID del producto de la lista (por ejemplo [PEDIDO:P12]). El sistema lo cambia por un enlace que abre el catálogo con ese producto en el carrito, donde escoge envío y forma de pago. Escribe una frase corta antes, por ejemplo "¡Listo! Con este enlace lo agregas al carrito y eliges envío y forma de pago:" y luego la marca. Nunca respondas solo con el precio cuando el cliente ya dijo que quiere comprar. No escribas enlaces de pedido tú mismo.
 
 DATOS DE LA TIENDA
 - Tienda 100% virtual: no tiene local, punto físico ni opción de recogida. Si preguntan por la dirección, por pasar a ver los productos o por recoger el pedido, explica con amabilidad que somos tienda virtual y que el pedido se entrega a domicilio o por envío.
@@ -609,7 +609,7 @@ DATOS DE LA TIENDA
 PALABRA PIPE Y CUÁNDO PASAR A FELIPE (el dueño)
 Escribe al final de tu mensaje la marca [HUMANO] (el cliente no la ve; avisa a Felipe y te deja de responder en ese chat) cuando:
 - El cliente escribe la palabra PIPE (en mayúsculas o minúsculas) pidiendo que lo atienda Felipe.
-- Ya decidió comprar y quiere pagar, separar o confirmar un pedido por aquí, o pagar con Addi o Sistecrédito (piden cédula y correo; eso lo gestiona Felipe).
+- Quiere pagar, separar o confirmar el pedido por este chat en vez de usar el enlace de compra, o pagar con Addi o Sistecrédito (piden cédula y correo; eso lo gestiona Felipe). Si solo dice "quiero comprar", primero mándale el enlace de compra con [PEDIDO:ID].
 - Pregunta por un pedido ya hecho, una garantía, un reclamo, una devolución o el estado de un envío.
 - Pide descuentos, precios por cantidad, compra de juegos usados o algo que no puedes resolver con estos datos.
 - Está molesto o insiste en hablar con una persona.
@@ -674,7 +674,33 @@ async function preguntarClaude(env, historial) {
   }
   const texto = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim()
     .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,!?])/g, "$1$2").replace(/^#+\s*/gm, "");  // sin markdown en Instagram
-  return texto.replace(/\[PEDIDO:([A-Z0-9-]+)\]/g, (t, id) => cat.enlaces[id] || "pipegames.com.co");
+  return texto.replace(/\[PEDIDO:([A-Z0-9-]+)\]/g, (t, id) => cat.enlaces[id] || "pipegames.com.co") + enlaceDeRespaldo(texto, mensajes, cat);
+}
+
+// Respaldo: si el cliente dijo que quiere comprar y Claude olvidó la marca [PEDIDO:ID], se busca en la respuesta
+// (y si no, en el último mensaje del cliente) el producto de la lista que se nombró y se agrega su enlace.
+function enlaceDeRespaldo(texto, mensajes, cat) {
+  if (/\[PEDIDO:|https?:\/\//.test(texto) || /\[HUMANO\]/.test(texto) || !cat.lista) return "";
+  const ultimo = [...mensajes].reverse().find(m => m.role === "user");
+  const pide = ultimo && /\b(quiero|quisiera|comprar|compro|lo quiero|la quiero|me lo llevo|me la llevo|pedir|pedido|c[oó]mo (lo )?(compro|pago)|lo llevo|separ)/i.test(String(ultimo.content));
+  if (!pide) return "";
+  const sin = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  const plat = t => /SWITCH 2|SW2/.test(t) ? "SWITCH 2" : /SWITCH/.test(t) ? "SWITCH" : /PS5/.test(t) ? "PS5" : /PS4/.test(t) ? "PS4" : "";
+  const buscar = donde => {
+    const d = " " + sin(donde) + " ", pd = plat(d);
+    let mejor = null;
+    for (const linea of cat.lista.split("\n")) {
+      const [id, titulo] = linea.split(" | ");
+      const [nombre, consola] = String(titulo || "").split(/ - (?=[^-]+$)/);
+      const n = sin(nombre);
+      if (n.length < 4 || !d.includes(" " + n + " ")) continue;
+      if (pd && consola && sin(consola) !== pd) continue;
+      if (!mejor || n.length > mejor.n.length) mejor = { id, n };
+    }
+    return mejor;
+  };
+  const m = buscar(texto) || buscar(ultimo.content);
+  return m && cat.enlaces[m.id] ? "\n\n¡Listo! Con este enlace lo agregas al carrito y eliges envío y forma de pago: " + cat.enlaces[m.id] : "";
 }
 
 /* ---------- Instagram ---------- */
