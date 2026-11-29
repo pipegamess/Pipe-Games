@@ -98,6 +98,8 @@ function sugerir(p) {
 function enlazar(p) {
   if (mapa[p.sku]) return { k: mapa[p.sku], como: "mapa" };
   const c = porCodigo[sinCeros(p.ean)] || porCodigo[sinCeros(p.sku)];
+  // protección: un combo de consola puede traer el código del juego incluido (o al revés): no se enlaza solo
+  if (c && /CONSOLA/.test(norm(p.nombre)) !== /^CONSOLA/.test(c)) return { k: null, sugerido: c, dudoso: true };
   if (c) return { k: c, como: "código" };
   return { k: null, sugerido: sugerir(p) };
 }
