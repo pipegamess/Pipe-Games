@@ -228,14 +228,32 @@ async function revisarChats(env) {
   const ahora = Date.now();
   let inicio = Number(await env.AGENTE.get("revision_inicio"));
   if (!inicio) { inicio = ahora; await env.AGENTE.put("revision_inicio", String(ahora)); return; } // no contesta chats viejos
-  const r = await fetch(`${GRAPH_FB}/${cuenta}/conversations?platform=instagram&fields=updated_time,participants,messages.limit(15){id,message,created_time,from,attachments{mime_type,name,image_data{url,preview_url},video_data{url,preview_url},file_url},shares{link,name},story}&limit=15`,
+  // 1) Solo la lista de chats (liviana). Pedir mensajes y adjuntos de 15 chats a la vez hacía que Meta respondiera
+  //    "Please reduce the amount of data…" o "An unknown error occurred".
+  const r = await fetch(`${GRAPH_FB}/${cuenta}/conversations?platform=instagram&fields=updated_time,participants&limit=15`,
     { headers: { Authorization: "Bearer " + token } });
   const j = await r.json().catch(() => ({}));
   if (!j.data) {
     console.log("revisar chats", r.status, JSON.stringify(j).slice(0, 300));
     const err = (j.error && j.error.message) || ("HTTP " + r.status);
+    const pasajero = /unknown error|reduce the amount|temporar|try again|retry/i.test(err) || [1, 2, 4, 17, 341].includes(j.error && j.error.code);
+    if (pasajero) {
+      // fallas pasajeras de Meta: solo avisa si siguen 15 minutos seguidos
+      const n = Number(await env.AGENTE.get("fallas_chats")) + 1;
+      await env.AGENTE.put("fallas_chats", String(n), { expirationTtl: 1800 });
+      if (n < 15) return;
+    }
     await alertaError(env, "Pipe Bot no puede leer los chats de Instagram", err + (/expired|session|token|permission|OAuth/i.test(err) ? " → Hay que volver a conectar: abre /conectar del agente." : ""));
     return;
+  }
+  if (await env.AGENTE.get("fallas_chats")) await env.AGENTE.delete("fallas_chats");
+  // 2) Mensajes solo de los chats con movimiento reciente, uno por uno
+  for (const conv of j.data) {
+    if (Date.parse(conv.updated_time) < ahora - 20 * 60000) continue;
+    const rm = await fetch(`${GRAPH_FB}/${conv.id}?fields=messages.limit(10){id,message,created_time,from,attachments{mime_type,name,image_data{url,preview_url},video_data{url,preview_url},file_url},shares{link,name},story}`,
+      { headers: { Authorization: "Bearer " + token } });
+    const jm = await rm.json().catch(() => ({}));
+    if (jm.messages) conv.messages = jm.messages; else console.log("mensajes del chat", conv.id, rm.status, JSON.stringify(jm).slice(0, 200));
   }
   for (const conv of j.data) {
     if (Date.parse(conv.updated_time) < ahora - 20 * 60000) continue; // solo chats con movimiento reciente
