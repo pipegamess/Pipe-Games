@@ -6333,8 +6333,24 @@ window.addEventListener('load', aplicarStockExcel);
   window.addEventListener('load', function () { setTimeout(actualizar, 1500); });
 })();
 /* ── Link de pedido enviado por Pipe Games (?pedido=...&pago=addi): abre el pedido listo para llenar datos ── */
+// ID corto del producto (el mismo del catálogo de Meta y de Pipe Bot): NOMBRE-CONSOLA sin espacios ni signos
+function pcIdProducto(g) {
+  const llave = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const llavePlat = v => { const x = llave(v); return ({ SW2: 'SWITCH2', NS2: 'SWITCH2', SW: 'SWITCH', NS: 'SWITCH' })[x] || x; };
+  const nk = g.name + '|' + g.platform;
+  const k = (typeof PG_STOCK_MAP !== 'undefined' && Object.prototype.hasOwnProperty.call(PG_STOCK_MAP, nk)) ? PG_STOCK_MAP[nk] : llave(g.name) + '|' + llavePlat(g.platform);
+  return String(Array.isArray(k) ? k[0] : k).replace(/\|/g, '-');
+}
 function pcAbrirPedidoLink() {
-  const q = new URLSearchParams(location.search), raw = q.get('pedido');
+  const q = new URLSearchParams(location.search);
+  let raw = q.get('pedido');
+  // Enlace corto de Pipe Bot: ?p=MARIOKARTWORLD-SWITCH2
+  const corto = String(q.get('p') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!raw && corto) {
+    const base = corto.replace(/(-2)+$/, '');
+    const g = simCatalogo().find(x => pcIdProducto(x) === base);
+    if (g) raw = JSON.stringify([{ n: g.name, p: g.platform, q: 1 }]);
+  }
   if (!raw) return;
   let lista = [];
   try { lista = JSON.parse(raw); } catch { return; }

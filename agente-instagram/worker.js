@@ -500,7 +500,7 @@ async function catalogo() {
     const precio = Number(String(f[i("price")] || "").replace(/[^\d]/g, "")) || 0;
     const corto = "P" + (lineas.length + 1);   // ID corto: menos texto en cada consulta a Claude
     lineas.push(`${corto} | ${f[i("title")]} | $${precio.toLocaleString("es-CO")}`);
-    enlaces[corto] = f[i("link")];
+    enlaces[corto] = f[i("id")] ? "https://pipegames.com.co/?p=" + encodeURIComponent(f[i("id")]) : f[i("link")];   // enlace corto y limpio para Instagram
   }
   // Productos del inventario (Excel) que no están en la lista del catálogo, por ejemplo preventas de banner como GTA VI
   const otros = [];
@@ -687,8 +687,10 @@ async function enviar(env, cliente, texto) {
   // Instagram corta el texto cuando el mensaje lleva un enlace (lo convierte en tarjeta de vista previa).
   // Por eso el texto va sin enlaces y cada enlace se manda aparte, en su propio mensaje, al final.
   const enlaces = [];
-  const limpio = String(texto).replace(/https?:\/\/[^\s)>\]]+/g, u => { const fin = (u.match(/[.,;:!?]+$/) || [""])[0]; u = u.slice(0, u.length - fin.length); if (!enlaces.includes(u)) enlaces.push(u); return "(enlace abajo 👇)" + fin; })
-    .replace(/:\s*\(enlace abajo 👇\)/g, " (enlace abajo 👇)").replace(/[ \t]+/g, " ").trim();
+  let limpio = String(texto).replace(/https?:\/\/[^\s)>\]]+/g, u => { const fin = (u.match(/[.,;:!?]+$/) || [""])[0]; u = u.slice(0, u.length - fin.length); if (!enlaces.includes(u)) enlaces.push(u); return fin; })
+    .replace(/[ \t]*:[ \t]*(?=\n|$)/g, ".").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  // el aviso del enlace va siempre al final del texto (el enlace se manda justo después, en su propio mensaje)
+  if (enlaces.length) limpio = (limpio ? limpio + "\n\n" : "") + (enlaces.length > 1 ? "Aquí van los enlaces 👇" : "Aquí va el enlace 👇");
   const partes = partir(limpio, 600).concat(enlaces);
   for (const parte of partes) {
     const r = await fetch(destino, {
@@ -698,7 +700,13 @@ async function enviar(env, cliente, texto) {
     });
     const j = await r.json().catch(() => ({}));
     if (j.message_id) await env.AGENTE.put("mio:" + j.message_id, "1", { expirationTtl: 3600 });
-    else { console.log("Instagram", r.status, JSON.stringify(j).slice(0, 300)); await alertaError(env, "Pipe Bot no pudo enviar un mensaje en Instagram", (j.error && j.error.message) || ("HTTP " + r.status)); }
+    else {
+      console.log("Instagram", r.status, JSON.stringify(j).slice(0, 300));
+      await alertaError(env, "Pipe Bot no pudo enviar un mensaje en Instagram", (j.error && j.error.message) || ("HTTP " + r.status));
+      // si lo que falló fue un enlace, se manda un respaldo en texto para que el cliente no quede esperando
+      if (/^https?:\/\//.test(parte)) await fetch(destino, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ recipient: { id: cliente }, message: { text: "Si el enlace no te abre, entra a pipegames.com.co, busca el producto y agrégalo al carrito 🛒" } }) }).catch(() => {});
+    }
   }
 }
 // Instagram acepta hasta 1000 bytes por mensaje
