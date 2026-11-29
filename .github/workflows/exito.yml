@@ -1,0 +1,45 @@
+name: Exito - sincronizar stock
+
+# Por ahora el automático corre en PRUEBA (solo informe). Cuando se valide, cambiar 'prueba' por 'real' en MODO.
+# Manual: Actions → "Exito - sincronizar stock" → Run workflow.
+on:
+  push:
+    branches: [main]
+    paths: [stock.json]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba (solo informe) o real (cambia el stock en Éxito)"
+        required: true
+        default: prueba
+        type: choice
+        options: [prueba, real]
+      solo_ean:
+        description: "(opcional) enviar solo este EAN, para la primera prueba real"
+        required: false
+        default: ""
+
+concurrency:
+  group: exito
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50   # para comparar con la version anterior de stock.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sincronizar stock con Exito
+        env:
+          MODO: ${{ inputs.modo || 'prueba' }}
+          SOLO_EAN: ${{ inputs.solo_ean }}
+          EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
+          EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
+          EXITO_API_KEY: ${{ secrets.EXITO_API_KEY }}
+          EXITO_LOGIN_URL: ${{ secrets.EXITO_LOGIN_URL }}
+        run: node marketplaces/exito.js
