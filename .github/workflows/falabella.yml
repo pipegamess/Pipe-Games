@@ -1,8 +1,11 @@
 name: Falabella - sincronizar stock
 
-# Manual por ahora: Actions → "Falabella - sincronizar stock" → Run workflow.
-# Modo "prueba" solo genera el informe; "real" envía los cambios de stock a Falabella.
+# Automático: cada vez que el Excel publica stock.json, se envía el stock a Falabella (modo real).
+# Manual: Actions → "Falabella - sincronizar stock" → Run workflow ("prueba" solo genera el informe).
 on:
+  push:
+    branches: [main]
+    paths: [stock.json]
   workflow_dispatch:
     inputs:
       modo:
@@ -27,7 +30,7 @@ jobs:
           node-version: 20
       - name: Sincronizar stock con Falabella
         env:
-          MODO: ${{ inputs.modo }}
+          MODO: ${{ inputs.modo || 'real' }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
         run: node marketplaces/falabella.js
