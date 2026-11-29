@@ -636,7 +636,10 @@ async function preguntarClaude(env, historial) {
     body: JSON.stringify({
       model: env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
       max_tokens: 600,
-      system: (ins => [{ type: "text", text: ins.fijo, cache_control: { type: "ephemeral" } }, { type: "text", text: ins.variable }])(instrucciones(cat.lista, !historial.some(t => t.role === "assistant" && !String(t.content).startsWith("[Felipe respondió]")), cat.agotados, cat.otros)),
+      // Sin caché: los chats llegan con más de 5 minutos de diferencia, así que la caché casi nunca se reutilizaba
+      // y escribirla cuesta 25 % más que enviar el texto normal. Tampoco se envía la lista de agotados:
+      // lo que no está en la LISTA DISPONIBLE ya se trata como agotado (menos texto en cada respuesta).
+      system: (ins => [{ type: "text", text: ins.fijo + "\n\n" + ins.variable }])(instrucciones(cat.lista, !historial.some(t => t.role === "assistant" && !String(t.content).startsWith("[Felipe respondió]")), "", cat.otros)),
       messages: mensajes
     })
   });
