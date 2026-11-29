@@ -25,6 +25,10 @@ const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ,
 const stock = (leer("stock.json", {}).productos) || {};
 const codigos = leer("marketplaces/codigos.json", {});
 const mapa = leer("marketplaces/mapa-falabella.json", {});
+// subidas de stock aprobadas juntos (precio revisado): { "SKU Falabella": { "stock": n, "vence": "aaaa-mm-dd" } }
+const aprobados = leer("marketplaces/aprobados-falabella.json", {});
+const HOY = new Date().toISOString().slice(0, 10);
+const aprobada = (sku, n) => { const a = aprobados[sku]; return !!a && n <= Number(a.stock) && (!a.vence || a.vence >= HOY); };
 
 // --- firma de Falabella: HMAC-SHA256 de los parámetros ordenados por nombre y codificados ---
 const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
@@ -105,19 +109,22 @@ function enlazar(p) {
   if (c) return { k: c, como: "código" };
   return { k: null, sugerido: sugerir(p) };
 }
-// stock a publicar: todo el stock del Excel (en importación o devuelto = 0)
+// stock a publicar: todo el stock del Excel (en importación o devuelto = 0); las subidas esperan aprobación
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
 
 (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
-  const cambios = [], iguales = [], sinExcel = [], sinEnlace = [];
+  const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
     const o = objetivo(f.k);
     if (o === null) { sinExcel.push(f); continue; }
-    if (f.stock === o) iguales.push(f); else cambios.push({ ...f, nuevo: o });
+    if (f.stock === o) iguales.push(f);
+    // las bajadas (ventas) van solas; las subidas (importación, devuelto, reactivar) se revisan juntos por el precio
+    else if (o > (f.stock || 0) && !aprobada(f.sku, o)) retenidos.push({ ...f, nuevo: o });
+    else cambios.push({ ...f, nuevo: o });
   }
   let envio = "";
   if (MODO === "real" && cambios.length) {
@@ -134,10 +141,12 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   // --- informe ---
   const t = s => String(s).replace(/\|/g, "/");
   let md = `# Falabella · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}\n\n`;
-  md += `Productos en Falabella: **${ps.length}** · enlazados con el Excel: **${cambios.length + iguales.length + sinExcel.length}** · sin enlazar: **${sinEnlace.length}**\n\n`;
+  md += `Productos en Falabella: **${ps.length}** · enlazados con el Excel: **${cambios.length + iguales.length + sinExcel.length + retenidos.length}** · sin enlazar: **${sinEnlace.length}**\n\n`;
   if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| SKU Falabella | Producto | Excel | Stock Falabella | Stock nuevo |\n|---|---|---|---|---|\n`;
   md += cambios.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
+  md += `## ⏸️ Subidas de stock en espera de revisión (${retenidos.length}) — no se enviaron\nRevisar precio (y activar la publicación si está inactiva) y aprobar en marketplaces/aprobados-falabella.json.\n\n| SKU Falabella | Producto | Excel | Estado | Stock Falabella | Stock Excel |\n|---|---|---|---|---|---|\n`;
+  md += retenidos.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} | ${c.estado} | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
   md += `## Sin enlazar (${sinEnlace.length}) — no se tocan\nPara enlazarlos, se agregan a marketplaces/mapa-falabella.json (las sugerencias se confirman ahí).\n\n| SKU Falabella | EAN | Producto | Stock | Sugerencia del Excel |\n|---|---|---|---|---|\n`;
   md += sinEnlace.map(c => `| ${t(c.sku)} | ${c.ean} | ${t(c.nombre)} | ${c.stock ?? "?"} | ${c.sugerido ? t(c.sugerido) : "—"} |`).join("\n") + "\n\n";
   if (sinExcel.length) md += `## Enlazados pero ya no están en el Excel (${sinExcel.length}) — no se tocan\n\n` + sinExcel.map(c => `- ${t(c.sku)} · ${t(c.nombre)} → ${t(c.k)}`).join("\n") + "\n\n";
@@ -153,5 +162,6 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     JSON.stringify(Object.fromEntries(sinEnlace.filter(c => c.sugerido).map(c => [c.sku, c.sugerido])), null, 1));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   console.log(md);
+  console.log("DATOS_RETENIDOS " + JSON.stringify(retenidos.map(c => [c.sku, c.nombre, c.k, c.estado, c.stock, c.nuevo])));
   console.log("DATOS_SIN_ENLACE " + JSON.stringify(sinEnlace.map(c => [c.sku, c.ean, c.nombre, c.stock, c.estado, c.sugerido])));
 })().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });
