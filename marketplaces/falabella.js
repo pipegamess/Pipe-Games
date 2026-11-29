@@ -22,7 +22,17 @@ const USER = process.env.FALABELLA_USER_ID || "";
 const KEY = process.env.FALABELLA_API_KEY || "";
 
 const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
-const stock = (leer("stock.json", {}).productos) || {};
+const actual = leer("stock.json", {});
+const stock = actual.productos || {};
+// versión anterior de stock.json (el guardado anterior del Excel), para saber qué cambió en el Excel
+let previo = {};
+try {
+  const h = require("child_process").execSync("git log -2 --format=%H -- stock.json", { cwd: RAIZ }).toString().trim().split("\n")[1];
+  if (h) previo = JSON.parse(require("child_process").execSync(`git show ${h}:stock.json`, { cwd: RAIZ, maxBuffer: 1e8 }).toString());
+} catch { previo = {}; }
+const stockPrevio = previo.productos || null;
+const llaves = l => new Set((l || []).map(x => x[0]));
+const llegadosAntes = llaves(previo.llegados), llegadosAhora = llaves(actual.llegados);
 const codigos = leer("marketplaces/codigos.json", {});
 const mapa = leer("marketplaces/mapa-falabella.json", {});
 // subidas de stock aprobadas juntos (precio revisado): { "SKU Falabella": { "stock": n, "vence": "aaaa-mm-dd" } }
@@ -109,7 +119,8 @@ function enlazar(p) {
   if (c) return { k: c, como: "código" };
   return { k: null, sugerido: sugerir(p) };
 }
-// stock a publicar: todo el stock del Excel (en importación o devuelto = 0); las subidas esperan aprobación
+// stock a publicar: todo el stock del Excel (en importación o devuelto = 0).
+// Bajadas: siempre. Subidas: solas si son una corrección del Excel; lo que llega (importación/devuelto) espera revisión de precio.
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
 
 (async () => {
@@ -122,9 +133,15 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     const o = objetivo(f.k);
     if (o === null) { sinExcel.push(f); continue; }
     if (f.stock === o) iguales.push(f);
-    // las bajadas (ventas) van solas; las subidas (importación, devuelto, reactivar) se revisan juntos por el precio
-    else if (o > (f.stock || 0) && !aprobada(f.sku, o)) retenidos.push({ ...f, nuevo: o });
-    else cambios.push({ ...f, nuevo: o });
+    else if (o < (f.stock || 0) || aprobada(f.sku, o)) cambios.push({ ...f, nuevo: o });   // bajadas: siempre
+    else {
+      // subida: va sola solo si fue una corrección en el Excel (Falabella seguía con el número del guardado anterior)
+      const antes = stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined;
+      const llego = (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k)) || (antes !== undefined && Number(antes) < 0);
+      const corrigio = antes !== undefined && Math.max(0, Number(antes) || 0) === (f.stock || 0);
+      if (corrigio && !llego) cambios.push({ ...f, nuevo: o });
+      else retenidos.push({ ...f, nuevo: o, porque: llego ? "llegó (importación o devuelto)" : "Falabella tiene menos: ¿venta de Falabella sin anotar?" });
+    }
   }
   let envio = "";
   if (MODO === "real" && cambios.length) {
@@ -145,8 +162,8 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| SKU Falabella | Producto | Excel | Stock Falabella | Stock nuevo |\n|---|---|---|---|---|\n`;
   md += cambios.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
-  md += `## ⏸️ Subidas de stock en espera de revisión (${retenidos.length}) — no se enviaron\nRevisar precio (y activar la publicación si está inactiva) y aprobar en marketplaces/aprobados-falabella.json.\n\n| SKU Falabella | Producto | Excel | Estado | Stock Falabella | Stock Excel |\n|---|---|---|---|---|---|\n`;
-  md += retenidos.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} | ${c.estado} | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
+  md += `## ⏸️ Subidas de stock en espera de revisión (${retenidos.length}) — no se enviaron\nRevisar precio (y activar la publicación si está inactiva) y aprobar en marketplaces/aprobados-falabella.json.\n\n| SKU Falabella | Producto | Excel | Estado | Stock Falabella | Stock Excel | Motivo |\n|---|---|---|---|---|---|---|\n`;
+  md += retenidos.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} | ${c.estado} | ${c.stock ?? "?"} | **${c.nuevo}** | ${c.porque} |`).join("\n") + "\n\n";
   md += `## Sin enlazar (${sinEnlace.length}) — no se tocan\nPara enlazarlos, se agregan a marketplaces/mapa-falabella.json (las sugerencias se confirman ahí).\n\n| SKU Falabella | EAN | Producto | Stock | Sugerencia del Excel |\n|---|---|---|---|---|\n`;
   md += sinEnlace.map(c => `| ${t(c.sku)} | ${c.ean} | ${t(c.nombre)} | ${c.stock ?? "?"} | ${c.sugerido ? t(c.sugerido) : "—"} |`).join("\n") + "\n\n";
   if (sinExcel.length) md += `## Enlazados pero ya no están en el Excel (${sinExcel.length}) — no se tocan\n\n` + sinExcel.map(c => `- ${t(c.sku)} · ${t(c.nombre)} → ${t(c.k)}`).join("\n") + "\n\n";
@@ -162,6 +179,6 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     JSON.stringify(Object.fromEntries(sinEnlace.filter(c => c.sugerido).map(c => [c.sku, c.sugerido])), null, 1));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   console.log(md);
-  console.log("DATOS_RETENIDOS " + JSON.stringify(retenidos.map(c => [c.sku, c.nombre, c.k, c.estado, c.stock, c.nuevo])));
+  console.log("DATOS_RETENIDOS " + JSON.stringify(retenidos.map(c => [c.sku, c.nombre, c.k, c.estado, c.stock, c.nuevo, c.porque])));
   console.log("DATOS_SIN_ENLACE " + JSON.stringify(sinEnlace.map(c => [c.sku, c.ean, c.nombre, c.stock, c.estado, c.sugerido])));
 })().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });
