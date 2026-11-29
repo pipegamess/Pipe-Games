@@ -150,6 +150,20 @@ ${cuerpo}</body></html>
   fs.mkdirSync(dir, { recursive: true });
   const dCsv = path.join(dir, "stock.csv");
   if (!fs.existsSync(dCsv) || fs.readFileSync(dCsv, "utf8") !== salidaCsv) fs.writeFileSync(dCsv, salidaCsv);
+  // Versión de texto solo con lo DISPONIBLE (la que mejor lee el agente de WhatsApp): pipegames.com.co/stock/disponibles.txt
+  const fechaTxt = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota", dateStyle: "long" });
+  const disp = filas.filter(f => f.availability === "in stock");
+  const gruposTxt = {}; for (const f of disp) (gruposTxt[plat(f)] ||= []).push(f);
+  const bloques = Object.keys(gruposTxt).sort((a, b) => ((orden.indexOf(a) + 1) || 99) - ((orden.indexOf(b) + 1) || 99)).map(g =>
+    g.toUpperCase() + " (" + gruposTxt[g].length + ")\n" + gruposTxt[g].sort((a, b) => a.title.localeCompare(b.title, "es"))
+      .map(f => "- " + f.title.replace(/ - [^-]+$/, "") + ": $" + Number(f.price.replace(/\D/g, "")).toLocaleString("es-CO")).join("\n"));
+  const cuerpoTxt = "PRODUCTOS DISPONIBLES EN PIPE GAMES (" + disp.length + ")\n" +
+    "Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box.\n" +
+    "REGLA: solo se puede ofrecer lo que aparece en esta lista. Si un producto NO está aquí, está agotado: no lo ofrezcas y di que Felipe confirma si llega pronto. Catálogo con fotos: https://pipegames.com.co\n\n" +
+    bloques.join("\n\n") + "\n";
+  const dTxt = path.join(dir, "disponibles.txt");
+  const viejoTxt = fs.existsSync(dTxt) ? fs.readFileSync(dTxt, "utf8") : "";
+  if (viejoTxt.replace(/^Lista actualizada.*\n/, "") !== cuerpoTxt) fs.writeFileSync(dTxt, "Lista actualizada el " + fechaTxt + ".\n" + cuerpoTxt);
   const antes = fs.existsSync(destino) ? fs.readFileSync(destino, "utf8") : "";
   const sinFecha = t => t.replace(/Actualizado: [^(]*\(/, "Actualizado: (");
   if (sinFecha(antes) === sinFecha(contenido)) return; // solo se reescribe si cambió algo además de la fecha
