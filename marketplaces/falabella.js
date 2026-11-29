@@ -1,0 +1,147 @@
+// Sincroniza el STOCK del Excel (stock.json) con Falabella Seller Center (Colombia).
+// Solo cambia la cantidad disponible; los precios no se tocan.
+//
+// Uso (GitHub Actions):  MODO=prueba node marketplaces/falabella.js   → solo informe, no cambia nada
+//                        MODO=real   node marketplaces/falabella.js   → envía los cambios de stock
+// Secretos: FALABELLA_USER_ID (correo del usuario de Seller Center) y FALABELLA_API_KEY.
+//
+// Cómo se enlaza cada producto de Falabella con el Excel (en este orden):
+//   1. marketplaces/mapa-falabella.json  { "SELLERSKU": "LLAVE|CONSOLA" }  (manual; manda sobre todo)
+//   2. Código de barras: el EAN/UPC del producto en Falabella = código de barras del Excel (codigos.json)
+//   3. Sugerencia por nombre y consola: NO se sincroniza, solo aparece en el informe para confirmarla
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const RAIZ = path.join(__dirname, "..");
+const API = "https://sellercenter-api.falabella.com/";
+const PAIS = "FACO";
+const MODO = (process.env.MODO || "prueba").toLowerCase();
+const USER = process.env.FALABELLA_USER_ID || "";
+const KEY = process.env.FALABELLA_API_KEY || "";
+
+const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
+const stock = (leer("stock.json", {}).productos) || {};
+const codigos = leer("marketplaces/codigos.json", {});
+const mapa = leer("marketplaces/mapa-falabella.json", {});
+
+// --- firma de Falabella: HMAC-SHA256 de los parámetros ordenados por nombre y codificados ---
+const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+function url(accion, extra = {}) {
+  const p = { Action: accion, Format: "JSON", Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"), UserID: USER, Version: "1.0", ...extra };
+  const cadena = Object.keys(p).sort().map(k => enc(k) + "=" + enc(String(p[k]))).join("&");
+  return API + "?" + cadena + "&Signature=" + crypto.createHmac("sha256", KEY).update(cadena).digest("hex");
+}
+async function llamar(accion, extra, cuerpo) {
+  const r = await fetch(url(accion, extra), {
+    method: cuerpo ? "POST" : "GET",
+    headers: { "User-Agent": "PIPEGAMES/Node/20/PROPIA/" + PAIS, Accept: "application/json", ...(cuerpo ? { "Content-Type": "text/xml; charset=utf-8" } : {}) },
+    body: cuerpo
+  });
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch { j = { texto: t.slice(0, 500) }; }
+  if (!r.ok || j.ErrorResponse) {
+    const e = j.ErrorResponse && j.ErrorResponse.Head;
+    throw new Error(`Falabella ${accion} HTTP ${r.status}: ` + (e ? `${e.ErrorCode || ""} ${e.ErrorMessage || ""}` : JSON.stringify(j).slice(0, 300)));
+  }
+  return j;
+}
+const lista = x => Array.isArray(x) ? x : x ? [x] : [];
+
+// --- productos de Falabella ---
+async function productos() {
+  const todos = [];
+  for (let off = 0; off < 20000; off += 500) {
+    const j = await llamar("GetProducts", { Filter: "all", Limit: "500", Offset: String(off) });
+    const body = (j.SuccessResponse && j.SuccessResponse.Body) || {};
+    const ps = lista(body.Products && (body.Products.Product || body.Products));
+    todos.push(...ps);
+    if (ps.length < 500) break;
+  }
+  return todos.map(p => {
+    const bus = lista(p.BusinessUnits && (p.BusinessUnits.BusinessUnit || p.BusinessUnits));
+    const bu = bus.find(b => String(b.OperatorCode || "").toUpperCase() === PAIS) || bus[0] || {};
+    const num = v => (v === undefined || v === null || v === "") ? null : Number(v);
+    return {
+      sku: String(p.SellerSku || ""), nombre: String(p.Name || ""),
+      ean: String(p.ProductId || p.Ean || p.GlobalIdentifier || "").replace(/\D/g, ""),
+      stock: num(bu.Stock !== undefined ? bu.Stock : (bu.Quantity !== undefined ? bu.Quantity : p.Quantity)),
+      estado: String(bu.Status || p.Status || "")
+    };
+  });
+}
+
+// --- enlace con el Excel ---
+const sinCeros = c => String(c || "").replace(/\D/g, "").replace(/^0+/, "");
+const porCodigo = {};
+for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
+const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const platDe = t => { const n = " " + norm(t) + " "; return / (SWITCH 2|SW2|NS2) /.test(n) ? "SWITCH2" : / (SWITCH|NINTENDO SWITCH) /.test(n) ? "SWITCH" : / PS5 |PLAYSTATION 5/.test(n) ? "PS5" : / PS4 |PLAYSTATION 4/.test(n) ? "PS4" : ""; };
+const RUIDO = new Set(["PS4", "PS5", "PLAYSTATION", "NINTENDO", "SWITCH", "2", "4", "5", "JUEGO", "VIDEOJUEGO", "FISICO", "NUEVO", "SELLADO", "PARA", "DE", "EL", "LA", "THE", "EDICION", "EDITION", "STANDARD", "ESTANDAR"]);
+const tokens = t => new Set(norm(t).split(" ").filter(w => w && !RUIDO.has(w)));
+const claves = Object.keys(stock);
+function sugerir(p) {
+  const pl = platDe(p.nombre), a = tokens(p.nombre);
+  let mejor = null;
+  for (const k of claves) {
+    const [n, kp] = k.split("|");
+    if (pl && kp !== pl) continue;
+    // la llave del Excel no tiene espacios: se compara contra el nombre de Falabella sin espacios
+    const junto = norm(p.nombre).replace(/ /g, "");
+    let s = 0;
+    if (n.length >= 6 && junto.includes(n)) s = 0.9 + Math.min(n.length, 40) / 400;
+    else { const b = [...a].filter(w => n.includes(w)).length; s = a.size ? b / a.size * 0.8 : 0; }
+    if (!mejor || s > mejor.s) mejor = { k, s };
+  }
+  return mejor && mejor.s >= 0.6 ? mejor.k : null;
+}
+function enlazar(p) {
+  if (mapa[p.sku]) return { k: mapa[p.sku], como: "mapa" };
+  const c = porCodigo[sinCeros(p.ean)] || porCodigo[sinCeros(p.sku)];
+  if (c) return { k: c, como: "código" };
+  return { k: null, sugerido: sugerir(p) };
+}
+// stock a publicar: todo el stock del Excel (en importación o devuelto = 0)
+const objetivo = k => { const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
+
+(async () => {
+  if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
+  const ps = await productos();
+  const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  const cambios = [], iguales = [], sinExcel = [], sinEnlace = [];
+  for (const f of filas) {
+    if (!f.k) { sinEnlace.push(f); continue; }
+    const o = objetivo(f.k);
+    if (o === null) { sinExcel.push(f); continue; }
+    if (f.stock === o) iguales.push(f); else cambios.push({ ...f, nuevo: o });
+  }
+  let envio = "";
+  if (MODO === "real" && cambios.length) {
+    const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + cambios.map(c =>
+      `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode><Stock>${c.nuevo}</Stock></BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
+    const j = await llamar("ProductUpdate", {}, xml);
+    const feed = j.SuccessResponse && j.SuccessResponse.Head && (j.SuccessResponse.Head.RequestId || j.SuccessResponse.Head.FeedId);
+    envio = `Enviados ${cambios.length} cambios de stock a Falabella (feed ${feed || "sin id"}).`;
+    if (feed) {
+      await new Promise(r => setTimeout(r, 20000));
+      try { const s = await llamar("FeedStatus", { FeedID: feed }); envio += "\nEstado del feed: " + JSON.stringify((s.SuccessResponse && s.SuccessResponse.Body) || s).slice(0, 800); } catch (e) { envio += "\n(no se pudo leer el estado del feed: " + e.message + ")"; }
+    }
+  }
+  // --- informe ---
+  const t = s => String(s).replace(/\|/g, "/");
+  let md = `# Falabella · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}\n\n`;
+  md += `Productos en Falabella: **${ps.length}** · enlazados con el Excel: **${cambios.length + iguales.length + sinExcel.length}** · sin enlazar: **${sinEnlace.length}**\n\n`;
+  if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
+  md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| SKU Falabella | Producto | Excel | Stock Falabella | Stock nuevo |\n|---|---|---|---|---|\n`;
+  md += cambios.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
+  md += `## Sin enlazar (${sinEnlace.length}) — no se tocan\nPara enlazarlos, se agregan a marketplaces/mapa-falabella.json (las sugerencias se confirman ahí).\n\n| SKU Falabella | EAN | Producto | Stock | Sugerencia del Excel |\n|---|---|---|---|---|\n`;
+  md += sinEnlace.map(c => `| ${t(c.sku)} | ${c.ean} | ${t(c.nombre)} | ${c.stock ?? "?"} | ${c.sugerido ? t(c.sugerido) : "—"} |`).join("\n") + "\n\n";
+  if (sinExcel.length) md += `## Enlazados pero ya no están en el Excel (${sinExcel.length}) — no se tocan\n\n` + sinExcel.map(c => `- ${t(c.sku)} · ${t(c.nombre)} → ${t(c.k)}`).join("\n") + "\n\n";
+  md += `## Ya iguales (${iguales.length})\n\n` + iguales.map(c => `- ${t(c.nombre)}: ${c.stock}`).join("\n") + "\n";
+  fs.mkdirSync(path.join(RAIZ, "marketplaces", "informes"), { recursive: true });
+  fs.writeFileSync(path.join(RAIZ, "marketplaces", "informes", "falabella.md"), md);
+  fs.writeFileSync(path.join(RAIZ, "marketplaces", "informes", "falabella-sugerencias.json"),
+    JSON.stringify(Object.fromEntries(sinEnlace.filter(c => c.sugerido).map(c => [c.sku, c.sugerido])), null, 1));
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+  console.log(md.split("\n").slice(0, 6).join("\n"));
+})().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });

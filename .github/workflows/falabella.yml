@@ -1,0 +1,40 @@
+name: Falabella - sincronizar stock
+
+# Manual por ahora: Actions → "Falabella - sincronizar stock" → Run workflow.
+# Modo "prueba" solo genera el informe; "real" envía los cambios de stock a Falabella.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba (solo informe) o real (cambia el stock en Falabella)"
+        required: true
+        default: prueba
+        type: choice
+        options: [prueba, real]
+
+concurrency:
+  group: falabella
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sincronizar stock con Falabella
+        env:
+          MODO: ${{ inputs.modo }}
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+        run: node marketplaces/falabella.js
+      - name: Guardar informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-falabella
+          path: marketplaces/informes/
+          if-no-files-found: ignore
