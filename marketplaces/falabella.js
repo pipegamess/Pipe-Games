@@ -7,6 +7,7 @@
 //
 // Cómo se enlaza cada producto de Falabella con el Excel (en este orden):
 //   1. marketplaces/mapa-falabella.json  { "SELLERSKU": "LLAVE|CONSOLA" }  (manual; manda sobre todo)
+//      "CERO" = Felipe confirmó que no lo tiene: se publica en 0
 //   2. Código de barras: el EAN/UPC del producto en Falabella = código de barras del Excel (codigos.json)
 //   3. Sugerencia por nombre y consola: NO se sincroniza, solo aparece en el informe para confirmarla
 const fs = require("fs");
@@ -96,6 +97,7 @@ function sugerir(p) {
   return mejor && mejor.s >= 0.6 ? mejor.k : null;
 }
 function enlazar(p) {
+  if (mapa[p.sku] === "CERO") return { k: "CERO", como: "no lo tengo" };   // confirmado: no hay unidades → stock 0
   if (mapa[p.sku]) return { k: mapa[p.sku], como: "mapa" };
   const c = porCodigo[sinCeros(p.ean)] || porCodigo[sinCeros(p.sku)];
   // protección: un combo de consola puede traer el código del juego incluido (o al revés): no se enlaza solo
@@ -104,7 +106,7 @@ function enlazar(p) {
   return { k: null, sugerido: sugerir(p) };
 }
 // stock a publicar: todo el stock del Excel (en importación o devuelto = 0)
-const objetivo = k => { const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
+const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
 
 (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
