@@ -143,5 +143,6 @@ const objetivo = k => { const v = stock[k]; return v === undefined ? null : Math
   fs.writeFileSync(path.join(RAIZ, "marketplaces", "informes", "falabella-sugerencias.json"),
     JSON.stringify(Object.fromEntries(sinEnlace.filter(c => c.sugerido).map(c => [c.sku, c.sugerido])), null, 1));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
-  console.log(md.split("\n").slice(0, 6).join("\n"));
+  console.log(md);
+  console.log("DATOS_SIN_ENLACE " + JSON.stringify(sinEnlace.map(c => [c.sku, c.ean, c.nombre, c.stock, c.estado, c.sugerido])));
 })().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });
