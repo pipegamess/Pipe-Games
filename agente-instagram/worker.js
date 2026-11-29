@@ -74,6 +74,23 @@ export default {
     }
     if (req.method === "GET" && url.pathname === "/conectar") return conectar(url, env);
     if (req.method === "GET" && url.pathname === "/diagnostico") return diagnostico(url, env);
+    if (req.method === "GET" && url.pathname === "/prueba") {
+      // Prueba directa de Claude (sin enviar nada a Instagram). Pide ?clave= (el VERIFY_TOKEN).
+      if (!env.VERIFY_TOKEN || url.searchParams.get("clave") !== env.VERIFY_TOKEN) return new Response("Falta ?clave=", { status: 403 });
+      const t0 = Date.now(), modelo = env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+      const cat = await catalogo();
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": env.ANTHROPIC_API_KEY || "", "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: modelo, max_tokens: 200,
+          system: (ins => ins.fijo + "\n\n" + ins.variable)(instrucciones(cat ? cat.lista : "", false, "", cat ? cat.otros : "")),
+          messages: [{ role: "user", content: url.searchParams.get("q") || "hola, tienen mario kart world para switch 2?" }] })
+      });
+      const j = await r.json().catch(() => ({}));
+      return Response.json({ modelo, http: r.status, ok: r.ok, segundos: (Date.now() - t0) / 1000, catalogo: cat ? cat.lista.split("\n").length + " productos" : "no cargó",
+        respuesta: (j.content || []).map(c => c.text || "").join(""), error: j.error || null, uso: j.usage || null,
+        pausado: env.AGENTE_ACTIVO === "no" ? "AGENTE_ACTIVO=no: el bot está apagado" : "no" }, { headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
     if (req.method === "GET" && url.pathname === "/callback") return callback(url, env);
     if (req.method !== "POST" || url.pathname !== "/webhook") return new Response("Pipe Games", { status: 404 });
 
@@ -150,16 +167,18 @@ async function procesar(datos, env) {
 }
 
 async function responderCliente(env, cliente) {
-  if (env.AGENTE_ACTIVO === "no") return;
-  if (await env.AGENTE.get("pausa:" + cliente)) return;
+  if (env.AGENTE_ACTIVO === "no") { console.log("no responde: AGENTE_ACTIVO=no"); return; }
+  const pausa = await env.AGENTE.get("pausa:" + cliente);
+  if (pausa) { console.log("no responde: chat en pausa (" + pausa + ")", cliente); return; }
   const dia = "dia:" + cliente + ":" + new Date().toISOString().slice(0, 10);
   const usados = Number(await env.AGENTE.get(dia)) || 0;
-  if (usados >= MAX_DIARIOS) return;
+  if (usados >= MAX_DIARIOS) { console.log("no responde: llegó al máximo diario", cliente); return; }
   await env.AGENTE.put(dia, String(usados + 1), { expirationTtl: 172800 });
 
   const historial = await leerHistorial(env, cliente);
   let respuesta = await preguntarClaude(env, historial);
-  if (!respuesta) return;
+  if (!respuesta) { console.log("no responde: Claude no devolvió texto", cliente); return; }
+  console.log("respuesta enviada a", cliente, "(" + respuesta.length + " letras)");
   let pasarAFelipe = false;
   if (respuesta.includes("[HUMANO]")) { pasarAFelipe = true; respuesta = respuesta.replace(/\[HUMANO\]/g, "").trim(); }
   // [ESPERA: TÍTULO | CONSOLA] → el cliente aceptó quedar en la lista de espera
@@ -255,6 +274,7 @@ async function revisarChats(env) {
       await guardarTurno(env, cliente, "user", contenido);
       pendiente = true;
     }
+    if (pendiente) console.log("chat nuevo de", cliente, "→ respondiendo");
     if (pendiente) await responderCliente(env, cliente);
   }
 }
