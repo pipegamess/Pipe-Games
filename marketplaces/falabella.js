@@ -141,6 +141,11 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   md += `## Sin enlazar (${sinEnlace.length}) — no se tocan\nPara enlazarlos, se agregan a marketplaces/mapa-falabella.json (las sugerencias se confirman ahí).\n\n| SKU Falabella | EAN | Producto | Stock | Sugerencia del Excel |\n|---|---|---|---|---|\n`;
   md += sinEnlace.map(c => `| ${t(c.sku)} | ${c.ean} | ${t(c.nombre)} | ${c.stock ?? "?"} | ${c.sugerido ? t(c.sugerido) : "—"} |`).join("\n") + "\n\n";
   if (sinExcel.length) md += `## Enlazados pero ya no están en el Excel (${sinExcel.length}) — no se tocan\n\n` + sinExcel.map(c => `- ${t(c.sku)} · ${t(c.nombre)} → ${t(c.k)}`).join("\n") + "\n\n";
+  // un mismo producto del Excel en varias publicaciones de Falabella: todas muestran el mismo stock (riesgo de vender de más)
+  const porK = {};
+  for (const f of filas) if (f.k && f.k !== "CERO") (porK[f.k] = porK[f.k] || []).push(f);
+  const dobles = Object.entries(porK).filter(([, v]) => v.length > 1);
+  if (dobles.length) md += `## ⚠️ Un producto del Excel en varias publicaciones (${dobles.length})\nTodas muestran el mismo stock: si se venden a la vez, puedes vender de más.\n\n` + dobles.map(([k, v]) => `- ${t(k)} (stock ${objetivo(k)}): ` + v.map(f => `${t(f.sku)} «${t(f.nombre)}»`).join(" · ")).join("\n") + "\n\n";
   md += `## Ya iguales (${iguales.length})\n\n` + iguales.map(c => `- ${t(c.nombre)}: ${c.stock}`).join("\n") + "\n";
   fs.mkdirSync(path.join(RAIZ, "marketplaces", "informes"), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, "marketplaces", "informes", "falabella.md"), md);
