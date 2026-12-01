@@ -161,6 +161,14 @@ ${cuerpo}</body></html>
     "Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box.\n" +
     "REGLA: solo se puede ofrecer lo que aparece en esta lista. Si un producto NO está aquí, está agotado: no lo ofrezcas y di que Felipe confirma si llega pronto. Catálogo con fotos: https://pipegames.com.co\n\n" +
     bloques.join("\n\n") + "\n";
+  // Lista de precios para pegar en la IA de WhatsApp (Business Suite → Lista de precios, máx. 8.000 caracteres)
+  const nombreCorto = t => t.replace(/ - [^-]+$/, "").replace(/ PS[45]\b/g, "").replace(/\s+/g, " ").trim();
+  const armarLista = corto => "LISTA DE PRECIOS PIPE GAMES · " + fechaTxt + " · SOLO DISPONIBLES (precio de contado por transferencia, COP). Lo que no esté aquí está AGOTADO.\n\n" +
+    Object.keys(gruposTxt).sort((a, b) => ((orden.indexOf(a) + 1) || 99) - ((orden.indexOf(b) + 1) || 99)).map(g => g.toUpperCase() + ":\n" +
+      gruposTxt[g].map(f => { const n = Number(f.price.replace(/\D/g, "")); return nombreCorto(f.title) + " " + (corto ? Math.round(n / 1000) + " mil" : "$" + n.toLocaleString("es-CO")); }).join("\n")).join("\n\n") + "\n";
+  let listaPrecios = armarLista(false); if (listaPrecios.length > 7900) listaPrecios = armarLista(true);
+  const dLp = path.join(dir, "lista-precios.txt");
+  if (!fs.existsSync(dLp) || fs.readFileSync(dLp, "utf8").replace(/^.*\n/, "") !== listaPrecios.replace(/^.*\n/, "")) fs.writeFileSync(dLp, listaPrecios);
   const dTxt = path.join(dir, "disponibles.txt");
   const viejoTxt = fs.existsSync(dTxt) ? fs.readFileSync(dTxt, "utf8") : "";
   if (viejoTxt.replace(/^Lista actualizada.*\n/, "") !== cuerpoTxt) fs.writeFileSync(dTxt, "Lista actualizada el " + fechaTxt + ".\n" + cuerpoTxt);
