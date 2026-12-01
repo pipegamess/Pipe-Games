@@ -56,6 +56,9 @@ function envioDeCiudad(txt) {
   if (!r || r.multi) return { local:false, tipo:'invalido', ciudad:raw, valor:0, escrito:false, titulo:'', multi:r && r.multi };
   const x = r.x, et = envEtiqueta(x);
   if (x.tar && x.tar.local) return { local:true, tipo:'local', ciudad:et, valor:ENVIO_LOCAL_VALOR, escrito:true, titulo:'Domicilio en ' + x.c };
+  // Todo envío nacional se cotiza en vivo en Skydropx (Envía e Interrapidísimo, redondeado a los mil de arriba).
+  // Mientras llega la cotización (o si falla) se muestra la tarifa de la tabla; al llegar, se actualiza sola (evento "envio-cotizado").
+  if (x.tar && !x.tar.cotizado) envCotizar(x);
   if (x.tar) {
     const ops = envOpciones(x.tar).filter(o => o.v);
     let sel = ops.find(o => o.id === envioTransp[x.key]);
@@ -72,7 +75,7 @@ const ENVIO_COTIZADOR = 'https://skydropx-pipegames.pipe-games22.workers.dev/cot
 const envCotEstado = {};
 function envPrecioCotizado(v) { return v ? Math.ceil(Number(v) / 1000) * 1000 : null; } // $12.300 → $13.000; $15.300 → $16.000
 function envCotizar(x) {
-  if (!x || x.tar || typeof fetch !== 'function') return;
+  if (!x || (x.tar && (x.tar.local || x.tar.cotizado)) || typeof fetch !== 'function') return;
   const st = envCotEstado[x.key];
   if (st === 'pend' || st === 'ok' || (st && st.fallo && Date.now() - st.fallo < 120000)) return;
   envCotEstado[x.key] = 'pend';
@@ -80,7 +83,7 @@ function envCotizar(x) {
     .then(r => r.json()).then(j => {
       const t = (j && j.tarifas) || {}, envia = envPrecioCotizado(t.envia), inter = envPrecioCotizado(t.inter);
       if (!envia && !inter) throw new Error(j && j.error || 'sin tarifas');
-      x.tar = { envia, inter, local:false, cotizado:true }; envCotEstado[x.key] = 'ok';
+      x.fija = x.fija || x.tar; x.tar = { envia, inter, local:false, cotizado:true }; envCotEstado[x.key] = 'ok';
     })
     .catch(() => { envCotEstado[x.key] = { fallo: Date.now() }; })
     .finally(() => { try { window.dispatchEvent(new Event('envio-cotizado')); } catch (e) {} });
