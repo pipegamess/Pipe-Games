@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="estilos.css?v=20261119g">
 <script>
 // Si el navegador entregó una copia vieja de esta página, cargar la publicada
-(function(){var V="20261119g";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
+(function(){var V="20261201a";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
 </script>
 <link rel="stylesheet" href="tema-catalogo.css?v=20261119g">
 <style>
@@ -67,6 +67,7 @@
       <div class="sug-caja"><label>Dirección<input id="sDir" autocomplete="off" maxlength="120" placeholder="Ej. Calle 26 # 68-10"></label><div class="sugerencias" id="sDirSug" hidden></div></div>
     <span class="nota" id="sDirNota">Escribe solo la calle o carrera con su número (ej. Cra 26 # 63B-13). Torre, bloque, apto o casa van en Complemento.</span>
       <div class="fila"><label>Complemento de la dirección<input id="sComp" maxlength="80" placeholder="Torre, apartamento, casa…"></label><label>Barrio<input id="sBarrio" maxlength="60" placeholder="Ej. Modelia"></label></div>
+      <label id="sCedEnvCaja" hidden>Número de cédula de quien recibe<input id="sCedEnv" inputmode="numeric" maxlength="13" placeholder="Solo números"><span class="nota" style="font-weight:400">Interrapidísimo la exige para crear la guía.</span></label>
       <label id="sCorreoCaja">Correo electrónico<input id="sCorreo" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="nombre@correo.com" required></label>
       <div id="cajaMapa" class="lista" style="gap:8px" hidden>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">Marca tu casa en el mapa</b><button class="btn sec chico" type="button" id="sGps">Usar mi ubicación</button></div>
@@ -138,6 +139,7 @@ function iniciar() {
   // Pedido armado en el catálogo: trae el medio de pago, la transportadora, la cédula y el correo que ya escribió
   const pre = S.pre || {};
   if (pre.metodo && METODOS.some(m => m.id === pre.metodo)) { metodo = pre.metodo; metodoElegido = true; }
+  if (pre.cedula && !$("#sCedEnv").value) $("#sCedEnv").value = String(pre.cedula).replace(/\D/g, "").slice(0, 13);
   if (pre.cedula && !$("#sCedula").value) $("#sCedula").value = String(pre.cedula).replace(/\D/g, "").slice(0, 13);
   if (pre.correo && !$("#sCorreo").value) $("#sCorreo").value = String(pre.correo).slice(0, 80);
   if (pre.transp) { const e = T.envioDeCiudad($("#sCiudad").value); if (e.clave) T.envioTransp[e.clave] = pre.transp; }
@@ -202,6 +204,8 @@ let ultimoMet = "";
 function metodoFijo(c) { const p = S?.pre || {}; return p.fijo && p.metodo && c.permitidos.some(m => m.id === p.metodo) ? p.metodo : ""; }
 // El correo solo se pide fuera de Bogotá, Chía y Soacha (lo exige la transportadora), o si paga con Addi o Sistecrédito
 function pideCorreo() { const m = METODOS.find(x => x.id === metodo); return !claveLocal(env) || !!(metodoElegido && m?.credito); }
+// Interrapidísimo exige la cédula de quien recibe; con envío fijado por la tienda la transportadora se elige después, así que también se pide
+function pideCedulaEnvio() { return !claveLocal(env) && ((env.tipo === "nacional" && env.transp === "inter") || (S?.envioFijo && ["nacional", "otro"].includes(env.tipo))); }
 function pintar() {
   if (!S) return;
   const c = calculo();
@@ -220,6 +224,7 @@ function pintar() {
   const valida = ["local", "nacional", "otro"].includes(env.tipo);
   $("#secDir").hidden = !valida;
   $("#sCorreoCaja").hidden = !pideCorreo();
+  $("#sCedEnvCaja").hidden = !pideCedulaEnvio();
   const local = !!claveLocal(env);
   $("#cajaMapa").hidden = !local;
   // Medio de pago fijado por la tienda al enviar el link: no se vuelve a preguntar
@@ -308,13 +313,16 @@ $("#fSaldo").onsubmit = async e => {
   const sinUbic = claveLocal(env) && !pin && $("#sSinUbic").checked;
   if (claveLocal(env) && !pin && !sinUbic) return err("Marca tu casa en el mapa: toca “Usar mi ubicación” o toca el mapa.");
   if (pideCorreo() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#sCorreo").value.trim())) return err("Escribe tu correo electrónico.", "#sCorreo");
+  if (pideCedulaEnvio() && !/^\d{5,13}$/.test($("#sCedEnv").value.replace(/\D/g, ""))) return err("Escribe el número de cédula de quien recibe (Interrapidísimo lo exige).", "#sCedEnv");
+  if (c.m.credito && !$("#sCedula").value.trim() && pideCedulaEnvio()) $("#sCedula").value = $("#sCedEnv").value;
   if (c.m.credito && !/^\d{5,13}$/.test($("#sCedula").value.replace(/\D/g, ""))) return err("Escribe tu cédula para tramitar el crédito.", "#sCedula");
   const respuesta = {
     ciudad: env.ciudad, tipoEnvio: env.tipo, ciudadLocal: claveLocal(env) || "", transportadora: !S.envioFijo && env.tipo === "nacional" ? (T.ENVIO_TRANSP.find(t => t.id === env.transp)?.n || "") : "",
     envio: c.envio, envioFijo: !!S.envioFijo, envioPorConfirmar: !S.envioFijo && env.tipo === "otro", metodo: c.m.id, metodoTxt: c.m.t, recargo: c.recargo, total: c.total, saldo: Math.max(saldoBase(), 0),
     nombre: $("#sNom").value.trim().replace(/\s+/g, " ").slice(0, 80), direccion: $("#sDir").value.trim(), complemento: $("#sComp").value.trim(), barrio: $("#sBarrio").value.trim(), telefono: tel,
     lat: pin?.lat ?? (sinUbic ? C.CIUDADES[claveLocal(env)].centro.lat : null), lng: pin?.lng ?? (sinUbic ? C.CIUDADES[claveLocal(env)].centro.lng : null), sinUbicacion: !!sinUbic,
-    cedula: c.m.credito ? $("#sCedula").value.replace(/\D/g, "") : "", correo: pideCorreo() ? $("#sCorreo").value.trim().toLowerCase() : ""
+    cedula: c.m.credito ? $("#sCedula").value.replace(/\D/g, "") : pideCedulaEnvio() ? $("#sCedEnv").value.replace(/\D/g, "") : "",
+    cedulaEnvio: pideCedulaEnvio() ? $("#sCedEnv").value.replace(/\D/g, "") : "", correo: pideCorreo() ? $("#sCorreo").value.trim().toLowerCase() : ""
   };
   const b = $("#sBtn"); b.disabled = true; b.textContent = "Enviando…";
   try {

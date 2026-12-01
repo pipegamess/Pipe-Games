@@ -49,6 +49,7 @@
     <label id="eMailCaja" hidden>Correo electrónico<input id="eMail" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="nombre@correo.com" required></label>
     <div class="sug-caja"><label>Ciudad o municipio<input id="eCiudad" autocomplete="off" maxlength="80" placeholder="Escribe tu ciudad o municipio" required></label><div class="sugerencias" id="eCiudadSug" hidden></div></div>
     <div id="eTransp" hidden></div>
+    <label id="eCedCaja" hidden>Número de cédula de quien recibe<input id="eCed" inputmode="numeric" maxlength="13" placeholder="Solo números"><span class="nota" style="font-weight:400">Interrapidísimo la exige para crear la guía.</span></label>
     <div class="sug-caja"><label>Dirección<input id="eDir" autocomplete="off" maxlength="120" placeholder="Ej. Calle 26 # 68-10" required></label><div class="sugerencias" id="eSug" hidden></div></div>
     <span class="nota" id="eDirNota">Escribe solo la calle o carrera con su número (ej. Cra 26 # 63B-13). Torre, bloque, apto o casa van en Complemento.</span>
     <div class="fila">
@@ -140,6 +141,7 @@ function pintarCiudad() {
   $("#secMapa").hidden = !local;
   if (local) { setTimeout(() => mapa.invalidateSize(), 30); if (local !== antes && !pin) { const c = C.CIUDADES[local]; mapa.setView([c.centro.lat, c.centro.lng], 13); } }
   const box = $("#eTransp");
+  $("#eCedCaja").hidden = !(nac && transp === "inter");
   if (!nac) {
     box.hidden = !(env.tipo === "invalido" && T.envNorm($("#eCiudad").value).length >= 2);
     box.innerHTML = env.multi ? `<div class="aviso">Hay varios municipios con ese nombre. Elige el tuyo en la lista.</div>` : `<div class="aviso">Escribe tu municipio y elígelo de la lista.</div>`;
@@ -155,6 +157,7 @@ function pintarCiudad() {
       ? `<div class="op" style="opacity:.5;cursor:default"><span class="rad"></span><span class="info"><b>${esc(o.n)}</b><small>No llega a ${esc(env.ciudad.split(" - ")[0])}</small></span></div>`
       : `<button type="button" class="op${o.id === transp ? " on" : ""}" data-tr="${o.id}"><span class="rad"></span><span class="info"><b>${esc(o.n)}</b><small>Envío a ${esc(env.ciudad)}</small></span><span class="v">${o.v ? C.cop(o.v) : "<small>Valor por confirmar</small>"}</span></button>`).join("")}</div>
     <span class="nota">Te avisamos por WhatsApp cuando lo despachemos, con tu número de guía.</span></div>`;
+  $("#eCedCaja").hidden = transp !== "inter";
 }
 $("#eTransp").addEventListener("click", e => { const b = e.target.closest("[data-tr]"); if (!b) return; transp = b.dataset.tr; $("#eErr").textContent = ""; pintarCiudad(); });
 $("#eCiudad").addEventListener("focus", () => $("#eCiudad").select());
@@ -289,6 +292,10 @@ $("#fEnvio").onsubmit = async e => {
   const otra = !nac && C.ciudadEnDireccion(T, $("#eDir").value, $("#eBarrio").value);
   if (otra) { $("#eCiudad").value = T.envEtiqueta(otra); pintarCiudad(); return error(`Tu dirección es en ${otra.c}: cambiamos la ciudad. Elige la transportadora y envía otra vez.`); }
   if (nac && !transp) return error("Elige con qué transportadora te lo enviamos.");
+  if (nac && transp === "inter") {
+    datos.cedula = $("#eCed").value.replace(/\D/g, "");
+    if (!/^\d{5,13}$/.test(datos.cedula)) return error("Escribe el número de cédula de quien recibe (Interrapidísimo lo exige).", "#eCed");
+  }
   if (datos.direccion.length < 4) return error("Escribe la dirección.", "#eDir");
   if (datos.complemento.length < 1) return error("Escribe el complemento de la dirección (torre, apartamento o casa).", "#eComp");
   if (datos.barrio.length < 2) return error("Escribe el barrio.", "#eBarrio");

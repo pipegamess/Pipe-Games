@@ -250,6 +250,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
             <div class="sug-caja"><label>Municipio de destino<input id="skxCiudad" autocomplete="off" placeholder="Ej. Medellín"></label><div class="sugerencias" id="skxCiudadSug" hidden></div></div>
             <label>Dirección<input id="skxDir"></label>
             <div class="fila"><label>Complemento y referencias<input id="skxComp"></label><label>Barrio<input id="skxBarrio"></label></div>
+            <div class="fila"><label>Cédula de quien recibe <span class="nota">(obligatoria con Interrapidísimo)</span><input id="skxCed" inputmode="numeric" maxlength="13"></label></div>
             <div class="nota" id="skxMedidas"></div>
             <div class="btns"><button class="btn chico" type="button" id="skxCotizar">Cotizar con Skydropx</button></div>
             <div id="skxTarifas"></div>
@@ -1941,7 +1942,7 @@ async function enviarOrdenSkx(id, auto = false) {
 async function registrarOrdenSkx(id, x, transp, oid, r) {
   // Registro de órdenes enviadas (con la respuesta de Skydropx, para revisar sus campos)
   await setDoc(doc(db, "usuarios", ADMIN_UID), { ordenesSkydropx: { [id]: { cliente: titulo(x.nombre), ciudad: x.municipio || "", transportadora: transp, orden: oid, t: Date.now(), resp: JSON.stringify(r).slice(0, 8000),
-    datos: { nombre: x.nombre || "", telefono: x.telefono || "", correo: x.correo || "", municipio: x.municipio || "", direccion: x.direccion || "", complemento: x.complemento || "", barrio: x.barrio || "", transportadora: x.transportadora || "", contenido: x.contenido || "", tipoProducto: x.tipoProducto || null } } } }, { merge: true }).catch(() => {});
+    datos: { nombre: x.nombre || "", telefono: x.telefono || "", correo: x.correo || "", municipio: x.municipio || "", direccion: x.direccion || "", complemento: x.complemento || "", barrio: x.barrio || "", transportadora: x.transportadora || "", cedula: x.cedula || "", contenido: x.contenido || "", tipoProducto: x.tipoProducto || null } } } }, { merge: true }).catch(() => {});
   toast(`Orden de ${C.primerNombre(titulo(x.nombre))} (${(x.municipio || "").split(" - ")[0]}) enviada a Skydropx → Órdenes`); sonido();
 }
 /* Reservas confirmadas fuera de Bogotá, Chía y Soacha (link de saldo): también van solas a Skydropx → Órdenes */
@@ -1974,7 +1975,7 @@ async function enviarOrdenReserva2(id, auto) {
     return;
   }
   const x = { nombre: c.nombre || res.nombre, telefono: c.telefono || res.contacto, correo: c.correo || "", municipio: c.ciudad || "", direccion: c.direccion || "", complemento: c.complemento || "", barrio: c.barrio || "",
-    transportadora: idTransp(c.transportadora), contenido: res.items ? res.items.map(i => i.n + (i.q > 1 ? " x" + i.q : "")).join(", ").slice(0, 100) : `${res.producto}${uds > 1 ? " x" + uds : ""}`, envioCobrado: c.envio || 0 };
+    transportadora: idTransp(c.transportadora), cedula: c.cedulaEnvio || c.cedula || "", contenido: res.items ? res.items.map(i => i.n + (i.q > 1 ? " x" + i.q : "")).join(", ").slice(0, 100) : `${res.producto}${uds > 1 ? " x" + uds : ""}`, envioCobrado: c.envio || 0 };
   try {
     const { oid, r, transp } = await postOrdenSkx(x, "R" + id);
     await updateDoc(ref, { [`reservas.${id}.skydropx.orden`]: oid || "creada", [`reservas.${id}.skydropx.enviando`]: null, [`reservas.${id}.skydropx.error`]: null, [`reservas.${id}.skydropx.enviada`]: Date.now() });
@@ -2026,6 +2027,9 @@ async function postOrdenSkx(x, id) {
     shipper_address: dir({ exacto: true, referenciaExacta: rem.referencia, detalles: rem.detalles || "", nombre: rem.nombre || "Pipe Games", empresa: rem.empresa || rem.nombre || "Pipe Games", tel: rem.telefono, correo: rem.correo, dir: rem.direccion, ref: rem.barrio, barrio: rem.barrio, ciudad: rem.ciudad || "Bogotá", depto: rem.depto || "Cundinamarca", cp: rem.cp }),
     recipient_address: dir({ nombre: titulo(x.nombre), tel: x.telefono, correo: x.correo, dir: x.direccion, ref: [x.complemento, x.barrio ? "Barrio " + x.barrio : ""].filter(Boolean).join(" · "), referenciaExacta: x.complemento ? cortaRef([x.complemento, x.barrio ? "Barrio " + x.barrio : ""].filter(Boolean).join(" · ")) : "", detalles: x.complemento || "", barrio: x.barrio, ciudad: m?.c || (x.municipio || "").split(" - ")[0], depto: m?.d || (x.municipio || "").split(" - ")[1] || "" })
   } };
+  // Interrapidísimo exige el documento del destinatario ("el número de documento no puede ser cero ni vacío")
+  const ced = String(x.cedula || "").replace(/\D/g, "");
+  if (ced) Object.assign(cuerpo.order.recipient_address, { tax_id_number: ced, tax_id_type: "CC" });
   // Si se trajo la dirección de Skydropx, sus campos mandan sobre los del formulario
   const dirSkx = S.skx?.direccionSkx;
   if (dirSkx && Object.keys(dirSkx).length) cuerpo.order.shipper_address = { ...cuerpo.order.shipper_address, ...dirSkx };
@@ -2106,6 +2110,7 @@ function prepararOrden(tipo, id) {
   irA("nueva"); $("#skx").open = true;
   $("#skxNom").value = titulo(x.nombre); $("#skxTel").value = x.telefono || ""; $("#skxMail").value = x.correo || "";
   $("#skxCiudad").value = x.municipio || ""; $("#skxDir").value = x.direccion || ""; $("#skxComp").value = x.complemento || ""; $("#skxBarrio").value = x.barrio || "";
+  if ($("#skxCed")) $("#skxCed").value = x.cedula || "";
   skxUnidades = 1;
   const iT = x.tipoProducto?.n ? tiposSkx().findIndex(t => t.n === x.tipoProducto.n) : -1;
   $("#skxTipo").value = String(iT >= 0 ? iT : Math.min(S.skx?.tipoDefecto ?? 0, tiposSkx().length - 1)); mostrarMedidas();
@@ -2143,7 +2148,7 @@ function datosSkx() {
   return {
     m, rem, valor: (t.v || 0) * skxUnidades,
     paquete: { length: t.l, width: t.a, height: t.h, weight: t.kg }, tipo: t.n,
-    dest: { nombre: $("#skxNom").value.trim(), tel: $("#skxTel").value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, ""), correo: $("#skxMail").value.trim(), dir: $("#skxDir").value.trim(), comp: $("#skxComp").value.trim(), barrio: $("#skxBarrio").value.trim() }
+    dest: { nombre: $("#skxNom").value.trim(), tel: $("#skxTel").value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, ""), correo: $("#skxMail").value.trim(), dir: $("#skxDir").value.trim(), comp: $("#skxComp").value.trim(), barrio: $("#skxBarrio").value.trim(), cedula: ($("#skxCed")?.value || "").replace(/\D/g, "") }
   };
 }
 const quitarTildes = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -2245,7 +2250,8 @@ $("#skxTarifas").addEventListener("click", async e => {
     const base = { rate_id: rateId, printing_format: S.skx?.formatoEtiqueta || "thermal", declared_amount: d.valor,
       address_from: { ...dirDe(d.rem.nombre || "Pipe Games", d.rem.telefono, d.rem.correo, d.rem.direccion, d.rem.barrio, d.rem.empresa || d.rem.nombre || "Pipe Games"),
         ...(d.rem.referencia ? { reference: d.rem.referencia.slice(0, 30) } : {}), ...(d.rem.detalles ? { further_information: d.rem.detalles } : {}) },
-      address_to: dirDe(d.dest.nombre, d.dest.tel, d.dest.correo, d.dest.dir, [d.dest.comp, d.dest.barrio ? "Barrio " + d.dest.barrio : ""].filter(Boolean).join(" · "), "", d.dest.comp || "", d.dest.barrio || "") };
+      address_to: { ...dirDe(d.dest.nombre, d.dest.tel, d.dest.correo, d.dest.dir, [d.dest.comp, d.dest.barrio ? "Barrio " + d.dest.barrio : ""].filter(Boolean).join(" · "), "", d.dest.comp || "", d.dest.barrio || ""), ...(d.dest.cedula ? { tax_id_number: d.dest.cedula, tax_id_type: "CC" } : {}) } };
+    if (/inter/i.test(rate?.provider_name || rate?.provider_display_name || "") && !d.dest.cedula) throw new Error("Interrapidísimo exige la cédula de quien recibe: escríbela en el campo Cédula y vuelve a crear la guía.");
     // Colombia pide tipo y contenido de cada paquete. El valor exacto del tipo no está documentado:
     // se prueba en orden y se recuerda el que Skydropx acepte.
     const contenido = (/juego/i.test(d.tipo) ? "Videojuego" : d.tipo || "Videojuegos y accesorios").slice(0, 60);
@@ -2316,7 +2322,7 @@ function pintarSkxOrdenes() {
   $("#skxOrdenes").innerHTML = l.length ? l.map(o => `<div class="item" id="ord-${esc(o.k)}"><div class="arriba"><span><b>${esc(o.cliente)}</b> · ${esc(o.ciudad)}</span><span class="pill">${esc(o.transportadora || "Sin transportadora")}</span></div>
       <div class="meta">Orden ${esc(o.orden || "")} · ${C.fecha(o.t)}</div>
       ${o.guia ? `<div class="aviso">Guía <b>${esc(o.guia)}</b> creada desde el panel con ${esc(o.transportadoraGuia || "")}. Borra esta orden en Skydropx → Órdenes para que no quede repetida.</div>` : ""}
-      <div class="btns">${o.guia ? "" : `<button class="btn chico" type="button" data-ordguia="${esc(o.k)}">Crear guía con ${esc(o.transportadora || "la transportadora del cliente")}</button>`}<button class="btn sec chico" type="button" data-ordver="${esc(o.k)}">Ver respuesta técnica</button>${o.orden ? `<button class="btn sec chico" type="button" data-ordget="${esc(o.k)}">Consultar en Skydropx</button>` : ""}<button class="btn peligro chico" type="button" data-skxborrar="ordenesSkydropx|${esc(o.k)}">Eliminar</button></div></div>`).join("")
+      <div class="btns">${o.guia ? "" : `<button class="btn chico" type="button" data-ordguia="${esc(o.k)}">Crear guía con ${esc(o.transportadora || "la transportadora del cliente")}</button>`}<button class="btn sec chico" type="button" data-ordver="${esc(o.k)}">Ver respuesta técnica</button>${o.orden && !o.guia ? `<button class="btn sec chico" type="button" data-ordced="${esc(o.k)}">${o.cedula ? "Cédula " + esc(o.cedula) + " ✓ · cambiar" : "Agregar cédula"}</button>` : ""}${o.orden ? `<button class="btn sec chico" type="button" data-ordget="${esc(o.k)}">Consultar en Skydropx</button>` : ""}<button class="btn peligro chico" type="button" data-skxborrar="ordenesSkydropx|${esc(o.k)}">Eliminar</button></div></div>`).join("")
     : `<div class="vacio">Aquí quedan las órdenes que se envían a Skydropx.</div>`;
 }
 document.addEventListener("click", async e => {
@@ -2326,6 +2332,36 @@ document.addEventListener("click", async e => {
   if (v) $("#skxRaw").textContent = "POST /orders →\n" + (() => { try { return JSON.stringify(JSON.parse(o.resp), null, 1); } catch { return o.resp || ""; } })();
   else { g.disabled = true; try { await skx("GET", "/orders/" + o.orden); } catch (err) { toast(err.message || String(err)); } g.disabled = false; }
   const det = $("#skxRaw").closest("details"); det.open = true; setTimeout(() => det.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+});
+// Agregar la cédula del destinatario a una orden ya enviada a Skydropx (Interrapidísimo la exige para crear la guía)
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ordced]"); if (!b) return;
+  const k = b.dataset.ordced, o = S.skxOrdenes?.[k]; if (!o?.orden) return;
+  const caja = b.closest(".item"); if (caja.querySelector(".ced-form")) return;
+  const f = document.createElement("div"); f.className = "ced-form"; f.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px";
+  f.innerHTML = `<label style="flex:1;min-width:160px">Cédula de ${esc(C.primerNombre(o.cliente || ""))}<input inputmode="numeric" maxlength="13" value="${esc(o.cedula || o.datos?.cedula || "")}"></label><button class="btn chico" type="button">Guardar en Skydropx</button>`;
+  caja.appendChild(f); f.querySelector("input").focus();
+  f.querySelector("button").onclick = async ev => {
+    const ced = f.querySelector("input").value.replace(/\D/g, ""), bt = ev.currentTarget;
+    if (!/^\d{5,13}$/.test(ced)) { toast("Escribe la cédula (solo números)"); return; }
+    bt.disabled = true; bt.textContent = "Guardando…";
+    const doc_ = { tax_id_number: ced, tax_id_type: "CC" };
+    // El formato exacto del PATCH no está documentado: se prueba y se verifica leyendo la orden
+    const cuerpos = [{ order: { address_to: doc_ } }, { order: { recipient_address: doc_ } }, { address_to: doc_ }];
+    let ok = false, ultimo = "";
+    for (const cu of cuerpos) {
+      try { await skx("PATCH", "/orders/" + o.orden, cu); } catch (err) { ultimo = err.message || String(err); continue; }
+      try { const g = await skx("GET", "/orders/" + o.orden); if (String(hallar(g?.data?.attributes?.address_to || g, "tax_id_number") || "") === ced) { ok = true; break; } } catch (err) { ultimo = err.message || String(err); }
+    }
+    if (ok) {
+      await setDoc(doc(db, "usuarios", ADMIN_UID), { ordenesSkydropx: { [k]: { cedula: ced } } }, { merge: true }).catch(() => {});
+      toast("Cédula guardada en la orden de Skydropx. Ya puedes crear la guía con Interrapidísimo allá."); f.remove();
+    } else {
+      toast("Skydropx no aceptó la cédula en esta orden" + (ultimo ? ": " + ultimo.slice(0, 160) : "") + ". Usa “Crear guía” aquí en el panel.");
+      bt.disabled = false; bt.textContent = "Guardar en Skydropx";
+      const det = $("#skxRaw").closest("details"); det.open = true;
+    }
+  };
 });
 // Quitar del panel una orden o guía de Skydropx (dos toques). No la cancela en Skydropx.
 document.addEventListener("click", async e => {
@@ -2490,7 +2526,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261130d";
+const VERSION_PANEL = "20261201a";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
