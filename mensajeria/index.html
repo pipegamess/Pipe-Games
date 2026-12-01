@@ -1873,6 +1873,17 @@ $("#skxProbar").onclick = async () => {
     const conError = envs.filter(a => /fail|error|cancel/i.test(a.workflow_status || "") || a.error_detail);
     const linea = a => `${String(a.created_at || "").slice(0, 16).replace("T", " ")} · ${a.carrier_name || ""} · ${a.workflow_status || ""}${a.order_id ? " · orden " + a.order_id : ""}\n   error_detail: ${a.error_detail == null ? "(vacío)" : JSON.stringify(a.error_detail)}`;
     $("#skxRaw").textContent = (`ENVÍOS CON ERROR (más recientes primero):\n${conError.length ? conError.map(linea).join("\n") : "(ninguno en las últimas páginas)"}\n\nÚLTIMOS ENVÍOS:\n${envs.slice(0, 8).map(linea).join("\n")}\n\nGET /shipments?page=${pag}\n→ ` + JSON.stringify(ult, null, 1)).slice(0, 20000);
+    // Comparar el destinatario de un envío de Interrapidísimo que salió bien con uno que falló
+    const post = ruta => fetch(url, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ metodo: "GET", ruta }) }).then(x => x.json()).catch(e => ({ error: String(e) }));
+    const destinatario = j => { const inc = j?.datos?.included || []; const a = inc.filter(x => /address/i.test(x.type || "")); return a.length ? a.map(x => ({ tipo: x.type, id: x.id, ...(x.attributes || {}) })) : j?.datos?.data?.attributes || j; };
+    const bien = envs.find(a => /inter/i.test(a.carrier_name || "") && /success/i.test(a.workflow_status || ""));
+    const mal = envs.find(a => /inter/i.test(a.carrier_name || "") && /error|fail/i.test(a.workflow_status || ""));
+    let comp = "";
+    if (bien) comp += `\n\nINTERRAPIDÍSIMO QUE SALIÓ BIEN (${String(bien.created_at).slice(0, 16)}):\n` + JSON.stringify(destinatario(await post("/shipments/" + bien.id)), null, 1);
+    else comp += "\n\n(No hay un envío de Interrapidísimo exitoso en las últimas páginas)";
+    if (mal) comp += `\n\nINTERRAPIDÍSIMO CON ERROR (${String(mal.created_at).slice(0, 16)}):\n` + JSON.stringify(destinatario(await post("/shipments/" + mal.id)), null, 1);
+    if (mal?.order_id) comp += `\n\nSU ORDEN:\n` + JSON.stringify((await post("/orders/" + mal.order_id))?.datos, null, 1);
+    $("#skxRaw").textContent = (comp.trim() + "\n\n" + $("#skxRaw").textContent).slice(0, 30000);
     $("#skxRaw").closest("details").open = true;
     if (r.estado === 401 || r.estado === 403) throw new Error("Skydropx rechazó las credenciales (" + r.estado + "). Revisa el Client ID y el Client Secret en Cloudflare.");
     toast("Conexión con Skydropx correcta (" + (salud.base.includes("sb-") ? "modo pruebas" : "modo real") + ")");
@@ -2473,7 +2484,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261130b";
+const VERSION_PANEL = "20261130c";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
