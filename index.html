@@ -1215,6 +1215,13 @@
   .sim-sel .n small { display:block; color:var(--muted); font-size:0.72rem; margin-top:2px; }
   .sim-sel .chg { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:6px; padding:3px 8px; font-size:0.72rem; cursor:pointer; }
   .sim-sel .chg:hover { color:var(--text); border-color:rgba(255,255,255,0.3); }
+  .sim-sel.lista { flex-direction:column; align-items:stretch; }
+  .sim-sel .cab { display:flex; align-items:center; gap:10px; }
+  .sim-prods { display:grid; gap:8px; margin-top:4px; }
+  .sim-prod { display:flex; align-items:center; gap:10px; min-width:0; }
+  .sim-prod img, .sim-sel > img { width:48px; height:48px; border-radius:8px; object-fit:cover; flex:none; background:var(--surface); }
+  .sim-prod .t { flex:1; min-width:0; font-size:0.82rem; line-height:1.25; color:#fff; }
+  .sim-prod .t small { display:block; color:var(--muted); font-size:0.72rem; margin-top:2px; }
   .sim-qty { display:flex; align-items:center; gap:6px; }
   .sim-qty button { width:26px; height:26px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:0.95rem; }
   .sim-qty span { font-family:'Rajdhani',sans-serif; font-weight:700; min-width:16px; text-align:center; }
@@ -5718,9 +5725,11 @@ function simRender() {
   const base = simBase();
   if (simItem.tipo === 'cart') {
     const n = cart.reduce((s, i) => s + i.qty, 0);
-    chosen.innerHTML = `<div class="sim-sel"><div class="n">🛒 Mi carrito<small>${n} producto(s) · ${numToPrice(base)}</small></div>${simCheckout ? '' : '<button class="chg" onclick="simCambiar()">Cambiar</button>'}</div>`;
+    // cada producto con su foto, nombre y consola (así se ve claro qué se está pidiendo)
+    const prods = cart.map(i => `<div class="sim-prod">${i.img ? `<img src="${simEsc(i.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}<div class="t">${simEsc(i.name)}<small>${simEsc(i.platform)} · ${i.qty > 1 ? i.qty + ' × ' : ''}${simEsc(i.price)}</small></div></div>`).join('');
+    chosen.innerHTML = `<div class="sim-sel lista"><div class="cab"><div class="n">🛒 Mi carrito<small>${n} producto(s) · ${numToPrice(base)}</small></div>${simCheckout ? '' : '<button class="chg" onclick="simCambiar()">Cambiar</button>'}</div><div class="sim-prods">${prods}</div></div>`;
   } else {
-    chosen.innerHTML = `<div class="sim-sel"><div class="n">${simEsc(simItem.name)}<small>${simEsc(simItem.platform)} · ${simEsc(simItem.price)} c/u</small></div>
+    chosen.innerHTML = `<div class="sim-sel">${simItem.img ? `<img src="${simEsc(simItem.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}<div class="n">${simEsc(simItem.name)}<small>${simEsc(simItem.platform)} · ${simEsc(simItem.price)} c/u</small></div>
       <div class="sim-qty"><button onclick="simQty(-1)">−</button><span>${simItem.qty}</span><button onclick="simQty(1)">+</button></div>
       ${simCheckout ? '' : '<button class="chg" onclick="simCambiar()">Cambiar</button>'}</div>`;
   }
