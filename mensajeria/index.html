@@ -1994,6 +1994,10 @@ async function postOrdenSkx(x, id) {
   // Si se trajo la dirección de Skydropx, sus campos mandan sobre los del formulario
   const dirSkx = S.skx?.direccionSkx;
   if (dirSkx && Object.keys(dirSkx).length) cuerpo.order.shipper_address = { ...cuerpo.order.shipper_address, ...dirSkx };
+  // Lo escrito en "Detalles" y "Referencia" del remitente siempre manda (Interrapidísimo compara con la dirección verificada
+  // y la dirección traída de Skydropx podía dejar "Bogotá" en Detalles)
+  if (rem.detalles) Object.assign(cuerpo.order.shipper_address, { area_level3: String(rem.detalles).slice(0, 100), further_information: String(rem.detalles).slice(0, 100) });
+  if (rem.referencia) cuerpo.order.shipper_address.reference = String(rem.referencia).slice(0, 30);
   // Transportadora elegida: en "shipping_preferences" y como etiqueta (la etiqueta sí se ve en Skydropx).
   // El formato exacto no está documentado: se prueba del más completo al más simple.
   const prov = { envia: "envia", inter: "interrapidisimo" }[x.transportadora] || "";
@@ -2451,7 +2455,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261119g";
+const VERSION_PANEL = "20261130a";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
