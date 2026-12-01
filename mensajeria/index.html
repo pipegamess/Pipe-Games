@@ -1848,6 +1848,8 @@ function hallar(o, clave, prof = 0) {
 const esperar = ms => new Promise(ok => setTimeout(ok, ms));
 $("#skxProbar").onclick = async () => {
   const url = $("#skxUrl").value.trim().replace(/\/+$/, "");
+  const caja = $("#skxRaw"); caja.textContent = "Consultando Skydropx… puede tardar unos 20 segundos, no cierres esta página."; caja.closest("details").open = true;
+  const bp = $("#skxProbar"), tp = bp.textContent; bp.disabled = true; bp.textContent = "Consultando…";
   try {
     const salud = await (await fetch(url + "/salud")).json();
     if (!salud.credenciales) { toast("El intermediario responde, pero faltan el Client ID o el Client Secret"); return; }
@@ -1879,15 +1881,19 @@ $("#skxProbar").onclick = async () => {
     const bien = envs.find(a => /inter/i.test(a.carrier_name || "") && /success/i.test(a.workflow_status || ""));
     const mal = envs.find(a => /inter/i.test(a.carrier_name || "") && /error|fail/i.test(a.workflow_status || ""));
     let comp = "";
+    caja.textContent = "Comparando envíos de Interrapidísimo…\n\n" + caja.textContent;
+    try {
     if (bien) comp += `\n\nINTERRAPIDÍSIMO QUE SALIÓ BIEN (${String(bien.created_at).slice(0, 16)}):\n` + JSON.stringify(destinatario(await post("/shipments/" + bien.id)), null, 1);
     else comp += "\n\n(No hay un envío de Interrapidísimo exitoso en las últimas páginas)";
     if (mal) comp += `\n\nINTERRAPIDÍSIMO CON ERROR (${String(mal.created_at).slice(0, 16)}):\n` + JSON.stringify(destinatario(await post("/shipments/" + mal.id)), null, 1);
     if (mal?.order_id) comp += `\n\nSU ORDEN:\n` + JSON.stringify((await post("/orders/" + mal.order_id))?.datos, null, 1);
-    $("#skxRaw").textContent = (comp.trim() + "\n\n" + $("#skxRaw").textContent).slice(0, 30000);
+    } catch (e) { comp += "\n\n(No se pudo comparar: " + (e.message || e) + ")"; }
+    $("#skxRaw").textContent = (comp.trim() + "\n\n" + $("#skxRaw").textContent.replace(/^Comparando envíos de Interrapidísimo…\n\n/, "")).slice(0, 30000);
     $("#skxRaw").closest("details").open = true;
     if (r.estado === 401 || r.estado === 403) throw new Error("Skydropx rechazó las credenciales (" + r.estado + "). Revisa el Client ID y el Client Secret en Cloudflare.");
     toast("Conexión con Skydropx correcta (" + (salud.base.includes("sb-") ? "modo pruebas" : "modo real") + ")");
-  } catch (e) { toast("No se pudo conectar: " + (e.message || e)); }
+  } catch (e) { toast("No se pudo conectar: " + (e.message || e)); caja.textContent = "Error: " + (e.message || e) + "\n\n" + caja.textContent; }
+  bp.disabled = false; bp.textContent = tp;
 };
 // Municipio de destino con la lista del catálogo
 $("#skxCiudad").addEventListener("input", () => {
@@ -2484,7 +2490,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261130c";
+const VERSION_PANEL = "20261130d";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
