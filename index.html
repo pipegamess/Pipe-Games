@@ -5934,7 +5934,9 @@ function enviarPedidoWA() {
   }
   simPagoItem = null;
   // Tarjeta de crédito: el pedido pasa a la página de pago, donde deja sus datos y paga con Bold (sin esperar a que le enviemos el link)
-  if (metodo === 'tarjeta' && pedidoTarjetaPosible(ciudad, items)) { pagarTarjetaCatalogo(nombre, ciudad, items); return; }
+  // Tarjeta de crédito: el pedido va por WhatsApp como los demás; Felipe confirma disponibilidad y envío y manda el link de pago
+  // (el pago directo desde el catálogo quedó desactivado: no permitía revisar el pedido ni cobrar el envío)
+  if (false && metodo === 'tarjeta' && pedidoTarjetaPosible(ciudad, items)) { pagarTarjetaCatalogo(nombre, ciudad, items); return; }
   // Pago a cuotas: el pedido llega al panel con sus datos; el WhatsApp solo trae el pedido (sin cédula, correo, celular ni dirección)
   const token = pedidoCuotasPosible(ciudad, items, metodo) ? pcToken() : '';
   pendingWAMessage = waArmarPedido(nombre, ciudad, items, metodo, !!token);
