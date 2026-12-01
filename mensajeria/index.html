@@ -1854,8 +1854,26 @@ $("#skxProbar").onclick = async () => {
     // Si el intermediario consigue el token de Skydropx, la conexión está bien (aunque la ruta de prueba no exista)
     const token = await auth.currentUser.getIdToken();
     const r = await (await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ metodo: "GET", ruta: "/shipments?page=1" }) })).json();
-    $("#skxRaw").textContent = "GET /shipments?page=1\n→ " + JSON.stringify(r, null, 1).slice(0, 5000);
     if (r.error) throw new Error(r.error);
+    // La lista viene de la más vieja a la más nueva: se busca la última página y se muestran primero los envíos con error
+    let ult = r, pag = 1;
+    try {
+      const d = r.datos || {}, meta = d.meta || {}, links = d.links || {};
+      const deLink = String(links.last || "").match(/page(?:%5Bnumber%5D|\[number\])?=(\d+)/);
+      pag = +(deLink?.[1] || meta.total_pages || meta.last_page || meta.pagination?.total_pages || 0);
+      const total = +(meta.total_count || meta.total || meta.pagination?.total_count || 0), porPag = (d.data || []).length || 1;
+      if (!pag && total) pag = Math.ceil(total / porPag);
+      if (pag > 1) ult = await (await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ metodo: "GET", ruta: "/shipments?page=" + pag }) })).json();
+      if (pag > 1 && (ult.datos?.data || []).length < 3) {
+        const prev = await (await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ metodo: "GET", ruta: "/shipments?page=" + (pag - 1) }) })).json();
+        ult = { ...ult, datos: { ...ult.datos, data: [...(prev.datos?.data || []), ...(ult.datos?.data || [])] } };
+      }
+    } catch {}
+    const envs = (ult.datos?.data || []).map(x => x.attributes || x).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    const conError = envs.filter(a => /fail|error|cancel/i.test(a.workflow_status || "") || a.error_detail);
+    const linea = a => `${String(a.created_at || "").slice(0, 16).replace("T", " ")} · ${a.carrier_name || ""} · ${a.workflow_status || ""}${a.order_id ? " · orden " + a.order_id : ""}\n   error_detail: ${a.error_detail == null ? "(vacío)" : JSON.stringify(a.error_detail)}`;
+    $("#skxRaw").textContent = (`ENVÍOS CON ERROR (más recientes primero):\n${conError.length ? conError.map(linea).join("\n") : "(ninguno en las últimas páginas)"}\n\nÚLTIMOS ENVÍOS:\n${envs.slice(0, 8).map(linea).join("\n")}\n\nGET /shipments?page=${pag}\n→ ` + JSON.stringify(ult, null, 1)).slice(0, 20000);
+    $("#skxRaw").closest("details").open = true;
     if (r.estado === 401 || r.estado === 403) throw new Error("Skydropx rechazó las credenciales (" + r.estado + "). Revisa el Client ID y el Client Secret en Cloudflare.");
     toast("Conexión con Skydropx correcta (" + (salud.base.includes("sb-") ? "modo pruebas" : "modo real") + ")");
   } catch (e) { toast("No se pudo conectar: " + (e.message || e)); }
@@ -2455,7 +2473,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261130a";
+const VERSION_PANEL = "20261130b";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
