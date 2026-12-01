@@ -674,7 +674,8 @@ async function preguntarClaude(env, historial) {
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
       model: env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-      max_tokens: 600,
+      // 1500: con 600 algunas respuestas se cortaban a mitad de palabra (el modelo usa parte del límite antes de escribir)
+      max_tokens: 1500,
       // Sin caché: los chats llegan con más de 5 minutos de diferencia, así que la caché casi nunca se reutilizaba
       // y escribirla cuesta 25 % más que enviar el texto normal. Tampoco se envía la lista de agotados:
       // lo que no está en la LISTA DISPONIBLE ya se trata como agotado (menos texto en cada respuesta).
@@ -690,7 +691,15 @@ async function preguntarClaude(env, historial) {
     await alertaError(env, "Pipe Bot no pudo responder (Claude " + r.status + ")", /credit|balance|billing|limit/i.test(msg) ? "Parece que se acabó el saldo o se llegó al límite de la API de Claude: " + msg : msg || "sin detalle");
     return "";
   }
-  const texto = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim()
+  let crudo = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim();
+  if (j.stop_reason === "max_tokens") {
+    // si aun así se corta, se envía solo hasta la última frase completa (nunca una palabra a medias)
+    console.log("respuesta cortada por límite", JSON.stringify(j.usage || {}));
+    const fin = Math.max(crudo.lastIndexOf(". "), crudo.lastIndexOf("! "), crudo.lastIndexOf("? "), crudo.lastIndexOf("\n"));
+    crudo = fin > 40 ? crudo.slice(0, fin + 1).trim() : crudo;
+    await alertaError(env, "Pipe Bot: respuesta muy larga", "Una respuesta llegó al límite y se envió hasta la última frase completa.");
+  }
+  const texto = crudo
     .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,!?])/g, "$1$2").replace(/^#+\s*/gm, "");  // sin markdown en Instagram
   return texto.replace(/\[PEDIDO:([A-Z0-9-]+)\]/g, (t, id) => cat.enlaces[id] || "pipegames.com.co") + enlaceDeRespaldo(texto, mensajes, cat);
 }
