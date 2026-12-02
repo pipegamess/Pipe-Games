@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths: [stock.json]
+  schedule:
+    - cron: "17 */3 * * *"   # cada 3 horas: refresca precios (y stock) de Falabella
   workflow_dispatch:
     inputs:
       modo:
@@ -18,6 +20,9 @@ on:
 concurrency:
   group: falabella
   cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   sincronizar:
@@ -36,6 +41,16 @@ jobs:
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
         run: node marketplaces/falabella.js
+      - name: Publicar precios de Falabella (los usa el Excel)
+        if: success()
+        run: |
+          git config user.name "pipe-games-bot"
+          git config user.email "bot@pipegames.com.co"
+          git add marketplaces/precios-falabella.json
+          if git diff --cached --quiet; then echo "precios sin cambios"; exit 0; fi
+          git commit -m "Precios de Falabella actualizados" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "no se pudo publicar precios-falabella.json"; exit 1
       - name: Guardar informe
         if: always()
         uses: actions/upload-artifact@v4

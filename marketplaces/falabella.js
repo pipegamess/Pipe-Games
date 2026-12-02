@@ -63,6 +63,18 @@ async function llamar(accion, extra, cuerpo) {
 }
 const lista = x => Array.isArray(x) ? x : x ? [x] : [];
 
+// precio publicado: el especial (oferta) si esta vigente hoy; si no, el normal
+function precioDe(bu) {
+  const n = v => { const x = Number(String(v ?? "").replace(/[^0-9.]/g, "")); return isFinite(x) && x > 0 ? Math.round(x) : null; };
+  const precio = n(bu.Price);
+  const oferta = n(bu.SpecialPrice);
+  const hoy = new Date().toISOString().slice(0, 10);
+  const desde = String(bu.SpecialFromDate || "").slice(0, 10), hasta = String(bu.SpecialToDate || "").slice(0, 10);
+  const vigente = oferta && (!desde || desde <= hoy) && (!hasta || hasta >= hoy);
+  return { precio, oferta: vigente ? oferta : null, publicado: vigente ? oferta : precio };
+}
+let ejemploBU = false;
+
 // --- productos de Falabella ---
 async function productos() {
   const todos = [];
@@ -76,12 +88,14 @@ async function productos() {
   return todos.map(p => {
     const bus = lista(p.BusinessUnits && (p.BusinessUnits.BusinessUnit || p.BusinessUnits));
     const bu = bus.find(b => String(b.OperatorCode || "").toUpperCase() === PAIS) || bus[0] || {};
+    if (!ejemploBU) { ejemploBU = true; console.log("BU_EJEMPLO " + JSON.stringify(bu)); }
     const num = v => (v === undefined || v === null || v === "") ? null : Number(v);
     return {
       sku: String(p.SellerSku || ""), nombre: String(p.Name || ""),
       ean: String(p.ProductId || p.Ean || p.GlobalIdentifier || "").replace(/\D/g, ""),
       stock: num(bu.Stock !== undefined ? bu.Stock : (bu.Quantity !== undefined ? bu.Quantity : p.Quantity)),
-      estado: String(bu.Status || p.Status || "")
+      estado: String(bu.Status || p.Status || ""),
+      ...precioDe(bu)
     };
   });
 }
@@ -127,6 +141,15 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  // precios publicados por producto del Excel (los lee el Excel para calcular el PRECIO VENTA de una venta de Falabella)
+  const precios = {};
+  for (const f of filas) {
+    if (!f.k || f.k === "CERO" || !f.publicado) continue;
+    (precios[f.k] = precios[f.k] || []).push({ sku: f.sku, publicado: f.publicado, precio: f.precio, oferta: f.oferta, estado: f.estado, stock: f.stock });
+  }
+  const lineas = Object.keys(precios).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(precios[k]));
+  fs.writeFileSync(path.join(RAIZ, "marketplaces", "precios-falabella.json"),
+    '{"actualizado":' + JSON.stringify(new Date().toISOString()) + ',"productos":{\n' + lineas.join(",\n") + "\n}}\n");
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
