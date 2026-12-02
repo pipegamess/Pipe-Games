@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-02T02:10:25.169Z","productos":{
+{"actualizado":"2026-12-02T02:22:08.347Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":3}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -19,7 +19,7 @@
 "BORDERLANDS4|PS5":[{"sku":"0631","publicado":249990,"precio":390990,"oferta":249990,"estado":"active","stock":2}],
 "BORDERLANDSGAMEOFTHEYEAREDITION|PS4":[{"sku":"0766","publicado":79990,"precio":149990,"oferta":79990,"estado":"active","stock":11}],
 "CALLOFDUTYMODERNWARFARE4CODEINBOX|SWITCH2":[{"sku":"01010","publicado":309990,"precio":359990,"oferta":309990,"estado":"active","stock":5}],
-"CALLOFDUTYMODERNWARFARE4|PS5":[{"sku":"01008","publicado":279990,"precio":329990,"oferta":279990,"estado":"active","stock":3}],
+"CALLOFDUTYMODERNWARFARE4|PS5":[{"sku":"01008","publicado":279990,"precio":329990,"oferta":279990,"estado":"active","stock":2}],
 "CAMARASW2|SWITCH2":[{"sku":"0722","publicado":299990,"precio":399990,"oferta":299990,"estado":"active","stock":3}],
 "CAPTAINTSUBASA2WORLDFIGHTERS|PS5":[{"sku":"0822","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":1}],
 "CAPTAINTSUBASA2WORLDFIGHTERS|SWITCH":[{"sku":"0824","publicado":249990,"precio":299990,"oferta":249990,"estado":"active","stock":1}],
@@ -213,7 +213,7 @@
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
 "THEFIRSTBERSERKERKHAZAN|PS5":[{"sku":"0756","publicado":179990,"precio":250990,"oferta":179990,"estado":"active","stock":6}],
 "THELASTOFUSPART2EUR|PS4":[{"sku":"0019","publicado":184990,"precio":280000,"oferta":184990,"estado":"active","stock":0}],
-"THELASTOFUSPART2EUR|PS5":[{"sku":"0234","publicado":189990,"precio":290000,"oferta":189990,"estado":"active","stock":0}],
+"THELASTOFUSPART2EUR|PS5":[{"sku":"0234","publicado":189990,"precio":290000,"oferta":189990,"estado":"active","stock":-1}],
 "THELASTOFUSPARTI|PS5":[{"sku":"0100","publicado":181990,"precio":280000,"oferta":181990,"estado":"active","stock":2}],
 "THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":4}],
 "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH":[{"sku":"0381","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
