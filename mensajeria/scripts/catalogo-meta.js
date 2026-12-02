@@ -156,10 +156,11 @@ ${cuerpo}</body></html>
   const gruposTxt = {}; for (const f of disp) (gruposTxt[plat(f)] ||= []).push(f);
   const bloques = Object.keys(gruposTxt).sort((a, b) => ((orden.indexOf(a) + 1) || 99) - ((orden.indexOf(b) + 1) || 99)).map(g =>
     g.toUpperCase() + " (" + gruposTxt[g].length + ")\n" + gruposTxt[g].sort((a, b) => a.title.localeCompare(b.title, "es"))
-      .map(f => "- " + f.title.replace(/ - [^-]+$/, "") + ": $" + Number(f.price.replace(/\D/g, "")).toLocaleString("es-CO")).join("\n"));
+      .map(f => "- " + f.title.replace(/ - [^-]+$/, "") + (/otros/i.test(g) ? "" : " (" + ({ "SWITCH 2": "Nintendo Switch 2", SWITCH: "Nintendo Switch" }[g.toUpperCase()] || g) + ")") + ": $" + Number(f.price.replace(/\D/g, "")).toLocaleString("es-CO")).join("\n"));
   const cuerpoTxt = "PRODUCTOS DISPONIBLES EN PIPE GAMES (" + disp.length + ")\n" +
     "Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box.\n" +
-    "REGLA: solo se puede ofrecer lo que aparece en esta lista. Si un producto NO está aquí, está agotado: no lo ofrezcas y di que Felipe confirma si llega pronto. Catálogo con fotos: https://pipegames.com.co\n\n" +
+    "Cada línea dice el producto, su consola entre paréntesis y el precio de contado. Todo lo que está en esta lista está DISPONIBLE.\n" +
+    "REGLA: si un cliente pregunta por un producto y no lo encuentras aquí, NO digas que está agotado: responde que vas a confirmar la disponibilidad con Felipe. Catálogo con fotos: https://pipegames.com.co\n\n" +
     bloques.join("\n\n") + "\n";
   // Lista de precios para pegar en la IA de WhatsApp (Business Suite → Lista de precios, máx. 8.000 caracteres)
   const nombreCorto = t => t.replace(/ - [^-]+$/, "").replace(/ PS[45]\b/g, "").replace(/\s+/g, " ").trim();
