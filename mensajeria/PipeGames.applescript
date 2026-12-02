@@ -5,6 +5,7 @@
 --
 --  publicarStock(json): sube stock.json al repositorio pipegamess/Pipe-Games
 --  buscarCodigo(cod):   busca el nombre de un codigo de barras en UPCitemdb
+--  leerPreciosFalabella(x): trae los precios publicados en Falabella (precios-falabella.json)
 -- =====================================================================
 
 property CARPETA : "Library/Application Scripts/com.microsoft.Excel/"
@@ -42,3 +43,11 @@ on buscarCodigo(cod)
 		return ""
 	end try
 end buscarCodigo
+
+on leerPreciosFalabella(x)
+	try
+		return do shell script "curl -s --max-time 15 -H 'Cache-Control: no-cache' " & quoted form of "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/marketplaces/precios-falabella.json"
+	on error e
+		return ""
+	end try
+end leerPreciosFalabella
