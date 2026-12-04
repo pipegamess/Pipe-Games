@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-04T19:08:38.062Z","productos":{
+{"actualizado":"2026-12-04T20:05:27.465Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -38,7 +38,7 @@
 "CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":0}],
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":2}],
-"CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":7}],
+"CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":6}],
 "CUPHEAD|PS4":[{"sku":"0029","publicado":139990,"precio":200000,"oferta":139990,"estado":"active","stock":0}],
 "CUPHEAD|SWITCH":[{"sku":"0123","publicado":159990,"precio":215000,"oferta":159990,"estado":"active","stock":0}],
 "CYBERPUNK2077COLLECTOREDITION|PS4":[{"sku":"0016","publicado":195990,"precio":250000,"oferta":195990,"estado":"active","stock":0}],
@@ -186,7 +186,7 @@
 "RESIDENTEVIL4REMAKE|PS4":[{"sku":"0065","publicado":119990,"precio":199000,"oferta":119990,"estado":"active","stock":0}],
 "RETURNAL|PS5":[{"sku":"0785","publicado":164990,"precio":220000,"oferta":164990,"estado":"active","stock":2}],
 "RINGFITADVENTURE|SWITCH":[{"sku":"0819","publicado":369990,"precio":450000,"oferta":369990,"estado":"active","stock":15}],
-"SAROS|PS5":[{"sku":"0719","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":2}],
+"SAROS|PS5":[{"sku":"0719","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":1}],
 "SIFU|PS5":[{"sku":"0092","publicado":179990,"precio":225000,"oferta":179990,"estado":"active","stock":2}],
 "SILENTHILL2|PS5":[{"sku":"0406","publicado":169990,"precio":399000,"oferta":169990,"estado":"active","stock":0}],
 "SILENTHILLTOWNFALL|PS5":[{"sku":"1020","publicado":229990,"precio":279990,"oferta":229990,"estado":"active","stock":6}],
