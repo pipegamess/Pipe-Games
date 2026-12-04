@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-04T18:44:09.028Z","productos":{
+{"actualizado":"2026-12-04T18:45:04.462Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -108,7 +108,7 @@
 "LEGOBATMANLEGACYOFTHEDARKKNIGHT|PS5":[{"sku":"0714","publicado":287990,"precio":399000,"oferta":287990,"estado":"active","stock":0}],
 "LEGOBATMANLEGACYOFTHEDARKKNIGHT|SWITCH2":[{"sku":"01013","publicado":279990,"precio":339990,"oferta":279990,"estado":"active","stock":0}],
 "LEGOSTARWARSTHESKYWALKERSAGA|PS4":[{"sku":"0042","publicado":129990,"precio":190000,"oferta":129990,"estado":"active","stock":1}],
-"LIESOFP|PS5":[{"sku":"0121","publicado":169990,"precio":290000,"oferta":169990,"estado":"active","stock":2}],
+"LIESOFP|PS5":[{"sku":"0121","publicado":169990,"precio":290000,"oferta":169990,"estado":"active","stock":0}],
 "LIKEADRAGONINFINITEWEALTH|PS4":[{"sku":"0264","publicado":159990,"precio":309000,"oferta":159990,"estado":"active","stock":1}],
 "LIKEADRAGONISHIN|PS4":[{"sku":"0072","publicado":225990,"precio":310000,"oferta":225990,"estado":"active","stock":1}],
 "LIKEADRAGONISHIN|PS5":[{"sku":"0233","publicado":199990,"precio":275000,"oferta":199990,"estado":"active","stock":1}],
