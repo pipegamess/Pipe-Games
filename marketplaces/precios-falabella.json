@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-04T04:57:15.588Z","productos":{
+{"actualizado":"2026-12-04T05:00:21.825Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -12,7 +12,7 @@
 "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH":[{"sku":"0760","publicado":149990,"precio":230000,"oferta":149990,"estado":"active","stock":1}],
 "ASSASSINSCREEDVALHALLA|PS4":[{"sku":"0046","publicado":129990,"precio":201000,"oferta":129990,"estado":"active","stock":1}],
 "BASEDECARGADUALSENSE|PS5":[{"sku":"0171","publicado":159990,"precio":215000,"oferta":159990,"estado":"active","stock":6}],
-"BATMANARKHAMCOLLECTION|PS4":[{"sku":"0479","publicado":139990,"precio":225000,"oferta":139990,"estado":"active","stock":6}],
+"BATMANARKHAMCOLLECTION|PS4":[{"sku":"0479","publicado":139990,"precio":225000,"oferta":139990,"estado":"active","stock":5}],
 "BATMANARKHAMKNIGHTPLAYSTATIONHITS|PS4":[{"sku":"0169","publicado":107990,"precio":155000,"oferta":107990,"estado":"active","stock":4}],
 "BLACKMYTHWUKONG|PS5":[{"sku":"0778","publicado":259990,"precio":345000,"oferta":259990,"estado":"active","stock":0}],
 "BLEACHREBIRTHOFSOULS|PS5":[{"sku":"0516","publicado":234990,"precio":399000,"oferta":234990,"estado":"active","stock":1}],
@@ -84,7 +84,7 @@
 "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5":[{"sku":"01029","publicado":209990,"precio":259990,"oferta":209990,"estado":"active","stock":3}],
 "GRANDTHEFTAUTOTHETRILOGYTHEDEFINITIVEEDITION|PS4":[{"sku":"0045","publicado":129990,"precio":185000,"oferta":129990,"estado":"active","stock":3}],
 "GRANDTHEFTAUTOVPREMIUMEDITION|PS4":[{"sku":"0017","publicado":109990,"precio":155000,"oferta":109990,"estado":"active","stock":0}],
-"GRANTURISMO7|PS5":[{"sku":"0184","publicado":182990,"precio":330000,"oferta":182990,"estado":"active","stock":2}],
+"GRANTURISMO7|PS5":[{"sku":"0184","publicado":182990,"precio":330000,"oferta":182990,"estado":"active","stock":-1}],
 "HALOCAMPAIGNEVOLVED|PS5":[{"sku":"0814","publicado":232990,"precio":299000,"oferta":232990,"estado":"active","stock":0}],
 "HELLONEIGHBOR2|PS4":[{"sku":"0164","publicado":140990,"precio":209000,"oferta":140990,"estado":"active","stock":1}],
 "HITMANWORLDOFASSASSINATION|PS5":[{"sku":"0224","publicado":169990,"precio":290000,"oferta":169990,"estado":"active","stock":4}],
