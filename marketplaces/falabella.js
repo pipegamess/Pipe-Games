@@ -148,7 +148,6 @@ async function enviarPedidosFA() {
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
   const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
   if (!os.length) return "sin pedidos";
-  if (!enviarPedidosFA.llaves) { enviarPedidosFA.llaves = true; console.log("CAMPOS_PEDIDO_FA " + JSON.stringify(Object.keys(os[0]))); }
   const items = {};
   for (const o of os) {   // de a un pedido (GetOrderItems)
     const bi = (await llamar("GetOrderItems", { OrderId: String(o.OrderId) })).SuccessResponse.Body || {};
@@ -157,8 +156,9 @@ async function enviarPedidosFA() {
   const N = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const pedidos = os.map(o => {
     const its = items[o.OrderId] || [];
-    const prov = N(its.map(x => [x.ShipmentProvider, x.ShippingProviderType, x.ShippingType, x.DeliveryType].join(" ")).join(" "));
-    const plataforma = /SERVIENTREGA/.test(prov) ? "FALABELLA SERVIENTREGA" : /IBIS/.test(prov) ? "FALABELLA IBIS" : /OWN|PROPI|DIRECT|SELLER/.test(prov) ? "FALABELLA DIRECTO ESNEYDER" : "FALABELLA IBIS";
+    // transportadora del pedido: ibis / servientrega; cualquier otra = Falabella Directo (lo lleva Esneyder)
+    const prov = N(its.map(x => x.ShipmentProvider).join(" "));
+    const plataforma = /SERVIENTREGA/.test(prov) ? "FALABELLA SERVIENTREGA" : /IBIS/.test(prov) ? "FALABELLA IBIS" : "FALABELLA DIRECTO ESNEYDER";
     const envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
     const lineas = its.filter(x => !/CANCEL/.test(N(x.Status))).map(x => ({ ref: String(x.Sku || ""), titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
     const bruto = lineas.reduce((a, x) => a + x.unit, 0);
