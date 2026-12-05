@@ -107,7 +107,7 @@ function enlazar(titulo, platVar) {
   // filas: una por publicación (o por variante con consola propia)
   const filas = [];
   for (const it of items) {
-    const atr = (it.attributes || []).filter(a => /PLATFORM/.test(a.id || "")).map(a => a.value_name || "").join(" ");
+    const atr = (it.attributes || []).filter(a => /PLATFORM|CONSOLE/.test(a.id || "")).map(a => a.value_name || "").join(" ");
     if (!ejemploAtr && atr) { ejemploAtr = true; console.log("ATRIBUTOS_EJEMPLO " + JSON.stringify((it.attributes || []).map(a => [a.id, a.value_name]).slice(0, 40))); }
     const platAtr = platDe(atr);
     const base = { id: it.id, titulo: it.title, estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : ""), precio: it.price, vendidos7: vendidos[it.id] || 0, link: it.permalink };
