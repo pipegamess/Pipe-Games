@@ -1,30 +1,45 @@
-name: Mercado Libre - informe de stock
+name: Mercado Libre - sincronizar stock
 
-# Por ahora solo informe (no cambia nada en Mercado Libre).
-# Manual: Actions → "Mercado Libre - informe de stock" → Run workflow.
+# Manual: Actions → "Mercado Libre - sincronizar stock" → Run workflow ("prueba" solo genera el informe).
+# (La sincronización automática se activa cuando Felipe apruebe la prueba.)
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba (solo informe) o real (cambia el stock en Mercado Libre)"
+        required: true
+        default: prueba
+        type: choice
+        options: [prueba, real]
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  informe:
+  sincronizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Informe de stock Mercado Libre vs Excel
+      - name: Sincronizar stock con Mercado Libre
         env:
+          MODO: ${{ inputs.modo || 'prueba' }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
         run: node marketplaces/mercadolibre.js
-      - name: Guardar informe
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: informe-mercadolibre
-          path: marketplaces/informes/
-          if-no-files-found: ignore
+      - name: Guardar estado
+        if: success() && (inputs.modo || 'prueba') == 'real'
+        run: |
+          git config user.name "pipe-games-bot"
+          git config user.email "bot@pipegames.com.co"
+          git add marketplaces/estado-ml.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Estado de Mercado Libre actualizado" -q
+          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1

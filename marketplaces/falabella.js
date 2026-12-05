@@ -136,12 +136,22 @@ function enlazar(p) {
 // stock a publicar: todo el stock del Excel (en importación o devuelto = 0).
 // Bajadas: siempre. Subidas: el Excel manda, salvo lo que llega (importación/devuelto), que espera revisión de precio,
 // y una venta de Falabella que todavía no está anotada en el Excel (Falabella bajó sola).
-const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
+// pedidos de Mercado Libre y Falabella que el Excel aún no anotó: se restan (stock real) para no vender dos veces la misma unidad
+let pendientes = { pend: {}, sinEnlace: [] };
+const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, (Number(v) || 0) - (pendientes.pend[k] || 0)); };
 
 (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  {
+    const { enlazarML, pedidosSinAnotar } = require("./comun");
+    const mapaML = leer("marketplaces/mapa-ml.json", {});
+    const porSku = {}; for (const f of filas) if (f.k && f.k !== "CERO") porSku[f.sku] = f.k;
+    pendientes = await pedidosSinAnotar({
+      enlaceML: (ref, v, titulo) => { const m = mapaML[ref + "/" + v] || mapaML[ref]; return m === "NO" ? null : m || enlazarML(titulo).k; },
+      enlaceFA: sku => porSku[sku] || null });
+  }
   // precios publicados por producto del Excel (los lee el Excel para calcular el PRECIO VENTA de una venta de Falabella)
   const precios = {};
   for (const f of filas) {
@@ -220,6 +230,7 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   const t = s => String(s).replace(/\|/g, "/");
   let md = `# Falabella · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}\n\n`;
   md += `Productos en Falabella: **${ps.length}** · enlazados con el Excel: **${cambios.length + iguales.length + sinExcel.length + retenidos.length}** · sin enlazar: **${sinEnlace.length}**\n\n`;
+  md += `Pedidos sin anotar en el Excel que se restan: ${Object.entries(pendientes.pend).map(([k, n]) => `${t(k)} −${n}`).join(", ") || "ninguno"}` + (pendientes.error ? ` (⚠️ ${pendientes.error})` : "") + (pendientes.sinEnlace.length ? `\n\n⚠️ Pedidos sin enlace con el Excel: ${pendientes.sinEnlace.map(t).join(" · ")}` : "") + "\n\n";
   if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| SKU Falabella | Producto | Excel | Stock Falabella | Stock nuevo |\n|---|---|---|---|---|\n`;
   md += cambios.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";

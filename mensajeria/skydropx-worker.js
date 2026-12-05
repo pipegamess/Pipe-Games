@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -62,7 +62,9 @@ const Manejador = {
     // Mercado Libre (OAuth): conectar la cuenta y ver el estado
     if (req.method === "GET" && url.pathname.startsWith("/ml/")) return rutasML(req, env, url, responder);
     // Avisos (notificaciones) de Mercado Libre: se responde 200 de inmediato (Mercado Libre exige respuesta rápida)
-    if (req.method === "POST" && url.pathname === "/ml/notificaciones") return new Response("ok", { status: 200 });
+    if (req.method === "POST" && url.pathname === "/ml/notificaciones") { ctx.waitUntil(avisoML(req, env).catch(e => alertaError(env, "Aviso de Mercado Libre", String(e && e.message || e)))); return new Response("ok", { status: 200 }); }
+    // Pedidos de Mercado Libre y Falabella (para la sincronización de stock y para que el Excel los anote solo)
+    if (url.pathname.startsWith("/sync/")) return rutasSync(req, env, url, responder, ctx);
     // Acceso de la sincronización de stock (GitHub Actions) a la API de Mercado Libre: con la clave CLAVE_AGENTE y solo rutas permitidas
     if (req.method === "POST" && url.pathname === "/ml/api") return proxyML(req, env, responder);
     // Ventas del Excel (privadas): la macro las envía con la clave CLAVE_AGENTE y quedan solo en Firebase
@@ -298,6 +300,8 @@ export default {
   },
   async scheduled(evento, env, ctx) {
     ctx.waitUntil(revisarPanel(env).catch(e => alertaError(env, "Revisión del panel", String(e && e.message || e))));
+    // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
+    ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
     const bog = new Date(Date.now() - 5 * 3600000);
     // Equipo: todos los informes los sábados desde las 5:30 p. m. (hora Colombia)
     const sabadoTarde = bog.getUTCDay() === 6 && bog.getUTCHours() * 60 + bog.getUTCMinutes() >= 17 * 60 + 30;
@@ -1948,5 +1952,178 @@ async function proxyML(req, env, responder) {
       return responder({ ok: r.ok, status: r.status, datos: r.ok ? { id: r.j.id, available_quantity: r.j.available_quantity, status: r.j.status } : r.j }, r.ok ? 200 : 502);
     }
     return responder({ ok: false, error: "Método no permitido" }, 405);
+  } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }
+}
+
+/* ---------- Pedidos de Mercado Libre y Falabella ----------
+   Firebase privado/pedidos = { desde (ms), lista: JSON { "ML-<id>" | "FA-<id>": pedido } } (últimos 20 días).
+   pedido = { id, canal: "ML"|"FA", fecha, estado, items: [{ ref, var, titulo, cant, unit }], cliente, plataforma,
+              neto, detalle, llaves: [llave del Excel por ítem] (las pone la sincronización), anotado: 0|fecha }
+   - La sincronización de stock (GitHub) lee /sync/pedidos?para=sync (sin datos de clientes) y descuenta en las dos
+     plataformas los pedidos que el Excel todavía no anotó.
+   - La macro del Excel lee /sync/pedidos?para=excel (con cliente y precio) y los anota; luego marca /sync/anotados.
+   Secretos opcionales: FALABELLA_USER_ID y FALABELLA_API_KEY (pedidos de Falabella), GITHUB_TOKEN (dispara la sincronización al llegar un pedido). */
+const RET_ML = 0.02;          // retenciones aproximadas de Mercado Libre sobre el valor de la venta (calculadora Pipe Games)
+const FLEX_ML = 10000;        // costo del mensajero en una venta Flex (Esneyder)
+async function leerPedidos(env, tk) {
+  const d = await leerDocFS(env, tk, "privado/pedidos");
+  let lista = {}; try { lista = JSON.parse(d && d.lista || "{}"); } catch {}
+  return { desde: Number(d && d.desde) || 0, lista };
+}
+async function guardarPedidos(env, tk, p) {
+  const limite = Date.now() - 20 * 864e5;
+  for (const [k, v] of Object.entries(p.lista)) if (Date.parse(v.fecha) < limite) delete p.lista[k];
+  await escribirDocFS(env, tk, "privado/pedidos", { desde: p.desde || Date.now(), lista: JSON.stringify(p.lista) });
+}
+const nombreBonito = t => String(t || "").trim().replace(/\s+/g, " ").toUpperCase();
+// Un pedido de Mercado Libre con su envío y lo que te queda
+async function pedidoML(env, id) {
+  const o = await apiML(env, "/orders/" + id);
+  if (!o.ok) throw new Error("orders/" + id + " " + o.status);
+  const j = o.j;
+  let logistica = "", cliente = "", costoEnvio = 0;
+  if (j.shipping && j.shipping.id) {
+    const sh = await apiML(env, "/shipments/" + j.shipping.id, { headers: { "x-format-new": "true" } });
+    if (sh.ok) { logistica = sh.j.logistic_type || (sh.j.logistic && sh.j.logistic.type) || ""; cliente = (sh.j.destination && sh.j.destination.receiver_name) || (sh.j.receiver_address && sh.j.receiver_address.receiver_name) || ""; }
+    const c = await apiML(env, "/shipments/" + j.shipping.id + "/costs");
+    if (c.ok && Array.isArray(c.j.senders)) costoEnvio = c.j.senders.reduce((a, x) => a + (Number(x.cost) || 0), 0);
+  }
+  if (!cliente && j.buyer) cliente = [j.buyer.first_name, j.buyer.last_name].filter(Boolean).join(" ") || j.buyer.nickname || "";
+  const flex = /self_service/.test(logistica);
+  const items = (j.order_items || []).map(x => ({ ref: x.item && x.item.id, var: x.item && x.item.variation_id || "", titulo: x.item && x.item.title, cant: Number(x.quantity) || 1, unit: Number(x.unit_price) || 0, fee: Number(x.sale_fee) || 0 }));
+  const bruto = items.reduce((a, x) => a + x.unit * x.cant, 0), comision = items.reduce((a, x) => a + x.fee * x.cant, 0);
+  const ret = Math.round(bruto * RET_ML), extra = flex ? FLEX_ML : 0;
+  const neto = Math.round(bruto - comision - costoEnvio - ret - extra);
+  return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente),
+    plataforma: flex ? "MERCADO FLEX ESNEYDER" : "MERCADO LIBRE", neto,
+    detalle: `Mercado Libre pedido ${j.id}: venta $${bruto} − comisión $${Math.round(comision)} − envío $${Math.round(costoEnvio)} − retenciones aprox. $${ret}` + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}` };
+}
+async function avisoML(req, env) {
+  const b = await req.json().catch(() => ({}));
+  if (!/^orders/.test(String(b.topic || "")) || !/^\/orders\/\d+$/.test(String(b.resource || ""))) return;
+  const tk = await tokenServicio(env);
+  const p = await leerPedidos(env, tk);
+  const ped = await pedidoML(env, b.resource.split("/").pop());
+  const viejo = p.lista[ped.id];
+  if (viejo && viejo.estado === ped.estado) return;
+  p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0 };
+  await guardarPedidos(env, tk, p);
+  if (!viejo && ped.estado !== "cancelled") { await notificar(env, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]); await dispararSync(env); }
+  if (viejo && ped.estado === "cancelled" && viejo.anotado) await notificar(env, "⚠️ Venta de Mercado Libre cancelada", `${ped.items.map(x => x.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
+}
+// Firma de Falabella (HMAC-SHA256)
+async function apiFA(env, accion, extra = {}) {
+  const p = { Action: accion, Format: "JSON", Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"), UserID: env.FALABELLA_USER_ID, Version: "1.0", ...extra };
+  const enc = x => encodeURIComponent(x).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  const cadena = Object.keys(p).sort().map(k => enc(k) + "=" + enc(String(p[k]))).join("&");
+  const llave = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.FALABELLA_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const firma = [...new Uint8Array(await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(cadena)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const r = await fetch("https://sellercenter-api.falabella.com/?" + cadena + "&Signature=" + firma, { headers: { "User-Agent": "PIPEGAMES/Worker/PROPIA/FACO", Accept: "application/json" } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ErrorResponse) throw new Error("Falabella " + accion + " " + r.status + " " + JSON.stringify(j.ErrorResponse || j).slice(0, 200));
+  return (j.SuccessResponse && j.SuccessResponse.Body) || {};
+}
+const listaFA = x => Array.isArray(x) ? x : x ? [x] : [];
+async function pedidosFA(env, desde) {
+  const b = await apiFA(env, "GetOrders", { CreatedAfter: new Date(desde).toISOString().replace(/\.\d{3}Z$/, "+00:00"), Limit: "100" });
+  const os = listaFA(b.Orders && (b.Orders.Order || b.Orders));
+  if (!os.length) return [];
+  const bi = await apiFA(env, "GetMultipleOrderItems", { OrderIdList: "[" + os.map(o => o.OrderId).join(",") + "]" });
+  const items = {};
+  for (const o of listaFA(bi.Orders && (bi.Orders.Order || bi.Orders))) items[o.OrderId] = listaFA(o.OrderItems && (o.OrderItems.OrderItem || o.OrderItems));
+  return os.map(o => {
+    const its = items[o.OrderId] || [];
+    const prov = norm2(its.map(x => [x.ShipmentProvider, x.ShippingProviderType, x.ShippingType, x.DeliveryType].join(" ")).join(" "));
+    const plataforma = /SERVIENTREGA/.test(prov) ? "FALABELLA SERVIENTREGA" : /IBIS/.test(prov) ? "FALABELLA IBIS" : /OWN|PROPI|DIRECT|SELLER/.test(prov) ? "FALABELLA DIRECTO ESNEYDER" : "FALABELLA IBIS";
+    const envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
+    const lineas = its.filter(x => !/CANCEL/.test(norm2(x.Status))).map(x => ({ ref: String(x.Sku || ""), var: "", titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
+    const bruto = lineas.reduce((a, x) => a + x.unit, 0);
+    const neto = Math.round(bruto - bruto * 0.02 - bruto * 0.15 - envio * (lineas.length ? 1 : 0));
+    const estados = listaFA(o.Statuses && (o.Statuses.Status || o.Statuses)).map(String).join(",");
+    return { id: "FA-" + o.OrderId, canal: "FA", fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(), estado: /canceled|cancelled/.test(estados) && !lineas.length ? "cancelled" : estados || "pending",
+      items: lineas, cliente: nombreBonito([o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ")), plataforma, neto,
+      detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión 15% − envío $${envio} = $${neto}` };
+  });
+}
+const norm2 = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
+// Revisión periódica (cron): pedidos de los últimos 2 días que no hayan llegado por aviso
+async function revisarPedidos(env) {
+  if (!env.FIREBASE_SA) return;
+  const tk = await tokenServicio(env);
+  const p = await leerPedidos(env, tk);
+  if (!p.desde) { p.desde = Date.now(); await guardarPedidos(env, tk, p); return; }   // arranque: solo cuentan los pedidos desde hoy
+  const desde = Math.max(p.desde, Date.now() - 2 * 864e5);
+  let nuevos = 0, cambios = 0;
+  if (env.ML_CLIENT_ID) {
+    try {
+      const { userId } = await tokenML(env);
+      const f = new Date(desde).toISOString().replace("Z", "-00:00");
+      const r = await apiML(env, `/orders/search?seller=${userId}&order.date_created.from=${encodeURIComponent(f)}&sort=date_desc&limit=50`);
+      for (const o of (r.ok && r.j.results) || []) {
+        const k = "ML-" + o.id, v = p.lista[k];
+        if (v && v.estado === o.status) continue;
+        const ped = await pedidoML(env, o.id);
+        p.lista[k] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
+        v ? cambios++ : nuevos++;
+      }
+    } catch (e) { await alertaError(env, "Pedidos de Mercado Libre", String(e.message || e)); }
+  }
+  if (env.FALABELLA_USER_ID && env.FALABELLA_API_KEY) {
+    try {
+      for (const ped of await pedidosFA(env, desde)) {
+        const v = p.lista[ped.id];
+        if (v && v.estado === ped.estado) continue;
+        p.lista[ped.id] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
+        if (!v && ped.estado !== "cancelled") await notificar(env, "🟢 Venta en Falabella", `${ped.items.map(x => x.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]);
+        v ? cambios++ : nuevos++;
+      }
+    } catch (e) { await alertaError(env, "Pedidos de Falabella", String(e.message || e)); }
+  }
+  if (nuevos || cambios) { await guardarPedidos(env, tk, p); if (nuevos) await dispararSync(env); }
+}
+// Lanza la sincronización de stock en GitHub (si hay GITHUB_TOKEN); si no, la sincronización corre sola cada 10 minutos
+async function dispararSync(env) {
+  if (!env.GITHUB_TOKEN) return;
+  await fetch("https://api.github.com/repos/pipegamess/Pipe-Games/dispatches", { method: "POST",
+    headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "pipe-games-worker" },
+    body: JSON.stringify({ event_type: "pedido-nuevo" }) }).catch(() => {});
+}
+async function rutasSync(req, env, url, responder, ctx) {
+  if (!env.CLAVE_AGENTE || (req.headers.get("X-Clave") || url.searchParams.get("clave")) !== env.CLAVE_AGENTE) return responder({ ok: false, error: "No autorizado" }, 401);
+  const tk = await tokenServicio(env);
+  try {
+    if (req.method === "GET" && url.pathname === "/sync/pedidos") {
+      if (url.searchParams.get("revisar") === "1") await revisarPedidos(env);
+      const p = await leerPedidos(env, tk);
+      const todos = Object.values(p.lista).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+      if (url.searchParams.get("para") === "excel") {
+        // para la macro: pedidos sin anotar, con cliente y precio (texto plano por línea, fácil de leer en VBA)
+        const pend = todos.filter(x => !x.anotado && x.estado !== "cancelled");
+        const lin = [];
+        for (const x of pend) x.items.forEach((it, i) => lin.push([x.id, i, x.fecha.slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, i === 0 ? x.neto : 0, it.cant, x.detalle].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")));
+        return new Response(lin.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+      // para la sincronización: sin datos de clientes ni precios
+      return responder({ ok: true, desde: p.desde, pedidos: todos.map(x => ({ id: x.id, canal: x.canal, fecha: x.fecha, estado: x.estado, anotado: !!x.anotado, llaves: x.llaves || [], items: x.items.map(i => ({ ref: i.ref, var: i.var, titulo: i.titulo, cant: i.cant })) })) });
+    }
+    if (req.method === "POST" && url.pathname === "/sync/llaves") {
+      // la sincronización informa a qué producto del Excel corresponde cada ítem: { "ML-123": ["LLAVE|PS5"], ... }
+      const b = await req.json();
+      const p = await leerPedidos(env, tk);
+      let n = 0;
+      for (const [id, ll] of Object.entries(b || {})) if (p.lista[id] && Array.isArray(ll)) { p.lista[id].llaves = ll.map(x => String(x || "").slice(0, 90)); n++; }
+      if (n) await guardarPedidos(env, tk, p);
+      return responder({ ok: true, actualizados: n });
+    }
+    if (req.method === "POST" && url.pathname === "/sync/anotados") {
+      // la macro avisa qué pedidos ya quedaron anotados en el Excel: { ids: ["ML-123", ...] }
+      const b = await req.json().catch(() => ({}));
+      const p = await leerPedidos(env, tk);
+      let n = 0;
+      for (const id of b.ids || []) if (p.lista[id] && !p.lista[id].anotado) { p.lista[id].anotado = Date.now(); n++; }
+      if (n) { await guardarPedidos(env, tk, p); ctx.waitUntil(dispararSync(env)); }
+      return responder({ ok: true, marcados: n });
+    }
+    return responder({ ok: false, error: "Ruta no encontrada" }, 404);
   } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }
 }

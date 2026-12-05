@@ -7,7 +7,9 @@ on:
     branches: [main]
     paths: [stock.json]
   schedule:
-    - cron: "17 * * * *"   # cada hora: refresca precios y repara el stock si un envío anterior quedó a medias
+    - cron: "*/10 * * * *"   # cada 10 minutos: pedidos nuevos de Mercado Libre / Falabella y reparación de envíos a medias
+  repository_dispatch:
+    types: [pedido-nuevo]   # el Worker avisa cuando entra un pedido
   workflow_dispatch:
     inputs:
       modo:
@@ -40,6 +42,7 @@ jobs:
           MODO: ${{ inputs.modo || 'real' }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
         run: node marketplaces/falabella.js
       - name: Publicar precios de Falabella (los usa el Excel)
         if: success()
