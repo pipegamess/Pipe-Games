@@ -117,6 +117,8 @@ function enlazar(titulo, platVar) {
         const desc = (v.attribute_combinations || []).map(a => a.value_name).join(" / ");
         filas.push({ ...base, var: v.id, titulo: it.title + " — " + desc, stock: v.available_quantity, ...(mapa[it.id + "/" + v.id] ? { k: mapa[it.id + "/" + v.id], como: "mapa" } : enlazar(it.title + " " + desc, platDe(desc))) });
       }
+    } else if (mapa[it.id] === "NO") {
+      filas.push({ ...base, stock: it.available_quantity, k: null, porque: "confirmado: no es un producto del Excel" });
     } else {
       filas.push({ ...base, stock: it.available_quantity, ...(mapa[it.id] ? { k: mapa[it.id], como: "mapa" } : enlazar(it.title, platDe(it.title) || platAtr)) });
     }
