@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "2-429-cache", versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -347,6 +347,8 @@ async function origenesRemitente(env) {
 // Cotiza un sobre de videojuego (22×19×4 cm, 1 kg, valor $50.000) desde Bogotá con Envía e Interrapidísimo.
 // Devuelve la tarifa más barata de cada una; el catálogo la redondea a los mil de arriba.
 const cacheCot = new Map();
+let origenCotOK = null;   // la forma de la dirección de recogida que Skydropx ya aceptó (evita gastar intentos en cada cotización)
+const CACHE_COT_URL = "https://cache.pipegames.local/cotizar/";
 const ALIAS_DEPTO_W = { "valle del cauca": ["Valle"], "la guajira": ["Guajira"], "san andres y providencia": ["San Andres", "Archipielago de San Andres"], "norte de santander": ["N. de Santander"] };
 async function cotizarPublico(b, env, base, responder) {
   const traza = [];
@@ -354,10 +356,16 @@ async function cotizarPublico(b, env, base, responder) {
   const ciudad = limpio(b.ciudad), depto = limpio(b.depto);
   if (ciudad.length < 2 || depto.length < 2) return responder({ error: "Falta la ciudad" }, 400);
   const k = (ciudad + "|" + depto).toLowerCase();
-  const c = cacheCot.get(k); if (c && !b.detalle && Date.now() - c.t < 6 * 3600e3) return responder(c.r);
+  const c = cacheCot.get(k); if (c && !b.detalle && Date.now() - c.t < 24 * 3600e3) return responder(c.r);
+  // Caché compartido entre todas las copias del Worker (24 horas): Skydropx limita las cotizaciones por minuto
+  const claveCache = new Request(CACHE_COT_URL + encodeURIComponent(k));
+  if (!b.detalle) { try { const h = await caches.default.match(claveCache); if (h) { const r = await h.json(); cacheCot.set(k, { t: Date.now(), r }); return responder(r); } } catch {} }
   if (!env.SKYDROPX_CLIENT_ID || !env.SKYDROPX_CLIENT_SECRET) return responder({ error: "Faltan las credenciales de Skydropx en el Worker" }, 500);
   // Origen: el mismo remitente del panel (Firestore → skydropx.remitente), con las mismas formas que prueba el panel
-  const origenes = await origenesRemitente(env);
+  // Con código postal Skydropx reconoce Bogotá a la primera; sin él rechaza casi todas las formas
+  const origenes0 = (await origenesRemitente(env)).sort((x, y) => (y.postal_code ? 1 : 0) - (x.postal_code ? 1 : 0));
+  const igual = (a, b) => a && b && JSON.stringify(a) === JSON.stringify(b);
+  const origenes = origenCotOK ? [origenCotOK, ...origenes0.filter(o => !igual(o, origenCotOK))] : origenes0;
   const deptos = [depto, ...(ALIAS_DEPTO_W[depto.toLowerCase()] || [])];
   const ciudades = [...new Set([ciudad, ciudad.replace(/\s*\(.*\)/, ""), ciudad.split(",")[0].trim()])];
   const destinos = []; deptos.forEach(d => ciudades.forEach(cc => destinos.push([d, cc])));
@@ -370,10 +378,16 @@ async function cotizarPublico(b, env, base, responder) {
         parcels: [{ ...paquete, declared_amount: valor }], declared_amount: valor, ...(conCarriers ? { requested_carriers: ["envia", "interrapidisimo"] } : {}) } };
       let r = await llamar(base, "/quotations", "POST", cuerpo, tk);
       if (r.status === 401) { tokenSkydropx.vence = 0; tk = await tokenDeSkydropx(env, base); r = await llamar(base, "/quotations", "POST", cuerpo, tk); }
+      // 429 = límite de solicitudes de Skydropx: se espera un momento y se reintenta (no cuenta como intento fallido)
+      for (let espera = 1; r.status === 429 && espera <= 4; espera++) {
+        traza.push({ intento, estado: 429, espera: espera * 2 });
+        await new Promise(ok => setTimeout(ok, espera * 2000));
+        r = await llamar(base, "/quotations", "POST", cuerpo, tk);
+      }
       const j = await r.json().catch(() => ({}));
       const msg = JSON.stringify(j);
       traza.push({ intento, origen: [of.postal_code, of.area_level1, of.area_level2, of.area_level3].filter(Boolean).join("/"), destino: d1 + "/" + d2, carriers: conCarriers, estado: r.status, respuesta: r.ok ? undefined : msg.slice(0, 300) });
-      if (r.ok) { q = j; break; }
+      if (r.ok) { q = j; origenCotOK = of; break; }
       if (r.status !== 422) throw new Error("Skydropx respondió " + r.status);
       if (/requested_carriers/.test(msg) && conCarriers) { conCarriers = false; continue; }
       let avanzo = false;
@@ -386,7 +400,9 @@ async function cotizarPublico(b, env, base, responder) {
     const id = q.id || q.data?.id;
     for (let i = 0; i < 12 && id && !(q.is_completed ?? q.data?.is_completed); i++) {
       await new Promise(ok => setTimeout(ok, 1200));
-      const r = await llamar(base, "/quotations/" + id, "GET", null, tk); q = await r.json().catch(() => q);
+      const r = await llamar(base, "/quotations/" + id, "GET", null, tk);
+      if (r.status === 429) { await new Promise(ok => setTimeout(ok, 2000)); continue; }
+      q = await r.json().catch(() => q);
     }
     let rates = (q.rates || q.data?.rates || []).filter(x => x && +(x.total || x.amount) > 0 && !/no_coverage|not_applicable|error/i.test(x.status || ""));
     const de = x => String(x.provider_name || x.provider_display_name || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
@@ -395,7 +411,10 @@ async function cotizarPublico(b, env, base, responder) {
     const minimo = pref => { let l = rates.filter(x => de(x).startsWith(pref)); if (l.some(x => x.success === true)) l = l.filter(x => x.success === true);
       const v = l.map(x => Math.ceil(+(x.total || x.amount))); return v.length ? Math.min(...v) : null; };
     const res = { tarifas: { envia: minimo("envia"), inter: minimo("inter") } };
-    if (res.tarifas.envia || res.tarifas.inter) cacheCot.set(k, { t: Date.now(), r: res });
+    if (res.tarifas.envia || res.tarifas.inter) {
+      cacheCot.set(k, { t: Date.now(), r: res });
+      try { await caches.default.put(claveCache, new Response(JSON.stringify(res), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=86400" } })); } catch {}
+    }
     if (b.detalle) return responder({ ...res, completa: !!(q.is_completed ?? q.data?.is_completed), traza,
       tarifasSkydropx: (q.rates || q.data?.rates || []).map(x => ({ transportadora: x.provider_name || x.provider_display_name, servicio: x.provider_service_name, total: x.total || x.amount, estado: x.status, success: x.success })) });
     return responder(res);
