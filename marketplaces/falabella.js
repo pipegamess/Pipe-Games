@@ -187,6 +187,7 @@ async function enviarEntregas() {
   const conocidos = new Set(g.ids || []);
   const sinComprador = g.sinComprador || [];
   const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);   // fecha en hora Colombia
+  const titulos = {};
   const nuevos = {}; const res = { ml: 0, fa: 0, errores: [], conocidos: conocidos.size, vistosML: 0, entregadosML: 0, vistosFA: 0 };
   // Mercado Libre: etiqueta "delivered" del pedido; el nombre sale del envío (quien recibe)
   try {
@@ -197,6 +198,7 @@ async function enviarEntregas() {
       const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
       if (off === 0) res.totalML = r.paging && r.paging.total;
       for (const o of r.results || []) {
+        titulos["ML-" + o.id] = (o.order_items || []).map(x => x.item && x.item.title).filter(Boolean).join(" + ").toUpperCase().slice(0, 120);
         res.vistosML++; if ((o.tags || []).includes("delivered")) res.entregadosML++;
         const id = "ML-" + o.id;
         if (conocidos.has(id) || nuevos[id] || !(o.tags || []).includes("delivered")) continue;
@@ -227,23 +229,12 @@ async function enviarEntregas() {
       }
     }
   } catch (e) { res.errores.push("Falabella: " + e.message); }
-  // nombre del comprador en Mercado Libre (datos de facturación del pedido): para los ya guardados y los nuevos
-  const compradores = {}; res.compradores = 0;
-  try {
-    const { ml } = require("./comun");
-    const ids = [...new Set([...sinComprador, ...Object.keys(nuevos).filter(id => id.startsWith("ML-"))])].slice(0, 250);
-    const uno = async id => {
-      let nom = "";
-      try {
-        const bi = await ml(`/orders/${id.slice(3)}/billing_info`);
-        const x = bi.billing_info || (bi.buyer && bi.buyer.billing_info) || bi;
-        const ad = {}; for (const a of x.additional_info || []) ad[a.type] = a.value;
-        nom = [ad.FIRST_NAME || x.name || "", ad.LAST_NAME || x.last_name || ""].join(" ").trim() || ad.BUSINESS_NAME || "";
-      } catch (e) { if (!res.errorComprador) res.errorComprador = e.message.slice(0, 120); }
-      if (nom) { compradores[id] = nom; res.compradores++; }
-    };
-    for (let i = 0; i < ids.length; i += 6) await Promise.all(ids.slice(i, i + 6).map(uno));
-  } catch (e) { res.errores.push("compradores: " + e.message); }
+  // Mercado Libre no deja leer el nombre del comprador (facturación bloqueada para la app): se guarda el PRODUCTO
+  // del pedido para reconocer la venta por producto + fecha cuando el nombre de quien recibe no coincide.
+  // (va en el campo "compradores" del Worker, que lo agrega al nombre como " | PRODUCTO ...")
+  const compradores = {};
+  for (const id of [...sinComprador, ...Object.keys(nuevos).filter(id => id.startsWith("ML-"))]) if (titulos[id]) compradores[id] = "PRODUCTO " + titulos[id];
+  res.compradores = Object.keys(compradores).length;
   if (Object.keys(nuevos).length || Object.keys(compradores).length) {
     const j = await (await fetch(W, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ nuevos, compradores }) })).json().catch(() => ({}));
     res.total = j.total; if (j.error) res.errores.push(j.error);
