@@ -2,7 +2,8 @@
 // MODO=prueba (por defecto): solo informe. MODO=real: cambia la cantidad disponible en Mercado Libre.
 // Stock a publicar = stock del Excel − pedidos de Mercado Libre y Falabella que el Excel todavía no anotó.
 // Enlace por NOMBRE y CONSOLA (no por código de barras). Enlaces confirmados a mano: marketplaces/mapa-ml.json ("NO" = nunca se toca).
-// Nunca toca: publicaciones pausadas por el vendedor, en revisión, cerradas, con variantes, o sin enlace.
+// Nunca toca: publicaciones en revisión, cerradas, con variantes, o sin enlace. Las pausadas a mano siguen pausadas;
+// solo se les BAJA la cantidad si tienen más unidades que el Excel (nunca se reactivan ni se les suben unidades).
 // Subidas: se envían salvo (1) llegada de importación/devolución sin revisar precio (aprobar en aprobados-ml.json)
 //          o (2) Mercado Libre bajó por su cuenta desde lo que le enviamos (venta sin registrar).
 const fs = require("fs");
@@ -95,6 +96,9 @@ async function cambiarStock(c) {
     const o = objetivo(f.k);
     if (o === null) continue;
     const manual = f.sub.includes("paused_by_seller") || (f.status === "paused" && !f.sub.includes("out_of_stock"));
+    // pausadas a mano: se deja la pausa como está, pero si tienen MÁS unidades que el Excel se bajan
+    // (así, el día que la reactives, no vende de más); nunca se les suben unidades
+    if (manual && !f.conVariantes && f.status === "paused" && o < f.stock) { cambios.push({ ...f, nuevo: o, pausada: true }); continue; }
     if (f.status === "closed" || f.status === "under_review" || manual || f.conVariantes) {
       if (o !== f.stock && f.status !== "closed") quietas.push({ ...f, nuevo: o, porque: f.conVariantes ? "tiene variantes (se cambia a mano)" : manual ? "pausada a mano" : f.estado });
       continue;
