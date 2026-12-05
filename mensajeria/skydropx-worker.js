@@ -1965,7 +1965,7 @@ async function estadoML(env) {
 
 // Puerta de la sincronización de stock: { metodo, ruta, cuerpo } → API de Mercado Libre con el token guardado.
 // Lectura: publicaciones, pedidos y la cuenta. Escritura: solo la CANTIDAD disponible de una publicación (o de sus variantes).
-const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?|shipments\/\d+)$/;
+const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?|shipments\/\d+|orders\/\d+\/billing_info)$/;
 const ML_ESCRIBIR = /^\/items\/MCO\d+$/;
 // cuentas con varios depósitos (multi-origen): el stock se cambia en el "user product" por depósito
 const ML_UP_LEER = /^\/user-products\/MCOU\d+\/stock$/;
@@ -2204,12 +2204,17 @@ async function rutasSync(req, env, url, responder, ctx) {
     if (url.pathname === "/sync/entregados") {
       const ent = await leerDocFS(env, tk, "privado/entregados");
       const le = JSON.parse((ent && ent.lista) || "{}");
-      if (req.method === "GET") return responder({ ok: true, ids: Object.keys(le) });
+      if (req.method === "GET") return responder({ ok: true, ids: Object.keys(le), sinComprador: Object.keys(le).filter(id => id.startsWith("ML-") && !le[id].b) });
       if (req.method === "POST") {
         const b = await req.json().catch(() => ({}));
         let nuevos = 0;
         for (const [id, e] of Object.entries(b.nuevos || {})) if (!le[id] && e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.f))) {
           le[id] = { c: e.c === "FA" ? "FA" : "ML", f: String(e.f), n: String(e.n || "").toUpperCase().slice(0, 80) }; nuevos++;
+        }
+        // nombre del COMPRADOR (en Mercado Libre el pedido trae el de quien recibe): se agrega al nombre
+        for (const [id, nom] of Object.entries(b.compradores || {})) if (le[id] && !le[id].b) {
+          const c = String(nom || "").toUpperCase().slice(0, 80);
+          le[id].b = 1; if (c && !le[id].n.includes(c)) le[id].n = (le[id].n + " | " + c).slice(0, 160); nuevos++;
         }
         const limite = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
         let viejos = 0; for (const [id, e] of Object.entries(le)) if (e.f < limite) { delete le[id]; viejos++; }

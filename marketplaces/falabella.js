@@ -183,7 +183,9 @@ async function enviarEntregas() {
   const CLAVE = process.env.ML_WORKER_CLAVE || "";
   if (!CLAVE) return "sin ML_WORKER_CLAVE";
   const W = "https://skydropx-pipegames.pipe-games22.workers.dev/sync/entregados";
-  const conocidos = new Set(((await (await fetch(W, { headers: { "X-Clave": CLAVE } })).json()).ids) || []);
+  const g = await (await fetch(W, { headers: { "X-Clave": CLAVE } })).json();
+  const conocidos = new Set(g.ids || []);
+  const sinComprador = g.sinComprador || [];
   const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);   // fecha en hora Colombia
   const nuevos = {}; const res = { ml: 0, fa: 0, errores: [], conocidos: conocidos.size, vistosML: 0, entregadosML: 0, vistosFA: 0 };
   // Mercado Libre: etiqueta "delivered" del pedido; el nombre sale del envío (quien recibe)
@@ -225,8 +227,24 @@ async function enviarEntregas() {
       }
     }
   } catch (e) { res.errores.push("Falabella: " + e.message); }
-  if (Object.keys(nuevos).length) {
-    const j = await (await fetch(W, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ nuevos }) })).json().catch(() => ({}));
+  // nombre del comprador en Mercado Libre (datos de facturación del pedido): para los ya guardados y los nuevos
+  const compradores = {}; res.compradores = 0;
+  try {
+    const { ml } = require("./comun");
+    const ids = [...new Set([...sinComprador, ...Object.keys(nuevos).filter(id => id.startsWith("ML-"))])].slice(0, 400);
+    for (const id of ids) {
+      let nom = "";
+      try {
+        const bi = await ml(`/orders/${id.slice(3)}/billing_info`);
+        const x = bi.billing_info || (bi.buyer && bi.buyer.billing_info) || bi;
+        const ad = {}; for (const a of x.additional_info || []) ad[a.type] = a.value;
+        nom = [ad.FIRST_NAME || x.name || "", ad.LAST_NAME || x.last_name || ""].join(" ").trim() || ad.BUSINESS_NAME || "";
+      } catch (e) { if (!res.errorComprador) res.errorComprador = e.message.slice(0, 120); }
+      compradores[id] = nom; if (nom) res.compradores++;
+    }
+  } catch (e) { res.errores.push("compradores: " + e.message); }
+  if (Object.keys(nuevos).length || Object.keys(compradores).length) {
+    const j = await (await fetch(W, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ nuevos, compradores }) })).json().catch(() => ({}));
     res.total = j.total; if (j.error) res.errores.push(j.error);
   }
   return res;
