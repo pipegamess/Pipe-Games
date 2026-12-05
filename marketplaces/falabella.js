@@ -190,7 +190,7 @@ async function enviarEntregas() {
   try {
     const { ml } = require("./comun");
     const yo = await ml("/users/me");
-    const desde = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
+    const desde = new Date(Date.now() - 75 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
     for (let off = 0; off < 2000; off += 50) {
       const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
       for (const o of r.results || []) {
@@ -205,7 +205,7 @@ async function enviarEntregas() {
   } catch (e) { res.errores.push("ML: " + e.message); }
   // Falabella: pedidos en estado delivered
   try {
-    const desde = new Date(Date.now() - 45 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+    const desde = new Date(Date.now() - 75 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
     for (let off = 0; off < 3000; off += 100) {
       const b = (await llamar("GetOrders", { CreatedAfter: desde, Status: "delivered", Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
       const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);

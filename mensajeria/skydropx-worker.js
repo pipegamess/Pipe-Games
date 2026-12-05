@@ -2211,7 +2211,7 @@ async function rutasSync(req, env, url, responder, ctx) {
         for (const [id, e] of Object.entries(b.nuevos || {})) if (!le[id] && e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.f))) {
           le[id] = { c: e.c === "FA" ? "FA" : "ML", f: String(e.f), n: String(e.n || "").toUpperCase().slice(0, 80) }; nuevos++;
         }
-        const limite = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+        const limite = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
         let viejos = 0; for (const [id, e] of Object.entries(le)) if (e.f < limite) { delete le[id]; viejos++; }
         if (nuevos || viejos) await escribirDocFS(env, tk, "privado/entregados", { t: Date.now(), lista: JSON.stringify(le) });
         return responder({ ok: true, nuevos, total: Object.keys(le).length });
