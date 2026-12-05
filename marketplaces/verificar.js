@@ -49,6 +49,11 @@ const precFA = leer("marketplaces/precios-falabella.json", {});
     }
     txt += `\nPRUEBA ENTREGAS ML (45 días): ${n} pedidos · con nombre de comprador ${conNombre} · etiquetas ${JSON.stringify(tags)} · campos: ${ejemplo}\n`;
   } catch (e) { txt += "\nPRUEBA ENTREGAS ML error: " + e.message + "\n"; }
+  if (process.env.VER_ENTREGADOS) try {
+    const ex = await (await fetch(WORKER + "/sync/pedidos?para=excel", { headers: { "X-Clave": CLAVE } })).text();
+    const E = ex.split("\n").filter(l => l.startsWith("E\t"));
+    txt += `\nENTREGADOS (${E.length}):\n` + E.join("\n") + "\n";
+  } catch (e) { txt += "\nENTREGADOS error: " + e.message + "\n"; }
   txt += `\nSTOCK POR PRODUCTO VENDIDO HOY:\n`;
   for (const k of llaves) {
     const ex = stock[k], obj = ex === undefined ? "?" : Math.max(0, (Number(ex) || 0) - (pend[k] || 0));
