@@ -2033,10 +2033,11 @@ async function avisoML(req, env) {
 }
 // Firma de Falabella (HMAC-SHA256)
 async function apiFA(env, accion, extra = {}) {
-  const p = { Action: accion, Format: "JSON", Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"), UserID: env.FALABELLA_USER_ID, Version: "1.0", ...extra };
+  const usuario = String(env.FALABELLA_USER_ID || "").trim(), clave = String(env.FALABELLA_API_KEY || "").trim();   // sin espacios ni saltos de línea pegados por error
+  const p = { Action: accion, Format: "JSON", Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"), UserID: usuario, Version: "1.0", ...extra };
   const enc = x => encodeURIComponent(x).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
   const cadena = Object.keys(p).sort().map(k => enc(k) + "=" + enc(String(p[k]))).join("&");
-  const llave = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.FALABELLA_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const llave = await crypto.subtle.importKey("raw", new TextEncoder().encode(clave), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const firma = [...new Uint8Array(await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(cadena)))].map(b => b.toString(16).padStart(2, "0")).join("");
   const r = await fetch("https://sellercenter-api.falabella.com/?" + cadena + "&Signature=" + firma, { headers: { "User-Agent": "PIPEGAMES/Worker/PROPIA/FACO", Accept: "application/json" } });
   const j = await r.json().catch(() => ({}));
