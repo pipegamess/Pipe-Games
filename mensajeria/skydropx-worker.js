@@ -1988,7 +1988,10 @@ const FLEX_ML = 10000;        // costo del mensajero en una venta Flex (Esneyder
 async function leerPedidos(env, tk) {
   const d = await leerDocFS(env, tk, "privado/pedidos");
   let lista = {}; try { lista = JSON.parse(d && d.lista || "{}"); } catch {}
-  return { desde: Number(d && d.desde) || 0, lista };
+  const desde = Number(d && d.desde) || 0;
+  // solo cuentan las ventas hechas desde el inicio del sistema: un aviso de un pedido viejo (envío, entrega, calificación) no es venta nueva
+  if (desde) for (const [k, v] of Object.entries(lista)) if (Date.parse(v.fecha) < desde) delete lista[k];
+  return { desde, lista };
 }
 async function guardarPedidos(env, tk, p) {
   const limite = Date.now() - 20 * 864e5;
@@ -2024,6 +2027,7 @@ async function avisoML(req, env) {
   const tk = await tokenServicio(env);
   const p = await leerPedidos(env, tk);
   const ped = await pedidoML(env, b.resource.split("/").pop());
+  if (Date.parse(ped.fecha) < (p.desde || Date.now())) return;   // pedido anterior al inicio: ya está en el Excel
   const viejo = p.lista[ped.id];
   if (viejo && viejo.estado === ped.estado) return;
   p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0 };

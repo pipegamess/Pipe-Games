@@ -82,6 +82,7 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
     });
     if (JSON.stringify(llaves) !== JSON.stringify(p.llaves)) cambios[p.id] = llaves;
     if (p.anotado || p.estado === "cancelled") continue;
+    if (d.desde && Date.parse(p.fecha) < Number(d.desde)) continue;   // venta anterior al inicio del sistema (ya está en el Excel)
     p.items.forEach((it, i) => {
       if (llaves[i]) pend[llaves[i]] = (pend[llaves[i]] || 0) + (it.cant || 1);
       else sinEnlace.push(`${p.id} · ${it.titulo}`);

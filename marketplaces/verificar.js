@@ -35,6 +35,9 @@ const precFA = leer("marketplaces/precios-falabella.json", {});
   }
   let txt = `VERIFICACIÓN ${new Date().toISOString()} · pedidos registrados desde ${new Date(d.desde).toISOString()}\n\nVENTAS DE HOY (${deHoy.length}):\n`;
   for (const p of deHoy) txt += `- ${p.id} · ${new Date(Date.parse(p.fecha) - 5 * 3600e3).toISOString().slice(11, 16)} · ${p.estado} · ${p.anotado ? "ANOTADA en Excel" : "sin anotar"} · ` + p.items.map((it, i) => `${it.cant}× ${it.titulo} → ${p.llaves[i] || "SIN ENLACE"}`).join(" | ") + "\n";
+  const viejos = (d.pedidos || []).filter(p => Date.parse(p.fecha) < Number(d.desde));
+  txt += `\nPEDIDOS ANTERIORES AL INICIO (${new Date(Number(d.desde) - 5 * 3600e3).toISOString().slice(0, 16)}) QUE ENTRARON POR ERROR (${viejos.length}):\n`;
+  for (const p of viejos) txt += `- ${p.id} · fecha ${new Date(Date.parse(p.fecha) - 5 * 3600e3).toISOString().slice(0, 16)} · ${p.estado} · ${p.anotado ? "ANOTADA en Excel" : "sin anotar"} · ` + p.items.map((it, i) => `${it.cant}× ${it.titulo} → ${p.llaves[i] || "SIN ENLACE"}`).join(" | ") + "\n";
   txt += `\nSTOCK POR PRODUCTO VENDIDO HOY:\n`;
   for (const k of llaves) {
     const ex = stock[k], obj = ex === undefined ? "?" : Math.max(0, (Number(ex) || 0) - (pend[k] || 0));
