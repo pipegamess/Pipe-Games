@@ -1897,15 +1897,19 @@ async function rutasML(req, env, url, responder) {
   }
   return responder({ error: "Ruta no encontrada" }, 404);
 }
+// Copia en memoria del token de Mercado Libre: sin ella, cada consulta a Mercado Libre leía Firebase (miles de lecturas por hora)
+let cacheML = { token: "", userId: "", expira: 0 };
 async function guardarTokenML(env, tk, j) {
+  cacheML = { token: j.access_token, userId: String(j.user_id || cacheML.userId || ""), expira: Date.now() + (Number(j.expires_in) || 21600) * 1000 - 300000 };
   await escribirDocFS(env, tk, "privado/ml", { access_token: j.access_token, refresh_token: j.refresh_token || "", user_id: String(j.user_id || ""), expira: Date.now() + (Number(j.expires_in) || 21600) * 1000 - 300000, t: Date.now() });
 }
 // Token vigente de Mercado Libre (se renueva con el refresh_token cuando vence; Mercado Libre entrega uno nuevo cada vez)
 async function tokenML(env) {
+  if (cacheML.token && Date.now() < cacheML.expira) return { token: cacheML.token, userId: cacheML.userId };
   const tk = await tokenServicio(env);
   const d = await leerDocFS(env, tk, "privado/ml");
   if (!d || !d.access_token) throw new Error("Mercado Libre no está conectado: abre /ml/conectar");
-  if (Date.now() < Number(d.expira)) return { token: d.access_token, userId: d.user_id };
+  if (Date.now() < Number(d.expira)) { cacheML = { token: d.access_token, userId: d.user_id, expira: Number(d.expira) }; return { token: d.access_token, userId: d.user_id }; }
   const r = await fetch("https://api.mercadolibre.com/oauth/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
     body: new URLSearchParams({ grant_type: "refresh_token", client_id: env.ML_CLIENT_ID, client_secret: env.ML_CLIENT_SECRET, refresh_token: d.refresh_token }) });
   const j = await r.json().catch(() => ({}));
