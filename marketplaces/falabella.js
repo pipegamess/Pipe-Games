@@ -146,13 +146,13 @@ async function enviarPedidosFA() {
   if (!CLAVE) return "sin ML_WORKER_CLAVE";
   const desde = new Date(Date.now() - 2 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
-  const os = lista(b.Orders && (b.Orders.Order || b.Orders));
+  const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
   if (!os.length) return "sin pedidos";
   if (!enviarPedidosFA.llaves) { enviarPedidosFA.llaves = true; console.log("CAMPOS_PEDIDO_FA " + JSON.stringify(Object.keys(os[0]))); }
   const items = {};
   for (const o of os) {   // de a un pedido (GetOrderItems)
     const bi = (await llamar("GetOrderItems", { OrderId: String(o.OrderId) })).SuccessResponse.Body || {};
-    items[o.OrderId] = lista(bi.OrderItems && (bi.OrderItems.OrderItem || bi.OrderItems));
+    items[o.OrderId] = lista(bi.OrderItems && (bi.OrderItems.OrderItem || bi.OrderItems)).map(x => (x && x.OrderItem) || x);
   }
   const N = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const pedidos = os.map(o => {
