@@ -116,6 +116,10 @@ async function cambiarStock(c) {
   let envio = "";
   if (MODO === "real" && cambios.length) {
     let ok = 0; const errores = [];
+    // depósito de la cuenta (para productos que aún no lo tienen): se aprende de un producto con unidades
+    for (const f of filas.filter(x => !deposito && x.up && x.stock > 0 && x.status === "active").slice(0, 5)) {
+      try { const st = await ml(`/user-products/${f.up}/stock`); const d = (st.locations || []).find(l => l.type === "seller_warehouse"); if (d) deposito = { store_id: d.store_id, network_node_id: d.network_node_id }; } catch {}
+    }
     // los productos con depósito primero (así se conoce el depósito de la cuenta para los que no lo tienen)
     cambios.sort((a, b) => (a.nuevo === 0) - (b.nuevo === 0) || b.stock - a.stock);
     for (const c of cambios) {
