@@ -240,7 +240,7 @@ async function enviarEntregas() {
         const ad = {}; for (const a of x.additional_info || []) ad[a.type] = a.value;
         nom = [ad.FIRST_NAME || x.name || "", ad.LAST_NAME || x.last_name || ""].join(" ").trim() || ad.BUSINESS_NAME || "";
       } catch (e) { if (!res.errorComprador) res.errorComprador = e.message.slice(0, 120); }
-      compradores[id] = nom; if (nom) res.compradores++;
+      if (nom) { compradores[id] = nom; res.compradores++; }
     }
   } catch (e) { res.errores.push("compradores: " + e.message); }
   if (Object.keys(nuevos).length || Object.keys(compradores).length) {
