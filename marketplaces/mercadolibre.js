@@ -39,8 +39,9 @@ function platDe(t) {
 // palabras de relleno de los títulos de Mercado Libre (no cambian el producto)
 const RELLENO = new Set(("JUEGO JUEGOS VIDEOJUEGO VIDEO GAME FISICO FISICA FORMATO NUEVO NUEVA SELLADO SELLADA ORIGINAL ORIGINALES PARA DE DEL EL LA LOS " +
   "PLAYSTATION PLAY STATION PS4 PS5 NINTENDO SWITCH NSW NS2 SW2 CONSOLA STANDARD ESTANDAR EDICION EDITION ESPANOL LATAM COLOMBIA DISCO CD " +
-  "ENVIO GRATIS ENTREGA INMEDIATA STOCK DISPONIBLE OFERTA PROMO Y CON EN").split(" "));
-const quitarPlat = t => (" " + norm(t) + " ").replace(/ (NINTENDO SWITCH 2|SWITCH 2|PLAYSTATION 5|PLAYSTATION 4|PLAY STATION 5|PLAY STATION 4) /g, " ").trim();
+  "ENVIO GRATIS ENTREGA INMEDIATA STOCK DISPONIBLE OFERTA PROMO Y CON EN SONY UBISOFT VERSION FISICOS EA BANDAI NAMCO SEGA CAPCOM SQUARE ENIX WARNER BROS").split(" "));
+const quitarPlat = t => (" " + norm(t) + " ").replace(/ (NINTENDO SWITCH 2|SWITCH 2|PLAYSTATION 5|PLAYSTATION 4|PLAY STATION 5|PLAY STATION 4) /g, " ")
+  .replace(/ THE LEGEND OF ZELDA /g, " ZELDA ").replace(/ STANDARD EDITION | EDICION ESTANDAR /g, " ").trim();
 const significativas = t => quitarPlat(t).split(" ").filter(w => w && !RELLENO.has(w));
 const nombres = {};   // llave → nombre legible (del LISTADO)
 for (const x of actual.listado || []) nombres[x[0]] = x[1];
@@ -58,6 +59,7 @@ function enlazar(titulo, platVar) {
     let s = 0, sobra = "";
     if (junto === nn || junto === n) s = 1;
     else if (junto.includes(nn) && nn.length >= 5) { s = 0.6 + nn.length / junto.length * 0.39; sobra = junto.replace(nn, ""); }
+    else if (nn.includes(junto) && junto.length >= 6) { s = 0.5 + junto.length / nn.length * 0.39; sobra = "(al título le falta: " + nn.replace(junto, "") + ")"; }
     if (s && (!mejor || s > mejor.s)) mejor = { k, s, sobra };
   }
   if (!mejor) return { k: null, porque: "sin coincidencia en el Excel" };
@@ -101,9 +103,13 @@ function enlazar(titulo, platVar) {
     }
   } catch (e) { console.log("No se pudieron leer los pedidos: " + e.message); }
 
+  let ejemploAtr = false;
   // filas: una por publicación (o por variante con consola propia)
   const filas = [];
   for (const it of items) {
+    const atr = (it.attributes || []).filter(a => /PLATFORM/.test(a.id || "")).map(a => a.value_name || "").join(" ");
+    if (!ejemploAtr && atr) { ejemploAtr = true; console.log("ATRIBUTOS_EJEMPLO " + JSON.stringify((it.attributes || []).map(a => [a.id, a.value_name]).slice(0, 40))); }
+    const platAtr = platDe(atr);
     const base = { id: it.id, titulo: it.title, estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : ""), precio: it.price, vendidos7: vendidos[it.id] || 0, link: it.permalink };
     const vars = it.variations || [];
     if (vars.length > 1) {
@@ -112,7 +118,7 @@ function enlazar(titulo, platVar) {
         filas.push({ ...base, var: v.id, titulo: it.title + " — " + desc, stock: v.available_quantity, ...(mapa[it.id + "/" + v.id] ? { k: mapa[it.id + "/" + v.id], como: "mapa" } : enlazar(it.title + " " + desc, platDe(desc))) });
       }
     } else {
-      filas.push({ ...base, stock: it.available_quantity, ...(mapa[it.id] ? { k: mapa[it.id], como: "mapa" } : enlazar(it.title)) });
+      filas.push({ ...base, stock: it.available_quantity, ...(mapa[it.id] ? { k: mapa[it.id], como: "mapa" } : enlazar(it.title, platDe(it.title) || platAtr)) });
     }
   }
   const objetivo = k => k === "CERO" ? 0 : (stock[k] === undefined ? null : Math.max(0, Number(stock[k]) || 0));
