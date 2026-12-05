@@ -1965,7 +1965,7 @@ async function estadoML(env) {
 
 // Puerta de la sincronización de stock: { metodo, ruta, cuerpo } → API de Mercado Libre con el token guardado.
 // Lectura: publicaciones, pedidos y la cuenta. Escritura: solo la CANTIDAD disponible de una publicación (o de sus variantes).
-const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?)$/;
+const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?|shipments\/\d+)$/;
 const ML_ESCRIBIR = /^\/items\/MCO\d+$/;
 // cuentas con varios depósitos (multi-origen): el stock se cambia en el "user product" por depósito
 const ML_UP_LEER = /^\/user-products\/MCOU\d+\/stock$/;
@@ -2166,6 +2166,13 @@ async function rutasSync(req, env, url, responder, ctx) {
         const pend = todos.filter(x => !x.anotado && x.estado !== "cancelled");
         const lin = [];
         for (const x of pend) x.items.forEach((it, i) => lin.push([x.id, i, new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, i === 0 ? x.neto : 0, it.cant, x.detalle, x.envio || ""].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")));
+        // pedidos ENTREGADOS (Mercado Libre y Falabella, últimos ~60 días): la macro pasa ENVIADO → ENTREGADO
+        // líneas de 5 campos: E, canal, id, fecha aaaa-mm-dd, nombre (las macros viejas las ignoran: piden 10 campos)
+        try {
+          const ent = await leerDocFS(env, tk, "privado/entregados");
+          const le = JSON.parse((ent && ent.lista) || "{}");
+          for (const [id, e] of Object.entries(le)) lin.push(["E", e.c, id, e.f, e.n].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
+        } catch {}
         return new Response(lin.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
       // para la sincronización: sin datos de clientes ni precios
@@ -2192,6 +2199,23 @@ async function rutasSync(req, env, url, responder, ctx) {
       if (nuevos || cambios) await guardarPedidos(env, tk, p);
       if (nuevos) ctx.waitUntil(dispararSync(env));
       return responder({ ok: true, nuevos, cambios, desde: p.desde });
+    }
+    // Pedidos entregados (los arma GitHub: Mercado Libre por la API vía este Worker, Falabella directo)
+    if (url.pathname === "/sync/entregados") {
+      const ent = await leerDocFS(env, tk, "privado/entregados");
+      const le = JSON.parse((ent && ent.lista) || "{}");
+      if (req.method === "GET") return responder({ ok: true, ids: Object.keys(le) });
+      if (req.method === "POST") {
+        const b = await req.json().catch(() => ({}));
+        let nuevos = 0;
+        for (const [id, e] of Object.entries(b.nuevos || {})) if (!le[id] && e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.f))) {
+          le[id] = { c: e.c === "FA" ? "FA" : "ML", f: String(e.f), n: String(e.n || "").toUpperCase().slice(0, 80) }; nuevos++;
+        }
+        const limite = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+        let viejos = 0; for (const [id, e] of Object.entries(le)) if (e.f < limite) { delete le[id]; viejos++; }
+        if (nuevos || viejos) await escribirDocFS(env, tk, "privado/entregados", { t: Date.now(), lista: JSON.stringify(le) });
+        return responder({ ok: true, nuevos, total: Object.keys(le).length });
+      }
     }
     if (req.method === "POST" && url.pathname === "/sync/llaves") {
       // la sincronización informa a qué producto del Excel corresponde cada ítem: { "ML-123": ["LLAVE|PS5"], ... }

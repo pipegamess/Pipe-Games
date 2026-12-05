@@ -13,5 +13,4 @@ jobs:
           node-version: 20
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
-          PROBAR_ENTREGAS: "1"
         run: node marketplaces/verificar.js

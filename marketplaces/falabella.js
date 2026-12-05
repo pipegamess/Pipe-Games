@@ -177,6 +177,53 @@ async function enviarPedidosFA() {
 // campos de envío del primer ítem (para confirmar cómo Falabella dice Ibis / Servientrega / Directo; sin datos del cliente)
 const its0 = items => { const x = Object.values(items)[0]; const i = x && x[0] || {}; return { ShipmentProvider: i.ShipmentProvider, ShippingProviderType: i.ShippingProviderType, ShippingType: i.ShippingType, DeliveryType: i.DeliveryType, Status: i.Status }; };
 
+// Pedidos ENTREGADOS de Mercado Libre y Falabella (últimos 45 días) → Worker (privado/entregados).
+// La macro del Excel los usa para pasar ENVIADO → ENTREGADO. En el registro solo se muestran cantidades.
+async function enviarEntregas() {
+  const CLAVE = process.env.ML_WORKER_CLAVE || "";
+  if (!CLAVE) return "sin ML_WORKER_CLAVE";
+  const W = "https://skydropx-pipegames.pipe-games22.workers.dev/sync/entregados";
+  const conocidos = new Set(((await (await fetch(W, { headers: { "X-Clave": CLAVE } })).json()).ids) || []);
+  const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);   // fecha en hora Colombia
+  const nuevos = {}; const res = { ml: 0, fa: 0, errores: [] };
+  // Mercado Libre: etiqueta "delivered" del pedido; el nombre sale del envío (quien recibe)
+  try {
+    const { ml } = require("./comun");
+    const yo = await ml("/users/me");
+    const desde = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
+    for (let off = 0; off < 2000; off += 50) {
+      const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
+      for (const o of r.results || []) {
+        const id = "ML-" + o.id;
+        if (conocidos.has(id) || nuevos[id] || !(o.tags || []).includes("delivered")) continue;
+        let n = "";
+        if (o.shipping && o.shipping.id) try { const sh = await ml("/shipments/" + o.shipping.id); n = (sh.destination && sh.destination.receiver_name) || (sh.receiver_address && sh.receiver_address.receiver_name) || ""; } catch {}
+        nuevos[id] = { c: "ML", f: dia(o.date_created), n }; res.ml++;
+      }
+      if ((r.results || []).length < 50) break;
+    }
+  } catch (e) { res.errores.push("ML: " + e.message); }
+  // Falabella: pedidos en estado delivered
+  try {
+    const desde = new Date(Date.now() - 45 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+    for (let off = 0; off < 3000; off += 100) {
+      const b = (await llamar("GetOrders", { CreatedAfter: desde, Status: "delivered", Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
+      const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
+      for (const o of os) {
+        const id = "FA-" + o.OrderId;
+        if (conocidos.has(id) || nuevos[id]) continue;
+        nuevos[id] = { c: "FA", f: String(o.CreatedAt).slice(0, 10), n: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ") }; res.fa++;
+      }
+      if (os.length < 100) break;
+    }
+  } catch (e) { res.errores.push("Falabella: " + e.message); }
+  if (Object.keys(nuevos).length) {
+    const j = await (await fetch(W, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ nuevos }) })).json().catch(() => ({}));
+    res.total = j.total; if (j.error) res.errores.push(j.error);
+  }
+  return res;
+}
+
 async function avisarAgotados() {
   const f = path.join(RAIZ, "marketplaces", "estado-agotados.json");
   let antes = null; try { antes = JSON.parse(fs.readFileSync(f, "utf8")); } catch {}
@@ -210,6 +257,10 @@ async function avisarAgotados() {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  // pedidos entregados (una vez por hora: en la revisión de los primeros minutos de cada hora, o a mano)
+  if (process.env.ENTREGAS === "1" || new Date().getUTCMinutes() < 6)
+    try { console.log("Entregados enviados al Worker: " + JSON.stringify(await enviarEntregas())); }
+    catch (e) { console.log("No se pudieron enviar los entregados: " + e.message); }
   // pedidos recientes de Falabella → al Worker (Falabella no deja consultarlos desde Cloudflare)
   try { console.log("Pedidos de Falabella enviados al Worker: " + JSON.stringify(await enviarPedidosFA())); }
   catch (e) { console.log("No se pudieron enviar los pedidos de Falabella: " + e.message); }
