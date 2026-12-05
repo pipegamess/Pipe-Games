@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-05T19:06:29.210Z","productos":{
+{"actualizado":"2026-12-05T19:08:52.193Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -63,7 +63,7 @@
 "EASPORTSFC27|PS5":[{"sku":"0830","publicado":273990,"precio":399990,"oferta":273990,"estado":"active","stock":0}],
 "ECHODOT5TAGENERACINNEGRO|AMAZON":[{"sku":"0587","publicado":289990,"precio":299990,"oferta":289990,"estado":"active","stock":5}],
 "ELDENRINGNIGHTREIGN|PS5":[{"sku":"0530","publicado":149990,"precio":299000,"oferta":149990,"estado":"active","stock":4}],
-"ELDENRINGTARNISHEDEDITION|SWITCH2":[{"sku":"01012","publicado":316990,"precio":359990,"oferta":316990,"estado":"active","stock":10}],
+"ELDENRINGTARNISHEDEDITION|SWITCH2":[{"sku":"01012","publicado":316990,"precio":359990,"oferta":316990,"estado":"active","stock":9}],
 "ELDENRING|PS5":[{"sku":"0120","publicado":194990,"precio":369000,"oferta":194990,"estado":"active","stock":5}],
 "ESTUCHEPREMIUMSWITCH2NEGRO|SWITCH2":[{"sku":"0708","publicado":129990,"precio":190000,"oferta":129990,"estado":"active","stock":0}],
 "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2":[{"sku":"0632","publicado":174990,"precio":210000,"oferta":174990,"estado":"active","stock":0}],
@@ -110,7 +110,7 @@
 "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5":[{"sku":"01031","publicado":199990,"precio":249990,"oferta":199990,"estado":"active","stock":3}],
 "KIRBYAIRRIDERS|SWITCH2":[{"sku":"0637","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":6}],
 "KIRBYANDTHEFORGOTTENLAND|SWITCH":[{"sku":"0135","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
-"KIRBYSRETURNTODREAMLANDDELUXE|SWITCH":[{"sku":"0204","publicado":227990,"precio":257000,"oferta":227990,"estado":"active","stock":1}],
+"KIRBYSRETURNTODREAMLANDDELUXE|SWITCH":[{"sku":"0204","publicado":227990,"precio":257000,"oferta":227990,"estado":"active","stock":0}],
 "KIRBYSTARALLIES|SWITCH":[{"sku":"0578","publicado":227990,"precio":299000,"oferta":227990,"estado":"active","stock":2}],
 "LEGOBATMAN2DCSUPERHEROES|PS3":[{"sku":"0733","publicado":109990,"precio":199000,"oferta":109990,"estado":"active","stock":3}],
 "LEGOBATMANLEGACYOFTHEDARKKNIGHT|PS5":[{"sku":"0714","publicado":287990,"precio":399000,"oferta":287990,"estado":"active","stock":0}],
