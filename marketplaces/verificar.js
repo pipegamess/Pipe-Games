@@ -39,6 +39,16 @@ const precFA = leer("marketplaces/precios-falabella.json", {});
   const viejos = (d.pedidos || []).filter(p => Date.parse(p.fecha) < Number(d.desde));
   txt += `\nPEDIDOS ANTERIORES AL INICIO (${new Date(Number(d.desde) - 5 * 3600e3).toISOString().slice(0, 16)}) QUE ENTRARON POR ERROR (${viejos.length}):\n`;
   for (const p of viejos) txt += `- ${p.id} · fecha ${new Date(Date.parse(p.fecha) - 5 * 3600e3).toISOString().slice(0, 16)} · ${p.estado} · ${p.anotado ? "ANOTADA en Excel" : "sin anotar"} · ` + p.items.map((it, i) => `${it.cant}× ${it.titulo} → ${p.llaves[i] || "SIN ENLACE"}`).join(" | ") + "\n";
+  if (process.env.PROBAR_ENTREGAS) try {
+    const desde = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
+    const tags = {}, envios = {}; let n = 0, conNombre = 0, ejemplo = null;
+    for (let off = 0; off < 1000; off += 50) {
+      const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
+      for (const o of r.results || []) { n++; for (const t of o.tags || []) tags[t] = (tags[t] || 0) + 1; if (o.buyer && o.buyer.first_name) conNombre++; if (!ejemplo) ejemplo = Object.keys(o).join(","); }
+      if ((r.results || []).length < 50) break;
+    }
+    txt += `\nPRUEBA ENTREGAS ML (45 días): ${n} pedidos · con nombre de comprador ${conNombre} · etiquetas ${JSON.stringify(tags)} · campos: ${ejemplo}\n`;
+  } catch (e) { txt += "\nPRUEBA ENTREGAS ML error: " + e.message + "\n"; }
   txt += `\nSTOCK POR PRODUCTO VENDIDO HOY:\n`;
   for (const k of llaves) {
     const ex = stock[k], obj = ex === undefined ? "?" : Math.max(0, (Number(ex) || 0) - (pend[k] || 0));
