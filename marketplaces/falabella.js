@@ -148,6 +148,7 @@ async function enviarPedidosFA() {
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
   const os = lista(b.Orders && (b.Orders.Order || b.Orders));
   if (!os.length) return "sin pedidos";
+  if (!enviarPedidosFA.llaves) { enviarPedidosFA.llaves = true; console.log("CAMPOS_PEDIDO_FA " + JSON.stringify(Object.keys(os[0]))); }
   const items = {};
   for (const o of os) {   // de a un pedido (GetOrderItems)
     const bi = (await llamar("GetOrderItems", { OrderId: String(o.OrderId) })).SuccessResponse.Body || {};
