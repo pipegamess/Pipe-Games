@@ -81,9 +81,11 @@ function enlazar(titulo, platVar) {
     if (!r.length || !scroll) break;
   }
   const items = [];
-  for (let i = 0; i < ids.length; i += 20) {
-    const d = await ml(`/items?ids=${ids.slice(i, i + 20).join(",")}&attributes=id,title,status,sub_status,available_quantity,price,variations,permalink,catalog_listing,listing_type_id`);
-    for (const x of d) if (x.code === 200 && x.body) items.push(x.body);
+  // de a una publicación (Mercado Libre ya no permite la consulta múltiple /items?ids= a esta aplicación), 6 a la vez
+  console.log(`Publicaciones encontradas: ${ids.length}`);
+  for (let i = 0; i < ids.length; i += 6) {
+    const lote = await Promise.all(ids.slice(i, i + 6).map(id => ml(`/items/${id}`).catch(e => { console.log(id + ": " + e.message); return null; })));
+    for (const x of lote) if (x && x.id) items.push(x);
   }
   // ventas de Mercado Libre de los últimos 7 días (para avisar de ventas que quizá no están anotadas)
   const vendidos = {};
