@@ -189,6 +189,14 @@ async function avisarAgotados() {
     if (antes && antes[k] > 0 && o <= 0) agotados.push(k);
   }
   fs.writeFileSync(f, "{\n" + Object.keys(ahora).sort().map(k => JSON.stringify(k) + ":" + ahora[k]).join(",\n") + "\n}\n");
+  // Lista para Claude Desktop (deja en 0 en Éxito los agotados): pendientes-exito.json lo escribe GitHub,
+  // hechos-exito.json lo escribe Claude al terminar cada uno. Si el artículo vuelve a tener stock, sale de la lista.
+  const fp = path.join(RAIZ, "marketplaces", "pendientes-exito.json");
+  let pend = {}; try { pend = JSON.parse(fs.readFileSync(fp, "utf8")); } catch {}
+  for (const k of Object.keys(pend)) if (!(k in ahora) || ahora[k] > 0) delete pend[k];
+  if (antes) for (const k of Object.keys(ahora)) if (antes[k] > 0 && ahora[k] <= 0)
+    pend[k] = { nombre: nombres[k] || k, ean: (leer("marketplaces/codigos.json", {})[k] || []).join(", "), desde: new Date().toISOString() };
+  fs.writeFileSync(fp, JSON.stringify(pend, null, 1) + "\n");
   if (!antes) { console.log("Agotados: primera revisión, solo se guarda el estado."); return; }
   console.log("Agotados ahora: " + (agotados.length || "ninguno"));
   if (!agotados.length || !process.env.NTFY_TEMA) return;

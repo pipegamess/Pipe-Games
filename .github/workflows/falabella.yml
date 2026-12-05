@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "pipe-games-bot"
           git config user.email "bot@pipegames.com.co"
-          git add marketplaces/precios-falabella.json marketplaces/estado-falabella.json marketplaces/estado-agotados.json 2>/dev/null || git add marketplaces/precios-falabella.json
+          git add marketplaces/precios-falabella.json marketplaces/estado-falabella.json marketplaces/estado-agotados.json marketplaces/pendientes-exito.json 2>/dev/null || git add marketplaces/precios-falabella.json
           if git diff --cached --quiet; then echo "precios sin cambios"; exit 0; fi
           git commit -m "Precios y estado de Falabella actualizados" -q
           for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
