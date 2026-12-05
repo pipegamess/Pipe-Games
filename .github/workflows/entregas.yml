@@ -1,0 +1,27 @@
+name: Entregas - pedidos entregados para el Excel
+
+# Cada hora (lo pide el Worker) y a mano. Aparte de la sincronización de stock para no demorarla.
+on:
+  repository_dispatch:
+    types: [revisar-entregas]
+  workflow_dispatch:
+
+concurrency:
+  group: entregas
+  cancel-in-progress: false
+
+jobs:
+  entregas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Enviar pedidos entregados al Worker
+        env:
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+        run: node marketplaces/entregas.js

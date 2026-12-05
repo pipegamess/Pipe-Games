@@ -25,6 +25,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sincronizar:
@@ -44,8 +45,15 @@ jobs:
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
-          ENTREGAS: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node marketplaces/falabella.js
+      - name: Pedir la revisión de entregas (una vez por hora)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%M | sed 's/^0//')" -lt 6 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            gh workflow run entregas.yml -R ${{ github.repository }} || echo "no se pudo pedir la revisión de entregas"
+          fi
       - name: Publicar precios de Falabella (los usa el Excel)
         if: success()
         run: |

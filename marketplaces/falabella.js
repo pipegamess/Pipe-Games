@@ -231,8 +231,8 @@ async function enviarEntregas() {
   const compradores = {}; res.compradores = 0;
   try {
     const { ml } = require("./comun");
-    const ids = [...new Set([...sinComprador, ...Object.keys(nuevos).filter(id => id.startsWith("ML-"))])].slice(0, 400);
-    for (const id of ids) {
+    const ids = [...new Set([...sinComprador, ...Object.keys(nuevos).filter(id => id.startsWith("ML-"))])].slice(0, 250);
+    const uno = async id => {
       let nom = "";
       try {
         const bi = await ml(`/orders/${id.slice(3)}/billing_info`);
@@ -241,7 +241,8 @@ async function enviarEntregas() {
         nom = [ad.FIRST_NAME || x.name || "", ad.LAST_NAME || x.last_name || ""].join(" ").trim() || ad.BUSINESS_NAME || "";
       } catch (e) { if (!res.errorComprador) res.errorComprador = e.message.slice(0, 120); }
       if (nom) { compradores[id] = nom; res.compradores++; }
-    }
+    };
+    for (let i = 0; i < ids.length; i += 6) await Promise.all(ids.slice(i, i + 6).map(uno));
   } catch (e) { res.errores.push("compradores: " + e.message); }
   if (Object.keys(nuevos).length || Object.keys(compradores).length) {
     const j = await (await fetch(W, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ nuevos, compradores }) })).json().catch(() => ({}));
@@ -279,33 +280,10 @@ async function avisarAgotados() {
       message: texto.slice(0, 900), priority: 4, tags: ["red_circle"]}) }).catch(() => {});
 }
 
-(async () => {
+if (require.main === module) (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
-  if (process.env.DIAG_ENTREGAS === "1") try {
-    const desde = new Date(Date.now() - 20 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
-    const cuenta = {};
-    for (let off = 0; off < 1000; off += 100) {
-      const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
-      const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
-      for (const o of os) { const st = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(","); const k = String(o.CreatedAt).slice(0, 10) + " " + st; cuenta[k] = (cuenta[k] || 0) + 1; }
-      if (os.length < 100) break;
-    }
-    console.log("DIAG_FA_ESTADOS " + JSON.stringify(Object.fromEntries(Object.entries(cuenta).sort())));
-    const { ml } = require("./comun"); const yo = await ml("/users/me");
-    const c2 = {}; const d2 = new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
-    for (let off = 0; off < 1000; off += 50) {
-      const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(d2)}&sort=date_desc&limit=50&offset=${off}`);
-      for (const o of r.results || []) { const k = String(o.date_created).slice(0, 10) + " " + (o.tags || []).filter(t => /deliver|paid/.test(t)).join(","); c2[k] = (c2[k] || 0) + 1; }
-      if ((r.results || []).length < 50) break;
-    }
-    console.log("DIAG_ML_ETIQUETAS " + JSON.stringify(Object.fromEntries(Object.entries(c2).sort())));
-  } catch (e) { console.log("DIAG error " + e.message); }
-  // pedidos entregados (una vez por hora: en la revisión de los primeros minutos de cada hora, o a mano)
-  if (process.env.ENTREGAS === "1" || new Date().getUTCMinutes() < 6)
-    try { console.log("Entregados enviados al Worker: " + JSON.stringify(await enviarEntregas())); }
-    catch (e) { console.log("No se pudieron enviar los entregados: " + e.message); }
   // pedidos recientes de Falabella → al Worker (Falabella no deja consultarlos desde Cloudflare)
   try { console.log("Pedidos de Falabella enviados al Worker: " + JSON.stringify(await enviarPedidosFA())); }
   catch (e) { console.log("No se pudieron enviar los pedidos de Falabella: " + e.message); }
@@ -422,3 +400,5 @@ async function avisarAgotados() {
   console.log("DATOS_RETENIDOS " + JSON.stringify(retenidos.map(c => [c.sku, c.nombre, c.k, c.estado, c.stock, c.nuevo, c.porque])));
   console.log("DATOS_SIN_ENLACE " + JSON.stringify(sinEnlace.map(c => [c.sku, c.ean, c.nombre, c.stock, c.estado, c.sugerido])));
 })().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });
+
+module.exports = { enviarEntregas };
