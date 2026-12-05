@@ -148,9 +148,11 @@ async function enviarPedidosFA() {
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
   const os = lista(b.Orders && (b.Orders.Order || b.Orders));
   if (!os.length) return "sin pedidos";
-  const bi = (await llamar("GetMultipleOrderItems", { OrderIdList: "[" + os.map(o => o.OrderId).join(",") + "]" })).SuccessResponse.Body || {};
   const items = {};
-  for (const o of lista(bi.Orders && (bi.Orders.Order || bi.Orders))) items[o.OrderId] = lista(o.OrderItems && (o.OrderItems.OrderItem || o.OrderItems));
+  for (const o of os) {   // de a un pedido (GetOrderItems)
+    const bi = (await llamar("GetOrderItems", { OrderId: String(o.OrderId) })).SuccessResponse.Body || {};
+    items[o.OrderId] = lista(bi.OrderItems && (bi.OrderItems.OrderItem || bi.OrderItems));
+  }
   const N = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const pedidos = os.map(o => {
     const its = items[o.OrderId] || [];
