@@ -163,7 +163,7 @@ async function enviarPedidosFA() {
     const lineas = its.filter(x => !/CANCEL/.test(N(x.Status))).map(x => ({ ref: String(x.Sku || ""), titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
     const bruto = lineas.reduce((a, x) => a + x.unit, 0);
     const neto = Math.round(bruto - bruto * 0.02 - bruto * 0.15 - (lineas.length ? envio : 0));
-    const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(String).join(",");
+    const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
     return { id: "FA-" + o.OrderId, fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
       estado: !lineas.length ? "cancelled" : estados || "pending", items: lineas,
       cliente: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" "), plataforma, neto,
