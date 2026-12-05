@@ -185,7 +185,7 @@ async function enviarEntregas() {
   const W = "https://skydropx-pipegames.pipe-games22.workers.dev/sync/entregados";
   const conocidos = new Set(((await (await fetch(W, { headers: { "X-Clave": CLAVE } })).json()).ids) || []);
   const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);   // fecha en hora Colombia
-  const nuevos = {}; const res = { ml: 0, fa: 0, errores: [] };
+  const nuevos = {}; const res = { ml: 0, fa: 0, errores: [], conocidos: conocidos.size, vistosML: 0, entregadosML: 0, vistosFA: 0 };
   // Mercado Libre: etiqueta "delivered" del pedido; el nombre sale del envío (quien recibe)
   try {
     const { ml } = require("./comun");
@@ -193,7 +193,9 @@ async function enviarEntregas() {
     const desde = new Date(Date.now() - 75 * 864e5).toISOString().slice(0, 10) + "T00:00:00.000-05:00";
     for (let off = 0; off < 2000; off += 50) {
       const r = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
+      if (off === 0) res.totalML = r.paging && r.paging.total;
       for (const o of r.results || []) {
+        res.vistosML++; if ((o.tags || []).includes("delivered")) res.entregadosML++;
         const id = "ML-" + o.id;
         if (conocidos.has(id) || nuevos[id] || !(o.tags || []).includes("delivered")) continue;
         let n = "";
@@ -209,6 +211,7 @@ async function enviarEntregas() {
     for (let off = 0; off < 3000; off += 100) {
       const b = (await llamar("GetOrders", { CreatedAfter: desde, Status: "delivered", Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
       const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
+      res.vistosFA += os.length;
       for (const o of os) {
         const id = "FA-" + o.OrderId;
         if (conocidos.has(id) || nuevos[id]) continue;
