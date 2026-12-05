@@ -1932,11 +1932,31 @@ async function estadoML(env) {
 // Lectura: publicaciones, pedidos y la cuenta. Escritura: solo la CANTIDAD disponible de una publicación (o de sus variantes).
 const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?)$/;
 const ML_ESCRIBIR = /^\/items\/MCO\d+$/;
+// cuentas con varios depósitos (multi-origen): el stock se cambia en el "user product" por depósito
+const ML_UP_LEER = /^\/user-products\/MCOU\d+\/stock$/;
+const ML_UP_ESCRIBIR = /^\/user-products\/MCOU\d+\/stock\/type\/(seller_warehouse|selling_address)$/;
 async function proxyML(req, env, responder) {
   if (!env.CLAVE_AGENTE || req.headers.get("X-Clave") !== env.CLAVE_AGENTE) return responder({ ok: false, error: "No autorizado" }, 401);
   let b; try { b = await req.json(); } catch { return responder({ ok: false, error: "JSON inválido" }, 400); }
   const metodo = String(b.metodo || "GET").toUpperCase(), ruta = String(b.ruta || "");
   try {
+    if (metodo === "GET" && ML_UP_LEER.test(ruta)) {
+      const { token } = await tokenML(env);
+      const r = await fetch("https://api.mercadolibre.com" + ruta, { headers: { Authorization: "Bearer " + token, Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      return responder({ ok: r.ok, status: r.status, datos: { ...j, x_version: r.headers.get("x-version") } }, r.ok ? 200 : 502);
+    }
+    if (metodo === "PUT" && ML_UP_ESCRIBIR.test(ruta)) {
+      const c = b.cuerpo || {}, v = String(b.version || "");
+      let limpio = null;
+      if (Number.isInteger(c.quantity) && c.quantity >= 0) limpio = { quantity: c.quantity };
+      else if (Array.isArray(c.locations)) limpio = { locations: c.locations.filter(l => l && Number.isInteger(l.quantity) && l.quantity >= 0).map(l => ({ store_id: String(l.store_id || ""), network_node_id: String(l.network_node_id || ""), quantity: l.quantity })) };
+      if (!limpio || !/^\d+$/.test(v)) return responder({ ok: false, error: "Solo cantidad (quantity o locations) y la versión x-version" }, 400);
+      const { token } = await tokenML(env);
+      const r = await fetch("https://api.mercadolibre.com" + ruta, { method: "PUT", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", Accept: "application/json", "x-version": v }, body: JSON.stringify(limpio) });
+      const j = await r.json().catch(() => ({}));
+      return responder({ ok: r.ok, status: r.status, datos: j }, r.ok ? 200 : 502);
+    }
     if (metodo === "GET") {
       if (!ML_LEER.test(ruta)) return responder({ ok: false, error: "Ruta no permitida: " + ruta }, 403);
       const r = await apiML(env, ruta);

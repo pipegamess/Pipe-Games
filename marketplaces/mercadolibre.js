@@ -19,6 +19,25 @@ const skuFA = {};
 for (const [k, v] of Object.entries(leer("marketplaces/precios-falabella.json", {}).productos || {})) for (const x of v) skuFA[x.sku] = k;
 for (const [sku, k] of Object.entries(leer("marketplaces/mapa-falabella.json", {}))) if (k && k !== "CERO") skuFA[sku] = k;
 
+// Cambia la cantidad: cuentas multi-depósito (Colombia) → stock del "user product" en su depósito; si no, /items
+let mostrado = false;
+const hechosUP = {};
+async function cambiarStock(c) {
+  if (!c.up) return ml("/items/" + c.id, "PUT", { available_quantity: c.nuevo });
+  if (hechosUP[c.up] === c.nuevo) return;   // publicaciones del mismo producto comparten el stock del user product
+  const st = await ml(`/user-products/${c.up}/stock`);
+  const locs = st.locations || [];
+  if (!mostrado) { mostrado = true; console.log("STOCK_UP_EJEMPLO " + JSON.stringify({ tipos: locs.map(l => l.type), version: st.x_version })); }
+  const dep = locs.filter(l => l.type === "seller_warehouse");
+  if (dep.length) {
+    if (dep.length > 1) throw new Error("tiene " + dep.length + " depósitos: se cambia a mano");
+    await ml(`/user-products/${c.up}/stock/type/seller_warehouse`, "PUT", { locations: [{ store_id: dep[0].store_id, network_node_id: dep[0].network_node_id, quantity: c.nuevo }] }, st.x_version);
+  } else if (locs.some(l => l.type === "selling_address")) {
+    await ml(`/user-products/${c.up}/stock/type/selling_address`, "PUT", { quantity: c.nuevo }, st.x_version);
+  } else throw new Error("stock solo en Full (meli_facility): no se cambia");
+  hechosUP[c.up] = c.nuevo;
+}
+
 (async () => {
   const yo = await ml("/users/me");
   const uid = yo.id;
@@ -43,7 +62,7 @@ for (const [sku, k] of Object.entries(leer("marketplaces/mapa-falabella.json", {
   for (const it of items) {
     const atr = (it.attributes || []).filter(a => /PLATFORM|CONSOLE/.test(a.id || "")).map(a => a.value_name || "").join(" ");
     const platAtr = platDe(atr);
-    const base = { id: it.id, titulo: it.title, status: it.status, sub: it.sub_status || [], estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : "") };
+    const base = { id: it.id, up: it.user_product_id || "", titulo: it.title, status: it.status, sub: it.sub_status || [], estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : "") };
     const vars = it.variations || [];
     if (vars.length > 1) {
       for (const v of vars) {
@@ -94,7 +113,7 @@ for (const [sku, k] of Object.entries(leer("marketplaces/mapa-falabella.json", {
   if (MODO === "real" && cambios.length) {
     let ok = 0; const errores = [];
     for (const c of cambios) {
-      try { await ml("/items/" + c.id, "PUT", { available_quantity: c.nuevo }); ok++; }
+      try { await cambiarStock(c); ok++; }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }
     }
     envio = `Enviados ${ok} de ${cambios.length} cambios a Mercado Libre.` + (errores.length ? "\n\nErrores:\n" + errores.map(x => "- " + x).join("\n") : "");

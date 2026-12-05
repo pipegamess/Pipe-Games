@@ -13,10 +13,10 @@ const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ,
 const actual = leer("stock.json", {});
 const stock = actual.productos || {};
 
-async function ml(ruta, metodo = "GET", cuerpo) {
+async function ml(ruta, metodo = "GET", cuerpo, version) {
   if (!CLAVE) throw new Error("Falta el secreto ML_WORKER_CLAVE en GitHub (el valor de CLAVE_AGENTE del Worker)");
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(WORKER + "/ml/api", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ metodo, ruta, cuerpo }) });
+    const r = await fetch(WORKER + "/ml/api", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ metodo, ruta, cuerpo, version }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) return j.datos;
     if (r.status === 401 || r.status === 403 || (r.status === 502 && metodo !== "GET")) throw new Error(`Mercado Libre ${metodo} ${ruta}: ${j.status || r.status} ${JSON.stringify(j.datos || j.error || "").slice(0, 300)}`);
