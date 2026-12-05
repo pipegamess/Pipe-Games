@@ -134,7 +134,8 @@ function enlazar(p) {
   return { k: null, sugerido: sugerir(p) };
 }
 // stock a publicar: todo el stock del Excel (en importación o devuelto = 0).
-// Bajadas: siempre. Subidas: solas si son una corrección del Excel; lo que llega (importación/devuelto) espera revisión de precio.
+// Bajadas: siempre. Subidas: el Excel manda, salvo lo que llega (importación/devuelto), que espera revisión de precio,
+// y una venta de Falabella que todavía no está anotada en el Excel (Falabella bajó sola).
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
 
 (async () => {
@@ -151,21 +152,58 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   fs.writeFileSync(path.join(RAIZ, "marketplaces", "precios-falabella.json"),
     '{"actualizado":' + JSON.stringify(new Date().toISOString()) + ',"productos":{\n' + lineas.join(",\n") + "\n}}\n");
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
+  // Estado propio por SKU (no depende de qué push se procesó): f = stock que Falabella tiene por nosotros,
+  // x = último stock del Excel visto, rev = subida por llegada (importación/devuelto) esperando revisión de precio.
+  const est = leer("marketplaces/estado-falabella.json", {});
+  let ventasRecientes = null;   // SKUs con pedidos en Falabella en los últimos 7 días (se consulta solo si hace falta)
+  const huboVenta = async sku => {
+    if (ventasRecientes === null) {
+      ventasRecientes = new Set();
+      try {
+        const desde = new Date(Date.now() - 7 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+        const ids = [];
+        for (let off = 0; off < 2000; off += 100) {
+          const j = await llamar("GetOrders", { CreatedAfter: desde, Limit: "100", Offset: String(off) });
+          const b = (j.SuccessResponse && j.SuccessResponse.Body) || {};
+          const os = lista(b.Orders && (b.Orders.Order || b.Orders));
+          ids.push(...os.map(o => o.OrderId).filter(Boolean));
+          if (os.length < 100) break;
+        }
+        for (let i = 0; i < ids.length; i += 50) {
+          const j = await llamar("GetMultipleOrderItems", { OrderIdList: "[" + ids.slice(i, i + 50).join(",") + "]" });
+          const b = (j.SuccessResponse && j.SuccessResponse.Body) || {};
+          for (const o of lista(b.Orders && (b.Orders.Order || b.Orders)))
+            for (const it of lista(o.OrderItems && (o.OrderItems.OrderItem || o.OrderItems))) ventasRecientes.add(String(it.Sku || it.SellerSku || ""));
+        }
+        console.log(`Pedidos de Falabella (7 días): ${ids.length} · SKUs: ${[...ventasRecientes].join(", ")}`);
+      } catch (e) { console.log("No se pudieron leer los pedidos de Falabella: " + e.message); ventasRecientes = "ERROR"; }
+    }
+    return ventasRecientes === "ERROR" ? true : ventasRecientes.has(String(sku));   // si no se pudo leer: por seguridad, se retiene
+  };
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
     const o = objetivo(f.k);
     if (o === null) { sinExcel.push(f); continue; }
-    if (f.stock === o) iguales.push(f);
-    else if (o < (f.stock || 0) || aprobada(f.sku, o)) cambios.push({ ...f, nuevo: o });   // bajadas: siempre
-    else {
-      // subida: va sola solo si fue una corrección en el Excel (Falabella seguía con el número del guardado anterior)
-      const antes = stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined;
-      const llego = (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k)) || (antes !== undefined && Number(antes) < 0);
-      const corrigio = antes !== undefined && Math.max(0, Number(antes) || 0) === (f.stock || 0);
-      if (corrigio && !llego) cambios.push({ ...f, nuevo: o });
-      else retenidos.push({ ...f, nuevo: o, porque: llego ? "llegó (importación o devuelto)" : "Falabella tiene menos: ¿venta de Falabella sin anotar?" });
-    }
+    const e = est[f.sku] = est[f.sku] || {};
+    const xRaw = f.k === "CERO" ? 0 : Number(stock[f.k]);
+    const fal = Math.max(0, f.stock || 0);
+    // llegada: el Excel pasó de "en importación / devuelto" (-1) a tener unidades
+    const xAntes = e.x !== undefined ? e.x : (stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined);
+    if (o > 0 && ((xAntes !== undefined && Number(xAntes) < 0) || (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k) && e.x === undefined))) e.rev = true;
+    if (o <= fal) e.rev = false;   // ya no hay subida pendiente
+    e.x = xRaw;
+    if (f.stock === o) { iguales.push(f); e.f = e.f === undefined ? fal : Math.min(e.f, fal); continue; }
+    if (o < (f.stock || 0) || o === 0 || aprobada(f.sku, o)) { cambios.push({ ...f, nuevo: o }); e.f = o; if (aprobada(f.sku, o)) e.rev = false; continue; }   // bajadas: siempre
+    // subida: el Excel manda, salvo (1) llegada sin revisar precio o (2) Falabella vendió sola y aún no está en el Excel
+    if (e.rev) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): revisar precio" }); continue; }
+    let vendio;
+    if (e.f !== undefined) vendio = fal < e.f;                 // Falabella bajó por su cuenta desde lo que le enviamos
+    else vendio = await huboVenta(f.sku);                       // sin historial: ¿hubo pedido de ese SKU en 7 días?
+    if (!vendio) { cambios.push({ ...f, nuevo: o }); e.f = o; }
+    else retenidos.push({ ...f, nuevo: o, porque: e.f !== undefined ? `Falabella bajó sola (${e.f} → ${fal}): ¿venta de Falabella sin anotar?` : "hubo pedido de Falabella en 7 días: ¿venta sin anotar?" });
   }
+  if (MODO === "real") fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-falabella.json"),
+    "{\n" + Object.keys(est).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(est[k])).join(",\n") + "\n}\n");
   let envio = "";
   if (MODO === "real" && cambios.length) {
     const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + cambios.map(c =>

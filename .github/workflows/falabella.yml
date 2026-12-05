@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: [stock.json]
   schedule:
-    - cron: "17 */3 * * *"   # cada 3 horas: refresca precios (y stock) de Falabella
+    - cron: "17 * * * *"   # cada hora: refresca precios y repara el stock si un envío anterior quedó a medias
   workflow_dispatch:
     inputs:
       modo:
@@ -46,9 +46,9 @@ jobs:
         run: |
           git config user.name "pipe-games-bot"
           git config user.email "bot@pipegames.com.co"
-          git add marketplaces/precios-falabella.json
+          git add marketplaces/precios-falabella.json marketplaces/estado-falabella.json 2>/dev/null || git add marketplaces/precios-falabella.json
           if git diff --cached --quiet; then echo "precios sin cambios"; exit 0; fi
-          git commit -m "Precios de Falabella actualizados" -q
+          git commit -m "Precios y estado de Falabella actualizados" -q
           for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           echo "no se pudo publicar precios-falabella.json"; exit 1
       - name: Guardar informe
