@@ -11,7 +11,8 @@ const precFA = leer("marketplaces/precios-falabella.json", {});
 
 (async () => {
   const r = await fetch(WORKER + "/sync/pedidos?para=sync", { headers: { "X-Clave": CLAVE } });
-  const d = await r.json();
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) throw new Error("pedidos " + r.status + " " + JSON.stringify(d).slice(0, 200));
   const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const deHoy = (d.pedidos || []).filter(p => new Date(Date.parse(p.fecha) - 5 * 3600e3).toISOString().slice(0, 10) === hoy);
   const pend = {};
