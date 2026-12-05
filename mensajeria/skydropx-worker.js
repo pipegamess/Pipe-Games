@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -61,6 +61,10 @@ const Manejador = {
     if (req.method === "POST" && url.pathname === "/espera/web") return esperaWeb(req, env, responder);
     // Mercado Libre (OAuth): conectar la cuenta y ver el estado
     if (req.method === "GET" && url.pathname.startsWith("/ml/")) return rutasML(req, env, url, responder);
+    // Avisos (notificaciones) de Mercado Libre: se responde 200 de inmediato (Mercado Libre exige respuesta rápida)
+    if (req.method === "POST" && url.pathname === "/ml/notificaciones") return new Response("ok", { status: 200 });
+    // Acceso de la sincronización de stock (GitHub Actions) a la API de Mercado Libre: con la clave CLAVE_AGENTE y solo rutas permitidas
+    if (req.method === "POST" && url.pathname === "/ml/api") return proxyML(req, env, responder);
     // Ventas del Excel (privadas): la macro las envía con la clave CLAVE_AGENTE y quedan solo en Firebase
     if (req.method === "POST" && url.pathname === "/equipo/ventas") {
       if (!env.CLAVE_AGENTE || req.headers.get("X-Clave") !== env.CLAVE_AGENTE) return responder({ ok: false, error: "No autorizado" }, 401);
@@ -1918,4 +1922,31 @@ async function estadoML(env) {
   const ads = await apiML(env, "/advertising/advertisers?product_id=PADS", { headers: { "Api-Version": "1" } });
   return { ok: true, cuenta: { id: yo.j.id, nickname: yo.j.nickname, sitio: yo.j.site_id, reputacion: yo.j.seller_reputation && yo.j.seller_reputation.power_seller_status },
     mercadoAds: ads.ok ? (ads.j.advertisers || ads.j).slice ? (ads.j.advertisers || []).map(a => ({ id: a.advertiser_id, sitio: a.site_id, nombre: a.advertiser_name })) : ads.j : { error: ads.status, detalle: ads.j } };
+}
+
+// Puerta de la sincronización de stock: { metodo, ruta, cuerpo } → API de Mercado Libre con el token guardado.
+// Lectura: publicaciones, pedidos y la cuenta. Escritura: solo la CANTIDAD disponible de una publicación (o de sus variantes).
+const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?)$/;
+const ML_ESCRIBIR = /^\/items\/MCO\d+$/;
+async function proxyML(req, env, responder) {
+  if (!env.CLAVE_AGENTE || req.headers.get("X-Clave") !== env.CLAVE_AGENTE) return responder({ ok: false, error: "No autorizado" }, 401);
+  let b; try { b = await req.json(); } catch { return responder({ ok: false, error: "JSON inválido" }, 400); }
+  const metodo = String(b.metodo || "GET").toUpperCase(), ruta = String(b.ruta || "");
+  try {
+    if (metodo === "GET") {
+      if (!ML_LEER.test(ruta)) return responder({ ok: false, error: "Ruta no permitida: " + ruta }, 403);
+      const r = await apiML(env, ruta);
+      return responder({ ok: r.ok, status: r.status, datos: r.j }, r.ok ? 200 : 502);
+    }
+    if (metodo === "PUT") {
+      if (!ML_ESCRIBIR.test(ruta)) return responder({ ok: false, error: "Ruta no permitida: " + ruta }, 403);
+      const c = b.cuerpo || {}, limpio = {};
+      if (Number.isInteger(c.available_quantity) && c.available_quantity >= 0) limpio.available_quantity = c.available_quantity;
+      else if (Array.isArray(c.variations)) limpio.variations = c.variations.filter(v => v && v.id && Number.isInteger(v.available_quantity) && v.available_quantity >= 0).map(v => ({ id: v.id, available_quantity: v.available_quantity }));
+      if (!Object.keys(limpio).length) return responder({ ok: false, error: "Solo se puede cambiar available_quantity" }, 400);
+      const r = await apiML(env, ruta, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(limpio) });
+      return responder({ ok: r.ok, status: r.status, datos: r.ok ? { id: r.j.id, available_quantity: r.j.available_quantity, status: r.j.status } : r.j }, r.ok ? 200 : 502);
+    }
+    return responder({ ok: false, error: "Método no permitido" }, 405);
+  } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }
 }

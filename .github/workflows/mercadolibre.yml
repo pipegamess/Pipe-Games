@@ -1,0 +1,30 @@
+name: Mercado Libre - informe de stock
+
+# Por ahora solo informe (no cambia nada en Mercado Libre).
+# Manual: Actions → "Mercado Libre - informe de stock" → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Informe de stock Mercado Libre vs Excel
+        env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+        run: node marketplaces/mercadolibre.js
+      - name: Guardar informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-mercadolibre
+          path: marketplaces/informes/
+          if-no-files-found: ignore
