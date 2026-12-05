@@ -177,6 +177,27 @@ async function enviarPedidosFA() {
 // campos de envío del primer ítem (para confirmar cómo Falabella dice Ibis / Servientrega / Directo; sin datos del cliente)
 const its0 = items => { const x = Object.values(items)[0]; const i = x && x[0] || {}; return { ShipmentProvider: i.ShipmentProvider, ShippingProviderType: i.ShippingProviderType, ShippingType: i.ShippingType, DeliveryType: i.DeliveryType, Status: i.Status }; };
 
+async function avisarAgotados() {
+  const f = path.join(RAIZ, "marketplaces", "estado-agotados.json");
+  let antes = null; try { antes = JSON.parse(fs.readFileSync(f, "utf8")); } catch {}
+  const nombres = {}; for (const l of (actual.listado || []).concat(actual.llegados || [])) nombres[l[0]] = `${l[1]} (${l[2]})`;
+  const ahora = {}, agotados = [];
+  for (const k of Object.keys(stock)) {
+    if (Number(stock[k]) < 0) continue;                 // en importación / devuelto: no cuenta
+    const o = objetivo(k);
+    ahora[k] = o;
+    if (antes && antes[k] > 0 && o <= 0) agotados.push(k);
+  }
+  fs.writeFileSync(f, "{\n" + Object.keys(ahora).sort().map(k => JSON.stringify(k) + ":" + ahora[k]).join(",\n") + "\n}\n");
+  if (!antes) { console.log("Agotados: primera revisión, solo se guarda el estado."); return; }
+  console.log("Agotados ahora: " + (agotados.length || "ninguno"));
+  if (!agotados.length || !process.env.NTFY_TEMA) return;
+  const texto = agotados.map(k => "• " + (nombres[k] || k) + ((pendientes.pend[k] || 0) > 0 ? " — vendido en Mercado Libre/Falabella" : "")).join("\n") + "\n\nPausarlo en Éxito.";
+  await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ topic: process.env.NTFY_TEMA, title: agotados.length === 1 ? "🔴 Agotado: pausar en Éxito" : `🔴 ${agotados.length} agotados: pausar en Éxito`,
+      message: texto.slice(0, 900), priority: 4, tags: ["red_circle"]}) }).catch(() => {});
+}
+
 (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
@@ -192,6 +213,9 @@ const its0 = items => { const x = Object.values(items)[0]; const i = x && x[0] |
       enlaceML: (ref, v, titulo) => { const m = mapaML[ref + "/" + v] || mapaML[ref]; return m === "NO" ? null : m || enlazarML(titulo).k; },
       enlaceFA: sku => porSku[sku] || null });
   }
+  // Aviso al celular cuando un artículo se AGOTA (Excel − ventas sin anotar llega a 0): para pausarlo a mano en Éxito,
+  // que aún no tiene API. Estado en marketplaces/estado-agotados.json (último stock visto por artículo).
+  if (MODO === "real") try { await avisarAgotados(); } catch (e) { console.log("No se pudo revisar agotados: " + e.message); }
   // precios publicados por producto del Excel (los lee el Excel para calcular el PRECIO VENTA de una venta de Falabella)
   const precios = {};
   for (const f of filas) {
