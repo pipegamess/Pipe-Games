@@ -302,6 +302,11 @@ export default {
     ctx.waitUntil(revisarPanel(env).catch(e => alertaError(env, "Revisión del panel", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
+    // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
+    // (el horario propio de GitHub es poco confiable: a veces pasa más de una hora sin correr)
+    if (env.GITHUB_TOKEN) ctx.waitUntil(fetch("https://api.github.com/repos/pipegamess/Pipe-Games/dispatches", { method: "POST",
+      headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "pipe-games-worker" },
+      body: JSON.stringify({ event_type: "revisar-falabella" }) }).catch(() => {}));
     const bog = new Date(Date.now() - 5 * 3600000);
     // Equipo: todos los informes los sábados desde las 5:30 p. m. (hora Colombia)
     const sabadoTarde = bog.getUTCDay() === 6 && bog.getUTCHours() * 60 + bog.getUTCMinutes() >= 17 * 60 + 30;

@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # cada 10 minutos: pedidos nuevos de Mercado Libre / Falabella y reparación de envíos a medias
   repository_dispatch:
-    types: [pedido-nuevo]   # el Worker avisa cuando entra un pedido
+    types: [pedido-nuevo, revisar-falabella]   # el Worker avisa cuando entra un pedido y pide revisar pedidos de Falabella cada 5 min
   workflow_dispatch:
     inputs:
       modo:
