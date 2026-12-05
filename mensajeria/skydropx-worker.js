@@ -2021,7 +2021,7 @@ async function pedidoML(env, id) {
   const bruto = items.reduce((a, x) => a + x.unit * x.cant, 0), comision = items.reduce((a, x) => a + x.fee * x.cant, 0);
   const ret = Math.round(bruto * RET_ML), extra = flex ? FLEX_ML : 0;
   const neto = Math.round(bruto - comision - costoEnvio - ret - extra);
-  return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente),
+  return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente), envio: String((j.shipping && j.shipping.id) || ""),
     plataforma: flex ? "MERCADO FLEX ESNEYDER" : "MERCADO LIBRE", neto,
     detalle: `Mercado Libre pedido ${j.id}: venta $${bruto} − comisión $${Math.round(comision)} − envío $${Math.round(costoEnvio)} − retenciones aprox. $${ret}` + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}` };
 }
@@ -2126,10 +2126,15 @@ async function rutasSync(req, env, url, responder, ctx) {
       const p = await leerPedidos(env, tk);
       const todos = Object.values(p.lista).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
       if (url.searchParams.get("para") === "excel") {
+        let completados = 0;
+        for (const x of todos) if (x.canal === "ML" && !x.anotado && x.estado !== "cancelled" && x.envio === undefined && completados < 10) {
+          try { const o = await apiML(env, "/orders/" + x.id.slice(3)); if (o.ok) { x.envio = String((o.j.shipping && o.j.shipping.id) || ""); p.lista[x.id] = x; completados++; } } catch {}
+        }
+        if (completados) await guardarPedidos(env, tk, p);
         // para la macro: pedidos sin anotar, con cliente y precio (texto plano por línea, fácil de leer en VBA)
         const pend = todos.filter(x => !x.anotado && x.estado !== "cancelled");
         const lin = [];
-        for (const x of pend) x.items.forEach((it, i) => lin.push([x.id, i, new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, i === 0 ? x.neto : 0, it.cant, x.detalle].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")));
+        for (const x of pend) x.items.forEach((it, i) => lin.push([x.id, i, new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, i === 0 ? x.neto : 0, it.cant, x.detalle, x.envio || ""].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")));
         return new Response(lin.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
       // para la sincronización: sin datos de clientes ni precios
