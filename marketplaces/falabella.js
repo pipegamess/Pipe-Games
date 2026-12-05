@@ -209,15 +209,17 @@ async function enviarEntregas() {
   try {
     const desde = new Date(Date.now() - 75 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
     for (let off = 0; off < 3000; off += 100) {
-      const b = (await llamar("GetOrders", { CreatedAfter: desde, Status: "delivered", Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
-      const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
-      res.vistosFA += os.length;
+      // sin filtro de estado (con Status=delivered Falabella devolvía solo una parte): se filtra aquí
+      const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100", Offset: String(off) })).SuccessResponse.Body || {};
+      const todos = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
+      res.vistosFA += todos.length;
+      const os = todos.filter(o => /delivered/i.test(lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",")));
       for (const o of os) {
         const id = "FA-" + o.OrderId;
         if (conocidos.has(id) || nuevos[id]) continue;
         nuevos[id] = { c: "FA", f: String(o.CreatedAt).slice(0, 10), n: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ") }; res.fa++;
       }
-      if (os.length < 100) break;
+      if (todos.length < 100) break;
     }
   } catch (e) { res.errores.push("Falabella: " + e.message); }
   if (Object.keys(nuevos).length) {

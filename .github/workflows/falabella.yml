@@ -45,7 +45,6 @@ jobs:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           ENTREGAS: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
-          DIAG_ENTREGAS: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node marketplaces/falabella.js
       - name: Publicar precios de Falabella (los usa el Excel)
         if: success()
