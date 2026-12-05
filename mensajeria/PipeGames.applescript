@@ -6,6 +6,9 @@
 --  publicarStock(json): sube stock.json al repositorio pipegamess/Pipe-Games
 --  buscarCodigo(cod):   busca el nombre de un codigo de barras en UPCitemdb
 --  leerPreciosFalabella(x): trae los precios publicados en Falabella (precios-falabella.json)
+--  traerPedidos(x):     ventas nuevas de Mercado Libre y Falabella desde el Worker (para anotarlas solas)
+--  marcarAnotados(json): avisa al Worker qué ventas ya quedaron anotadas en el Excel
+--  (traerPedidos y marcarAnotados usan clave_pipegames.txt: tu CLAVE_AGENTE del Worker, en una sola linea)
 -- =====================================================================
 
 property CARPETA : "Library/Application Scripts/com.microsoft.Excel/"
@@ -51,3 +54,28 @@ on leerPreciosFalabella(x)
 		return ""
 	end try
 end leerPreciosFalabella
+
+on traerPedidos(x)
+	try
+		set dir to (POSIX path of (path to home folder)) & CARPETA
+		set sh to "CLAVE=$(cat \"$1/clave_pipegames.txt\" 2>/dev/null | tr -d ' \\r\\n')
+if [ -z \"$CLAVE\" ]; then echo 'ERROR:falta el archivo clave_pipegames.txt'; exit 0; fi
+CODE=$(curl -s --max-time 25 -o /tmp/pipegames_pedidos.txt -w '%{http_code}' -H \"X-Clave: $CLAVE\" 'https://skydropx-pipegames.pipe-games22.workers.dev/sync/pedidos?para=excel')
+if [ \"$CODE\" = 200 ]; then cat /tmp/pipegames_pedidos.txt; else echo \"ERROR:respuesta $CODE del Worker\"; fi"
+		return do shell script "/bin/bash -c " & quoted form of sh & " _ " & quoted form of dir
+	on error e
+		return "ERROR:" & e
+	end try
+end traerPedidos
+
+on marcarAnotados(json)
+	try
+		set dir to (POSIX path of (path to home folder)) & CARPETA
+		do shell script "/usr/bin/printf '%s' " & quoted form of (json as text) & " > /tmp/pipegames_anotados.json"
+		set sh to "CLAVE=$(cat \"$1/clave_pipegames.txt\" 2>/dev/null | tr -d ' \\r\\n')
+curl -s --max-time 25 -X POST -H \"X-Clave: $CLAVE\" -H 'Content-Type: application/json' --data-binary @/tmp/pipegames_anotados.json 'https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados'"
+		return do shell script "/bin/bash -c " & quoted form of sh & " _ " & quoted form of dir
+	on error e
+		return "ERROR:" & e
+	end try
+end marcarAnotados

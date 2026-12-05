@@ -1,8 +1,15 @@
 name: Mercado Libre - sincronizar stock
 
+# Automático: al guardar el Excel (stock.json), cada 10 minutos y cuando el Worker avisa un pedido nuevo.
 # Manual: Actions → "Mercado Libre - sincronizar stock" → Run workflow ("prueba" solo genera el informe).
-# (La sincronización automática se activa cuando Felipe apruebe la prueba.)
 on:
+  push:
+    branches: [main]
+    paths: [stock.json]
+  schedule:
+    - cron: "*/10 * * * *"
+  repository_dispatch:
+    types: [pedido-nuevo]
   workflow_dispatch:
     inputs:
       modo:
@@ -30,11 +37,11 @@ jobs:
           node-version: 20
       - name: Sincronizar stock con Mercado Libre
         env:
-          MODO: ${{ inputs.modo || 'prueba' }}
+          MODO: ${{ inputs.modo || 'real' }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
         run: node marketplaces/mercadolibre.js
       - name: Guardar estado
-        if: success() && (inputs.modo || 'prueba') == 'real'
+        if: success() && (inputs.modo || 'real') == 'real'
         run: |
           git config user.name "pipe-games-bot"
           git config user.email "bot@pipegames.com.co"
