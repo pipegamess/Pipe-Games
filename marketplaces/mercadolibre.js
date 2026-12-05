@@ -20,7 +20,7 @@ for (const [k, v] of Object.entries(leer("marketplaces/precios-falabella.json", 
 for (const [sku, k] of Object.entries(leer("marketplaces/mapa-falabella.json", {}))) if (k && k !== "CERO") skuFA[sku] = k;
 
 // Cambia la cantidad: cuentas multi-depósito (Colombia) → stock del "user product" en su depósito; si no, /items
-let mostrado = false;
+let mostrado = false, deposito = null;
 const hechosUP = {};
 async function cambiarStock(c) {
   if (!c.up) return ml("/items/" + c.id, "PUT", { available_quantity: c.nuevo });
@@ -28,13 +28,16 @@ async function cambiarStock(c) {
   const st = await ml(`/user-products/${c.up}/stock`);
   const locs = st.locations || [];
   if (!mostrado) { mostrado = true; console.log("STOCK_UP_EJEMPLO " + JSON.stringify({ tipos: locs.map(l => l.type), version: st.x_version })); }
-  const dep = locs.filter(l => l.type === "seller_warehouse");
+  let dep = locs.filter(l => l.type === "seller_warehouse");
+  if (dep.length === 1 && !deposito) deposito = { store_id: dep[0].store_id, network_node_id: dep[0].network_node_id };
+  // sin unidades el producto puede no tener todavía su depósito: se usa el único depósito de la cuenta
+  if (!dep.length && deposito && !locs.some(l => l.type === "selling_address")) dep = [deposito];
   if (dep.length) {
     if (dep.length > 1) throw new Error("tiene " + dep.length + " depósitos: se cambia a mano");
     await ml(`/user-products/${c.up}/stock/type/seller_warehouse`, "PUT", { locations: [{ store_id: dep[0].store_id, network_node_id: dep[0].network_node_id, quantity: c.nuevo }] }, st.x_version);
   } else if (locs.some(l => l.type === "selling_address")) {
     await ml(`/user-products/${c.up}/stock/type/selling_address`, "PUT", { quantity: c.nuevo }, st.x_version);
-  } else throw new Error("stock solo en Full (meli_facility): no se cambia");
+  } else throw new Error("sin depósito conocido todavía (ubicaciones: " + (locs.map(l => l.type).join(",") || "ninguna") + "); se reintenta en la próxima corrida");
   hechosUP[c.up] = c.nuevo;
 }
 
@@ -85,6 +88,7 @@ async function cambiarStock(c) {
 
   // decisiones
   const est = leer("marketplaces/estado-ml.json", {});
+  if (est._deposito) deposito = est._deposito;
   const cambios = [], iguales = [], retenidos = [], quietas = [];
   for (const f of filas) {
     if (!f.k) continue;
@@ -112,12 +116,15 @@ async function cambiarStock(c) {
   let envio = "";
   if (MODO === "real" && cambios.length) {
     let ok = 0; const errores = [];
+    // los productos con depósito primero (así se conoce el depósito de la cuenta para los que no lo tienen)
+    cambios.sort((a, b) => (a.nuevo === 0) - (b.nuevo === 0) || b.stock - a.stock);
     for (const c of cambios) {
       try { await cambiarStock(c); ok++; }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }
     }
     envio = `Enviados ${ok} de ${cambios.length} cambios a Mercado Libre.` + (errores.length ? "\n\nErrores:\n" + errores.map(x => "- " + x).join("\n") : "");
   }
+  if (deposito) est._deposito = deposito;
   if (MODO === "real") fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-ml.json"), "{\n" + Object.keys(est).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(est[k])).join(",\n") + "\n}\n");
 
   // informe (sin datos de clientes ni precios)
