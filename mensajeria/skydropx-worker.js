@@ -2089,7 +2089,7 @@ async function revisarPedidos(env) {
       }
     } catch (e) { await alertaError(env, "Pedidos de Mercado Libre", String(e.message || e)); }
   }
-  if (env.FALABELLA_USER_ID && env.FALABELLA_API_KEY) {
+  if (false && env.FALABELLA_USER_ID && env.FALABELLA_API_KEY) {   // Falabella bloquea las consultas desde Cloudflare: los pedidos los envía GitHub (/sync/pedidos-fa)
     try {
       for (const ped of await pedidosFA(env, desde)) {
         const v = p.lista[ped.id];
@@ -2126,6 +2126,28 @@ async function rutasSync(req, env, url, responder, ctx) {
       }
       // para la sincronización: sin datos de clientes ni precios
       return responder({ ok: true, desde: p.desde, pedidos: todos.map(x => ({ id: x.id, canal: x.canal, fecha: x.fecha, estado: x.estado, anotado: !!x.anotado, llaves: x.llaves || [], items: x.items.map(i => ({ ref: i.ref, var: i.var, titulo: i.titulo, cant: i.cant })) })) });
+    }
+    if (req.method === "POST" && url.pathname === "/sync/pedidos-fa") {
+      // la sincronización de Falabella (GitHub) envía los pedidos recientes de Falabella
+      const b = await req.json().catch(() => ({}));
+      const p = await leerPedidos(env, tk);
+      if (!p.desde) p.desde = Date.now();
+      let nuevos = 0, cambios = 0;
+      for (const x of (b.pedidos || []).slice(0, 200)) {
+        if (!x || !/^FA-\d+$/.test(String(x.id)) || Date.parse(x.fecha) < p.desde) continue;
+        const ped = { id: String(x.id), canal: "FA", fecha: String(x.fecha), estado: String(x.estado || "pending").slice(0, 60),
+          items: (x.items || []).slice(0, 20).map(i => ({ ref: String(i.ref || "").slice(0, 40), var: "", titulo: String(i.titulo || "").slice(0, 200), cant: Number(i.cant) || 1, unit: Number(i.unit) || 0 })),
+          cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: String(x.plataforma || "FALABELLA IBIS").slice(0, 40), neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300) };
+        const v = p.lista[ped.id];
+        if (v && v.estado === ped.estado) continue;
+        p.lista[ped.id] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
+        if (!v && ped.estado !== "cancelled") { nuevos++; await notificar(env, "🟢 Venta en Falabella", `${ped.items.map(i => i.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]); }
+        else cambios++;
+        if (v && ped.estado === "cancelled" && v.anotado) await notificar(env, "⚠️ Venta de Falabella cancelada", `${ped.items.map(i => i.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
+      }
+      if (nuevos || cambios) await guardarPedidos(env, tk, p);
+      if (nuevos) ctx.waitUntil(dispararSync(env));
+      return responder({ ok: true, nuevos, cambios, desde: p.desde });
     }
     if (req.method === "POST" && url.pathname === "/sync/llaves") {
       // la sincronización informa a qué producto del Excel corresponde cada ítem: { "ML-123": ["LLAVE|PS5"], ... }

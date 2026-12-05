@@ -140,10 +140,47 @@ function enlazar(p) {
 let pendientes = { pend: {}, sinEnlace: [] };
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, (Number(v) || 0) - (pendientes.pend[k] || 0)); };
 
+// Pedidos de Falabella de los últimos 2 días con lo que te queda (−2% impuesto, −15% comisión, −envío)
+async function enviarPedidosFA() {
+  const CLAVE = process.env.ML_WORKER_CLAVE || "";
+  if (!CLAVE) return "sin ML_WORKER_CLAVE";
+  const desde = new Date(Date.now() - 2 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+  const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
+  const os = lista(b.Orders && (b.Orders.Order || b.Orders));
+  if (!os.length) return "sin pedidos";
+  const bi = (await llamar("GetMultipleOrderItems", { OrderIdList: "[" + os.map(o => o.OrderId).join(",") + "]" })).SuccessResponse.Body || {};
+  const items = {};
+  for (const o of lista(bi.Orders && (bi.Orders.Order || bi.Orders))) items[o.OrderId] = lista(o.OrderItems && (o.OrderItems.OrderItem || o.OrderItems));
+  const N = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  const pedidos = os.map(o => {
+    const its = items[o.OrderId] || [];
+    const prov = N(its.map(x => [x.ShipmentProvider, x.ShippingProviderType, x.ShippingType, x.DeliveryType].join(" ")).join(" "));
+    const plataforma = /SERVIENTREGA/.test(prov) ? "FALABELLA SERVIENTREGA" : /IBIS/.test(prov) ? "FALABELLA IBIS" : /OWN|PROPI|DIRECT|SELLER/.test(prov) ? "FALABELLA DIRECTO ESNEYDER" : "FALABELLA IBIS";
+    const envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
+    const lineas = its.filter(x => !/CANCEL/.test(N(x.Status))).map(x => ({ ref: String(x.Sku || ""), titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
+    const bruto = lineas.reduce((a, x) => a + x.unit, 0);
+    const neto = Math.round(bruto - bruto * 0.02 - bruto * 0.15 - (lineas.length ? envio : 0));
+    const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(String).join(",");
+    return { id: "FA-" + o.OrderId, fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
+      estado: !lineas.length ? "cancelled" : estados || "pending", items: lineas,
+      cliente: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" "), plataforma, neto,
+      detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión 15% − envío $${envio} = $${neto}` };
+  });
+  if (!enviarPedidosFA.mostrado) { enviarPedidosFA.mostrado = true; console.log("ENVIO_FA_EJEMPLO " + JSON.stringify(its0(items))); }
+  const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/pedidos-fa", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ pedidos }) });
+  const j = await r.json().catch(() => ({}));
+  return { pedidos: pedidos.length, nuevos: j.nuevos, error: j.error };
+}
+// campos de envío del primer ítem (para confirmar cómo Falabella dice Ibis / Servientrega / Directo; sin datos del cliente)
+const its0 = items => { const x = Object.values(items)[0]; const i = x && x[0] || {}; return { ShipmentProvider: i.ShipmentProvider, ShippingProviderType: i.ShippingProviderType, ShippingType: i.ShippingType, DeliveryType: i.DeliveryType, Status: i.Status }; };
+
 (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  // pedidos recientes de Falabella → al Worker (Falabella no deja consultarlos desde Cloudflare)
+  try { console.log("Pedidos de Falabella enviados al Worker: " + JSON.stringify(await enviarPedidosFA())); }
+  catch (e) { console.log("No se pudieron enviar los pedidos de Falabella: " + e.message); }
   {
     const { enlazarML, pedidosSinAnotar } = require("./comun");
     const mapaML = leer("marketplaces/mapa-ml.json", {});
