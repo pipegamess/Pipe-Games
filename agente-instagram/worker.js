@@ -742,7 +742,10 @@ async function enviar(env, cliente, texto) {
   // Por eso el texto va sin enlaces y cada enlace se manda aparte, en su propio mensaje, al final.
   const enlaces = [];
   let limpio = String(texto).replace(/https?:\/\/[^\s)>\]]+/g, u => { const fin = (u.match(/[.,;:!?]+$/) || [""])[0]; u = u.slice(0, u.length - fin.length); if (!enlaces.includes(u)) enlaces.push(u); return fin; })
-    .replace(/[ \t]*:[ \t]*(?=\n|$)/g, ".").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+    .replace(/[ \t]*:[ \t]*(?=\n|$)/g, ".")
+    // "Puedes ver el catálogo en <enlace>." queda "en ." al sacar el enlace: se completa la frase
+    .replace(/\ben[ \t]*([.,;!?]|(?=\n)|$)/gi, (m, fin) => "en el enlace de abajo" + (fin || ""))
+    .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   // el aviso del enlace va siempre al final del texto (el enlace se manda justo después, en su propio mensaje)
   if (enlaces.length) limpio = (limpio ? limpio + "\n\n" : "") + (enlaces.length > 1 ? "Aquí van los enlaces 👇" : "Aquí va el enlace 👇");
   // Instagram a veces bloquea temporalmente los enlaces de la cuenta ("Link can't be shared"): mientras tanto no se envían
