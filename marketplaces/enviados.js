@@ -6,9 +6,10 @@ const { enviarEntregas, llamar, lista } = require("./falabella");
 const { ml } = require("./comun");
 const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);
 const LIMITE = Date.now() - 5 * 864e5;
+const LIMITE_FLEX = Date.now() - 864e5;   // Flex (los entrega Felipe): se avisa desde el día siguiente
 (async () => {
   const r = await enviarEntregas().catch(e => ({ error: e.message }));
-  const malML = [], malFA = [];
+  const malML = [], malFA = [], flex = [];
   // Mercado Libre: pedidos pagados de los últimos 45 días sin etiqueta "delivered"
   try {
     const yo = await ml("/users/me");
@@ -17,11 +18,15 @@ const LIMITE = Date.now() - 5 * 864e5;
       const res = await ml(`/orders/search?seller=${yo.id}&order.date_created.from=${encodeURIComponent(desde)}&sort=date_desc&limit=50&offset=${off}`);
       for (const o of res.results || []) {
         const t = o.tags || [];
-        if (o.status !== "paid" || t.includes("delivered") || Date.parse(o.date_created) > LIMITE || !(o.shipping && o.shipping.id)) continue;
-        let st = "?";
-        try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); } catch {}
+        if (o.status !== "paid" || t.includes("delivered") || Date.parse(o.date_created) > LIMITE_FLEX || !(o.shipping && o.shipping.id)) continue;
+        let st = "?", tipo = "";
+        try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; } catch {}
+        if (/^(delivered|cancelled)/.test(st)) continue;
+        const linea = `• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`;
+        if (tipo === "self_service") { flex.push(linea); continue; }       // Mercado Flex: lo entrega Felipe
+        if (Date.parse(o.date_created) > LIMITE) continue;
         if (/^(ready_to_ship|handling|pending)/.test(st)) continue;          // aún no despachado: lo ves en el Excel como PEND ENVÍO
-        malML.push(`• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`);
+        malML.push(linea);
       }
       if ((res.results || []).length < 50) break;
     }
@@ -38,11 +43,11 @@ const LIMITE = Date.now() - 5 * 864e5;
       }
     }
   } catch (e) { malFA.push("⚠️ error: " + e.message.slice(0, 80)); }
-  console.log(`Revisión: entregados nuevos ML ${r.ml ?? "?"} FA ${r.fa ?? "?"} · ML en camino >5 días ${malML.length} · Falabella ${malFA.length}`);
+  console.log(`Revisión: entregados nuevos ML ${r.ml ?? "?"} FA ${r.fa ?? "?"} · Flex sin entregar ${flex.length} · ML en camino >5 días ${malML.length} · Falabella ${malFA.length}`);
   if (!process.env.NTFY_TEMA) return;
-  const msg = `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
+  const msg = (flex.length ? `🛵 MERCADO FLEX — los entregas tú y siguen SIN ENTREGAR (${flex.length}):\n${flex.slice(0, 15).join("\n")}\n\n` : "🛵 Mercado Flex: todos entregados ✅\n\n") + `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
     `MERCADO LIBRE — enviados hace más de 5 días sin entregar (${malML.length}):\n${malML.slice(0, 15).join("\n") || "ninguno"}\n\n` +
     `FALABELLA — enviados/novedad hace más de 5 días (${malFA.length}):\n${malFA.slice(0, 15).join("\n") || "ninguno"}`;
   await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ topic: process.env.NTFY_TEMA, title: "📦 Revisión 8 p. m. — ventas enviadas", message: msg.slice(0, 3800), priority: 3, tags: ["package"] }) });
+    body: JSON.stringify({ topic: process.env.NTFY_TEMA, title: (flex.length ? `🛵 ${flex.length} Flex sin entregar · ` : "") + "📦 Revisión de ventas enviadas", message: msg.slice(0, 3800), priority: flex.length ? 4 : 3, tags: ["package"] }) });
 })().catch(e => { console.error("ERROR:", e.message); process.exit(1); });
