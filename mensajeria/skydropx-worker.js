@@ -2182,7 +2182,7 @@ async function rutasSync(req, env, url, responder, ctx) {
         try {
           const ent = await leerDocFS(env, tk, "privado/entregados");
           const le = JSON.parse((ent && ent.lista) || "{}");
-          for (const [id, e] of Object.entries(le)) lin.push(["E", e.c, id, e.f, e.n].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
+          for (const [id, e] of Object.entries(le)) lin.push(["E", e.c, id.replace(/^S-/, ""), e.f, e.n].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
         } catch {}
         return new Response(lin.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
@@ -2221,6 +2221,14 @@ async function rutasSync(req, env, url, responder, ctx) {
         let nuevos = 0;
         for (const [id, e] of Object.entries(b.nuevos || {})) if (!le[id] && e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.f))) {
           le[id] = { c: e.c === "FA" ? "FA" : "ML", f: String(e.f), n: String(e.n || "").toUpperCase().slice(0, 80) }; nuevos++;
+        }
+        // DESPACHADOS sin entregar (lista completa cada noche): canal MLS / FAS, reemplaza la anterior.
+        // La macro los usa para pasar PEND ENVIO / PEND IMPRESION -> ENVIADO (las macros viejas los ignoran).
+        if (b.enviados && typeof b.enviados === "object") {
+          for (const [id, e] of Object.entries(le)) if (e.c === "MLS" || e.c === "FAS") delete le[id];
+          for (const [id, e] of Object.entries(b.enviados)) if (e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.f)))
+            le["S-" + id] = { c: e.c === "FA" ? "FAS" : "MLS", f: String(e.f), n: String(e.n || "").toUpperCase().slice(0, 160), b: 1 };
+          nuevos++;
         }
         // nombre del COMPRADOR (en Mercado Libre el pedido trae el de quien recibe): se agrega al nombre
         for (const [id, nom] of Object.entries(b.compradores || {})) if (le[id] && !le[id].b) {

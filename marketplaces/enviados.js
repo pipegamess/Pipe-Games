@@ -14,6 +14,7 @@ const LIMITE_FLEX = Date.now() + 864e5;
 (async () => {
   const r = await enviarEntregas().catch(e => ({ error: e.message }));
   const malML = [], malFA = [], flex = [];
+  const enviados = {};   // despachados sin entregar → Worker (el Excel pasa PEND ENVIO / PEND IMPRESION → ENVIADO)
   // Mercado Libre: pedidos pagados de los últimos 45 días sin etiqueta "delivered"
   try {
     const yo = await ml("/users/me");
@@ -23,8 +24,9 @@ const LIMITE_FLEX = Date.now() + 864e5;
       for (const o of res.results || []) {
         const t = o.tags || [];
         if (o.status !== "paid" || t.includes("delivered") || Date.parse(o.date_created) > LIMITE_FLEX || !(o.shipping && o.shipping.id)) continue;
-        let st = "?", tipo = "";
-        try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; } catch {}
+        let st = "?", tipo = "", quien = "";
+        try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; quien = (sh.receiver_address && sh.receiver_address.receiver_name) || ""; } catch {}
+        if (/^shipped/.test(st)) enviados["ML-" + o.id] = { c: "ML", f: dia(o.date_created), n: quien + " | PRODUCTO " + (o.order_items || []).map(x => x.item && x.item.title).join(" + ").toUpperCase().slice(0, 100) };
         if (/^(delivered|cancelled)/.test(st)) continue;
         const linea = `• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`;
         if (tipo === "self_service") { if (entregaFlex(o.date_created) <= HOY) flex.push(linea + (entregaFlex(o.date_created) < HOY ? " ⚠️ atrasado" : "")); continue; }   // Mercado Flex: lo entrega Felipe
@@ -42,11 +44,16 @@ const LIMITE_FLEX = Date.now() + 864e5;
       const b = (await llamar("GetOrders", { CreatedAfter: iso(fin - 7 * 864e5), CreatedBefore: iso(fin), Limit: "100" })).SuccessResponse.Body || {};
       for (const o of lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x)) {
         const st = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
+        if (/shipped/i.test(st) && !/delivered/i.test(st)) enviados["FA-" + o.OrderId] = { c: "FA", f: String(o.CreatedAt).slice(0, 10), n: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ") };
         if (!/shipped|failed|returned/i.test(st) || /delivered/i.test(st) || Date.parse(o.CreatedAt) > LIMITE) continue;
         malFA.push(`• ${String(o.CreatedAt).slice(0, 10)} — ${st} — #${o.OrderId}`);
       }
     }
   } catch (e) { malFA.push("⚠️ error: " + e.message.slice(0, 80)); }
+  try {
+    const j = await (await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/entregados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": process.env.ML_WORKER_CLAVE || "" }, body: JSON.stringify({ enviados }) })).json();
+    console.log("Despachados sin entregar enviados al Worker: " + Object.keys(enviados).length + (j.ok ? "" : " (error)"));
+  } catch (e) { console.log("No se pudieron enviar los despachados: " + e.message); }
   console.log(`Revisión: entregados nuevos ML ${r.ml ?? "?"} FA ${r.fa ?? "?"} · Flex sin entregar ${flex.length} · ML en camino >5 días ${malML.length} · Falabella ${malFA.length}`);
   if (!process.env.NTFY_TEMA) return;
   const msg = (flex.length ? `🛵 MERCADO FLEX — los entregas tú y siguen SIN ENTREGAR (${flex.length}):\n${flex.slice(0, 15).join("\n")}\n\n` : "🛵 Mercado Flex: todos entregados ✅\n\n") + `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
