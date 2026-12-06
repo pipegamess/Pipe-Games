@@ -1094,6 +1094,17 @@ async function notificar(env, titulo, texto, prioridad = 3, etiquetas = []) {
   await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ topic: env.NTFY_TEMA, title: titulo, message: String(texto).slice(0, 900), priority: prioridad, tags: etiquetas }) }).catch(() => {});
 }
+// Aviso de venta UNA sola vez por pedido (Mercado Libre manda varios avisos casi al mismo tiempo y
+// Falabella puede llegar en dos revisiones seguidas): se recuerda 2 días en la caché del Worker
+async function avisarVentaUnaVez(env, id, titulo, texto) {
+  try {
+    const cache = caches.default, clave = new Request("https://avisos-venta.pipegames/" + encodeURIComponent(id));
+    if (await cache.match(clave)) return false;
+    await cache.put(clave, new Response("1", { headers: { "Cache-Control": "max-age=172800" } }));
+  } catch {}
+  await notificar(env, titulo, texto, 3, ["moneybag"]);
+  return true;
+}
 // Errores: máximo un aviso por hora por cada tipo de error
 async function alertaError(env, donde, detalle) {
   try {
@@ -2067,7 +2078,7 @@ async function avisoML(req, env) {
   if (viejo && viejo.estado === ped.estado) return;
   p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0 };
   await guardarPedidos(env, tk, p);
-  if (!viejo && ped.estado !== "cancelled") { await notificar(env, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]); await dispararSync(env); }
+  if (!viejo && ped.estado !== "cancelled") { if (await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`)) await dispararSync(env); }
   if (viejo && ped.estado === "cancelled" && viejo.anotado) await notificar(env, "⚠️ Venta de Mercado Libre cancelada", `${ped.items.map(x => x.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
 }
 // Firma de Falabella (HMAC-SHA256)
@@ -2134,7 +2145,7 @@ async function revisarPedidos(env) {
         const v = p.lista[ped.id];
         if (v && v.estado === ped.estado) continue;
         p.lista[ped.id] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
-        if (!v && ped.estado !== "cancelled") await notificar(env, "🟢 Venta en Falabella", `${ped.items.map(x => x.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]);
+        if (!v && ped.estado !== "cancelled") await avisarVentaUnaVez(env, ped.id, "🟢 Venta en Falabella", `${ped.items.map(x => x.titulo).join(", ")} · ${ped.plataforma}`);
         v ? cambios++ : nuevos++;
       }
     } catch (e) { await alertaError(env, "Pedidos de Falabella", String(e.message || e)); }
@@ -2192,7 +2203,7 @@ async function rutasSync(req, env, url, responder, ctx) {
         const v = p.lista[ped.id];
         if (v && v.estado === ped.estado) continue;
         p.lista[ped.id] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
-        if (!v && ped.estado !== "cancelled") { nuevos++; await notificar(env, "🟢 Venta en Falabella", `${ped.items.map(i => i.titulo).join(", ")} · ${ped.plataforma}`, 3, ["moneybag"]); }
+        if (!v && ped.estado !== "cancelled") { nuevos++; await avisarVentaUnaVez(env, ped.id, "🟢 Venta en Falabella", `${ped.items.map(i => i.titulo).join(", ")} · ${ped.plataforma}`); }
         else cambios++;
         if (v && ped.estado === "cancelled" && v.anotado) await notificar(env, "⚠️ Venta de Falabella cancelada", `${ped.items.map(i => i.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
       }
