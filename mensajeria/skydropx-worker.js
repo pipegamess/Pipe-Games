@@ -2253,6 +2253,15 @@ async function rutasSync(req, env, url, responder, ctx) {
     if (req.method === "POST" && url.pathname === "/sync/anotados") {
       // la macro avisa qué pedidos ya quedaron anotados en el Excel: { ids: ["ML-123", ...] }
       const b = await req.json().catch(() => ({}));
+      // botón del Excel "Exportar PEND IMPRESION": manda la lista al celular solo cuando Felipe lo pide
+      // { pendImpresion: ["C1 | PRODUCTO | PS5", ...] }
+      if (Array.isArray(b.pendImpresion)) {
+        const l = b.pendImpresion.map(x => "• " + String(x).slice(0, 120));
+        const msg = l.length ? "Artículos pendientes de impresión:\n" + l.join("\n") : "No hay artículos pendientes de impresión.";
+        await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic: env.NTFY_TEMA, title: "🖨️ Pendientes de impresión: " + l.length, message: msg.slice(0, 3800), priority: 4, tags: ["printer"] }) });
+        if (!(b.ids || []).length) return responder({ ok: true, aviso: l.length });
+      }
       const p = await leerPedidos(env, tk);
       let n = 0;
       for (const id of b.ids || []) if (p.lista[id] && !p.lista[id].anotado) { p.lista[id].anotado = Date.now(); n++; }
