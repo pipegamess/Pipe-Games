@@ -13,7 +13,7 @@ const { llamar, lista } = require("./falabella");
         if (!claves) claves = Object.keys(it);
         if (!/consola|play ?station 5|switch 2|xbox|ipad/i.test(it.Name || "")) continue;
         const extra = Object.fromEntries(Object.entries(it).filter(([k]) => /commis|fee|price|amount|tax|discount|voucher|shipping/i.test(k)));
-        out.push(`${String(o.CreatedAt).slice(0, 10)} | ${String(it.Name).slice(0, 60)} | ${JSON.stringify(extra)}`);
+        out.push(`${String(o.CreatedAt).slice(0, 10)} | #${o.OrderNumber} | ${String(it.Name).slice(0, 60)} | ${it.ItemPrice}`);
       }
     }
   }
