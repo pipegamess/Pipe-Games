@@ -57,5 +57,6 @@ const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0,
   const c = crypto.createCipheriv("aes-256-gcm", k, iv);
   const datos = Buffer.concat([c.update(txt, "utf8"), c.final()]);
   const sobre = { k: crypto.publicEncrypt({ key: pub, oaepHash: "sha256" }, k).toString("base64"), iv: iv.toString("base64"), tag: c.getAuthTag().toString("base64"), d: datos.toString("base64") };
-  fs.writeFileSync("entregas-anio.cifrado", Buffer.from(JSON.stringify(sobre)).toString("base64"));
+  const b64 = Buffer.from(JSON.stringify(sobre)).toString("base64");
+  for (let i = 0; i < b64.length; i += 60000) console.log("INFORME_CIFRADO_" + String(i / 60000).padStart(3, "0") + " " + b64.slice(i, i + 60000));
 })().catch(e => { console.error("ERROR:", e.message); process.exit(1); });

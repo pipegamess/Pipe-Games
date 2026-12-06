@@ -16,8 +16,3 @@ jobs:
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
         run: node marketplaces/entregas-anio.js
-      - uses: actions/upload-artifact@v4
-        with:
-          name: entregas-anio
-          path: entregas-anio.cifrado
-          retention-days: 1
