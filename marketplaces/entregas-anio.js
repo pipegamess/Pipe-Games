@@ -10,9 +10,9 @@ const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0,
 (async () => {
   const anio = new Date().getUTCFullYear();
   const lin = []; const res = { ml: 0, fa: 0, vistosML: 0, vistosFA: 0, errores: [] };
-  // Mercado Libre, mes por mes
-  const yo = await ml("/users/me");
-  for (let m = 0; m < 12; m++) {
+  // Mercado Libre, mes por mes (se salta con SOLO_FALABELLA=1: otra cuenta de Falabella)
+  const yo = process.env.SOLO_FALABELLA === "1" ? null : await ml("/users/me");
+  for (let m = 0; yo && m < 12; m++) {
     const ini = new Date(Date.UTC(anio, m, 1)), fin = new Date(Date.UTC(anio, m + 1, 1));
     if (ini > new Date()) break;
     const pedidos = [];
@@ -44,7 +44,7 @@ const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0,
       for (const o of todos) {
         const st = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
         if (!/delivered/i.test(st)) continue;
-        lin.push(["E", "FA", "FA-" + o.OrderId, String(o.CreatedAt).slice(0, 10), [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ").toUpperCase().replace(/[\t\r\n]+/g, " ")].join("\t"));
+        lin.push(["E", "FA", (process.env.SOLO_FALABELLA === "1" ? "FA2-" : "FA-") + o.OrderId, String(o.CreatedAt).slice(0, 10), [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" ").toUpperCase().replace(/[\t\r\n]+/g, " ")].join("\t"));
         res.fa++;
       }
       if (todos.length < 100) break;

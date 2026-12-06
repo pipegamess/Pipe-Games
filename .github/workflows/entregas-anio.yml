@@ -1,5 +1,10 @@
 name: Entregas - revisión de todo el año (cifrada)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      cuenta:
+        description: "1 = Mercado Libre + Falabella principal · 2 = la otra cuenta de Falabella"
+        default: "1"
 permissions:
   contents: read
 jobs:
@@ -12,7 +17,8 @@ jobs:
         with:
           node-version: 20
       - env:
-          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
-          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          FALABELLA_USER_ID: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_USER_ID || secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_API_KEY || secrets.FALABELLA_API_KEY }}
+          SOLO_FALABELLA: ${{ inputs.cuenta == '2' && '1' || '' }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
         run: node marketplaces/entregas-anio.js
