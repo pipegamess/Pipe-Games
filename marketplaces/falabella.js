@@ -162,12 +162,16 @@ async function enviarPedidosFA() {
     const envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
     const lineas = its.filter(x => !/CANCEL/.test(N(x.Status))).map(x => ({ ref: String(x.Sku || ""), titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
     const bruto = lineas.reduce((a, x) => a + x.unit, 0);
-    const neto = Math.round(bruto - bruto * 0.02 - bruto * 0.15 - (lineas.length ? envio : 0));
+    // comisión Falabella por tipo (según las ventas anotadas por Felipe): consolas 8 %, Game & Watch 10 %, lo demás 15 %
+    const tasa = t => /GAME ?(AND|&) ?WATCH/.test(N(t)) ? 0.10 : /CONSOLA/.test(N(t)) ? 0.08 : 0.15;
+    const comision = lineas.reduce((a, x) => a + x.unit * tasa(x.titulo), 0);
+    const pct = [...new Set(lineas.map(x => Math.round(tasa(x.titulo) * 100) + "%"))].join("/") || "15%";
+    const neto = Math.round(bruto - bruto * 0.02 - comision - (lineas.length ? envio : 0));
     const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
     return { id: "FA-" + o.OrderId, fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
       estado: !lineas.length ? "cancelled" : estados || "pending", items: lineas,
       cliente: nombreCorto(o.CustomerFirstName, o.CustomerLastName), plataforma, neto,
-      detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión 15% − envío $${envio} = $${neto}` };
+      detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión ${pct} − envío $${envio} = $${neto}` };
   });
   if (!enviarPedidosFA.mostrado) { enviarPedidosFA.mostrado = true; console.log("ENVIO_FA_EJEMPLO " + JSON.stringify(its0(items))); }
   const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/pedidos-fa", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ pedidos }) });
