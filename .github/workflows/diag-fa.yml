@@ -1,0 +1,22 @@
+name: Diagnóstico Falabella (cifrado)
+on:
+  workflow_dispatch:
+    inputs:
+      cuenta:
+        description: "1 = principal · 2 = la otra cuenta"
+        default: "1"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          FALABELLA_USER_ID: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_USER_ID || secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_API_KEY || secrets.FALABELLA_API_KEY }}
+        run: node marketplaces/diag-fa.js
