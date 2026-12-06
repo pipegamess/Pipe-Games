@@ -392,4 +392,4 @@ if (require.main === module) (async () => {
   console.log("DATOS_SIN_ENLACE " + JSON.stringify(sinEnlace.map(c => [c.sku, c.ean, c.nombre, c.stock, c.estado, c.sugerido])));
 })().catch(e => { console.error("ERROR:", e.message); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "# Falabella · ERROR\n\n" + e.message + "\n"); process.exit(1); });
 
-module.exports = { enviarEntregas };
+module.exports = { enviarEntregas, llamar, lista };
