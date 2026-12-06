@@ -159,11 +159,14 @@ async function enviarPedidosFA() {
     // transportadora del pedido: ibis / servientrega; cualquier otra = Falabella Directo (lo lleva Esneyder)
     const prov = N(its.map(x => x.ShipmentProvider).join(" "));
     const plataforma = /SERVIENTREGA/.test(prov) ? "FALABELLA SERVIENTREGA" : /IBIS/.test(prov) ? "FALABELLA IBIS" : "FALABELLA DIRECTO ESNEYDER";
-    const envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
+    let envio = /DIRECTO/.test(plataforma) ? 10000 : 8800;
     const lineas = its.filter(x => !/CANCEL/.test(N(x.Status))).map(x => ({ ref: String(x.Sku || ""), titulo: x.Name, cant: 1, unit: Number(x.PaidPrice || x.ItemPrice) || 0 }));
     const bruto = lineas.reduce((a, x) => a + x.unit, 0);
-    // comisión Falabella por tipo (según las ventas anotadas por Felipe): consolas 8 %, Game & Watch 10 %, lo demás 15 %
-    const tasa = t => /GAME ?(AND|&) ?WATCH/.test(N(t)) ? 0.10 : /CONSOLA/.test(N(t)) ? 0.08 : 0.15;
+    // comisión Falabella (regla de Felipe, 6-dic-2026): CONSOLAS 10 % (incluye Game & Watch), lo demás 15 %; más el 2 % de impuesto
+    const tasa = t => /CONSOLA/.test(N(t)) ? 0.10 : 0.15;
+    // envío que cobra Falabella: consolas PS5 $25.200 (visto en Órdenes y Transacciones); Nintendo/Xbox: pendiente de confirmar → el general
+    const esPS5 = lineas.some(x => /CONSOLA/.test(N(x.titulo)) && /PLAY ?STATION 5|PS5/.test(N(x.titulo)));
+    if (esPS5) envio = 25200;
     const comision = lineas.reduce((a, x) => a + x.unit * tasa(x.titulo), 0);
     const pct = [...new Set(lineas.map(x => Math.round(tasa(x.titulo) * 100) + "%"))].join("/") || "15%";
     const neto = Math.round(bruto - bruto * 0.02 - comision - (lineas.length ? envio : 0));
