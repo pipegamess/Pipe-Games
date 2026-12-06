@@ -1,0 +1,21 @@
+name: Diagnóstico de pedido (Mercado Libre)
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Números de venta separados por coma"
+        required: true
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          IDS: ${{ inputs.ids }}
+        run: node marketplaces/diag-pedido.js
