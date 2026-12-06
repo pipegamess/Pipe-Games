@@ -166,7 +166,7 @@ async function enviarPedidosFA() {
     const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
     return { id: "FA-" + o.OrderId, fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
       estado: !lineas.length ? "cancelled" : estados || "pending", items: lineas,
-      cliente: [o.CustomerFirstName, o.CustomerLastName].filter(Boolean).join(" "), plataforma, neto,
+      cliente: nombreCorto(o.CustomerFirstName, o.CustomerLastName), plataforma, neto,
       detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión 15% − envío $${envio} = $${neto}` };
   });
   if (!enviarPedidosFA.mostrado) { enviarPedidosFA.mostrado = true; console.log("ENVIO_FA_EJEMPLO " + JSON.stringify(its0(items))); }
@@ -179,6 +179,13 @@ const its0 = items => { const x = Object.values(items)[0]; const i = x && x[0] |
 
 // Pedidos ENTREGADOS de Mercado Libre y Falabella (últimos 45 días) → Worker (privado/entregados).
 // La macro del Excel los usa para pasar ENVIADO → ENTREGADO. En el registro solo se muestran cantidades.
+// Falabella trae nombre y apellidos por separado: primer nombre + primer apellido (sin "DE", "DEL", "LA"...)
+function nombreCorto(nombres, apellidos) {
+  const PART = new Set(["DE", "DEL", "LA", "LAS", "LOS", "Y", "DA", "DI", "VAN", "VON", "SAN", "MC"]);
+  const primera = t => String(t || "").trim().split(/\s+/).find(w => w && !PART.has(w.toUpperCase())) || "";
+  return [primera(nombres), primera(apellidos)].filter(Boolean).join(" ");
+}
+
 async function enviarEntregas() {
   const CLAVE = process.env.ML_WORKER_CLAVE || "";
   if (!CLAVE) return "sin ML_WORKER_CLAVE";
