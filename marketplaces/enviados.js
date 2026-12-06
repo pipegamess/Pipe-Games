@@ -6,7 +6,11 @@ const { enviarEntregas, llamar, lista } = require("./falabella");
 const { ml } = require("./comun");
 const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);
 const LIMITE = Date.now() - 5 * 864e5;
-const LIMITE_FLEX = Date.now() - 864e5;   // Flex (los entrega Felipe): se avisa desde el día siguiente
+// Flex (los entrega Felipe): vendido antes de las 3 p. m. se entrega ese mismo día; después, al día siguiente
+const bog = t => new Date(t - 5 * 3600e3);
+const entregaFlex = iso => { const d = bog(Date.parse(iso)); if (d.getUTCHours() >= 15) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+const HOY = bog(Date.now()).toISOString().slice(0, 10);
+const LIMITE_FLEX = Date.now() + 864e5;
 (async () => {
   const r = await enviarEntregas().catch(e => ({ error: e.message }));
   const malML = [], malFA = [], flex = [];
@@ -23,7 +27,7 @@ const LIMITE_FLEX = Date.now() - 864e5;   // Flex (los entrega Felipe): se avisa
         try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; } catch {}
         if (/^(delivered|cancelled)/.test(st)) continue;
         const linea = `• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`;
-        if (tipo === "self_service") { flex.push(linea); continue; }       // Mercado Flex: lo entrega Felipe
+        if (tipo === "self_service") { if (entregaFlex(o.date_created) <= HOY) flex.push(linea + (entregaFlex(o.date_created) < HOY ? " ⚠️ atrasado" : "")); continue; }   // Mercado Flex: lo entrega Felipe
         if (Date.parse(o.date_created) > LIMITE) continue;
         if (/^(ready_to_ship|handling|pending)/.test(st)) continue;          // aún no despachado: lo ves en el Excel como PEND ENVÍO
         malML.push(linea);
