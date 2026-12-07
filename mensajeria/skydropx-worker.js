@@ -1976,7 +1976,7 @@ async function estadoML(env) {
 
 // Puerta de la sincronización de stock: { metodo, ruta, cuerpo } → API de Mercado Libre con el token guardado.
 // Lectura: publicaciones, pedidos y la cuenta. Escritura: solo la CANTIDAD disponible de una publicación (o de sus variantes).
-const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?|shipments\/\d+|orders\/\d+\/billing_info)$/;
+const ML_LEER = /^\/(users\/me|users\/\d+\/items\/search(\?[^\s#]*)?|items\?ids=[A-Z0-9,]+(&attributes=[a-z_,]+)?|items\/MCO\d+(\/variations)?|orders\/search(\?[^\s#]*)?|shipments\/\d+|orders\/\d+\/billing_info|sites\/MCO\/listing_prices\?[^\s#]*|users\/\d+\/shipping_options\/free\?[^\s#]*)$/;
 const ML_ESCRIBIR = /^\/items\/MCO\d+$/;
 // cuentas con varios depósitos (multi-origen): el stock se cambia en el "user product" por depósito
 const ML_UP_LEER = /^\/user-products\/MCOU\d+\/stock$/;
@@ -2012,10 +2012,12 @@ async function proxyML(req, env, responder) {
       if (!ML_ESCRIBIR.test(ruta)) return responder({ ok: false, error: "Ruta no permitida: " + ruta }, 403);
       const c = b.cuerpo || {}, limpio = {};
       if (Number.isInteger(c.available_quantity) && c.available_quantity >= 0) limpio.available_quantity = c.available_quantity;
+      // precio: solo lo usan las llegadas de importación con precio en LISTADO (marketplaces/precios.js)
+      else if (Number.isInteger(c.price) && c.price >= 1000 && c.price <= 50000000) limpio.price = c.price;
       else if (Array.isArray(c.variations)) limpio.variations = c.variations.filter(v => v && v.id && Number.isInteger(v.available_quantity) && v.available_quantity >= 0).map(v => ({ id: v.id, available_quantity: v.available_quantity }));
-      if (!Object.keys(limpio).length) return responder({ ok: false, error: "Solo se puede cambiar available_quantity" }, 400);
+      if (!Object.keys(limpio).length) return responder({ ok: false, error: "Solo se puede cambiar available_quantity o price" }, 400);
       const r = await apiML(env, ruta, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(limpio) });
-      return responder({ ok: r.ok, status: r.status, datos: r.ok ? { id: r.j.id, available_quantity: r.j.available_quantity, status: r.j.status } : r.j }, r.ok ? 200 : 502);
+      return responder({ ok: r.ok, status: r.status, datos: r.ok ? { id: r.j.id, available_quantity: r.j.available_quantity, price: r.j.price, status: r.j.status } : r.j }, r.ok ? 200 : 502);
     }
     return responder({ ok: false, error: "Método no permitido" }, 405);
   } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }

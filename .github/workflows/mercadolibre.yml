@@ -39,6 +39,8 @@ jobs:
         env:
           MODO: ${{ inputs.modo || 'real' }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          DIAG_PRECIO: ${{ inputs.modo == 'prueba' && '1' || '' }}
         run: node marketplaces/mercadolibre.js
       - name: Guardar estado
         if: success() && (inputs.modo || 'real') == 'real'

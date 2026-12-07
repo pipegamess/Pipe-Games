@@ -1,5 +1,6 @@
 // Sincroniza el STOCK del Excel (stock.json) con Falabella Seller Center (Colombia).
-// Solo cambia la cantidad disponible; los precios no se tocan.
+// Cambia la cantidad disponible. Precios: solo en lo que LLEGA (importación / devuelto) con precio en LISTADO:
+// se publica un precio que deja NETO el de LISTADO y se activa la publicación (precios.js); si algo no cuadra, aviso ntfy.
 //
 // Uso (GitHub Actions):  MODO=prueba node marketplaces/falabella.js   → solo informe, no cambia nada
 //                        MODO=real   node marketplaces/falabella.js   → envía los cambios de stock
@@ -312,7 +313,9 @@ if (require.main === module) (async () => {
   const lineas = Object.keys(precios).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(precios[k]));
   fs.writeFileSync(path.join(RAIZ, "marketplaces", "precios-falabella.json"),
     '{"actualizado":' + JSON.stringify(new Date().toISOString()) + ',"productos":{\n' + lineas.join(",\n") + "\n}}\n");
-  const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
+  const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [], dudas = [], activados = [];
+  const { llegados, muyDistinto, precioFalabella, avisar } = require("./precios");
+  const duda = (f, motivo, tipo) => dudas.push({ clave: `${f.sku || f.k}:${tipo}`, nombre: (llegados[f.k] && llegados[f.k].nombre) || f.nombre || f.k, motivo });
   // Estado propio por SKU (no depende de qué push se procesó): f = stock que Falabella tiene por nosotros,
   // x = último stock del Excel visto, rev = subida por llegada (importación/devuelto) esperando revisión de precio.
   const est = leer("marketplaces/estado-falabella.json", {});
@@ -356,27 +359,72 @@ if (require.main === module) (async () => {
     if (f.stock === o) { iguales.push(f); e.f = e.f === undefined ? fal : Math.min(e.f, fal); continue; }
     if (o < (f.stock || 0) || o === 0 || aprobada(f.sku, o)) { cambios.push({ ...f, nuevo: o }); e.f = o; if (aprobada(f.sku, o)) e.rev = false; continue; }   // bajadas: siempre
     // subida: el Excel manda, salvo (1) llegada sin revisar precio o (2) Falabella vendió sola y aún no está en el Excel
-    if (e.rev) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): revisar precio" }); continue; }
+    if (e.rev) {
+      const l = f.k !== "CERO" && llegados[f.k];
+      if (!l) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): falta el precio en LISTADO" }); continue; }
+      const r = precioFalabella(f.k, l.precio);
+      let motivo = "";
+      if (f.oferta) motivo = `tiene una oferta vigente ($${f.oferta.toLocaleString("es-CO")}): revisa la oferta (SKU ${f.sku})`;
+      else if (/delet/i.test(f.estado)) motivo = `la publicación ${f.sku} está eliminada`;
+      else if (muyDistinto(r.precio, f.precio || 0)) motivo = `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${(f.precio || 0).toLocaleString("es-CO")} (SKU ${f.sku})`;
+      if (motivo) { duda(f, motivo, "rev"); retenidos.push({ ...f, nuevo: o, porque: "llegada por revisar: " + motivo }); continue; }
+      cambios.push({ ...f, nuevo: o, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle, neto: l.precio, activar: !/^active$/i.test(f.estado) });
+      e.f = o; e.rev = false; e.pa = { p: r.precio, n: l.precio, d: HOY };
+      if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(f.sku + ":")) delete est._avisos[q];
+      activados.push({ nombre: l.nombre, precio: r.precio, stock: o, queda: r.queda });
+      continue;
+    }
     let vendio;
     if (e.f !== undefined) vendio = fal < e.f;                 // Falabella bajó por su cuenta desde lo que le enviamos
     else vendio = await huboVenta(f.sku);                       // sin historial: ¿hubo pedido de ese SKU en 7 días?
     if (!vendio) { cambios.push({ ...f, nuevo: o }); e.f = o; }
     else retenidos.push({ ...f, nuevo: o, porque: e.f !== undefined ? `Falabella bajó sola (${e.f} → ${fal}): ¿venta de Falabella sin anotar?` : "hubo pedido de Falabella en 7 días: ¿venta sin anotar?" });
   }
+  // llegadas con precio que no tienen ninguna publicación en Falabella
+  {
+    const conPub = new Set(filas.filter(f => f.k).map(f => f.k));
+    const primeraVez = !est._avisos;
+    for (const k of Object.keys(llegados)) if (!conPub.has(k) && (Number(stock[k]) || 0) > 0) duda({ k }, "no tiene publicación en Falabella", "sinpub");
+    if (primeraVez) { est._avisos = {}; for (const d of dudas.filter(d => d.clave.endsWith(":sinpub"))) est._avisos[d.clave] = "inicio"; }
+  }
   if (MODO === "real") fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-falabella.json"),
     "{\n" + Object.keys(est).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(est[k])).join(",\n") + "\n}\n");
   let envio = "";
+  let errorPrecio = "";
   if (MODO === "real" && cambios.length) {
-    const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + cambios.map(c =>
-      `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode><Stock>${c.nuevo}</Stock></BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
-    const j = await llamar("ProductUpdate", {}, xml);
-    const feed = j.SuccessResponse && j.SuccessResponse.Head && (j.SuccessResponse.Head.RequestId || j.SuccessResponse.Head.FeedId);
-    envio = `Enviados ${cambios.length} cambios de stock a Falabella (feed ${feed || "sin id"}).`;
-    if (feed) {
-      await new Promise(r => setTimeout(r, 20000));
-      try { const s = await llamar("FeedStatus", { FeedID: feed }); envio += "\nEstado del feed: " + JSON.stringify((s.SuccessResponse && s.SuccessResponse.Body) || s).slice(0, 800); } catch (e) { envio += "\n(no se pudo leer el estado del feed: " + e.message + ")"; }
+    // dos envíos: solo stock (como siempre) y, aparte, las llegadas con precio nuevo (si ese falla, no frena el stock)
+    const grupos = [cambios.filter(c => !c.precioNuevo), cambios.filter(c => c.precioNuevo)];
+    for (const [gi, grupo] of grupos.entries()) {
+      if (!grupo.length) continue;
+      const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + grupo.map(c =>
+        `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode>${c.precioNuevo ? `<Price>${c.precioNuevo}</Price>` : ""}<Stock>${c.nuevo}</Stock>${c.activar ? "<Status>active</Status>" : ""}</BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
+      try {
+        const j = await llamar("ProductUpdate", {}, xml);
+        const feed = j.SuccessResponse && j.SuccessResponse.Head && (j.SuccessResponse.Head.RequestId || j.SuccessResponse.Head.FeedId);
+        envio += (envio ? "\n" : "") + `Enviados ${grupo.length} cambios ${gi ? "de precio + stock (llegadas)" : "de stock"} a Falabella (feed ${feed || "sin id"}).`;
+        if (feed) {
+          await new Promise(r => setTimeout(r, 20000));
+          try {
+            const st = await llamar("FeedStatus", { FeedID: feed });
+            const txt = JSON.stringify((st.SuccessResponse && st.SuccessResponse.Body) || st);
+            envio += "\nEstado del feed: " + txt.slice(0, 800);
+            if (gi && /"FailedRecords":"?[1-9]|Error/i.test(txt)) errorPrecio = txt.slice(0, 300);
+          } catch (e) { envio += "\n(no se pudo leer el estado del feed: " + e.message + ")"; }
+        }
+      } catch (e) {
+        if (!gi) throw e;
+        errorPrecio = e.message;
+        envio += "\nNo se pudieron enviar los precios de las llegadas: " + e.message;
+      }
     }
   }
+  if (errorPrecio) {
+    for (const c of cambios.filter(c => c.precioNuevo)) { if (est[c.sku]) { delete est[c.sku].f; est[c.sku].rev = true; delete est[c.sku].pa; } }
+    for (const a of activados.splice(0)) duda({ k: a.nombre }, `Falabella no aceptó el precio/stock nuevo: ${errorPrecio.slice(0, 150)}`, "feed" + HOY);
+  }
+  try { await avisar("Falabella", est, MODO === "real" && cambios.length ? activados : [], dudas, MODO === "real"); } catch (e) { console.log("No se pudo avisar: " + e.message); }
+  if (MODO === "real") fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-falabella.json"),
+    "{\n" + Object.keys(est).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(est[k])).join(",\n") + "\n}\n");
   // --- informe ---
   const t = s => String(s).replace(/\|/g, "/");
   let md = `# Falabella · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}\n\n`;
@@ -385,6 +433,10 @@ if (require.main === module) (async () => {
   if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| SKU Falabella | Producto | Excel | Stock Falabella | Stock nuevo |\n|---|---|---|---|---|\n`;
   md += cambios.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** |`).join("\n") + "\n\n";
+  const conPrecio = cambios.filter(c => c.precioNuevo);
+  if (conPrecio.length) md += `## Llegadas activadas con precio nuevo (${conPrecio.length})\n\n| SKU Falabella | Producto | Precio actual | Precio nuevo | Neto LISTADO | Cálculo |\n|---|---|---|---|---|---|\n` +
+    conPrecio.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${c.precio ?? "?"} | **${c.precioNuevo}**${c.activar ? " (se activa)" : ""} | ${c.neto} | ${t(c.detalle)} |`).join("\n") + "\n\n";
+  if (dudas.length) md += `## ⚠️ Llegadas por revisar (${dudas.length})\n\n` + dudas.map(d => `- ${t(d.nombre)}: ${t(d.motivo)}`).join("\n") + "\n\n";
   md += `## ⏸️ Subidas de stock en espera de revisión (${retenidos.length}) — no se enviaron\nRevisar precio (y activar la publicación si está inactiva) y aprobar en marketplaces/aprobados-falabella.json.\n\n| SKU Falabella | Producto | Excel | Estado | Stock Falabella | Stock Excel | Motivo |\n|---|---|---|---|---|---|---|\n`;
   md += retenidos.map(c => `| ${t(c.sku)} | ${t(c.nombre)} | ${t(c.k)} | ${c.estado} | ${c.stock ?? "?"} | **${c.nuevo}** | ${c.porque} |`).join("\n") + "\n\n";
   md += `## Sin enlazar (${sinEnlace.length}) — no se tocan\nPara enlazarlos, se agregan a marketplaces/mapa-falabella.json (las sugerencias se confirman ahí).\n\n| SKU Falabella | EAN | Producto | Stock | Sugerencia del Excel |\n|---|---|---|---|---|\n`;

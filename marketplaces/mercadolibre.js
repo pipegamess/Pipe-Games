@@ -3,11 +3,13 @@
 // Stock a publicar = stock del Excel − pedidos de Mercado Libre y Falabella que el Excel todavía no anotó.
 // Enlace por NOMBRE y CONSOLA (no por código de barras). Enlaces confirmados a mano: marketplaces/mapa-ml.json ("NO" = nunca se toca).
 // Nunca toca: publicaciones pausadas por el vendedor, en revisión, cerradas, con variantes, o sin enlace.
-// Subidas: se envían salvo (1) llegada de importación/devolución sin revisar precio (aprobar en aprobados-ml.json)
-//          o (2) Mercado Libre bajó por su cuenta desde lo que le enviamos (venta sin registrar).
+// Subidas: se envían salvo (1) llegada de importación/devolución: espera a que tenga precio en LISTADO; con precio,
+//          se reactiva sola con un precio que deja NETO el de LISTADO (precios.js); si algo no cuadra se avisa por ntfy
+//          (o se aprueba a mano en aprobados-ml.json), o (2) Mercado Libre bajó por su cuenta (venta sin registrar).
 const fs = require("fs");
 const path = require("path");
 const { RAIZ, leer, stock, ml, platDe, enlazarML, pedidosSinAnotar } = require("./comun");
+const { llegados, muyDistinto, precioMercadoLibre, avisar } = require("./precios");
 
 const MODO = (process.env.MODO || "prueba").toLowerCase();
 const mapa = leer("marketplaces/mapa-ml.json", {});
@@ -65,7 +67,7 @@ async function cambiarStock(c) {
   for (const it of items) {
     const atr = (it.attributes || []).filter(a => /PLATFORM|CONSOLE/.test(a.id || "")).map(a => a.value_name || "").join(" ");
     const platAtr = platDe(atr);
-    const base = { id: it.id, up: it.user_product_id || "", titulo: it.title, status: it.status, sub: it.sub_status || [], estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : "") };
+    const base = { id: it.id, up: it.user_product_id || "", lt: it.listing_type_id, cat: it.category_id, precio: Number(it.price) || 0, envTags: (it.shipping && it.shipping.tags) || [], gratis: !!(it.shipping && it.shipping.free_shipping), titulo: it.title, status: it.status, sub: it.sub_status || [], estado: it.status + (it.sub_status && it.sub_status.length ? " (" + it.sub_status.join(",") + ")" : "") };
     const vars = it.variations || [];
     if (vars.length > 1) {
       for (const v of vars) {
@@ -89,7 +91,8 @@ async function cambiarStock(c) {
   // decisiones
   const est = leer("marketplaces/estado-ml.json", {});
   if (est._deposito) deposito = est._deposito;
-  const cambios = [], iguales = [], retenidos = [], quietas = [];
+  const cambios = [], iguales = [], retenidos = [], quietas = [], candidatos = [], dudas = [], activados = [];
+  const duda = (f, motivo, tipo) => dudas.push({ clave: `${f.id || f.k}:${tipo}`, nombre: (llegados[f.k] && llegados[f.k].nombre) || f.titulo || f.k, motivo });
   for (const f of filas) {
     if (!f.k) continue;
     const o = objetivo(f.k);
@@ -97,6 +100,7 @@ async function cambiarStock(c) {
     const manual = f.sub.includes("paused_by_seller") || (f.status === "paused" && !f.sub.includes("out_of_stock"));
     if (f.status === "closed" || f.status === "under_review" || manual || f.conVariantes) {
       if (o !== f.stock && f.status !== "closed") quietas.push({ ...f, nuevo: o, porque: f.conVariantes ? "tiene variantes (se cambia a mano)" : manual ? "pausada a mano" : f.estado });
+      if (llegados[f.k] && o > (f.stock || 0)) duda(f, f.status === "closed" ? `la publicación ${f.id} está finalizada: hay que republicarla` : f.conVariantes ? `la publicación ${f.id} tiene variantes: precio y stock a mano` : manual ? `la publicación ${f.id} está pausada a mano: actívala tú` : `la publicación ${f.id} está ${f.estado}`, "quieta");
       continue;
     }
     const clave = f.id;
@@ -108,10 +112,41 @@ async function cambiarStock(c) {
     e.x = xRaw;
     if (o === cur) { iguales.push(f); e.f = e.f === undefined ? cur : Math.min(e.f, cur); continue; }
     if (o < cur || aprobada(f.id, o)) { cambios.push({ ...f, nuevo: o }); e.f = o; if (aprobada(f.id, o)) e.rev = false; continue; }
-    if (e.rev) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): revisar precio" }); continue; }
+    if (e.rev) {
+      if (llegados[f.k]) candidatos.push({ ...f, nuevo: o, neto: llegados[f.k].precio, e });
+      else retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): falta el precio en LISTADO" });
+      continue;
+    }
     if (e.f !== undefined && cur < e.f) { retenidos.push({ ...f, nuevo: o, porque: `Mercado Libre bajó sola (${e.f} → ${cur}): ¿venta sin registrar?` }); continue; }
     cambios.push({ ...f, nuevo: o }); e.f = o;
   }
+
+  // llegadas con precio en LISTADO: precio que deja el neto + stock; si algo no cuadra, duda (no se toca)
+  if (candidatos.length) {
+    for (const c of candidatos) {
+      try {
+        const r = await precioMercadoLibre(ml, uid, c, c.neto);
+        if (muyDistinto(r.precio, c.precio)) { duda(c, `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${c.precio.toLocaleString("es-CO")} (${c.id})`, "dif"); retenidos.push({ ...c, porque: "precio calculado muy distinto del actual" }); continue; }
+        cambios.push({ ...c, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle });
+      } catch (err) { duda(c, `no se pudo calcular el precio (${err.message})`, "calc"); retenidos.push({ ...c, porque: "no se pudo calcular el precio" }); }
+    }
+  }
+  // diagnóstico (MODO=prueba DIAG_PRECIO=1): umbral del envío gratis obligatorio y cálculo de precio en 3 publicaciones activas
+  if (process.env.DIAG_PRECIO) {
+    const act = filas.filter(f => f.status === "active" && !f.conVariantes);
+    const obl = act.filter(f => f.envTags.includes("mandatory_free_shipping")).map(f => f.precio), noObl = act.filter(f => !f.envTags.includes("mandatory_free_shipping")).map(f => f.precio);
+    console.log("DIAG umbral: obligatorio desde " + Math.min(...obl) + " · sin obligación hasta " + Math.max(...noObl) + ` (${obl.length}/${noObl.length})`);
+    for (const f of [act.find(f => f.precio < 60000), act.find(f => f.precio > 100000 && f.precio < 300000), act.find(f => f.precio > 1000000)].filter(Boolean)) {
+      try { const d = await ml(`/users/${uid}/shipping_options/free?item_id=${f.id}&item_price=${f.precio}&verbose=true`); console.log("DIAG envio " + f.id + " " + JSON.stringify(d).slice(0, 600)); } catch (e) { console.log("DIAG envio error " + e.message); }
+      try { const d = await ml(`/sites/MCO/listing_prices?price=${f.precio}&listing_type_id=${f.lt}&category_id=${f.cat}`); console.log("DIAG cargo " + f.id + " " + JSON.stringify(d).slice(0, 600)); } catch (e) { console.log("DIAG cargo error " + e.message); }
+      try { const r = await precioMercadoLibre(ml, uid, f, Math.round(f.precio * 0.8)); console.log(`DIAG ${f.id} ${f.titulo.slice(0, 40)} actual ${f.precio} gratis=${f.gratis} → neto ${Math.round(f.precio * 0.8)} → precio ${r.precio} (${r.detalle}, queda ${r.queda})`); } catch (e) { console.log("DIAG calc error " + e.message); }
+    }
+  }
+  // llegadas con precio que no tienen ninguna publicación en Mercado Libre
+  const conPub = new Set(filas.filter(f => f.k).map(f => f.k));
+  const primeraVez = !est._avisos;
+  for (const k of Object.keys(llegados)) if (!conPub.has(k) && (Number(stock[k]) || 0) > 0) duda({ k }, "no tiene publicación en Mercado Libre", "sinpub");
+  if (primeraVez) { est._avisos = {}; for (const d of dudas.filter(d => d.clave.endsWith(":sinpub"))) est._avisos[d.clave] = "inicio"; }
 
   let envio = "";
   if (MODO === "real" && cambios.length) {
@@ -123,11 +158,19 @@ async function cambiarStock(c) {
     // los productos con depósito primero (así se conoce el depósito de la cuenta para los que no lo tienen)
     cambios.sort((a, b) => (a.nuevo === 0) - (b.nuevo === 0) || b.stock - a.stock);
     for (const c of cambios) {
-      try { await cambiarStock(c); ok++; }
+      try {
+        if (c.precioNuevo) {
+          try { await ml("/items/" + c.id, "PUT", { price: c.precioNuevo }); }
+          catch (err) { duda(c, `Mercado Libre no aceptó el precio nuevo (${err.message.slice(0, 120)})`, "put"); throw err; }
+        }
+        await cambiarStock(c); ok++;
+        if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
+      }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }
     }
     envio = `Enviados ${ok} de ${cambios.length} cambios a Mercado Libre.` + (errores.length ? "\n\nErrores:\n" + errores.map(x => "- " + x).join("\n") : "");
   }
+  try { await avisar("Mercado Libre", est, activados, dudas, MODO === "real"); } catch (e) { console.log("No se pudo avisar: " + e.message); }
   if (deposito) est._deposito = deposito;
   if (MODO === "real") fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-ml.json"), "{\n" + Object.keys(est).sort().map(k => JSON.stringify(k) + ":" + JSON.stringify(est[k])).join(",\n") + "\n}\n");
 
@@ -139,6 +182,10 @@ async function cambiarStock(c) {
   if (envio) md += envio + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${cambios.length})\n\n| Publicación | Título | Estado | Stock ML | Stock nuevo | Excel |\n|---|---|---|---|---|---|\n`;
   md += cambios.map(c => `| ${c.id} | ${t(c.titulo)} | ${t(c.estado)} | ${c.stock} | **${c.nuevo}** | ${t(c.k)} |`).join("\n") + "\n\n";
+  const conPrecio = cambios.filter(c => c.precioNuevo);
+  if (conPrecio.length) md += `## Llegadas reactivadas con precio nuevo (${conPrecio.length})\n\n| Publicación | Título | Precio actual | Precio nuevo | Neto LISTADO | Cálculo |\n|---|---|---|---|---|---|\n` +
+    conPrecio.map(c => `| ${c.id} | ${t(c.titulo)} | ${c.precio} | **${c.precioNuevo}** | ${c.neto} | ${t(c.detalle)} |`).join("\n") + "\n\n";
+  if (dudas.length) md += `## ⚠️ Llegadas por revisar (${dudas.length})\n\n` + dudas.map(d => `- ${t(d.nombre)}: ${t(d.motivo)}`).join("\n") + "\n\n";
   md += `## ⏸️ Subidas en espera (${retenidos.length}) — no se enviaron\nAprobar en marketplaces/aprobados-ml.json después de revisar el precio.\n\n| Publicación | Título | Stock ML | Stock Excel | Motivo |\n|---|---|---|---|---|\n`;
   md += retenidos.map(c => `| ${c.id} | ${t(c.titulo)} | ${c.stock} | **${c.nuevo}** | ${t(c.porque)} |`).join("\n") + "\n\n";
   md += `## No se tocan aunque el stock sea distinto (${quietas.length})\n\n` + quietas.map(c => `- ${c.id} ${t(c.titulo)}: ML ${c.stock}, Excel ${c.nuevo} (${t(c.porque)})`).join("\n") + "\n\n";
