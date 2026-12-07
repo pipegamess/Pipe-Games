@@ -2174,7 +2174,31 @@ async function rutasSync(req, env, url, responder, ctx) {
         for (const x of todos) if (x.canal === "ML" && !x.anotado && x.estado !== "cancelled" && x.envio === undefined && completados < 10) {
           try { const o = await apiML(env, "/orders/" + x.id.slice(3)); if (o.ok) { x.envio = String((o.j.shipping && o.j.shipping.id) || ""); p.lista[x.id] = x; completados++; } } catch {}
         }
+        // VERIFICACIÓN DE PRECIOS (regla de Felipe, 7-dic-2026): al anotar, Mercado Libre a veces aún no muestra la
+        // comisión o el envío y el precio queda errado. Cada venta de ML ya anotada se recalcula 2 veces: después de
+        // 20 horas y después de 3 días; si el neto cambió, la macro corrige el PRECIO VENTA (líneas P).
+        let verificados = 0;
+        for (const x of todos) {
+          if (verificados >= 4) break;
+          if (x.canal !== "ML" || !x.anotado || x.estado === "cancelled") continue;
+          const horas = (Date.now() - Date.parse(x.fecha)) / 3600e3, pase = x.rv || 0;
+          if (!((pase < 1 && horas >= 20) || (pase < 2 && horas >= 72))) continue;
+          verificados++;
+          try {
+            const n = await pedidoML(env, x.id.slice(3));
+            x.rv = horas >= 72 ? 2 : 1;
+            if (n.estado === "cancelled") x.estado = "cancelled";
+            else if (Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
+              if (x.corr === undefined) x.prev = x.neto;       // lo que quedó anotado en el Excel
+              x.neto = n.neto; x.detalle = n.detalle; x.corr = Date.now();
+            }
+            p.lista[x.id] = x; completados++;
+          } catch {}
+        }
         if (completados) await guardarPedidos(env, tk, p);
+        // líneas P (7 campos): P, id, neto nuevo, neto anotado, detalle, cantidad, fecha → la macro corrige el PRECIO VENTA
+        const corr = todos.filter(x => x.corr && x.anotado && x.estado !== "cancelled").map(x => ["P", x.id, x.neto, x.prev, x.detalle, (x.items[0] && x.items[0].cant) || 1,
+          new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10)].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
         // para la macro: pedidos sin anotar, con cliente y precio (texto plano por línea, fácil de leer en VBA)
         const pend = todos.filter(x => !x.anotado && x.estado !== "cancelled");
         const lin = [];
@@ -2186,7 +2210,7 @@ async function rutasSync(req, env, url, responder, ctx) {
           const le = JSON.parse((ent && ent.lista) || "{}");
           for (const [id, e] of Object.entries(le)) lin.push(["E", e.c, id.replace(/^S-/, ""), e.f, e.n].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
         } catch {}
-        return new Response(lin.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        return new Response(lin.concat(corr).join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
       // para la sincronización: sin datos de clientes ni precios
       return responder({ ok: true, desde: p.desde, pedidos: todos.map(x => ({ id: x.id, canal: x.canal, fecha: x.fecha, estado: x.estado, anotado: !!x.anotado, llaves: x.llaves || [], items: x.items.map(i => ({ ref: i.ref, var: i.var, titulo: i.titulo, cant: i.cant })) })) });
@@ -2267,6 +2291,10 @@ async function rutasSync(req, env, url, responder, ctx) {
       const p = await leerPedidos(env, tk);
       let n = 0;
       for (const id of b.ids || []) if (p.lista[id] && !p.lista[id].anotado) { p.lista[id].anotado = Date.now(); n++; }
+      // precios ya corregidos en el Excel (o que Felipe cambió a mano): no se vuelven a mandar
+      let c = 0;
+      for (const id of b.corregidos || []) if (p.lista[id] && p.lista[id].corr) { delete p.lista[id].corr; delete p.lista[id].prev; c++; }
+      if (c && !n) { await guardarPedidos(env, tk, p); return responder({ ok: true, corregidos: c }); }
       if (n) { await guardarPedidos(env, tk, p); ctx.waitUntil(dispararSync(env)); }
       return responder({ ok: true, marcados: n });
     }
