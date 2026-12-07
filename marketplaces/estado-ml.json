@@ -102,10 +102,10 @@
 "MCO1634556306":{"rev":false,"x":-1,"f":0},
 "MCO1634597176":{"rev":false,"x":-1,"f":0},
 "MCO1641391928":{"rev":false,"x":0,"f":0},
-"MCO1641504586":{"rev":false,"x":1,"f":1},
+"MCO1641504586":{"rev":false,"x":0,"f":0},
 "MCO1641515542":{"rev":false,"x":-1,"f":0},
 "MCO1641527830":{"rev":false,"x":0,"f":0},
-"MCO1641541160":{"rev":false,"x":1,"f":1},
+"MCO1641541160":{"rev":false,"x":0,"f":0},
 "MCO1641543642":{"rev":false,"x":0,"f":0},
 "MCO1641543644":{"rev":false,"x":0,"f":0},
 "MCO1655761619":{"rev":false,"x":1,"f":1},
@@ -470,6 +470,6 @@
 "MCO912576521":{"rev":false,"x":-1,"f":0},
 "MCO931464924":{"rev":false,"x":1,"f":1},
 "MCO940925113":{"rev":false,"x":5,"f":5},
-"_avisos":{},
+"_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07"},
 "_deposito":{"store_id":"79086980","network_node_id":"COP10598427693"}
 }
