@@ -55,7 +55,8 @@
 "MCO1344319461":{"x":-1},
 "MCO1344319463":{"x":-1},
 "MCO1344931443":{"rev":false,"x":0,"f":0},
-"MCO1345246483":{"x":-1},
+"MCO1345246483":{"x":10,"rev":false,"f":10,"pa":{"p":205990,"n":160000,"d":"2026-12-08"}},
+"MCO1345298309":{"x":10},
 "MCO1346881115":{"x":-1},
 "MCO1347148737":{"rev":false,"x":0,"f":0},
 "MCO1347174073":{"rev":false,"x":0,"f":0},
@@ -587,6 +588,6 @@
 "MCO912576521":{"rev":false,"x":3,"f":3,"pa":{"p":137990,"n":105000,"d":"2026-12-08"}},
 "MCO931464924":{"rev":false,"x":1,"f":1},
 "MCO940925113":{"rev":false,"x":4,"f":4},
-"_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07","ZELDAOCARINAOFTIME|SWITCH2:sinpub":"2026-12-08","MCO4584805378:put":"2026-12-08"},
+"_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07","ZELDAOCARINAOFTIME|SWITCH2:sinpub":"2026-12-08","MCO4584805378:put":"2026-12-08","MCO1345298309:quieta":"2026-12-08"},
 "_deposito":{"store_id":"79086980","network_node_id":"COP10598427693"}
 }
