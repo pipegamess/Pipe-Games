@@ -99,6 +99,18 @@ async function cambiarStock(c) {
     const o = objetivo(f.k);
     if (o === null) continue;
     const manual = f.sub.includes("paused_by_seller") || (f.status === "paused" && !f.sub.includes("out_of_stock"));
+    // pausada a mano + LLEGÓ de importación/devolución (regla de Felipe, 8-dic-2026): también se reactiva sola con precio neto
+    if (manual && f.status === "paused" && !f.conVariantes) {
+      const e = est[f.id] = est[f.id] || {};
+      if (o > 0 && e.x !== undefined && e.x < 0) e.revm = true;
+      if (o <= 0) delete e.revm;
+      e.x = Number(stock[f.k]);
+      if (e.revm) {
+        if (llegados[f.k]) candidatos.push({ ...f, nuevo: o, neto: llegados[f.k].precio, e, activar: true });
+        else retenidos.push({ ...f, nuevo: o, porque: "llegó (pausada a mano): falta el precio en LISTADO" });
+        continue;
+      }
+    }
     if (f.status === "closed" || f.status === "under_review" || manual || f.conVariantes) {
       if (o !== f.stock && f.status !== "closed") quietas.push({ ...f, nuevo: o, porque: f.conVariantes ? "tiene variantes (se cambia a mano)" : manual ? "pausada a mano" : f.estado });
       if (llegados[f.k] && o > (f.stock || 0)) duda(f, f.status === "closed" ? `la publicación ${f.id} está finalizada: hay que republicarla` : f.conVariantes ? `la publicación ${f.id} tiene variantes: precio y stock a mano` : manual ? `la publicación ${f.id} está pausada a mano: actívala tú` : `la publicación ${f.id} está ${f.estado}`, "quieta");
@@ -187,6 +199,10 @@ async function cambiarStock(c) {
           catch (err) { duda(c, `Mercado Libre no aceptó el precio nuevo (${err.message.slice(0, 120)})`, "put"); throw err; }
         }
         await cambiarStock(c); ok++;
+        if (c.activar) {
+          try { await ml("/items/" + c.id, "PUT", { status: "active" }); if (est[c.id]) delete est[c.id].revm; }
+          catch (err) { duda(c, `se cargó stock y precio pero Mercado Libre no dejó reactivarla (${err.message.slice(0, 100)}): actívala tú`, "act"); }
+        }
         if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
       }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }

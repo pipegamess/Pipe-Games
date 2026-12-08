@@ -2014,8 +2014,10 @@ async function proxyML(req, env, responder) {
       if (Number.isInteger(c.available_quantity) && c.available_quantity >= 0) limpio.available_quantity = c.available_quantity;
       // precio: solo lo usan las llegadas de importación con precio en LISTADO (marketplaces/precios.js)
       else if (Number.isInteger(c.price) && c.price >= 1000 && c.price <= 50000000) limpio.price = c.price;
+      // reactivar una publicación pausada cuando llega mercancía con precio en LISTADO (nunca pausar ni cerrar desde aquí)
+      else if (c.status === "active" && Object.keys(c).length === 1) limpio.status = "active";
       else if (Array.isArray(c.variations)) limpio.variations = c.variations.filter(v => v && v.id && Number.isInteger(v.available_quantity) && v.available_quantity >= 0).map(v => ({ id: v.id, available_quantity: v.available_quantity }));
-      if (!Object.keys(limpio).length) return responder({ ok: false, error: "Solo se puede cambiar available_quantity o price" }, 400);
+      if (!Object.keys(limpio).length) return responder({ ok: false, error: "Solo se puede cambiar available_quantity, price o status=active" }, 400);
       const r = await apiML(env, ruta, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(limpio) });
       return responder({ ok: r.ok, status: r.status, datos: r.ok ? { id: r.j.id, available_quantity: r.j.available_quantity, price: r.j.price, status: r.j.status } : r.j }, r.ok ? 200 : 502);
     }
