@@ -82,6 +82,7 @@ async function cambiarStock(c) {
     porId[it.id] = filas[filas.length - 1];
   }
 
+  if (process.env.DIAG_FILAS) for (const f of filas) console.log("FILA\t" + [f.id + (f.var ? "/" + f.var : ""), f.titulo, f.estado, f.stock, f.k || "", f.sugerido || "", f.precio].join("\t"));
   // pedidos sin anotar (Mercado Libre y Falabella) → se restan del Excel
   const enlaceML = (ref, v, titulo) => { const m = mapa[ref + "/" + v] || mapa[ref]; if (m === "NO") return null; if (m) return m; const f = porId[ref]; return (f && f.k) || enlazarML(titulo).k; };
   const enlaceFA = sku => skuFA[sku] || null;

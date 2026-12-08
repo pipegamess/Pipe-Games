@@ -291,6 +291,7 @@ if (require.main === module) (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
   const ps = await productos();
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  if (process.env.DIAG_FILAS) for (const f of filas) console.log("FILA\t" + [f.sku, f.nombre, f.estado, f.stock, f.k || "", f.sugerido || "", f.precio].join("\t"));
   // pedidos recientes de Falabella → al Worker (Falabella no deja consultarlos desde Cloudflare)
   try { console.log("Pedidos de Falabella enviados al Worker: " + JSON.stringify(await enviarPedidosFA())); }
   catch (e) { console.log("No se pudieron enviar los pedidos de Falabella: " + e.message); }

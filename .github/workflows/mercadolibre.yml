@@ -38,6 +38,7 @@ jobs:
       - name: Sincronizar stock con Mercado Libre
         env:
           MODO: ${{ inputs.modo || 'real' }}
+          DIAG_FILAS: ${{ inputs.modo == 'prueba' && '1' || '' }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           DIAG_PRECIO: ${{ inputs.modo == 'prueba' && '1' || '' }}
