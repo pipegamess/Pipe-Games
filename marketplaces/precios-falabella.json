@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T15:26:32.799Z","productos":{
+{"actualizado":"2026-12-08T15:31:34.500Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -45,7 +45,6 @@
 "CRASHBANDICOOT4|SWITCH":[{"sku":"0485","publicado":155990,"precio":240000,"oferta":155990,"estado":"active","stock":10}],
 "CRASHBANDICOOTNSANETRILOGYGOTY|PS4":[{"sku":"0767","publicado":159990,"precio":225000,"oferta":159990,"estado":"active","stock":4}],
 "CRASHBANDICOOTNSANETRILOGY|SWITCH":[{"sku":"0769","publicado":155990,"precio":199000,"oferta":155990,"estado":"active","stock":10}],
-"CRASHTEAMRUMBLEDELUXE|PS4":[{"sku":"0220","publicado":205000,"precio":215000,"oferta":205000,"estado":"active","stock":0}],
 "CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":1}],
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":1}],
@@ -83,7 +82,6 @@
 "ELDENRING|PS5":[{"sku":"0120","publicado":194990,"precio":369000,"oferta":194990,"estado":"active","stock":5}],
 "ESTUCHEPREMIUMSWITCH2NEGRO|SWITCH2":[{"sku":"0708","publicado":129990,"precio":190000,"oferta":129990,"estado":"active","stock":0}],
 "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2":[{"sku":"0632","publicado":174990,"precio":210000,"oferta":174990,"estado":"active","stock":1}],
-"FARCRY6|PS4":[{"sku":"0269","publicado":145000,"precio":155000,"oferta":145000,"estado":"active","stock":0}],
 "FARCRYPRIMAL|PS4":[{"sku":"0773","publicado":95990,"precio":150000,"oferta":95990,"estado":"active","stock":0}],
 "FATALFRAMEIICRIMSONBUTERFLYREMAKE|PS5":[{"sku":"0687","publicado":230990,"precio":299000,"oferta":230990,"estado":"active","stock":3}],
 "FATALFRAMEMAIDENOFBLACKWATERJPN|PS4":[{"sku":"0717","publicado":249990,"precio":350000,"oferta":249990,"estado":"active","stock":5}],
@@ -243,7 +241,6 @@
 "SONICXSHADOWGENERATIONS|PS5":[{"sku":"0410","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":1},{"sku":"0544","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":1}],
 "SPIDERMANMILESMORALESULTIMATEEDITION|PS5":[{"sku":"0688","publicado":224990,"precio":299000,"oferta":224990,"estado":"active","stock":0}],
 "SPIDERMANMILESMORALES|PS4":[{"sku":"0223","publicado":149990,"precio":237000,"oferta":149990,"estado":"active","stock":3}],
-"SPLATOON3|SWITCH":[{"sku":"0235","publicado":265000,"precio":275000,"oferta":265000,"estado":"active","stock":0}],
 "SPLATOONRAIDERS|SWITCH2":[{"sku":"0999","publicado":263990,"precio":299990,"oferta":263990,"estado":"active","stock":6}],
 "SSDM2S880R1TBCONDISIPADOR|FANXIANG":[{"sku":"01025","publicado":899990,"precio":999990,"oferta":899990,"estado":"active","stock":0}],
 "STARFIELD|PS5":[{"sku":"0720","publicado":209990,"precio":299000,"oferta":209990,"estado":"active","stock":3}],
@@ -260,7 +257,6 @@
 "SUPERMARIOODYSSEY|SWITCH":[{"sku":"0125","publicado":219990,"precio":273000,"oferta":219990,"estado":"active","stock":0}],
 "SUPERMARIOPARTYJAMBOREE|SWITCH":[{"sku":"0386","publicado":219990,"precio":290000,"oferta":219990,"estado":"active","stock":0}],
 "SUPERSMASHBROSULTIMATE|SWITCH":[{"sku":"0126","publicado":219990,"precio":270000,"oferta":219990,"estado":"active","stock":0}],
-"TEKKEN8|PS5":[{"sku":"0256","publicado":149990,"precio":345000,"oferta":149990,"estado":"active","stock":1}],
 "THEBLOODOFDAWNWALKER|PS5":[{"sku":"0987","publicado":319990,"precio":399990,"oferta":319990,"estado":"active","stock":2}],
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
 "THECREW2|PS4":[{"sku":"0027","publicado":156000,"precio":166000,"oferta":156000,"estado":"active","stock":0}],
