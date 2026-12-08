@@ -416,7 +416,7 @@ if (require.main === module) (async () => {
     for (const [gi, grupo] of grupos.entries()) {
       if (!grupo.length) continue;
       const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + grupo.map(c =>
-        `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode>${c.precioNuevo ? (c.enOferta ? `<SpecialPrice>${c.precioNuevo}</SpecialPrice>` : `<Price>${c.precioNuevo}</Price>`) : ""}<Stock>${c.nuevo}</Stock>${c.activar ? "<Status>active</Status>" : ""}</BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
+        `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode>${c.precioNuevo ? (c.enOferta ? `<Price>${c.precio}</Price><SpecialPrice>${c.precioNuevo}</SpecialPrice><SpecialFromDate>${HOY} 00:00:00</SpecialFromDate><SpecialToDate>${new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10)} 23:59:59</SpecialToDate>` : `<Price>${c.precioNuevo}</Price>`) : ""}<Stock>${c.nuevo}</Stock>${c.activar ? "<Status>active</Status>" : ""}</BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
       try {
         const j = await llamar("ProductUpdate", {}, xml);
         const feed = j.SuccessResponse && j.SuccessResponse.Head && (j.SuccessResponse.Head.RequestId || j.SuccessResponse.Head.FeedId);
