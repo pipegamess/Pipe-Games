@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T07:41:21.346Z","productos":{
+{"actualizado":"2026-12-08T07:46:29.599Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -21,6 +21,7 @@
 "BEASTOFREINCARNATION|PS5":[{"sku":"01030","publicado":232990,"precio":282990,"oferta":232990,"estado":"active","stock":2}],
 "BLACKMYTHWUKONG|PS5":[{"sku":"0778","publicado":259990,"precio":345000,"oferta":259990,"estado":"active","stock":0}],
 "BLEACHREBIRTHOFSOULS|PS5":[{"sku":"0516","publicado":234990,"precio":399000,"oferta":234990,"estado":"active","stock":1}],
+"BLOODBORNEESTNDAR|PS4":[{"sku":"0639","publicado":99990,"precio":199000,"oferta":99990,"estado":"active","stock":0}],
 "BORDERLANDS4|PS5":[{"sku":"0631","publicado":186990,"precio":390990,"oferta":186990,"estado":"active","stock":2}],
 "BORDERLANDSGAMEOFTHEYEAREDITION|PS4":[{"sku":"0766","publicado":79990,"precio":149990,"oferta":79990,"estado":"active","stock":11}],
 "CALLOFDUTYBLACKOPS7|PS5":[{"sku":"0634","publicado":182990,"precio":399000,"oferta":182990,"estado":"active","stock":0}],
@@ -154,6 +155,7 @@
 "MALETAVIAJERASWITCH2NEGRO|SWITCH2":[{"sku":"0725","publicado":224990,"precio":299990,"oferta":224990,"estado":"active","stock":0}],
 "MANEATER|PS5":[{"sku":"0666","publicado":154990,"precio":199000,"oferta":154990,"estado":"active","stock":3}],
 "MARIOANDLUIGIBROTHERSHIP|SWITCH":[{"sku":"0392","publicado":208990,"precio":299000,"oferta":208990,"estado":"active","stock":3}],
+"MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":209990,"precio":280000,"oferta":209990,"estado":"active","stock":0}],
 "MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":322990,"precio":450000,"oferta":322990,"estado":"active","stock":0}],
 "MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
 "MARVELSSPIDERMAN2|PS5":[{"sku":"0153","publicado":199990,"precio":369000,"oferta":199990,"estado":"active","stock":0}],
@@ -190,6 +192,7 @@
 "NINTENDOSWITCHSPORTSRESORT|SWITCH2":[{"sku":"01019","publicado":285990,"precio":359990,"oferta":285990,"estado":"active","stock":0}],
 "NINTENDOSWITCHSPORTS|SWITCH":[{"sku":"0443","publicado":229990,"precio":299000,"oferta":229990,"estado":"active","stock":0}],
 "NIOH3STEELBOOKLAUNCHEDITION|PS5":[{"sku":"0647","publicado":279990,"precio":369000,"oferta":279990,"estado":"active","stock":2}],
+"NO":[{"sku":"0486","publicado":425000,"precio":435000,"oferta":425000,"estado":"active","stock":0}],
 "OCTOPATHTRAVELER0|SWITCH":[{"sku":"0685","publicado":229990,"precio":350000,"oferta":229990,"estado":"active","stock":2}],
 "OCTOPATHTRAVELER|SWITCH":[{"sku":"0686","publicado":229990,"precio":350000,"oferta":229990,"estado":"active","stock":2}],
 "ONIMUSHAWAYOFTHESWORDSTEELBOOKEDITIONSW2|SWITCH2":[{"sku":"0826","publicado":316990,"precio":399990,"oferta":316990,"estado":"active","stock":1}],
