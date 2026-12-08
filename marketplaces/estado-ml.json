@@ -447,7 +447,7 @@
 "MCO881494355":{"rev":false,"x":1,"f":1},
 "MCO881506524":{"rev":false,"x":3,"f":3},
 "MCO884894523":{"rev":false,"x":2,"f":2},
-"MCO884925514":{"rev":false,"x":5,"f":5},
+"MCO884925514":{"rev":false,"x":5,"f":4},
 "MCO885234719":{"rev":false,"x":1,"f":1},
 "MCO886738385":{"rev":false,"x":-1,"f":0},
 "MCO886743593":{"rev":false,"x":3,"f":3},
@@ -470,7 +470,7 @@
 "MCO912526034":{"rev":false,"x":-1,"f":0},
 "MCO912576521":{"rev":false,"x":-1,"f":0},
 "MCO931464924":{"rev":false,"x":1,"f":1},
-"MCO940925113":{"rev":false,"x":5,"f":5},
+"MCO940925113":{"rev":false,"x":5,"f":4},
 "_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07"},
 "_deposito":{"store_id":"79086980","network_node_id":"COP10598427693"}
 }
