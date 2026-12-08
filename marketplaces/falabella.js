@@ -366,11 +366,13 @@ if (require.main === module) (async () => {
       if (!l) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): falta el precio en LISTADO" }); continue; }
       const r = precioFalabella(f.k, l.precio);
       let motivo = "";
-      if (f.oferta) motivo = `tiene una oferta vigente ($${f.oferta.toLocaleString("es-CO")}): revisa la oferta (SKU ${f.sku})`;
+      // con oferta vigente: el precio calculado va como precio de OFERTA (el precio normal queda tachado); si no queda por debajo del normal, duda
+      const conOferta = !!f.oferta;
+      if (conOferta && !(r.precio < (f.precio || 0))) motivo = `tiene una oferta vigente y el precio calculado ($${r.precio.toLocaleString("es-CO")}) no queda por debajo del normal ($${(f.precio || 0).toLocaleString("es-CO")}) (SKU ${f.sku})`;
       else if (/delet/i.test(f.estado)) motivo = `la publicación ${f.sku} está eliminada`;
-      else if (muyDistinto(r.precio, f.precio || 0)) motivo = `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${(f.precio || 0).toLocaleString("es-CO")} (SKU ${f.sku})`;
+      else if (muyDistinto(r.precio, (conOferta ? f.oferta : f.precio) || 0)) motivo = `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${(f.precio || 0).toLocaleString("es-CO")} (SKU ${f.sku})`;
       if (motivo) { duda(f, motivo, "rev"); retenidos.push({ ...f, nuevo: o, porque: "llegada por revisar: " + motivo }); continue; }
-      cambios.push({ ...f, nuevo: o, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle, neto: l.precio, activar: !/^active$/i.test(f.estado) });
+      cambios.push({ ...f, nuevo: o, precioNuevo: r.precio, enOferta: conOferta, queda: r.queda, detalle: r.detalle + (conOferta ? " (como precio de oferta)" : ""), neto: l.precio, activar: !/^active$/i.test(f.estado) });
       e.f = o; e.rev = false; e.pa = { p: r.precio, n: l.precio, d: HOY };
       if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(f.sku + ":")) delete est._avisos[q];
       activados.push({ nombre: l.nombre, precio: r.precio, stock: o, queda: r.queda });
@@ -391,9 +393,9 @@ if (require.main === module) (async () => {
     if (cambios.some(c => c.sku === f.sku)) continue;                // ya va un cambio de stock: se corrige en la siguiente revisión
     if (f.stock === null || f.stock === undefined || !isFinite(Number(f.stock))) continue;
     const r = precioFalabella(f.k, llegados[f.k].precio);
-    if (f.oferta) { duda(f, `cambiaste el precio en LISTADO pero tiene una oferta vigente ($${f.oferta.toLocaleString("es-CO")}): revisa la oferta (SKU ${f.sku})`, "ofc" + llegados[f.k].precio); continue; }
-    if (r.precio === f.precio) { e.pa.n = llegados[f.k].precio; continue; }
-    cambios.push({ ...f, nuevo: Number(f.stock) || 0, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle, neto: llegados[f.k].precio, rep: true });
+    if (f.oferta && !(r.precio < (f.precio || 0))) { duda(f, `cambiaste el precio en LISTADO pero el calculado ($${r.precio.toLocaleString("es-CO")}) no queda por debajo del precio normal con oferta (SKU ${f.sku})`, "ofc" + llegados[f.k].precio); continue; }
+    if (r.precio === (f.oferta || f.precio)) { e.pa.n = llegados[f.k].precio; continue; }
+    cambios.push({ ...f, nuevo: Number(f.stock) || 0, precioNuevo: r.precio, enOferta: !!f.oferta, queda: r.queda, detalle: r.detalle, neto: llegados[f.k].precio, rep: true });
     e.pa = { p: r.precio, n: llegados[f.k].precio, d: e.pa.d };
     activados.push({ nombre: llegados[f.k].nombre + " (precio corregido)", precio: r.precio, stock: Number(f.stock) || 0, queda: r.queda });
   }
@@ -414,7 +416,7 @@ if (require.main === module) (async () => {
     for (const [gi, grupo] of grupos.entries()) {
       if (!grupo.length) continue;
       const xml = '<?xml version="1.0" encoding="UTF-8" ?>\n<Request>\n' + grupo.map(c =>
-        `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode>${c.precioNuevo ? `<Price>${c.precioNuevo}</Price>` : ""}<Stock>${c.nuevo}</Stock>${c.activar ? "<Status>active</Status>" : ""}</BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
+        `  <Product><SellerSku>${c.sku.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</SellerSku><BusinessUnits><BusinessUnit><OperatorCode>${PAIS.toLowerCase()}</OperatorCode>${c.precioNuevo ? (c.enOferta ? `<SpecialPrice>${c.precioNuevo}</SpecialPrice>` : `<Price>${c.precioNuevo}</Price>`) : ""}<Stock>${c.nuevo}</Stock>${c.activar ? "<Status>active</Status>" : ""}</BusinessUnit></BusinessUnits></Product>`).join("\n") + "\n</Request>";
       try {
         const j = await llamar("ProductUpdate", {}, xml);
         const feed = j.SuccessResponse && j.SuccessResponse.Head && (j.SuccessResponse.Head.RequestId || j.SuccessResponse.Head.FeedId);
