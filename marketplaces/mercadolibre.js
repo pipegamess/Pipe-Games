@@ -43,6 +43,14 @@ async function cambiarStock(c) {
   hechosUP[c.up] = c.nuevo;
 }
 
+// precio con reintento: dos publicaciones del mismo producto (catálogo y tradicional) cambiadas seguidas dan 409 "conflict"
+async function ponerPrecio(id, precio) {
+  for (let i = 0; ; i++) {
+    try { return await ml("/items/" + id, "PUT", { price: precio }); }
+    catch (e) { if (i >= 3 || !/409|conflict/i.test(e.message)) throw e; await new Promise(r => setTimeout(r, 4000 * (i + 1))); }
+  }
+}
+
 (async () => {
   const yo = await ml("/users/me");
   const uid = yo.id;
@@ -171,7 +179,7 @@ async function cambiarStock(c) {
   }
   if (MODO === "real") for (const c of repreciar) {
     try {
-      await ml("/items/" + c.id, "PUT", { price: c.precioNuevo });
+      await ponerPrecio(c.id, c.precioNuevo);
       est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: est[c.id].pa.d };
       activados.push({ nombre: ((llegados[c.k] || {}).nombre || c.titulo) + " (precio corregido)", precio: c.precioNuevo, stock: c.stock, queda: c.queda });
     } catch (err) { duda(c, `Mercado Libre no aceptó el precio corregido (${err.message.slice(0, 120)})`, "putc" + c.neto); }
@@ -195,7 +203,7 @@ async function cambiarStock(c) {
     for (const c of cambios) {
       try {
         if (c.precioNuevo) {
-          try { await ml("/items/" + c.id, "PUT", { price: c.precioNuevo }); }
+          try { await ponerPrecio(c.id, c.precioNuevo); }
           catch (err) { duda(c, `Mercado Libre no aceptó el precio nuevo (${err.message.slice(0, 120)})`, "put"); throw err; }
         }
         await cambiarStock(c); ok++;
