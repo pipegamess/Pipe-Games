@@ -1,0 +1,18 @@
+name: Diagnóstico - prueba ntfy y Worker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+        run: |
+          echo "tema configurado: $([ -n "$NTFY_TEMA" ] && echo si || echo NO)"
+          curl -s -o /dev/null -w "ntfy: %{http_code}\n" -H "Title: Prueba Pipe Games" -H "Tags: bell" -d "Prueba de notificaciones $(TZ=America/Bogota date '+%H:%M')" "https://ntfy.sh/$NTFY_TEMA"
+          curl -s -o /dev/null -w "worker pedidos: %{http_code}\n" -H "X-Clave: $ML_WORKER_CLAVE" "https://skydropx-pipegames.pipe-games22.workers.dev/sync/pedidos?para=sync"
+          curl -s -w "\nworker raiz: %{http_code}\n" "https://skydropx-pipegames.pipe-games22.workers.dev/" | tail -c 300
