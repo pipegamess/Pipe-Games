@@ -313,6 +313,8 @@
 "MCO2970107886":{"rev":false,"x":1,"f":1},
 "MCO2970388048":{"rev":false,"x":-1,"f":0},
 "MCO2970388050":{"rev":false,"x":-1,"f":0},
+"MCO2970400884":{"x":-1},
+"MCO2970439934":{"x":-1},
 "MCO2970489974":{"rev":false,"x":1,"f":1},
 "MCO2970489976":{"rev":false,"x":1,"f":1},
 "MCO2974463306":{"rev":false,"x":4,"f":4},
@@ -471,6 +473,6 @@
 "MCO912576521":{"rev":false,"x":-1,"f":0},
 "MCO931464924":{"rev":false,"x":1,"f":1},
 "MCO940925113":{"rev":false,"x":4,"f":4},
-"_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07","MICROSDEXPRESSSAMSUNG256GB|SWITCH2:sinpub":"2026-12-08"},
+"_avisos":{"ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2:sinpub":"2026-12-07"},
 "_deposito":{"store_id":"79086980","network_node_id":"COP10598427693"}
 }
