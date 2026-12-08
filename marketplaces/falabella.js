@@ -141,11 +141,12 @@ function enlazar(p) {
 let pendientes = { pend: {}, sinEnlace: [] };
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, (Number(v) || 0) - (pendientes.pend[k] || 0)); };
 
-// Pedidos de Falabella de los últimos 2 días con lo que te queda (−2% impuesto, −15% comisión, −envío)
+// Pedidos de Falabella de los últimos 7 días con lo que te queda (−2% impuesto, −15% comisión, −envío)
+// (7 días y no 2: si un pedido se pierde en el Worker —dos escrituras a la vez— se vuelve a enviar; el Excel no lo anota dos veces)
 async function enviarPedidosFA() {
   const CLAVE = process.env.ML_WORKER_CLAVE || "";
   if (!CLAVE) return "sin ML_WORKER_CLAVE";
-  const desde = new Date(Date.now() - 2 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+  const desde = new Date(Date.now() - 7 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
   const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
   if (!os.length) return "sin pedidos";
