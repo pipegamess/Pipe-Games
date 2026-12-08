@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T22:19:10.275Z","productos":{
+{"actualizado":"2026-12-08T22:20:11.452Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -210,7 +210,7 @@
 "POKEMONLEGENDSARCEUS|SWITCH":[{"sku":"0127","publicado":208990,"precio":275000,"oferta":208990,"estado":"active","stock":0}],
 "POKEMONLEGENDSZASW2|SWITCH2":[{"sku":"0606","publicado":286990,"precio":399000,"oferta":286990,"estado":"active","stock":1}],
 "POKEMONLETSGOEEVEE|SWITCH":[{"sku":"0418","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":0}],
-"POKEMONLETSGOPIKACHU|SWITCH":[{"sku":"0503","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":0}],
+"POKEMONLETSGOPIKACHU|SWITCH":[{"sku":"0503","publicado":215990,"precio":282000,"oferta":215990,"estado":"active","stock":6}],
 "POKEMONLEYENDASZA|SWITCH":[{"sku":"0605","publicado":208990,"precio":350000,"oferta":208990,"estado":"active","stock":0}],
 "POKEMONPOKOPIA|SWITCH2":[{"sku":"0712","publicado":294990,"precio":399000,"oferta":294990,"estado":"active","stock":8}],
 "POKEMONSCARLET|SWITCH":[{"sku":"0212","publicado":208990,"precio":255000,"oferta":208990,"estado":"active","stock":0}],
@@ -218,7 +218,7 @@
 "POKEMONSWORD|SWITCH":[{"sku":"0752","publicado":229990,"precio":350000,"oferta":229990,"estado":"active","stock":0}],
 "POKEMONVIOLET|SWITCH":[{"sku":"0213","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":3}],
 "PRINCEOFPERSIATHELOSTCROWN|PS5":[{"sku":"0257","publicado":199990,"precio":325000,"oferta":199990,"estado":"active","stock":1}],
-"PRINCESSPEACHSHOWTIME|SWITCH":[{"sku":"0683","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
+"PRINCESSPEACHSHOWTIME|SWITCH":[{"sku":"0683","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":6}],
 "REDDEADREDEMPTION2|PS4":[{"sku":"0023","publicado":109990,"precio":225000,"oferta":109990,"estado":"active","stock":0}],
 "REDDEADREDEMPTION|PS4":[{"sku":"0061","publicado":139990,"precio":259000,"oferta":139990,"estado":"active","stock":0}],
 "REDDEADREDEMPTION|PS5":[{"sku":"0724","publicado":137990,"precio":250000,"oferta":137990,"estado":"active","stock":0}],
