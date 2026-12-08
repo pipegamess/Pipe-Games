@@ -26,7 +26,9 @@ function precioFalabella(k, neto) {
 }
 
 // ---------- Mercado Libre ----------
-// precio tal que precio − cargo por venta (API listing_prices) − envío gratis (desde UMBRAL, API shipping_options) ≥ neto
+// precio tal que precio − cargo por venta (API listing_prices) − envío gratis (desde UMBRAL, API shipping_options)
+//   − retenciones/impuestos 2 % (mismo valor que usa el Worker al anotar la venta) ≥ neto
+const RET_ML = 0.02;
 const UMBRAL_ENVIO_ML = Number(process.env.UMBRAL_ENVIO_ML || 60000);
 async function precioMercadoLibre(ml, uid, it, neto) {
   const cargo = async p => {
@@ -48,16 +50,16 @@ async function precioMercadoLibre(ml, uid, it, neto) {
   const probados = new Set();
   for (let i = 0; i < 10 && !probados.has(p); i++) {
     probados.add(p);
-    const c = await cargo(p), e = await envio(p), queda = p - c - e;
-    if (queda >= neto && (!mejor || p < mejor.p)) mejor = { p, queda, c, e };
+    const c = await cargo(p), e = await envio(p), ret = Math.round(p * RET_ML), queda = p - c - e - ret;
+    if (queda >= neto && (!mejor || p < mejor.p)) mejor = { p, queda, c, e, ret };
     let sig = redondear(p + (neto - queda));
     if (sig === p && queda < neto) sig = p + 1000;
     if (mejor && sig >= mejor.p) break;            // ya no hay un precio menor que también cubra el neto
     p = sig;
   }
   if (!mejor) throw new Error(`no se encontró un precio que deje $${neto}`);
-  const { p: precio, queda, c, e } = mejor;
-  return { precio, queda: Math.round(queda), detalle: `cargo ML $${Math.round(c).toLocaleString("es-CO")} + envío $${Math.round(e).toLocaleString("es-CO")}` };
+  const { p: precio, queda, c, e, ret } = mejor;
+  return { precio, queda: Math.round(queda), detalle: `cargo ML $${Math.round(c).toLocaleString("es-CO")} + envío $${Math.round(e).toLocaleString("es-CO")} + impuestos 2 % $${ret.toLocaleString("es-CO")}` };
 }
 
 // ---------- avisos (ntfy) ----------
