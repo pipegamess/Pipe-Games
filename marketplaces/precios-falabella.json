@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T22:57:19.373Z","productos":{
+{"actualizado":"2026-12-08T23:01:28.259Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -50,7 +50,7 @@
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":1}],
 "CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":3}],
-"CUPHEAD|PS4":[{"sku":"0029","publicado":139990,"precio":200000,"oferta":139990,"estado":"active","stock":0}],
+"CUPHEAD|PS4":[{"sku":"0029","publicado":137990,"precio":200000,"oferta":137990,"estado":"active","stock":6}],
 "CUPHEAD|SWITCH":[{"sku":"0123","publicado":149990,"precio":215000,"oferta":149990,"estado":"active","stock":6}],
 "CYBERPUNK2077COLLECTOREDITION|PS4":[{"sku":"0016","publicado":195990,"precio":250000,"oferta":195990,"estado":"active","stock":0}],
 "CYBERPUNK2077ULTIMATEEDITION|PS5":[{"sku":"0409","publicado":249990,"precio":299990,"oferta":249990,"estado":"active","stock":0}],
@@ -67,11 +67,11 @@
 "DONKEYKONGBANANZA|SWITCH2":[{"sku":"0551","publicado":287990,"precio":399000,"oferta":287990,"estado":"active","stock":3}],
 "DONKEYKONGCOUNTRYRETURNSHD|SWITCH":[{"sku":"0490","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
 "DONKEYKONGCOUNTRYTROPICALFREEZE|SWITCH":[{"sku":"0763","publicado":208990,"precio":290000,"oferta":208990,"estado":"active","stock":0}],
-"DOOMETERNAL|PS4":[{"sku":"0804","publicado":139990,"precio":199000,"oferta":139990,"estado":"inactive","stock":0}],
+"DOOMETERNAL|PS4":[{"sku":"0804","publicado":137990,"precio":199000,"oferta":137990,"estado":"active","stock":3}],
 "DRAGONBALLSPARKINGZERO|PS5":[{"sku":"0391","publicado":232990,"precio":399990,"oferta":232990,"estado":"active","stock":6}],
 "DRAGONBALLSPARKINGZERO|SWITCH":[{"sku":"0809","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":4}],
 "DRAGONBALLZKAKAROTDAIMAEDITION|PS5":[{"sku":"0576","publicado":204990,"precio":299000,"oferta":204990,"estado":"active","stock":0}],
-"DRAGONBALLZKAKAROT|PS4":[{"sku":"0789","publicado":109990,"precio":199000,"oferta":109990,"estado":"active","stock":0}],
+"DRAGONBALLZKAKAROT|PS4":[{"sku":"0789","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
 "DRAGONBALLZKAKAROT|PS5":[{"sku":"0167","publicado":134990,"precio":199000,"oferta":134990,"estado":"active","stock":0}],
 "DRAGONQUESTXISECHOESOFANELUSIVEAGEDEFINITIVEEDITION|SWITCH2":[{"sku":"1012","publicado":189990,"precio":249990,"oferta":189990,"estado":"active","stock":3}],
 "EASPORTSFC27|PS4":[{"sku":"01020","publicado":273990,"precio":339990,"oferta":273990,"estado":"active","stock":1}],
