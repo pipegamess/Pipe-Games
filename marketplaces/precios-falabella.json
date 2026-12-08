@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T08:11:22.883Z","productos":{
+{"actualizado":"2026-12-08T08:16:25.060Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -169,7 +169,7 @@
 "METROIDPRIME4BEYOND|SWITCH":[{"sku":"0635","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":4}],
 "METROIDPRIME4BEYOND|SWITCH2":[{"sku":"0638","publicado":259990,"precio":399000,"oferta":259990,"estado":"active","stock":3}],
 "METROIDPRIMEREMASTERED|SWITCH":[{"sku":"0627","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
-"MICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":257990,"oferta":null,"estado":"active","stock":30}],
+"MICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":30}],
 "MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4":[{"sku":"0537","publicado":169990,"precio":235990,"oferta":169990,"estado":"active","stock":1}],
 "MINECRAFTSTARTERCOLLECTION|PS4":[{"sku":"0779","publicado":162990,"precio":230000,"oferta":162990,"estado":"active","stock":0}],
 "MINECRAFT|PS5":[{"sku":"0533","publicado":146990,"precio":230000,"oferta":146990,"estado":"active","stock":0}],
