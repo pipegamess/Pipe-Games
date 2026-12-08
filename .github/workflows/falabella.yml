@@ -63,8 +63,8 @@ jobs:
           git add marketplaces/precios-falabella.json marketplaces/estado-falabella.json marketplaces/estado-agotados.json marketplaces/pendientes-exito.json 2>/dev/null || git add marketplaces/precios-falabella.json
           if git diff --cached --quiet; then echo "precios sin cambios"; exit 0; fi
           git commit -m "Precios y estado de Falabella actualizados" -q
-          for i in 1 2 3; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
-          echo "no se pudo publicar precios-falabella.json"; exit 1
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep $((RANDOM % 10 + 3 * i)); done
+          echo "::warning::No se pudo publicar precios-falabella.json (muchos cambios a la vez); se publica en la próxima corrida"
       - name: Guardar informe
         if: always()
         uses: actions/upload-artifact@v4
