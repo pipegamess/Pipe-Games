@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-08T21:58:39.871Z","productos":{
+{"actualizado":"2026-12-08T22:01:36.728Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -80,7 +80,7 @@
 "ELDENRINGNIGHTREIGN|PS5":[{"sku":"0530","publicado":149990,"precio":299000,"oferta":149990,"estado":"active","stock":2}],
 "ELDENRINGTARNISHEDEDITION|SWITCH2":[{"sku":"01012","publicado":316990,"precio":359990,"oferta":316990,"estado":"active","stock":9}],
 "ELDENRING|PS4":[{"sku":"0772","publicado":140990,"precio":199000,"oferta":140990,"estado":"inactive","stock":0}],
-"ELDENRING|PS5":[{"sku":"0120","publicado":194990,"precio":369000,"oferta":194990,"estado":"active","stock":5}],
+"ELDENRING|PS5":[{"sku":"0120","publicado":194990,"precio":369000,"oferta":194990,"estado":"active","stock":4}],
 "ESTUCHEPREMIUMSWITCH2NEGRO|SWITCH2":[{"sku":"0708","publicado":129990,"precio":190000,"oferta":129990,"estado":"active","stock":0}],
 "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2":[{"sku":"0632","publicado":174990,"precio":210000,"oferta":174990,"estado":"active","stock":1}],
 "FARCRY6|PS4":[{"sku":"0269","publicado":145000,"precio":155000,"oferta":145000,"estado":"active","stock":0}],
@@ -270,7 +270,7 @@
 "THELASTOFUSPART2EUR|PS4":[{"sku":"0019","publicado":184990,"precio":280000,"oferta":184990,"estado":"active","stock":0}],
 "THELASTOFUSPART2EUR|PS5":[{"sku":"0234","publicado":189990,"precio":290000,"oferta":189990,"estado":"active","stock":0}],
 "THELASTOFUSPARTI|PS5":[{"sku":"0100","publicado":181990,"precio":280000,"oferta":181990,"estado":"active","stock":0}],
-"THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":4}],
+"THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":3}],
 "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH":[{"sku":"0381","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
 "THELEGENDOFZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":224990,"precio":319000,"oferta":224990,"estado":"active","stock":0}],
 "THEQUARRY|PS4":[{"sku":"0492","publicado":154990,"precio":199990,"oferta":154990,"estado":"active","stock":1}],
