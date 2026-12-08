@@ -381,6 +381,21 @@ if (require.main === module) (async () => {
     if (!vendio) { cambios.push({ ...f, nuevo: o }); e.f = o; }
     else retenidos.push({ ...f, nuevo: o, porque: e.f !== undefined ? `Falabella bajó sola (${e.f} → ${fal}): ¿venta de Falabella sin anotar?` : "hubo pedido de Falabella en 7 días: ¿venta sin anotar?" });
   }
+  // corrección del precio en LISTADO dentro de los 3 días siguientes a la llegada (regla de Felipe, 8-dic-2026):
+  // si cambió el precio de LISTADO, se recalcula y se cambia el precio (el stock se reenvía igual al que tiene Falabella)
+  for (const f of filas) {
+    const e = est[f.sku];
+    if (!e || !e.pa || !f.k || f.k === "CERO" || !llegados[f.k]) continue;
+    if ((Date.parse(HOY) - Date.parse(e.pa.d)) / 864e5 > 3 || llegados[f.k].precio === e.pa.n) continue;
+    if (cambios.some(c => c.sku === f.sku)) continue;                // ya va un cambio de stock: se corrige en la siguiente revisión
+    if (f.stock === null || f.stock === undefined || !isFinite(Number(f.stock))) continue;
+    const r = precioFalabella(f.k, llegados[f.k].precio);
+    if (f.oferta) { duda(f, `cambiaste el precio en LISTADO pero tiene una oferta vigente ($${f.oferta.toLocaleString("es-CO")}): revisa la oferta (SKU ${f.sku})`, "ofc" + llegados[f.k].precio); continue; }
+    if (r.precio === f.precio) { e.pa.n = llegados[f.k].precio; continue; }
+    cambios.push({ ...f, nuevo: Number(f.stock) || 0, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle, neto: llegados[f.k].precio, rep: true });
+    e.pa = { p: r.precio, n: llegados[f.k].precio, d: e.pa.d };
+    activados.push({ nombre: llegados[f.k].nombre + " (precio corregido)", precio: r.precio, stock: Number(f.stock) || 0, queda: r.queda });
+  }
   // llegadas con precio que no tienen ninguna publicación en Falabella
   {
     const conPub = new Set(filas.filter(f => f.k).map(f => f.k));
@@ -420,7 +435,7 @@ if (require.main === module) (async () => {
     }
   }
   if (errorPrecio) {
-    for (const c of cambios.filter(c => c.precioNuevo)) { if (est[c.sku]) { delete est[c.sku].f; est[c.sku].rev = true; delete est[c.sku].pa; } }
+    for (const c of cambios.filter(c => c.precioNuevo)) { if (est[c.sku]) { if (c.rep) { if (est[c.sku].pa) est[c.sku].pa.n = -1; continue; } delete est[c.sku].f; est[c.sku].rev = true; delete est[c.sku].pa; } }
     for (const a of activados.splice(0)) duda({ k: a.nombre }, `Falabella no aceptó el precio/stock nuevo: ${errorPrecio.slice(0, 150)}`, "feed" + HOY);
   }
   try { await avisar("Falabella", est, MODO === "real" && cambios.length ? activados : [], dudas, MODO === "real"); } catch (e) { console.log("No se pudo avisar: " + e.message); }

@@ -142,6 +142,28 @@ async function cambiarStock(c) {
       try { const r = await precioMercadoLibre(ml, uid, f, Math.round(f.precio * 0.8)); console.log(`DIAG ${f.id} ${f.titulo.slice(0, 40)} actual ${f.precio} gratis=${f.gratis} → neto ${Math.round(f.precio * 0.8)} → precio ${r.precio} (${r.detalle}, queda ${r.queda})`); } catch (e) { console.log("DIAG calc error " + e.message); }
     }
   }
+  // corrección del precio en LISTADO dentro de los 3 días siguientes a la llegada (regla de Felipe, 8-dic-2026):
+  // si cambió el precio de LISTADO, se recalcula y se cambia SOLO el precio (el stock sigue su curso)
+  const repreciar = [];
+  for (const f of filas) {
+    const e = est[f.id];
+    if (!e || !e.pa || !f.k || !llegados[f.k] || f.status !== "active" || f.conVariantes) continue;
+    if ((Date.parse(HOY) - Date.parse(e.pa.d)) / 864e5 > 3) continue;
+    if (llegados[f.k].precio === e.pa.n || cambios.some(c => c.id === f.id && c.precioNuevo)) continue;
+    try {
+      const r = await precioMercadoLibre(ml, uid, f, llegados[f.k].precio);
+      if (r.precio !== f.precio) repreciar.push({ ...f, neto: llegados[f.k].precio, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle });
+      else e.pa.n = llegados[f.k].precio;
+    } catch (err) { duda(f, `no se pudo recalcular el precio corregido (${err.message})`, "recalc" + llegados[f.k].precio); }
+  }
+  if (MODO === "real") for (const c of repreciar) {
+    try {
+      await ml("/items/" + c.id, "PUT", { price: c.precioNuevo });
+      est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: est[c.id].pa.d };
+      activados.push({ nombre: ((llegados[c.k] || {}).nombre || c.titulo) + " (precio corregido)", precio: c.precioNuevo, stock: c.stock, queda: c.queda });
+    } catch (err) { duda(c, `Mercado Libre no aceptó el precio corregido (${err.message.slice(0, 120)})`, "putc" + c.neto); }
+  }
+
   // llegadas con precio que no tienen ninguna publicación en Mercado Libre
   const conPub = new Set(filas.filter(f => f.k).map(f => f.k));
   const primeraVez = !est._avisos;
@@ -185,6 +207,8 @@ async function cambiarStock(c) {
   const conPrecio = cambios.filter(c => c.precioNuevo);
   if (conPrecio.length) md += `## Llegadas reactivadas con precio nuevo (${conPrecio.length})\n\n| Publicación | Título | Precio actual | Precio nuevo | Neto LISTADO | Cálculo |\n|---|---|---|---|---|---|\n` +
     conPrecio.map(c => `| ${c.id} | ${t(c.titulo)} | ${c.precio} | **${c.precioNuevo}** | ${c.neto} | ${t(c.detalle)} |`).join("\n") + "\n\n";
+  if (repreciar.length) md += `## Precio corregido en LISTADO (llegadas de los últimos 3 días) (${repreciar.length})\n\n| Publicación | Título | Precio actual | Precio nuevo | Neto LISTADO |\n|---|---|---|---|---|\n` +
+    repreciar.map(c => `| ${c.id} | ${t(c.titulo)} | ${c.precio} | **${c.precioNuevo}** | ${c.neto} |`).join("\n") + "\n\n";
   if (dudas.length) md += `## ⚠️ Llegadas por revisar (${dudas.length})\n\n` + dudas.map(d => `- ${t(d.nombre)}: ${t(d.motivo)}`).join("\n") + "\n\n";
   md += `## ⏸️ Subidas en espera (${retenidos.length}) — no se enviaron\nAprobar en marketplaces/aprobados-ml.json después de revisar el precio.\n\n| Publicación | Título | Stock ML | Stock Excel | Motivo |\n|---|---|---|---|---|\n`;
   md += retenidos.map(c => `| ${c.id} | ${t(c.titulo)} | ${c.stock} | **${c.nuevo}** | ${t(c.porque)} |`).join("\n") + "\n\n";
