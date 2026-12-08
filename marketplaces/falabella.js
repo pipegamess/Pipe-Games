@@ -325,7 +325,7 @@ if (require.main === module) (async () => {
     if (ventasRecientes === null) {
       ventasRecientes = new Set();
       try {
-        const desde = new Date(Date.now() - 4 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+        const desde = new Date(Date.now() - 7 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
         const ids = [];
         for (let off = 0; off < 2000; off += 100) {
           const j = await llamar("GetOrders", { CreatedAfter: desde, Limit: "100", Offset: String(off) });
