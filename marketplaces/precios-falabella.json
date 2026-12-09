@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T18:32:16.636Z","productos":{
+{"actualizado":"2026-12-09T18:33:54.135Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -52,7 +52,7 @@
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":0}],
 "CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":3}],
 "CUPHEAD|PS4":[{"sku":"0029","publicado":137990,"precio":200000,"oferta":137990,"estado":"active","stock":6}],
-"CUPHEAD|SWITCH":[{"sku":"0123","publicado":149990,"precio":215000,"oferta":149990,"estado":"active","stock":6}],
+"CUPHEAD|SWITCH":[{"sku":"0123","publicado":149990,"precio":215000,"oferta":149990,"estado":"active","stock":5}],
 "CYBERPUNK2077COLLECTOREDITION|PS4":[{"sku":"0016","publicado":195990,"precio":250000,"oferta":195990,"estado":"active","stock":0}],
 "CYBERPUNK2077ULTIMATEEDITION|PS5":[{"sku":"0409","publicado":249990,"precio":299990,"oferta":249990,"estado":"active","stock":0}],
 "CYBERPUNK2077ULTIMATEEDITION|SWITCH2":[{"sku":"0561","publicado":311990,"precio":399000,"oferta":311990,"estado":"active","stock":6}],
