@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T05:06:23.203Z","productos":{
+{"actualizado":"2026-12-09T05:11:23.715Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -10,7 +10,7 @@
 "ASSASSINSCREEDODYSSEY|PS4":[{"sku":"0397","publicado":104990,"precio":120000,"oferta":104990,"estado":"active","stock":1}],
 "ASSASSINSCREEDORIGINS|PS4":[{"sku":"0992","publicado":99990,"precio":150000,"oferta":99990,"estado":"active","stock":0}],
 "ASSASSINSCREEDROGUEREMASTERED|PS4":[{"sku":"0522","publicado":109990,"precio":190000,"oferta":109990,"estado":"active","stock":3}],
-"ASSASSINSCREEDSHADOWSMEX|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":0}],
+"ASSASSINSCREEDSHADOWS|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":0}],
 "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH":[{"sku":"0760","publicado":137990,"precio":230000,"oferta":137990,"estado":"active","stock":3}],
 "ASSASSINSCREEDVALHALLA|PS4":[{"sku":"0046","publicado":129990,"precio":201000,"oferta":129990,"estado":"active","stock":4}],
 "ASSETTOCORSACOMPETIZIONE|PS5":[{"sku":"0022","publicado":137990,"precio":170000,"oferta":137990,"estado":"active","stock":3}],
@@ -40,6 +40,7 @@
 "CONTROLDUALSENSEGALACTICPURPLE|PS5":[{"sku":"0800","publicado":316990,"precio":399000,"oferta":316990,"estado":"active","stock":4}],
 "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5":[{"sku":"0681","publicado":389990,"precio":490000,"oferta":389990,"estado":"active","stock":4}],
 "CONTROLDUALSENSEREMIXGREEN|PS5":[{"sku":"0799","publicado":335990,"precio":399000,"oferta":335990,"estado":"active","stock":3}],
+"CONTROLDUALSENSETECHNORED|PS5":[{"sku":"0680","publicado":335990,"precio":480000,"oferta":335990,"estado":"active","stock":0}],
 "COOKINGMAMACOOKSTAR|SWITCH":[{"sku":"0762","publicado":155990,"precio":230000,"oferta":155990,"estado":"active","stock":3}],
 "CRASH4BANDICOOTITSABOUTTIME|PS4":[{"sku":"0429","publicado":149990,"precio":225000,"oferta":149990,"estado":"active","stock":2}],
 "CRASHBANDICOOT4|SWITCH":[{"sku":"0485","publicado":155990,"precio":240000,"oferta":155990,"estado":"active","stock":10}],
@@ -92,6 +93,7 @@
 "FIREEMBLEMFORTUNESWEAVE|SWITCH2":[{"sku":"0980","publicado":335990,"precio":399990,"oferta":335990,"estado":"active","stock":6}],
 "FORSPOKEN|PS5":[{"sku":"0226","publicado":119990,"precio":180000,"oferta":119990,"estado":"active","stock":1}],
 "GAMEANDWATCHSUPERMARIOBROS|NINTENDO":[{"sku":"0990","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":9}],
+"GAMEANDWATCHZELDA|NINTENDO":[{"sku":"0995","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":12}],
 "GHOSTOFTSUSHIMADIRECTORSCUT|PS4":[{"sku":"0196","publicado":149990,"precio":240000,"oferta":149990,"estado":"active","stock":0}],
 "GHOSTOFTSUSHIMADIRECTORSCUT|PS5":[{"sku":"0640","publicado":196990,"precio":299000,"oferta":196990,"estado":"active","stock":7}],
 "GHOSTOFTSUSHIMA|PS4":[{"sku":"0604","publicado":127990,"precio":199000,"oferta":127990,"estado":"active","stock":3}],
@@ -109,6 +111,7 @@
 "GRANBLUEFANTASYRELINKENDLESSRAGNAROKSW2|SWITCH2":[{"sku":"01034","publicado":239990,"precio":289990,"oferta":239990,"estado":"active","stock":2}],
 "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5":[{"sku":"01029","publicado":209990,"precio":259990,"oferta":209990,"estado":"active","stock":3}],
 "GRANDTHEFTAUTOTHETRILOGYTHEDEFINITIVEEDITION|PS4":[{"sku":"0045","publicado":129990,"precio":185000,"oferta":129990,"estado":"active","stock":3}],
+"GRANDTHEFTAUTOVICDIGOENCAJA|PS5":[{"sku":"01044","publicado":353990,"precio":399990,"oferta":353990,"estado":"active","stock":22}],
 "GRANDTHEFTAUTOVPREMIUMEDITION|PS4":[{"sku":"0017","publicado":106990,"precio":155000,"oferta":106990,"estado":"active","stock":10}],
 "GRANTURISMO7|PS4":[{"sku":"0190","publicado":161990,"precio":290000,"oferta":161990,"estado":"active","stock":6}],
 "GRANTURISMO7|PS5":[{"sku":"0184","publicado":191990,"precio":330000,"oferta":191990,"estado":"active","stock":3}],
@@ -200,6 +203,7 @@
 "OVERCOOKEDALLYOUCANEAT|PS4":[{"sku":"0538","publicado":139990,"precio":215000,"oferta":139990,"estado":"active","stock":1}],
 "OVERCOOKEDALLYOUCANEAT|PS5":[{"sku":"0670","publicado":129990,"precio":199000,"oferta":129990,"estado":"active","stock":4}],
 "OVERCOOKEDALLYOUCANEAT|SWITCH":[{"sku":"0554","publicado":167990,"precio":205000,"oferta":167990,"estado":"active","stock":6}],
+"OVERCOOKEDANDOVERCOOKED2|SWITCH":[{"sku":"0553","publicado":155990,"precio":205000,"oferta":155990,"estado":"active","stock":6}],
 "PAPERMARIOTHETHOUSANDYEARDOOR|SWITCH":[{"sku":"0343","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":3}],
 "PARLANTEMARSHALLACTONIIICOLORCREMA|MARSHALL":[{"sku":"0900","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":1}],
 "PARLANTEMARSHALLACTONIIICOLORNEGRO|MARSHALL":[{"sku":"1009","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":1}],
@@ -255,6 +259,7 @@
 "STRAY|SWITCH":[{"sku":"0810","publicado":169990,"precio":250000,"oferta":169990,"estado":"active","stock":0}],
 "SUBNAUTICABELOWZERO|PS4":[{"sku":"0305","publicado":139990,"precio":185990,"oferta":139990,"estado":"active","stock":3}],
 "SUPERMARIO3DWORLDBOWSERSFURY|SWITCH":[{"sku":"0128","publicado":229990,"precio":280000,"oferta":229990,"estado":"active","stock":0}],
+"SUPERMARIOBROSWONDER|SWITCH":[{"sku":"0172","publicado":215990,"precio":315000,"oferta":215990,"estado":"active","stock":10}],
 "SUPERMARIOGALAXYSUPERMARIOGALAXY2|SWITCH":[{"sku":"0642","publicado":250990,"precio":290000,"oferta":250990,"estado":"active","stock":10}],
 "SUPERMARIOMAKER2|SWITCH":[{"sku":"0119","publicado":221990,"precio":264000,"oferta":221990,"estado":"active","stock":3}],
 "SUPERMARIOODYSSEY|SWITCH":[{"sku":"0125","publicado":221990,"precio":273000,"oferta":221990,"estado":"active","stock":12}],
@@ -272,7 +277,6 @@
 "THELASTOFUSPARTI|PS5":[{"sku":"0100","publicado":181990,"precio":280000,"oferta":181990,"estado":"active","stock":0}],
 "THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":3}],
 "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH":[{"sku":"0381","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
-"THELEGENDOFZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}],
 "THEQUARRY|PS4":[{"sku":"0492","publicado":154990,"precio":199990,"oferta":154990,"estado":"active","stock":1}],
 "THETEXASCHAINSAWMASSACRE|PS5":[{"sku":"0209","publicado":139990,"precio":224000,"oferta":139990,"estado":"active","stock":2}],
 "THEWALKINGDEADTHETELLTALEDEFINITIVESERIES|PS4":[{"sku":"0010","publicado":97990,"precio":155000,"oferta":97990,"estado":"active","stock":3}],
@@ -301,5 +305,7 @@
 "YAKUZAKIWAMI3ANDDARKTIES|PS5":[{"sku":"0751","publicado":286990,"precio":399000,"oferta":286990,"estado":"active","stock":2}],
 "YOSHIANDTHEMYSTERIOUSBOOK|SWITCH2":[{"sku":"0808","publicado":309990,"precio":399000,"oferta":309990,"estado":"active","stock":3}],
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
-"ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":6}]
+"ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":6}],
+"ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":6}],
+"ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}]
 }}
