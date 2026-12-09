@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T22:17:44.992Z","productos":{
+{"actualizado":"2026-12-09T22:18:54.941Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -305,7 +305,7 @@
 "YAKUZAKIWAMI3ANDDARKTIES|PS5":[{"sku":"0751","publicado":286990,"precio":399000,"oferta":286990,"estado":"active","stock":2}],
 "YOSHIANDTHEMYSTERIOUSBOOK|SWITCH2":[{"sku":"0808","publicado":309990,"precio":399000,"oferta":309990,"estado":"active","stock":3}],
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
-"ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":6}],
+"ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":5}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":6}],
 "ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":9}]
 }}
