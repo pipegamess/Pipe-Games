@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T20:34:03.795Z","productos":{
+{"actualizado":"2026-12-09T20:36:31.706Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -205,7 +205,7 @@
 "OVERCOOKEDALLYOUCANEAT|SWITCH":[{"sku":"0554","publicado":167990,"precio":205000,"oferta":167990,"estado":"active","stock":6}],
 "OVERCOOKEDANDOVERCOOKED2|SWITCH":[{"sku":"0553","publicado":155990,"precio":205000,"oferta":155990,"estado":"active","stock":6}],
 "PAPERMARIOTHETHOUSANDYEARDOOR|SWITCH":[{"sku":"0343","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":3}],
-"PARLANTEMARSHALLACTONIIICOLORCREMA|MARSHALL":[{"sku":"0900","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":1}],
+"PARLANTEMARSHALLACTONIIICOLORCREMA|MARSHALL":[{"sku":"0900","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":0}],
 "PARLANTEMARSHALLACTONIIICOLORNEGRO|MARSHALL":[{"sku":"1009","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":1}],
 "PIKMIN12|SWITCH":[{"sku":"0229","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":3}],
 "PIKMIN3DELUXE|SWITCH":[{"sku":"0739","publicado":194990,"precio":249000,"oferta":194990,"estado":"active","stock":3}],
