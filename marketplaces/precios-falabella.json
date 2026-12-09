@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T01:34:20.288Z","productos":{
+{"actualizado":"2026-12-09T01:36:27.504Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -228,7 +228,7 @@
 "RESIDENTEVIL3|PS4":[{"sku":"0024","publicado":119990,"precio":167000,"oferta":119990,"estado":"active","stock":0}],
 "RESIDENTEVIL3|PS5":[{"sku":"0433","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
 "RESIDENTEVIL4REMAKE|PS4":[{"sku":"0065","publicado":119990,"precio":199000,"oferta":119990,"estado":"active","stock":0}],
-"RESIDENTEVILVILLAGE|PS5":[{"sku":"0082","publicado":124990,"precio":175000,"oferta":124990,"estado":"active","stock":0}],
+"RESIDENTEVILVILLAGE|PS5":[{"sku":"0082","publicado":106990,"precio":175000,"oferta":106990,"estado":"active","stock":3}],
 "RESONANCEAPLAGUETALELEGACY|PS5":[{"sku":"01033","publicado":237990,"precio":287990,"oferta":237990,"estado":"active","stock":2}],
 "RETURNAL|PS5":[{"sku":"0785","publicado":164990,"precio":220000,"oferta":164990,"estado":"active","stock":2}],
 "RINGFITADVENTURE|SWITCH":[{"sku":"0819","publicado":369990,"precio":450000,"oferta":369990,"estado":"active","stock":14}],
@@ -241,7 +241,7 @@
 "SONICFORCES|PS4":[{"sku":"0013","publicado":119990,"precio":199000,"oferta":119990,"estado":"active","stock":0}],
 "SONICRACINGCROSSWORLDS|PS5":[{"sku":"0671","publicado":227990,"precio":285990,"oferta":227990,"estado":"active","stock":2}],
 "SONICXSHADOWGENERATIONS|PS5":[{"sku":"0410","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":1},{"sku":"0544","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":1}],
-"SPIDERMANMILESMORALESULTIMATEEDITION|PS5":[{"sku":"0688","publicado":224990,"precio":299000,"oferta":224990,"estado":"active","stock":0}],
+"SPIDERMANMILESMORALESULTIMATEEDITION|PS5":[{"sku":"0688","publicado":221990,"precio":299000,"oferta":221990,"estado":"active","stock":6}],
 "SPIDERMANMILESMORALES|PS4":[{"sku":"0223","publicado":149990,"precio":237000,"oferta":149990,"estado":"active","stock":2}],
 "SPLATOON3|SWITCH":[{"sku":"0235","publicado":215990,"precio":275000,"oferta":215990,"estado":"active","stock":3}],
 "SPLATOONRAIDERS|SWITCH2":[{"sku":"0999","publicado":263990,"precio":299990,"oferta":263990,"estado":"active","stock":6}],
