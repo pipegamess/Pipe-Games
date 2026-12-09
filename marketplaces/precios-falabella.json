@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T00:09:24.829Z","productos":{
+{"actualizado":"2026-12-09T00:11:25.882Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -219,7 +219,7 @@
 "POKEMONVIOLET|SWITCH":[{"sku":"0213","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":3}],
 "PRINCEOFPERSIATHELOSTCROWN|PS5":[{"sku":"0257","publicado":199990,"precio":325000,"oferta":199990,"estado":"active","stock":1}],
 "PRINCESSPEACHSHOWTIME|SWITCH":[{"sku":"0683","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":6}],
-"REDDEADREDEMPTION2|PS4":[{"sku":"0023","publicado":109990,"precio":225000,"oferta":109990,"estado":"active","stock":0}],
+"REDDEADREDEMPTION2|PS4":[{"sku":"0023","publicado":109990,"precio":225000,"oferta":109990,"estado":"active","stock":1}],
 "REDDEADREDEMPTION|PS4":[{"sku":"0061","publicado":113990,"precio":259000,"oferta":113990,"estado":"active","stock":3}],
 "REDDEADREDEMPTION|PS5":[{"sku":"0724","publicado":137990,"precio":250000,"oferta":137990,"estado":"active","stock":0}],
 "REDDEADREDEMPTION|SWITCH":[{"sku":"0765","publicado":161990,"precio":220000,"oferta":161990,"estado":"active","stock":3}],
