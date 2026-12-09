@@ -34,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main         # siempre el estado más reciente (una corrida en cola no debe usar archivos viejos)
           fetch-depth: 50   # para comparar con la version anterior de stock.json
       - uses: actions/setup-node@v4
         with:

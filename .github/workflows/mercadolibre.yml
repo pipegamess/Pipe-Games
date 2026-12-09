@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main         # siempre el estado más reciente (una corrida en cola no debe usar archivos viejos)
       - uses: actions/setup-node@v4
         with:
           node-version: 20
