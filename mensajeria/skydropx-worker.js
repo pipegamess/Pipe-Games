@@ -638,9 +638,14 @@ async function crearAddi(p, env, url) {
   const jt = await rt.json().catch(() => ({}));
   if (!rt.ok || !jt.access_token) throw new Error("no entregó token (" + rt.status + "): " + JSON.stringify(jt).slice(0, 200));
   const limpiar = (t, n) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 #\-.,]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
-  const partes = String(p.nombre || "").trim().split(/\s+/);
-  const nombre = partes.length > 2 ? partes.slice(0, partes.length - 2).join(" ") : partes[0] || "";
-  const apellido = partes.length > 2 ? partes.slice(-2).join(" ") : partes.slice(1).join(" ") || partes[0] || "";
+  // Nombres y apellidos del titular como aparecen en la cédula (el cliente los escribe por separado en el link de saldo).
+  // Pedidos viejos solo traen el nombre completo: se reparte (2 palabras: 1+1; 3: 1 nombre + 2 apellidos; 4 o más: los 2 últimos son apellidos).
+  let nombre = String(p.nombres || "").trim(), apellido = String(p.apellidos || "").trim();
+  if (!nombre || !apellido) {
+    const partes = String(p.nombre || "").trim().split(/\s+/);
+    nombre = partes.length > 2 ? partes.slice(0, partes.length - 2).join(" ") : partes[0] || "";
+    apellido = partes.length > 2 ? partes.slice(-2).join(" ") : partes.slice(1).join(" ") || partes[0] || "";
+  }
   const total = Math.round(Number(p.total) || 0), envio = Math.round(Number(p.envio) || 0);
   if (total < 1000) throw new Error("total no válido");
   const dir = { lineOne: limpiar(p.direccion, 100), city: limpiar(p.ciudad, 50), country: "CO" };
@@ -676,11 +681,18 @@ async function avisoAddi(req, env, url) {
     // Solo se actualizan estos campos del crédito: el link (url, codigo, t) que creó el panel se conserva
     // Al renovar la página de pago se crean solicitudes nuevas: los avisos de una solicitud vieja (vencida o abandonada)
     // no deben tapar el estado de la actual. Un aprobado siempre cuenta.
+    // Un "no aprobado" solo cuenta si es de la solicitud vigente. Si no se puede comprobar (falla al leer), se responde error
+    // para que Addi reintente, en vez de bloquear el link del cliente con el aviso de una solicitud vieja o abandonada.
     const orden = url.searchParams.get("o") || "";
-    if (estado !== "approved" && orden) {
-      try { const c = await leerCredito(env, reserva); if (c?.orden && c.orden !== orden) return json(cuerpoTxt || "{}"); } catch {}
+    if (estado !== "approved") {
+      let c;
+      try { c = await leerCredito(env, reserva); } catch (e) { return json('{"error":"no se pudo comprobar la solicitud"}', 500); }
+      if (!c || !c.orden || !orden || c.orden !== orden) {
+        await notificar(env, "ℹ️ Addi: aviso ignorado", `Reserva ${reserva} · estado ${estado || "?"} de una solicitud que ya no es la vigente (${orden || "sin orden"})`, 2, ["information_source"]);
+        return json(cuerpoTxt || "{}");
+      }
     }
-    const credito = { estado, monto: Number(d.approvedAmount) || 0, solicitud: String(d.applicationId || ""), tAviso: Date.now() };
+    const credito = { estado, monto: Number(d.approvedAmount) || 0, solicitud: String(d.applicationId || ""), tAviso: Date.now(), ordenAviso: orden };
     const campos = { credito: { mapValue: { fields: aCamposFS(credito) } } };
     const mascara = Object.keys(credito).map(k => "credito." + k);
     if (estado === "approved") { campos.pagado = { integerValue: String(Date.now()) }; mascara.push("pagado"); }
@@ -962,9 +974,14 @@ async function scConsultar(cfg, id, h) {
 const scFallido = e => ["Rejected", "Cancelled", "Expired", "Abandoned", "Failed"].includes(e);
 async function crearSiste(cfg, p, extra) {
   const limpiar = (t, n) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 #\-.,]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
-  const partes = String(p.nombre || "").trim().split(/\s+/);
-  const nombre = partes.length > 2 ? partes.slice(0, partes.length - 2).join(" ") : partes[0] || "";
-  const apellido = partes.length > 2 ? partes.slice(-2).join(" ") : partes.slice(1).join(" ") || partes[0] || "";
+  // Nombres y apellidos del titular como aparecen en la cédula (el cliente los escribe por separado en el link de saldo).
+  // Pedidos viejos solo traen el nombre completo: se reparte (2 palabras: 1+1; 3: 1 nombre + 2 apellidos; 4 o más: los 2 últimos son apellidos).
+  let nombre = String(p.nombres || "").trim(), apellido = String(p.apellidos || "").trim();
+  if (!nombre || !apellido) {
+    const partes = String(p.nombre || "").trim().split(/\s+/);
+    nombre = partes.length > 2 ? partes.slice(0, partes.length - 2).join(" ") : partes[0] || "";
+    apellido = partes.length > 2 ? partes.slice(-2).join(" ") : partes.slice(1).join(" ") || partes[0] || "";
+  }
   const total = Math.round(Number(p.total) || 0);
   if (total < 1000) throw new Error("total no válido");
   const ciudad = limpiar(String(p.ciudad || "").split(" - ")[0], 50).replace(/^Bogota.*$/i, "Bogota");

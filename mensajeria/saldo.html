@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="estilos.css?v=20261119g">
 <script>
 // Si el navegador entregó una copia vieja de esta página, cargar la publicada
-(function(){var V="20261201a";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
+(function(){var V="20261209a";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
 </script>
 <link rel="stylesheet" href="tema-catalogo.css?v=20261119g">
 <style>
@@ -83,8 +83,9 @@
       <div class="aviso" id="sLimite" hidden>Para compras desde $1.000.000 solo recibimos transferencia por Llave Bre-B o tarjeta de crédito.</div>
       <div id="sLlave" hidden></div>
       <div class="lista" id="sCredito" hidden>
-        <p class="nota" style="margin:0">Para tramitar tu crédito necesitamos estos datos:</p>
-        <div class="fila"><label>Número de cédula<input id="sCedula" inputmode="numeric" maxlength="13"></label></div>
+        <p class="nota" style="margin:0">Para tramitar tu crédito necesitamos los datos de <b>quien pide el crédito</b>, tal como aparecen en su cédula (aunque otra persona reciba el pedido):</p>
+        <div class="fila"><label>Nombres<input id="sTitNom" autocomplete="given-name" maxlength="50" placeholder="Ej: Juan Carlos"></label><label>Apellidos<input id="sTitApe" autocomplete="family-name" maxlength="50" placeholder="Ej: Pérez Gómez"></label></div>
+        <div class="fila"><label>Número de cédula<input id="sCedula" inputmode="numeric" maxlength="13"></label><label>Celular registrado en <span id="sCredMarca">Addi</span><input id="sTitTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="3001234567"></label></div>
       </div>
     </section>
     <section class="panel">
@@ -237,6 +238,7 @@ function pintar() {
   if (htmlMet !== ultimoMet) { ultimoMet = htmlMet; $("#sMetodos").innerHTML = htmlMet; }
   $("#sLimite").hidden = precioTotal() < C.LIMITE_CREDITO;
   $("#sCredito").hidden = !c.m.credito;
+  $("#sCredMarca").textContent = c.m.id === "siste" ? "Sistecrédito" : "Addi";
   // Pago con llave: mostrar la llave y el QR para escanear o guardar
   // Los datos de la llave Bre-B y el QR se muestran solo en la pantalla final, después de confirmar
   $("#sLlave").hidden = true;
@@ -315,7 +317,12 @@ $("#fSaldo").onsubmit = async e => {
   if (pideCorreo() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#sCorreo").value.trim())) return err("Escribe tu correo electrónico.", "#sCorreo");
   if (pideCedulaEnvio() && !/^\d{5,13}$/.test($("#sCedEnv").value.replace(/\D/g, ""))) return err("Escribe el número de cédula de quien recibe (Interrapidísimo lo exige).", "#sCedEnv");
   if (c.m.credito && !$("#sCedula").value.trim() && pideCedulaEnvio()) $("#sCedula").value = $("#sCedEnv").value;
+  if (c.m.credito && $("#sTitNom").value.trim().length < 2) return err("Escribe los nombres de quien pide el crédito, como aparecen en la cédula.", "#sTitNom");
+  if (c.m.credito && $("#sTitApe").value.trim().length < 2) return err("Escribe los apellidos de quien pide el crédito, como aparecen en la cédula.", "#sTitApe");
   if (c.m.credito && !/^\d{5,13}$/.test($("#sCedula").value.replace(/\D/g, ""))) return err("Escribe tu cédula para tramitar el crédito.", "#sCedula");
+  const telTit = $("#sTitTel").value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "");
+  if (c.m.credito && !/^3\d{9}$/.test(telTit)) return err("Escribe el celular (10 dígitos) que tienes registrado en " + (c.m.id === "siste" ? "Sistecrédito" : "Addi") + ".", "#sTitTel");
+  const limpioTit = t => t.trim().replace(/\s+/g, " ").slice(0, 50);
   const respuesta = {
     ciudad: env.ciudad, tipoEnvio: env.tipo, ciudadLocal: claveLocal(env) || "", transportadora: !S.envioFijo && env.tipo === "nacional" ? (T.ENVIO_TRANSP.find(t => t.id === env.transp)?.n || "") : "",
     envio: c.envio, envioFijo: !!S.envioFijo, envioPorConfirmar: !S.envioFijo && env.tipo === "otro", metodo: c.m.id, metodoTxt: c.m.t, recargo: c.recargo, total: c.total, saldo: Math.max(saldoBase(), 0),
@@ -324,6 +331,8 @@ $("#fSaldo").onsubmit = async e => {
     cedula: c.m.credito ? $("#sCedula").value.replace(/\D/g, "") : pideCedulaEnvio() ? $("#sCedEnv").value.replace(/\D/g, "") : "",
     cedulaEnvio: pideCedulaEnvio() ? $("#sCedEnv").value.replace(/\D/g, "") : "", correo: pideCorreo() ? $("#sCorreo").value.trim().toLowerCase() : ""
   };
+  // Titular del crédito (Addi / Sistecrédito): puede ser distinto de quien recibe
+  if (c.m.credito) respuesta.titular = { nombres: limpioTit($("#sTitNom").value), apellidos: limpioTit($("#sTitApe").value), tel: telTit };
   const b = $("#sBtn"); b.disabled = true; b.textContent = "Enviando…";
   try {
     await updateDoc(doc(db, "saldos", id), { estado: "confirmado", respuesta, confirmado: Date.now() });
