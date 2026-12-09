@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T09:01:26.639Z","productos":{
+{"actualizado":"2026-12-09T09:06:25.607Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -130,6 +130,7 @@
 "ITTAKESTWOEUR|SWITCH":[{"sku":"0162","publicado":173990,"precio":265000,"oferta":173990,"estado":"active","stock":6}],
 "ITTAKESTWO|SWITCH2":[{"sku":"1014","publicado":212990,"precio":299990,"oferta":212990,"estado":"active","stock":0}],
 "JURASSICWORLDEVOLUTION3|PS5":[{"sku":"0665","publicado":256990,"precio":350000,"oferta":256990,"estado":"active","stock":2}],
+"JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":6}],
 "KENABRIDGEOFSPIRITSDELUXEEDITIONEUR|PS5":[{"sku":"0090","publicado":137990,"precio":205000,"oferta":137990,"estado":"active","stock":3}],
 "KINGDOMCOMEDELIVERANCEII|PS5":[{"sku":"0507","publicado":194990,"precio":399000,"oferta":194990,"estado":"active","stock":1}],
 "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5":[{"sku":"01031","publicado":199990,"precio":249990,"oferta":199990,"estado":"active","stock":3}],
@@ -159,6 +160,7 @@
 "MARIOANDLUIGIBROTHERSHIP|SWITCH":[{"sku":"0392","publicado":208990,"precio":299000,"oferta":208990,"estado":"active","stock":3}],
 "MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":12}],
 "MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":341990,"precio":450000,"oferta":341990,"estado":"active","stock":9}],
+"MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":3}],
 "MARVELSSPIDERMAN2|PS5":[{"sku":"0153","publicado":209990,"precio":369000,"oferta":209990,"estado":"active","stock":12}],
 "MARVELSWOLVERINE|PS5":[{"sku":"0984","publicado":269990,"precio":329990,"oferta":269990,"estado":"active","stock":4}],
 "MARVELTOKONFIGHTINGSOULS|PS5":[{"sku":"01032","publicado":264990,"precio":314990,"oferta":264990,"estado":"active","stock":3}],
@@ -267,6 +269,7 @@
 "THEBLOODOFDAWNWALKER|PS5":[{"sku":"0987","publicado":319990,"precio":399990,"oferta":319990,"estado":"active","stock":2}],
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
 "THECREW2|PS4":[{"sku":"0027","publicado":100990,"precio":166000,"oferta":100990,"estado":"active","stock":3}],
+"THECREWMOTORFEST|PS4":[{"sku":"0191","publicado":288000,"precio":298000,"oferta":288000,"estado":"active","stock":0}],
 "THECREWMOTORFEST|PS5":[{"sku":"0192","publicado":159990,"precio":255000,"oferta":159990,"estado":"active","stock":2}],
 "THEFIRSTBERSERKERKHAZAN|PS5":[{"sku":"0756","publicado":179990,"precio":250990,"oferta":179990,"estado":"active","stock":6}],
 "THELASTOFUSPART2EUR|PS4":[{"sku":"0019","publicado":184990,"precio":280000,"oferta":184990,"estado":"active","stock":0}],
