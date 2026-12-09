@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T02:03:40.721Z","productos":{
+{"actualizado":"2026-12-09T02:04:47.569Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -251,7 +251,7 @@
 "STAROCEANTHEDIVINEFORCE|PS4":[{"sku":"0396","publicado":129990,"precio":199000,"oferta":129990,"estado":"active","stock":1}],
 "STELLARBLADE|PS5":[{"sku":"0483","publicado":214990,"precio":399000,"oferta":214990,"estado":"active","stock":1}],
 "STRANGEROFPARADISEFINALFANTASYORIGIN|PS4":[{"sku":"0047","publicado":134990,"precio":202000,"oferta":134990,"estado":"active","stock":1}],
-"STRANGEROFPARADISEFINALFANTASYORIGIN|PS5":[{"sku":"0338","publicado":149990,"precio":180000,"oferta":149990,"estado":"active","stock":0}],
+"STRANGEROFPARADISEFINALFANTASYORIGIN|PS5":[{"sku":"0338","publicado":137990,"precio":180000,"oferta":137990,"estado":"active","stock":1}],
 "STRAY|SWITCH":[{"sku":"0810","publicado":169990,"precio":250000,"oferta":169990,"estado":"active","stock":0}],
 "SUBNAUTICABELOWZERO|PS4":[{"sku":"0305","publicado":139990,"precio":185990,"oferta":139990,"estado":"active","stock":3}],
 "SUPERMARIO3DWORLDBOWSERSFURY|SWITCH":[{"sku":"0128","publicado":229990,"precio":280000,"oferta":229990,"estado":"active","stock":0}],
@@ -286,7 +286,7 @@
 "TONYHAWKPROSKATER34|PS5":[{"sku":"0545","publicado":179990,"precio":299000,"oferta":179990,"estado":"active","stock":1}],
 "TORMENTEDSOULS2|PS5":[{"sku":"0988","publicado":193990,"precio":250000,"oferta":193990,"estado":"active","stock":3}],
 "UFC5|PS5":[{"sku":"0313","publicado":188990,"precio":305990,"oferta":188990,"estado":"active","stock":2}],
-"UFC6|PS5":[{"sku":"0731","publicado":287990,"precio":399990,"oferta":287990,"estado":"active","stock":0}],
+"UFC6|PS5":[{"sku":"0731","publicado":245990,"precio":399990,"oferta":245990,"estado":"active","stock":3}],
 "UNCHARTED4ATHIEFSEND|PS4":[{"sku":"0757","publicado":122990,"precio":190000,"oferta":122990,"estado":"active","stock":2}],
 "UNCHARTEDLEGACYOFTHIEVESCOLLECTION|PS5":[{"sku":"0577","publicado":149990,"precio":230000,"oferta":149990,"estado":"active","stock":0}],
 "UNCHARTEDTHELOSTLEGACY|PS4":[{"sku":"0803","publicado":122990,"precio":199000,"oferta":122990,"estado":"active","stock":4}],
