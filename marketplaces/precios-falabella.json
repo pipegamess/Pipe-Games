@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T05:11:23.715Z","productos":{
+{"actualizado":"2026-12-09T05:13:13.582Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -10,7 +10,7 @@
 "ASSASSINSCREEDODYSSEY|PS4":[{"sku":"0397","publicado":104990,"precio":120000,"oferta":104990,"estado":"active","stock":1}],
 "ASSASSINSCREEDORIGINS|PS4":[{"sku":"0992","publicado":99990,"precio":150000,"oferta":99990,"estado":"active","stock":0}],
 "ASSASSINSCREEDROGUEREMASTERED|PS4":[{"sku":"0522","publicado":109990,"precio":190000,"oferta":109990,"estado":"active","stock":3}],
-"ASSASSINSCREEDSHADOWS|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":0}],
+"ASSASSINSCREEDSHADOWS|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":12}],
 "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH":[{"sku":"0760","publicado":137990,"precio":230000,"oferta":137990,"estado":"active","stock":3}],
 "ASSASSINSCREEDVALHALLA|PS4":[{"sku":"0046","publicado":129990,"precio":201000,"oferta":129990,"estado":"active","stock":4}],
 "ASSETTOCORSACOMPETIZIONE|PS5":[{"sku":"0022","publicado":137990,"precio":170000,"oferta":137990,"estado":"active","stock":3}],
@@ -40,7 +40,7 @@
 "CONTROLDUALSENSEGALACTICPURPLE|PS5":[{"sku":"0800","publicado":316990,"precio":399000,"oferta":316990,"estado":"active","stock":4}],
 "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5":[{"sku":"0681","publicado":389990,"precio":490000,"oferta":389990,"estado":"active","stock":4}],
 "CONTROLDUALSENSEREMIXGREEN|PS5":[{"sku":"0799","publicado":335990,"precio":399000,"oferta":335990,"estado":"active","stock":3}],
-"CONTROLDUALSENSETECHNORED|PS5":[{"sku":"0680","publicado":335990,"precio":480000,"oferta":335990,"estado":"active","stock":0}],
+"CONTROLDUALSENSETECHNORED|PS5":[{"sku":"0680","publicado":335990,"precio":480000,"oferta":335990,"estado":"active","stock":1}],
 "COOKINGMAMACOOKSTAR|SWITCH":[{"sku":"0762","publicado":155990,"precio":230000,"oferta":155990,"estado":"active","stock":3}],
 "CRASH4BANDICOOTITSABOUTTIME|PS4":[{"sku":"0429","publicado":149990,"precio":225000,"oferta":149990,"estado":"active","stock":2}],
 "CRASHBANDICOOT4|SWITCH":[{"sku":"0485","publicado":155990,"precio":240000,"oferta":155990,"estado":"active","stock":10}],
@@ -307,5 +307,5 @@
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
 "ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":6}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":6}],
-"ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}]
+"ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":9}]
 }}
