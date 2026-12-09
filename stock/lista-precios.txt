@@ -19,6 +19,7 @@ College Football 25 90 mil
 Control Dualsense Cobalt Blue - Cfi-ZCT1W 270 mil
 Control Dualsense Galactic Purple - Cfi-ZCT1W 250 mil
 Control Dualsense Marathon Limited Edition - Cfi-ZCT1W 305 mil
+Control Dualsense Techno Red - Cfi-ZCT2W 270 mil
 Control Dualsense Remix Green - Cfi-ZCT2W 270 mil
 Crimson Desert 210 mil
 Cronos: The New Dawn 155 mil
@@ -44,6 +45,7 @@ Hitman: World of Assassination 130 mil
 Hogwarts Legacy 120 mil
 Hot Wheels Unleashed 2 Turbocharged 95 mil
 Jurassic World Evolution 3 199 mil
+Kena: Bridge of Spirits Deluxe Edition 105 mil
 Kingdom Come Deliverance Royal Edition 155 mil
 Kingdom Come: Deliverance II 155 mil
 Like A Dragon: Ishin 150 mil
@@ -100,12 +102,14 @@ Yakuza Kiwami 3 Dark Ties 225 mil
 
 PS4:
 Armored Core VI 155 mil
+Assassin's Creed Rogue Remastered 80 mil
 Assassin's Creed Valhalla 90 mil
 Assassins Creed Mirage 85 mil
 Assassins Creed Odyssey 75 mil
 Assetto Corsa Ultimate Edition 115 mil
 Batman Arkham Collection 99 mil
 Batman: Arkham Knight 73 mil
+Bloodborne Estándar 75 mil
 Borderlands Game of The Year Edition 55 mil
 Crash Bandicoot 4: It's About Time 115 mil
 Crash Bandicoot N. Sane Trilogy Goty 115 mil
@@ -122,6 +126,7 @@ Fatal Frame: Maiden of Black Water (Jpn) 195 mil
 Final Fantasy I-VI Collection Anniversary 185 mil
 Ghost of Tsushima 95 mil
 God of War 2018 80 mil
+God of War III Remastered 75 mil
 God of War Ragnarök 115 mil
 Gran Turismo 7 125 mil
 Grand Theft Auto V Premium Edition 80 mil
@@ -173,7 +178,7 @@ Dragon Quest XI S Echoes of An Elusive Age Definitive Edition 145 mil
 Elden Ring Tarnished Edition 250 mil
 Estuche Viajero Switch 2 Negro 130 mil
 Final Fantasy VII Rebirth 185 mil
-Fire Emblem Fortune´s Wave 260 mil
+Fire Emblem Fortune´s Wave 270 mil
 Granblue Fantasy Relink Endless Ragnarok 190 mil
 Hyrule Warriors: Age of Imprisonment 240 mil
 Kirby Air Riders 255 mil
@@ -242,7 +247,9 @@ Super Mario Maker 2 175 mil
 Super Mario Odyssey 175 mil
 Super Mario Party Jamboree 170 mil
 Super Smash Bros Ultimate 170 mil
+The Legend of Zelda: Breath of The Wild 180 mil
 The Legend of Zelda: Link's Awakening 175 mil
+The Legend of Zelda: Tears of The Kingdom 180 mil
 Xenoblade Chronicles X: Definitive Edition 170 mil
 
 OTROS:
