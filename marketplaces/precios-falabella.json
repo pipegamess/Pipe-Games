@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T15:33:00.168Z","productos":{
+{"actualizado":"2026-12-09T15:36:32.031Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -158,7 +158,7 @@
 "MALETAVIAJERASWITCH2NEGRO|SWITCH2":[{"sku":"0725","publicado":224990,"precio":299990,"oferta":224990,"estado":"active","stock":0}],
 "MANEATER|PS5":[{"sku":"0666","publicado":154990,"precio":199000,"oferta":154990,"estado":"active","stock":3}],
 "MARIOANDLUIGIBROTHERSHIP|SWITCH":[{"sku":"0392","publicado":208990,"precio":299000,"oferta":208990,"estado":"active","stock":3}],
-"MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":10}],
+"MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":9}],
 "MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":341990,"precio":450000,"oferta":341990,"estado":"active","stock":9}],
 "MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":3}],
 "MARVELSSPIDERMAN2|PS5":[{"sku":"0153","publicado":209990,"precio":369000,"oferta":209990,"estado":"active","stock":12}],
@@ -259,7 +259,7 @@
 "STRAY|SWITCH":[{"sku":"0810","publicado":169990,"precio":250000,"oferta":169990,"estado":"active","stock":0}],
 "SUBNAUTICABELOWZERO|PS4":[{"sku":"0305","publicado":139990,"precio":185990,"oferta":139990,"estado":"active","stock":3}],
 "SUPERMARIO3DWORLDBOWSERSFURY|SWITCH":[{"sku":"0128","publicado":229990,"precio":280000,"oferta":229990,"estado":"active","stock":0}],
-"SUPERMARIOBROSWONDER|SWITCH":[{"sku":"0172","publicado":215990,"precio":315000,"oferta":215990,"estado":"active","stock":10}],
+"SUPERMARIOBROSWONDER|SWITCH":[{"sku":"0172","publicado":215990,"precio":315000,"oferta":215990,"estado":"active","stock":9}],
 "SUPERMARIOGALAXYSUPERMARIOGALAXY2|SWITCH":[{"sku":"0642","publicado":250990,"precio":290000,"oferta":250990,"estado":"active","stock":10}],
 "SUPERMARIOMAKER2|SWITCH":[{"sku":"0119","publicado":221990,"precio":264000,"oferta":221990,"estado":"active","stock":2}],
 "SUPERMARIOODYSSEY|SWITCH":[{"sku":"0125","publicado":221990,"precio":273000,"oferta":221990,"estado":"active","stock":11}],
