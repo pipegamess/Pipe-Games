@@ -1,14 +1,21 @@
 name: Diagnóstico - verificar precios de llegadas
+# Solo lee Mercado Libre y Falabella: compara lo que queda neto de cada llegada activa con su precio de LISTADO.
+# Corre a mano o al cambiar el script; el resultado queda en marketplaces/diag-precios.txt
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [marketplaces/diag-precios.js]
 permissions:
-  contents: read
+  contents: write
 jobs:
   diag:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -16,5 +23,10 @@ jobs:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
-          Q: ${{ inputs.q }}
-        run: node marketplaces/diag-precios.js
+        run: node marketplaces/diag-precios.js > marketplaces/diag-precios.txt 2>&1 || true
+      - run: |
+          git config user.name "pipe-games-bot"
+          git config user.email "bot@pipegames.com.co"
+          git add marketplaces/diag-precios.txt
+          git commit -q -m "Diagnóstico de precios de llegadas" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep $((RANDOM % 10 + 3 * i)); done
