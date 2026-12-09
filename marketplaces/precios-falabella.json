@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-09T04:56:21.781Z","productos":{
+{"actualizado":"2026-12-09T05:01:21.568Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -10,7 +10,7 @@
 "ASSASSINSCREEDODYSSEY|PS4":[{"sku":"0397","publicado":104990,"precio":120000,"oferta":104990,"estado":"active","stock":1}],
 "ASSASSINSCREEDORIGINS|PS4":[{"sku":"0992","publicado":99990,"precio":150000,"oferta":99990,"estado":"active","stock":0}],
 "ASSASSINSCREEDROGUEREMASTERED|PS4":[{"sku":"0522","publicado":109990,"precio":190000,"oferta":109990,"estado":"active","stock":3}],
-"ASSASSINSCREEDSHADOWSMEX|PS5":[{"sku":"0506","publicado":139990,"precio":259000,"oferta":139990,"estado":"active","stock":0}],
+"ASSASSINSCREEDSHADOWSMEX|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":12}],
 "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH":[{"sku":"0760","publicado":137990,"precio":230000,"oferta":137990,"estado":"active","stock":3}],
 "ASSASSINSCREEDVALHALLA|PS4":[{"sku":"0046","publicado":129990,"precio":201000,"oferta":129990,"estado":"active","stock":4}],
 "ASSETTOCORSACOMPETIZIONE|PS5":[{"sku":"0022","publicado":137990,"precio":170000,"oferta":137990,"estado":"active","stock":3}],
@@ -263,7 +263,7 @@
 "TEKKEN8|PS5":[{"sku":"0256","publicado":149990,"precio":345000,"oferta":149990,"estado":"active","stock":1}],
 "THEBLOODOFDAWNWALKER|PS5":[{"sku":"0987","publicado":319990,"precio":399990,"oferta":319990,"estado":"active","stock":2}],
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
-"THECREW2|PS4":[{"sku":"0027","publicado":156000,"precio":166000,"oferta":156000,"estado":"active","stock":0}],
+"THECREW2|PS4":[{"sku":"0027","publicado":100990,"precio":166000,"oferta":100990,"estado":"active","stock":3}],
 "THECREWMOTORFEST|PS4":[{"sku":"0191","publicado":288000,"precio":298000,"oferta":288000,"estado":"active","stock":0}],
 "THECREWMOTORFEST|PS5":[{"sku":"0192","publicado":159990,"precio":255000,"oferta":159990,"estado":"active","stock":2}],
 "THEFIRSTBERSERKERKHAZAN|PS5":[{"sku":"0756","publicado":179990,"precio":250990,"oferta":179990,"estado":"active","stock":6}],
@@ -272,7 +272,7 @@
 "THELASTOFUSPARTI|PS5":[{"sku":"0100","publicado":181990,"precio":280000,"oferta":181990,"estado":"active","stock":0}],
 "THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":3}],
 "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH":[{"sku":"0381","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
-"THELEGENDOFZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":224990,"precio":319000,"oferta":224990,"estado":"active","stock":0}],
+"THELEGENDOFZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":10}],
 "THEQUARRY|PS4":[{"sku":"0492","publicado":154990,"precio":199990,"oferta":154990,"estado":"active","stock":1}],
 "THETEXASCHAINSAWMASSACRE|PS5":[{"sku":"0209","publicado":139990,"precio":224000,"oferta":139990,"estado":"active","stock":2}],
 "THEWALKINGDEADTHETELLTALEDEFINITIVESERIES|PS4":[{"sku":"0010","publicado":97990,"precio":155000,"oferta":97990,"estado":"active","stock":3}],
