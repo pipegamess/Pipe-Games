@@ -4333,6 +4333,15 @@ let activeTab = "ps4";
   }
 })();
 
+// Imágenes tal como vienen en el catálogo publicado: la copia del navegador solo guarda las que cambiaron
+// (las fotos incrustadas pesan mucho y llenaban la memoria del navegador, de ~5 MB).
+const PG_BASE_IMG = {};
+["ps4","ps5","switch","acc"].forEach(tab => (datasets[tab] || []).forEach(g => {
+  PG_BASE_IMG[g.name + "|" + g.platform] = { img: g.img || null, imgs: JSON.stringify(g.imgs && g.imgs.length ? g.imgs : null) };
+}));
+try { ["ps4","ps5","switch","acc"].forEach(tab => localStorage.removeItem("pgImages_" + tab)); } catch (e) {}
+let pgAvisoMemoria = false;
+
 function loadState() {
   try { JSON.parse(localStorage.getItem("pgEliminados") || "[]").forEach(k => { if (!PG_ELIMINADOS.includes(k)) PG_ELIMINADOS.push(k); }); } catch (e) {}
   ["ps4","ps5","switch","acc"].forEach(tab => {
@@ -4399,22 +4408,38 @@ loadState();
 function saveState(tab) {
   const arr = datasets[tab];
   // Save full state (new system) - stores order, names, prices, active, img
-  const fullState = arr.map(g => ({
-    name: g.name,
-    platform: g.platform,
-    price: g.price,
-    active: g.active,
-    img: g.img || null,
-    imgs: (g.imgs && g.imgs.length) ? g.imgs : undefined,
-    estreno: g.estreno || false
-  }));
+  // Las imágenes que no cambiaron frente al catálogo publicado no se copian (al cargar se toman del catálogo)
+  const fullState = arr.map(g => {
+    const base = PG_BASE_IMG[g.name + "|" + g.platform];
+    const imgs = (g.imgs && g.imgs.length) ? g.imgs : undefined;
+    const imgIgual = base && (g.img || null) === base.img;
+    const imgsIguales = base && JSON.stringify(imgs || null) === base.imgs;
+    return {
+      name: g.name,
+      platform: g.platform,
+      price: g.price,
+      active: g.active,
+      img: imgIgual ? null : (g.img || null),
+      imgs: imgsIguales ? undefined : imgs,
+      estreno: g.estreno || false
+    };
+  });
   try { localStorage.setItem("pgFull_" + tab, JSON.stringify(fullState)); }
-  catch (e) { alert("⚠️ El navegador no pudo guardar todo (memoria llena). Los cambios siguen en pantalla: usa EXPORTAR para no perderlos."); }
-  // Also save legacy keys for exportarHTML compatibility
+  catch (e) {
+    // Sin espacio: se borra la copia vieja para que al recargar no vuelva un estado desactualizado
+    try { localStorage.removeItem("pgFull_" + tab); } catch (e2) {}
+    if (!pgAvisoMemoria) {
+      pgAvisoMemoria = true;
+      const auto = document.getElementById("ghAuto");
+      alert(auto && auto.checked
+        ? "⚠️ La memoria del navegador está llena, pero tus cambios se publican en GitHub automáticamente. Espera a que diga \"Publicado\" antes de cerrar o recargar."
+        : "⚠️ El navegador no pudo guardar todo (memoria llena). Los cambios siguen en pantalla: usa EXPORTAR para no perderlos.");
+    }
+  }
+  // Claves livianas de compatibilidad (sin imágenes)
   try {
   localStorage.setItem("pgState_" + tab, JSON.stringify(arr.map(g => g.active)));
   localStorage.setItem("pgPrices_" + tab, JSON.stringify(arr.map(g => g.price)));
-  localStorage.setItem("pgImages_" + tab, JSON.stringify(arr.map(g => g.img || null)));
   localStorage.setItem("pgNames_" + tab, JSON.stringify(arr.map(g => g.name)));
   } catch (e) {}
 }
