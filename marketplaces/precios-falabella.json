@@ -1,8 +1,8 @@
-{"actualizado":"2026-12-10T18:41:26.626Z","productos":{
+{"actualizado":"2026-12-10T18:46:26.310Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
-"ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2":[{"sku":"0700","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":1}],
+"ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2":[{"sku":"0700","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":0}],
 "ANIMALCROSSINGNEWHORIZONS|SWITCH":[{"sku":"0136","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":4}],
 "ARMOREDCOREVI|PS4":[{"sku":"0180","publicado":188990,"precio":300000,"oferta":188990,"estado":"active","stock":0}],
 "ASSASSINSCREEDBLACKFLAGRESYNCED|PS5":[{"sku":"0735","publicado":259990,"precio":359000,"oferta":259990,"estado":"active","stock":2}],
@@ -50,7 +50,7 @@
 "CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":1}],
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":0}],
-"CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":3}],
+"CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":2}],
 "CUPHEAD|PS4":[{"sku":"0029","publicado":137990,"precio":200000,"oferta":137990,"estado":"active","stock":6}],
 "CUPHEAD|SWITCH":[{"sku":"0123","publicado":149990,"precio":215000,"oferta":149990,"estado":"active","stock":2}],
 "CYBERPUNK2077COLLECTOREDITION|PS4":[{"sku":"0016","publicado":195990,"precio":250000,"oferta":195990,"estado":"active","stock":0}],
