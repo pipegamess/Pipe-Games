@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-10T10:41:23.299Z","productos":{
+{"actualizado":"2026-12-10T10:46:29.286Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -13,6 +13,7 @@
 "ASSASSINSCREEDSHADOWS|PS5":[{"sku":"0506","publicado":137990,"precio":259000,"oferta":137990,"estado":"active","stock":12}],
 "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH":[{"sku":"0760","publicado":137990,"precio":230000,"oferta":137990,"estado":"active","stock":3}],
 "ASSASSINSCREEDVALHALLA|PS4":[{"sku":"0046","publicado":129990,"precio":201000,"oferta":129990,"estado":"active","stock":2}],
+"ASSETTOCORSACOMPETIZIONE|PS5":[{"sku":"0022","publicado":137990,"precio":170000,"oferta":137990,"estado":"active","stock":3}],
 "ASSETTOCORSAULTIMATEEDITION|PS4":[{"sku":"0374","publicado":149990,"precio":220000,"oferta":149990,"estado":"active","stock":1}],
 "BASEDECARGADUALSENSE|PS5":[{"sku":"0171","publicado":159990,"precio":215000,"oferta":159990,"estado":"active","stock":5}],
 "BATMANARKHAMCOLLECTION|PS4":[{"sku":"0479","publicado":139990,"precio":225000,"oferta":139990,"estado":"active","stock":5}],
@@ -117,6 +118,7 @@
 "HALOCAMPAIGNEVOLVED|PS5":[{"sku":"0814","publicado":232990,"precio":299000,"oferta":232990,"estado":"active","stock":0}],
 "HELLONEIGHBOR2|PS4":[{"sku":"0164","publicado":140990,"precio":209000,"oferta":140990,"estado":"active","stock":1}],
 "HITMANWORLDOFASSASSINATION|PS5":[{"sku":"0224","publicado":169990,"precio":290000,"oferta":169990,"estado":"active","stock":4}],
+"HOGWARTSLEGACY|PS4":[{"sku":"0073","publicado":143990,"precio":305000,"oferta":143990,"estado":"active","stock":10}],
 "HOGWARTSLEGACY|PS5":[{"sku":"0176","publicado":155990,"precio":295000,"oferta":155990,"estado":"active","stock":6}],
 "HOLLOWKNIGHT|PS4":[{"sku":"0480","publicado":164990,"precio":299000,"oferta":164990,"estado":"active","stock":3}],
 "HOLLOWKNIGHT|SWITCH":[{"sku":"0699","publicado":173990,"precio":250000,"oferta":173990,"estado":"active","stock":6}],
@@ -227,6 +229,7 @@
 "REDDEADREDEMPTION|SWITCH":[{"sku":"0765","publicado":161990,"precio":220000,"oferta":161990,"estado":"active","stock":3}],
 "RESIDENTEVIL2|PS4":[{"sku":"0207","publicado":109990,"precio":164000,"oferta":109990,"estado":"active","stock":3}],
 "RESIDENTEVIL2|PS5":[{"sku":"0432","publicado":109990,"precio":199000,"oferta":109990,"estado":"active","stock":1}],
+"RESIDENTEVIL3|PS4":[{"sku":"0024","publicado":119990,"precio":167000,"oferta":119990,"estado":"active","stock":0}],
 "RESIDENTEVIL3|PS5":[{"sku":"0433","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
 "RESIDENTEVIL4REMAKE|PS4":[{"sku":"0065","publicado":119990,"precio":199000,"oferta":119990,"estado":"active","stock":0}],
 "RESIDENTEVILVILLAGE|PS5":[{"sku":"0082","publicado":106990,"precio":175000,"oferta":106990,"estado":"active","stock":3}],
@@ -265,6 +268,7 @@
 "TEKKEN8|PS5":[{"sku":"0256","publicado":149990,"precio":345000,"oferta":149990,"estado":"active","stock":1}],
 "THEBLOODOFDAWNWALKER|PS5":[{"sku":"0987","publicado":319990,"precio":399990,"oferta":319990,"estado":"active","stock":2}],
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
+"THECREW2|PS4":[{"sku":"0027","publicado":100990,"precio":166000,"oferta":100990,"estado":"active","stock":2}],
 "THECREWMOTORFEST|PS4":[{"sku":"0191","publicado":288000,"precio":298000,"oferta":288000,"estado":"active","stock":0}],
 "THECREWMOTORFEST|PS5":[{"sku":"0192","publicado":159990,"precio":255000,"oferta":159990,"estado":"active","stock":2}],
 "THEFIRSTBERSERKERKHAZAN|PS5":[{"sku":"0756","publicado":179990,"precio":250990,"oferta":179990,"estado":"active","stock":6}],
