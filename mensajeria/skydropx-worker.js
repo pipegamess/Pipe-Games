@@ -2050,7 +2050,9 @@ async function proxyML(req, env, responder) {
      plataformas los pedidos que el Excel todavía no anotó.
    - La macro del Excel lee /sync/pedidos?para=excel (con cliente y precio) y los anota; luego marca /sync/anotados.
    Secretos opcionales: FALABELLA_USER_ID y FALABELLA_API_KEY (pedidos de Falabella), GITHUB_TOKEN (dispara la sincronización al llegar un pedido). */
-const RET_ML = 0.02;          // retenciones aproximadas de Mercado Libre sobre el valor de la venta (calculadora Pipe Games)
+// retenciones: Mercado Libre no le reporta impuestos a Felipe → no se descuentan (regla de Felipe, 10-dic-2026: "solo el total que indica el sistema")
+const RET_ML = 0;
+let ULTIMO_ERROR_MP = "";
 const FLEX_ML = 10000;        // costo del mensajero en una venta Flex (Esneyder)
 async function leerPedidos(env, tk) {
   const d = await leerDocFS(env, tk, "privado/pedidos");
@@ -2079,12 +2081,13 @@ async function netoMercadoPago(env, j) {
       if (p.status !== "approved") continue;
       const r = await fetch("https://api.mercadopago.com/v1/payments/" + p.id, { headers: { Authorization: "Bearer " + token, Accept: "application/json" } });
       const pj = await r.json().catch(() => ({}));
-      if (!r.ok || typeof pj.net_received_amount !== "number") return null;
+      if (!r.ok || typeof pj.net_received_amount !== "number") { ULTIMO_ERROR_MP = `pago ${p.id}: HTTP ${r.status} ${JSON.stringify(pj).slice(0, 160)}`; return null; }
       suma += pj.net_received_amount; pagos++;
       if ((pj.fee_details || []).some(f => /shipping/i.test(String(f.type || "")))) envioDescontado = true;
     }
+    if (!pagos) ULTIMO_ERROR_MP = "sin pagos aprobados: " + JSON.stringify((j.payments || []).map(p => [p.id, p.status]));
     return pagos ? { neto: suma, envioDescontado } : null;
-  } catch { return null; }
+  } catch (e) { ULTIMO_ERROR_MP = "excepción " + e.message; return null; }
 }
 async function pedidoML(env, id) {
   const o = await apiML(env, "/orders/" + id);
@@ -2110,9 +2113,10 @@ async function pedidoML(env, id) {
     neto = Math.round(mp.neto - envioAparte - extra);
     detalle = `Mercado Libre pedido ${j.id}: neto Mercado Libre $${Math.round(mp.neto - envioAparte)}` + (envioAparte ? ` (incluye envío $${envioAparte})` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   } else {
-    const ret = Math.round(bruto * RET_ML);
-    neto = Math.round(bruto - comision - costoEnvio - ret - extra);
-    detalle = `Mercado Libre pedido ${j.id} (cálculo aprox., Mercado Pago no respondió): venta $${bruto} − comisión $${Math.round(comision)} − envío $${Math.round(costoEnvio)} − retenciones aprox. $${ret}` + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
+    // en Flex el envío lo hace Felipe (Mercado Libre no se lo cobra): solo se restan los $10.000 del mensajero
+    const envio = flex ? 0 : Math.round(costoEnvio), ret = Math.round(bruto * RET_ML);
+    neto = Math.round(bruto - comision - envio - ret - extra);
+    detalle = `Mercado Libre pedido ${j.id} (cálculo, Mercado Pago no respondió): venta $${bruto} − comisión $${Math.round(comision)}` + (envio ? ` − envío $${envio}` : "") + (ret ? ` − retenciones $${ret}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   }
   return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente), envio: String((j.shipping && j.shipping.id) || ""),
     plataforma: flex ? "MERCADO FLEX ESNEYDER" : "MERCADO LIBRE", neto, detalle };
@@ -2352,7 +2356,7 @@ async function rutasSync(req, env, url, responder, ctx) {
       }
       await guardarPedidos(env, tk, p);
       const sig = desde + 6 < todosML.length ? desde + 6 : null;
-      return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores,
+      return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores, errorMP: ULTIMO_ERROR_MP,
         revisadas: todosML.slice(desde, desde + 6).map(x => ({ id: x.id, titulo: (x.items[0] || {}).titulo, neto: x.neto, fecha: x.fecha })) });
     }
     if (req.method === "POST" && url.pathname === "/sync/anotados") {

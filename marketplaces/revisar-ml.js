@@ -11,6 +11,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
     for (const x of d.revisadas) { n++; out.push(`OK\t${x.id}\t${new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10)}\t${String(x.titulo).slice(0, 50)}\t${x.neto}`); }
     for (const c of d.cambios) out.push(`CAMBIO\t${c.id}\t${String(c.titulo).slice(0, 50)}\t${c.cancelada ? "CANCELADA" : c.antes + " -> " + c.ahora + (c.flex ? " (FLEX)" : "")}\t${c.detalle || ""}`);
     for (const e of d.errores) out.push("ERR\t" + e);
+    if (d.errorMP) out.push("MP\t" + d.errorMP);
     desde = d.siguiente;
   }
   out.unshift(`TOTAL ${total} · revisadas ${n}`);
