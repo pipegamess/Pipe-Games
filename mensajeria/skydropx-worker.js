@@ -2093,12 +2093,15 @@ async function pedidoML(env, id) {
   const o = await apiML(env, "/orders/" + id);
   if (!o.ok) throw new Error("orders/" + id + " " + o.status);
   const j = o.j;
-  let logistica = "", cliente = "", costoEnvio = 0;
+  let logistica = "", cliente = "", costoEnvio = 0, bonifEnvio = 0;
   if (j.shipping && j.shipping.id) {
     const sh = await apiML(env, "/shipments/" + j.shipping.id, { headers: { "x-format-new": "true" } });
     if (sh.ok) { logistica = sh.j.logistic_type || (sh.j.logistic && sh.j.logistic.type) || ""; cliente = (sh.j.destination && sh.j.destination.receiver_name) || (sh.j.receiver_address && sh.j.receiver_address.receiver_name) || ""; }
     const c = await apiML(env, "/shipments/" + j.shipping.id + "/costs");
-    if (c.ok && Array.isArray(c.j.senders)) costoEnvio = c.j.senders.reduce((a, x) => a + (Number(x.cost) || 0), 0);
+    if (c.ok && Array.isArray(c.j.senders)) {
+      costoEnvio = c.j.senders.reduce((a, x) => a + (Number(x.cost) || 0), 0);
+      bonifEnvio = c.j.senders.reduce((a, x) => a + (Number(x.save) || 0), 0);   // en Flex: "Bonificación por envío" que suma Mercado Libre
+    }
     if (c.ok && /self_service/.test(logistica)) COSTOS_FLEX[j.id] = JSON.stringify(c.j).slice(0, 700);
   }
   if (!cliente && j.buyer) cliente = [j.buyer.first_name, j.buyer.last_name].filter(Boolean).join(" ") || j.buyer.nickname || "";
@@ -2106,7 +2109,10 @@ async function pedidoML(env, id) {
   const items = (j.order_items || []).map(x => ({ ref: x.item && x.item.id, var: x.item && x.item.variation_id || "", titulo: x.item && x.item.title, cant: Number(x.quantity) || 1, unit: Number(x.unit_price) || 0, fee: Number(x.sale_fee) || 0 }));
   const bruto = items.reduce((a, x) => a + x.unit * x.cant, 0), comision = items.reduce((a, x) => a + x.fee * x.cant, 0);
   const extra = flex ? FLEX_ML : 0;
-  const mp = await netoMercadoPago(env, j);
+  // Igual que el detalle de la venta en Mercado Libre (regla de Felipe, 10-dic-2026):
+  //   normal: precio − cargo por venta − envío;  Flex: precio − cargo por venta + bonificación por envío − $10.000 del mensajero
+  //   (sin impuestos: a Felipe no se los reporta). Mercado Pago no da el neto de ML de forma confiable: no se usa.
+  const mp = null;
   let neto, detalle;
   if (mp) {
     // si Mercado Pago aún no descontó el envío que paga el vendedor (agencia), se resta aquí para llegar al neto de ML
@@ -2114,10 +2120,9 @@ async function pedidoML(env, id) {
     neto = Math.round(mp.neto - envioAparte - extra);
     detalle = `Mercado Libre pedido ${j.id}: neto Mercado Libre $${Math.round(mp.neto - envioAparte)}` + (envioAparte ? ` (incluye envío $${envioAparte})` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   } else {
-    // en Flex el envío lo hace Felipe (Mercado Libre no se lo cobra): solo se restan los $10.000 del mensajero
-    const envio = flex ? 0 : Math.round(costoEnvio), ret = Math.round(bruto * RET_ML);
-    neto = Math.round(bruto - comision - envio - ret - extra);
-    detalle = `Mercado Libre pedido ${j.id} (cálculo, Mercado Pago no respondió): venta $${bruto} − comisión $${Math.round(comision)}` + (envio ? ` − envío $${envio}` : "") + (ret ? ` − retenciones $${ret}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
+    const envio = flex ? 0 : Math.round(costoEnvio), bonif = flex ? Math.round(bonifEnvio) : 0, ret = Math.round(bruto * RET_ML);
+    neto = Math.round(bruto - comision - envio + bonif - ret - extra);
+    detalle = `Mercado Libre pedido ${j.id}: venta $${bruto} − cargo por venta $${Math.round(comision)}` + (envio ? ` − envío $${envio}` : "") + (bonif ? ` + bonificación envío $${bonif}` : "") + (ret ? ` − retenciones $${ret}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   }
   return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente), envio: String((j.shipping && j.shipping.id) || ""),
     plataforma: flex ? "MERCADO FLEX ESNEYDER" : "MERCADO LIBRE", neto, detalle };
