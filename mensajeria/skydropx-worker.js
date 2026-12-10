@@ -2081,8 +2081,10 @@ async function netoMercadoPago(env, j) {
       if (p.status !== "approved") continue;
       const r = await fetch("https://api.mercadopago.com/v1/payments/" + p.id, { headers: { Authorization: "Bearer " + token, Accept: "application/json" } });
       const pj = await r.json().catch(() => ({}));
-      if (!r.ok || typeof pj.net_received_amount !== "number") { ULTIMO_ERROR_MP = `pago ${p.id}: HTTP ${r.status} ${JSON.stringify(pj).slice(0, 160)}`; return null; }
-      suma += pj.net_received_amount; pagos++;
+      // el neto ("Total" del detalle de la venta en ML: precio − cargos + bonificaciones − impuestos − envío) está en transaction_details
+      const net = typeof pj.net_received_amount === "number" ? pj.net_received_amount : pj.transaction_details && pj.transaction_details.net_received_amount;
+      if (!r.ok || typeof net !== "number") { ULTIMO_ERROR_MP = `pago ${p.id}: HTTP ${r.status} sin neto (${Object.keys(pj.transaction_details || {}).join(",")})`; return null; }
+      suma += net; pagos++;
       if ((pj.fee_details || []).some(f => /shipping/i.test(String(f.type || "")))) envioDescontado = true;
     }
     if (!pagos) ULTIMO_ERROR_MP = "sin pagos aprobados: " + JSON.stringify((j.payments || []).map(p => [p.id, p.status]));
@@ -2111,14 +2113,15 @@ async function pedidoML(env, id) {
   const extra = flex ? FLEX_ML : 0;
   // Igual que el detalle de la venta en Mercado Libre (regla de Felipe, 10-dic-2026):
   //   normal: precio − cargo por venta − envío;  Flex: precio − cargo por venta + bonificación por envío − $10.000 del mensajero
-  //   (sin impuestos: a Felipe no se los reporta). Mercado Pago no da el neto de ML de forma confiable: no se usa.
-  const mp = null;
+  //   − impuestos (cuando Mercado Libre los cobra). Primero se usa el neto de Mercado Pago (= "Total" del detalle de la venta);
+  //   si Mercado Pago no responde, el cálculo de abajo (sin impuestos) y la verificación de las 20 h / 3 días lo corrige.
+  const mp = await netoMercadoPago(env, j);
   let neto, detalle;
   if (mp) {
     // si Mercado Pago aún no descontó el envío que paga el vendedor (agencia), se resta aquí para llegar al neto de ML
     const envioAparte = !flex && !mp.envioDescontado ? Math.round(costoEnvio) : 0;
     neto = Math.round(mp.neto - envioAparte - extra);
-    detalle = `Mercado Libre pedido ${j.id}: neto Mercado Libre $${Math.round(mp.neto - envioAparte)}` + (envioAparte ? ` (incluye envío $${envioAparte})` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
+    detalle = `Mercado Libre pedido ${j.id}: total Mercado Libre $${Math.round(mp.neto - envioAparte)} (venta $${bruto} − cargo $${Math.round(comision)} y demás cargos/impuestos)` + (envioAparte ? ` − envío $${envioAparte}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   } else {
     const envio = flex ? 0 : Math.round(costoEnvio), bonif = flex ? Math.round(bonifEnvio) : 0, ret = Math.round(bruto * RET_ML);
     neto = Math.round(bruto - comision - envio + bonif - ret - extra);
