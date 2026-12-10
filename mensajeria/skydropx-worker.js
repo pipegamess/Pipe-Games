@@ -2052,7 +2052,7 @@ async function proxyML(req, env, responder) {
    Secretos opcionales: FALABELLA_USER_ID y FALABELLA_API_KEY (pedidos de Falabella), GITHUB_TOKEN (dispara la sincronización al llegar un pedido). */
 // retenciones: Mercado Libre no le reporta impuestos a Felipe → no se descuentan (regla de Felipe, 10-dic-2026: "solo el total que indica el sistema")
 const RET_ML = 0;
-let ULTIMO_ERROR_MP = "";
+let ULTIMO_ERROR_MP = "", COSTOS_FLEX = {};
 const FLEX_ML = 10000;        // costo del mensajero en una venta Flex (Esneyder)
 async function leerPedidos(env, tk) {
   const d = await leerDocFS(env, tk, "privado/pedidos");
@@ -2099,6 +2099,7 @@ async function pedidoML(env, id) {
     if (sh.ok) { logistica = sh.j.logistic_type || (sh.j.logistic && sh.j.logistic.type) || ""; cliente = (sh.j.destination && sh.j.destination.receiver_name) || (sh.j.receiver_address && sh.j.receiver_address.receiver_name) || ""; }
     const c = await apiML(env, "/shipments/" + j.shipping.id + "/costs");
     if (c.ok && Array.isArray(c.j.senders)) costoEnvio = c.j.senders.reduce((a, x) => a + (Number(x.cost) || 0), 0);
+    if (c.ok && /self_service/.test(logistica)) COSTOS_FLEX[j.id] = JSON.stringify(c.j).slice(0, 700);
   }
   if (!cliente && j.buyer) cliente = [j.buyer.first_name, j.buyer.last_name].filter(Boolean).join(" ") || j.buyer.nickname || "";
   const flex = /self_service/.test(logistica);
@@ -2356,7 +2357,7 @@ async function rutasSync(req, env, url, responder, ctx) {
       }
       await guardarPedidos(env, tk, p);
       const sig = desde + 6 < todosML.length ? desde + 6 : null;
-      return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores, errorMP: ULTIMO_ERROR_MP,
+      return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores, errorMP: ULTIMO_ERROR_MP, costosFlex: COSTOS_FLEX,
         revisadas: todosML.slice(desde, desde + 6).map(x => ({ id: x.id, titulo: (x.items[0] || {}).titulo, neto: x.neto, fecha: x.fecha })) });
     }
     if (req.method === "POST" && url.pathname === "/sync/anotados") {

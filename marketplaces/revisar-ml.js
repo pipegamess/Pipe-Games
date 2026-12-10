@@ -12,6 +12,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
     for (const c of d.cambios) out.push(`CAMBIO\t${c.id}\t${String(c.titulo).slice(0, 50)}\t${c.cancelada ? "CANCELADA" : c.antes + " -> " + c.ahora + (c.flex ? " (FLEX)" : "")}\t${c.detalle || ""}`);
     for (const e of d.errores) out.push("ERR\t" + e);
     if (d.errorMP) out.push("MP\t" + d.errorMP);
+    for (const [id, c] of Object.entries(d.costosFlex || {})) out.push("FLEXCOSTOS\t" + id + "\t" + c);
     desde = d.siguiente;
   }
   out.unshift(`TOTAL ${total} · revisadas ${n}`);
