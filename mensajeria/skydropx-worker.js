@@ -2329,6 +2329,32 @@ async function rutasSync(req, env, url, responder, ctx) {
       if (n) await guardarPedidos(env, tk, p);
       return responder({ ok: true, actualizados: n });
     }
+    // REVISIÓN COMPLETA DE PRECIOS DE MERCADO LIBRE (a pedido de Felipe): recalcula de a 6 ventas por llamada
+    // (neto real de Mercado Pago − envío − $10.000 si es Flex) y deja la corrección para el Excel (líneas P)
+    if (req.method === "POST" && url.pathname === "/sync/revisar-ml") {
+      const tk = await tokenServicio(env);
+      const p = await leerPedidos(env, tk);
+      const todosML = Object.values(p.lista).filter(x => x.canal === "ML" && x.anotado && x.estado !== "cancelled").sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      const desde = Math.max(0, Number(url.searchParams.get("desde")) || 0);
+      const cambios = [], errores = [];
+      for (const x of todosML.slice(desde, desde + 6)) {
+        try {
+          const n = await pedidoML(env, x.id.slice(3));
+          x.rv = 2;
+          if (n.estado === "cancelled") { x.estado = "cancelled"; cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, cancelada: true }); }
+          else if (Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
+            if (x.corr === undefined) x.prev = x.neto;
+            cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, antes: x.neto, ahora: n.neto, flex: /FLEX/.test(n.plataforma), detalle: n.detalle });
+            x.neto = n.neto; x.detalle = n.detalle; x.corr = Date.now();
+          }
+          p.lista[x.id] = x;
+        } catch (e) { errores.push(x.id + ": " + e.message); }
+      }
+      await guardarPedidos(env, tk, p);
+      const sig = desde + 6 < todosML.length ? desde + 6 : null;
+      return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores,
+        revisadas: todosML.slice(desde, desde + 6).map(x => ({ id: x.id, titulo: (x.items[0] || {}).titulo, neto: x.neto, fecha: x.fecha })) });
+    }
     if (req.method === "POST" && url.pathname === "/sync/anotados") {
       // la macro avisa qué pedidos ya quedaron anotados en el Excel: { ids: ["ML-123", ...] }
       const b = await req.json().catch(() => ({}));
