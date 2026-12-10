@@ -2120,8 +2120,10 @@ async function pedidoML(env, id) {
   if (mp) {
     // si Mercado Pago aún no descontó el envío que paga el vendedor (agencia), se resta aquí para llegar al neto de ML
     const envioAparte = !flex && !mp.envioDescontado ? Math.round(costoEnvio) : 0;
-    neto = Math.round(mp.neto - envioAparte - extra);
-    detalle = `Mercado Libre pedido ${j.id}: total Mercado Libre $${Math.round(mp.neto - envioAparte)} (venta $${bruto} − cargo $${Math.round(comision)} y demás cargos/impuestos)` + (envioAparte ? ` − envío $${envioAparte}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
+    // en Flex, la "Bonificación por envío" de ML no viene en el cobro de Mercado Pago: se suma (Fire Emblem 9-dic: MP $277.449 + $990 = total ML $278.439)
+    const bonifMP = flex ? Math.round(bonifEnvio) : 0;
+    neto = Math.round(mp.neto - envioAparte + bonifMP - extra);
+    detalle = `Mercado Libre pedido ${j.id}: cobro Mercado Pago $${Math.round(mp.neto - envioAparte)} (venta $${bruto} − cargo $${Math.round(comision)} y demás cargos/impuestos)` + (bonifMP ? ` + bonificación envío $${bonifMP}` : "") + (envioAparte ? ` − envío $${envioAparte}` : "") + (flex ? ` − Flex $${extra}` : "") + ` = $${neto}`;
   } else {
     const envio = flex ? 0 : Math.round(costoEnvio), bonif = flex ? Math.round(bonifEnvio) : 0, ret = Math.round(bruto * RET_ML);
     neto = Math.round(bruto - comision - envio + bonif - ret - extra);

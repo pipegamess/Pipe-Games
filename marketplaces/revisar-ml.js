@@ -16,6 +16,11 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
     desde = d.siguiente;
   }
   out.unshift(`TOTAL ${total} · revisadas ${n}`);
+  // aviso al celular con lo que cambió (solo si hubo cambios)
+  const camb = out.filter(l => l.startsWith("CAMBIO"));
+  if (camb.length && process.env.NTFY_TEMA) await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ topic: process.env.NTFY_TEMA, title: `💲 Mercado Libre: ${camb.length} precio${camb.length > 1 ? "s" : ""} corregido${camb.length > 1 ? "s" : ""}`, priority: 3, tags: ["moneybag"],
+      message: camb.slice(0, 25).map(l => { const p = l.split("\t"); return "• " + p[2].slice(0, 38) + ": " + p[3].replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.").replace(" -> ", " → $"); }).join("\n") + "\n\nEl Excel lo corrige solo en la próxima revisión (Module4 v8)." }) }).catch(() => {});
   const txt = out.join("\n");
   const k = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", k, iv);
   const dd = Buffer.concat([c.update(txt, "utf8"), c.final()]);

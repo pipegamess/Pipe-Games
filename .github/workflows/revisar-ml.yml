@@ -1,6 +1,8 @@
 name: Revisión de precios de Mercado Libre (cifrado)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "4 23 * * *"     # todos los días 6:04 p. m. (Bogotá)
 permissions:
   contents: read
 jobs:
@@ -14,6 +16,7 @@ jobs:
           node-version: 20
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           Q: ${{ inputs.q }}
