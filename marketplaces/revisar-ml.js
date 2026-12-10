@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
   const out = [];
   let desde = 0, total = 0, n = 0;
   for (let i = 0; i < 40 && desde !== null; i++) {
-    const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/revisar-ml?desde=" + desde, { method: "POST", headers: { "X-Clave": process.env.ML_WORKER_CLAVE } });
+    const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/revisar-ml?desde=" + desde + (process.env.TODAS === "1" ? "&todas=1" : ""), { method: "POST", headers: { "X-Clave": process.env.ML_WORKER_CLAVE } });
     const d = await r.json();
     if (!d.ok) { out.push("ERROR " + JSON.stringify(d)); break; }
     total = d.total;
