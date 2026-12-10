@@ -2358,7 +2358,7 @@ async function rutasSync(req, env, url, responder, ctx) {
           const n = await pedidoML(env, x.id.slice(3));
           x.rv = 2;
           if (n.estado === "cancelled") { x.estado = "cancelled"; cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, cancelada: true }); }
-          else if (Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
+          else if (url.searchParams.get("todas") === "1" || Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
             if (x.corr === undefined) x.prev = x.neto;
             cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, antes: x.neto, ahora: n.neto, flex: /FLEX/.test(n.plataforma), detalle: n.detalle });
             x.neto = n.neto; x.detalle = n.detalle; x.corr = Date.now();

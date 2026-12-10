@@ -1,6 +1,11 @@
 name: Revisión de precios de Mercado Libre (cifrado)
 on:
   workflow_dispatch:
+    inputs:
+      todas:
+        description: "1 = reenviar al Excel el valor de TODAS las ventas (aunque no hayan cambiado)"
+        required: false
+        default: "0"
   schedule:
     - cron: "4 23 * * *"     # todos los días 6:04 p. m. (Bogotá)
 permissions:
@@ -17,6 +22,7 @@ jobs:
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          TODAS: ${{ inputs.todas }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           Q: ${{ inputs.q }}
