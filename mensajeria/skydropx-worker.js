@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -2225,16 +2225,21 @@ async function rutasSync(req, env, url, responder, ctx) {
         // VERIFICACIÓN DE PRECIOS (regla de Felipe, 7-dic-2026): al anotar, Mercado Libre a veces aún no muestra la
         // comisión o el envío y el precio queda errado. Cada venta de ML ya anotada se recalcula 2 veces: después de
         // 20 horas y después de 3 días; si el neto cambió, la macro corrige el PRECIO VENTA (líneas P).
+        // REVISIÓN ÚNICA (10-dic-2026): con la regla nueva del neto (neto de Mercado Libre; Flex − $10.000), cada venta
+        // de ML de los últimos 20 días se revisa UNA vez más (marca rn), sin esperar las 20 horas / 3 días.
+        // Si Mercado Pago no responde, se reintenta hasta 3 veces y luego se deja.
         let verificados = 0;
         for (const x of todos) {
           if (verificados >= 4) break;
           if (x.canal !== "ML" || !x.anotado || x.estado === "cancelled") continue;
           const horas = (Date.now() - Date.parse(x.fecha)) / 3600e3, pase = x.rv || 0;
-          if (!((pase < 1 && horas >= 20) || (pase < 2 && horas >= 72))) continue;
+          const unica = x.rn !== 1 && (x.rnInt || 0) < 3;
+          if (!(unica || (pase < 1 && horas >= 20) || (pase < 2 && horas >= 72))) continue;
           verificados++;
           try {
             const n = await pedidoML(env, x.id.slice(3));
-            x.rv = horas >= 72 ? 2 : 1;
+            x.rv = horas >= 72 ? 2 : horas >= 20 ? Math.max(pase, 1) : pase;
+            if (/cálculo aprox/.test(n.detalle || "")) x.rnInt = (x.rnInt || 0) + 1; else x.rn = 1;
             if (n.estado === "cancelled") x.estado = "cancelled";
             else if (Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
               if (x.corr === undefined) x.prev = x.neto;       // lo que quedó anotado en el Excel
