@@ -1,0 +1,20 @@
+name: Marcar ventas como ya anotadas (a mano en el Excel)
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "ids separados por coma (ML-…, FA-…)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  marcar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          J=$(python3 -c "import json,os;print(json.dumps({'ids':[x.strip() for x in os.environ['IDS'].split(',') if x.strip()]}))")
+          curl -s -X POST -H "Content-Type: application/json" -H "X-Clave: $ML_WORKER_CLAVE" -d "$J" "https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados"

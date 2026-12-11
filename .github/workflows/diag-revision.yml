@@ -1,6 +1,10 @@
 name: Diagnóstico - revisión de ventas (cifrado)
 on:
   workflow_dispatch:
+    inputs:
+      dias:
+        required: false
+        default: "3"
 permissions:
   contents: read
 jobs:
@@ -14,6 +18,7 @@ jobs:
           node-version: 20
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          DIAS: ${{ inputs.dias }}
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           Q: ${{ inputs.q }}
