@@ -2,47 +2,92 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Política de privacidad y tratamiento de datos de Pipe Games.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Política de privacidad · Pipe Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-  :root { --bg:#0a0a0f; --surface:#12121a; --text:#e8e8f0; --muted:#9a9ab5; --acc:#f5c400; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; padding:32px 16px 48px; }
-  main { max-width:760px; margin:0 auto; background:var(--surface); border-radius:14px; padding:28px 24px; }
-  h1 { font-size:26px; margin:0 0 4px; } h1 span { color:var(--acc); }
-  h2 { font-size:18px; margin:28px 0 6px; color:var(--acc); }
-  p, li { color:var(--text); } .nota { color:var(--muted); font-size:14px; }
-  a { color:var(--acc); }
+:root { --bg:#0a0a0f; --surface:#12121a; --surface2:#1a1a26; --line:rgba(255,255,255,0.07); --text:#e8e8f0; --muted:#9a9ab8; --acc:#e8e8f0; --acc-ink:#141000; --ok:#3ecf8e; color-scheme:dark; }
+* { box-sizing:border-box; }
+html, body { background:var(--bg); color:var(--text); margin:0; }
+body { font-family:'Barlow','Helvetica Neue',Arial,sans-serif; font-size:16px; line-height:1.55; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 56px; }
+a { color:var(--text); }
+.cab { position:relative; overflow:hidden; text-align:center; padding:24px 0 16px; border-bottom:1px solid var(--line); margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.cab::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; max-width:140%; height:200px; background:radial-gradient(ellipse, rgba(58,123,213,0.18) 0%, transparent 70%); pointer-events:none; }
+.cab a { position:relative; display:inline-block; }
+.cab img { width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.25); }
+.wrap { max-width:560px; margin:22px auto 0; display:grid; gap:20px; }
+h1 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:clamp(30px, 8vw, 40px); line-height:1.05; margin:0; text-wrap:balance; }
+.sub { color:var(--muted); margin:8px 0 0; max-width:48ch; }
+nav.indice { display:flex; flex-wrap:wrap; gap:8px; }
+nav.indice a { color:var(--text); text-decoration:none; font-weight:600; font-size:14px; border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:8px 14px; }
+section { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 18px; display:grid; gap:14px; scroll-margin-top:16px; }
+.plazo { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc); }
+h2 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:26px; line-height:1.1; margin:2px 0 0; }
+p { margin:0; }
+.claves { display:flex; flex-wrap:wrap; gap:6px; }
+.claves span { background:var(--surface2); border-radius:999px; padding:5px 11px; font-size:13px; font-weight:600; }
+ol.pasos { list-style:none; margin:0; padding:0; display:grid; gap:12px; counter-reset:p; }
+ol.pasos li { counter-increment:p; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; }
+ol.pasos li::before { content:counter(p); width:28px; height:28px; border-radius:50%; background:var(--surface2); display:grid; place-items:center; font-weight:700; font-size:14px; }
+h3 { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:4px 0 0; }
+ul.cond { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+ul.cond li { display:grid; grid-template-columns:20px 1fr; gap:8px; }
+ul.cond li::before { content:'✓'; color:var(--ok); font-weight:700; }
+.tabla { display:grid; gap:10px; }
+.fila { background:var(--surface2); border-radius:10px; padding:12px 14px; display:grid; gap:2px; }
+.fila b { font-size:15px; }
+.fila span { color:var(--muted); font-size:14px; }
+.contacto { text-align:center; display:grid; gap:12px; }
+.btn { display:block; background:var(--text); color:var(--acc-ink); font-weight:700; text-decoration:none; border-radius:10px; padding:14px; }
+.contacto a:not(.btn) { color:var(--text); font-weight:600; }
+.aviso { font-size:14px; color:var(--muted); border-left:3px solid rgba(255,255,255,0.25); padding-left:12px; }
+.nota { color:var(--muted); font-size:13px; text-align:center; }
+section h2 { font-size:22px; }
+section ul { margin:0; padding-left:20px; display:grid; gap:8px; }
+.fecha { color:var(--muted); font-size:14px; margin-top:6px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Política de privacidad <span>Pipe Games</span></h1>
-  <p class="nota">Última actualización: 15 de noviembre de 2026</p>
-
-  <p>Pipe Games (PIPE GAMES MARKETPLACE SAS) es una tienda virtual de videojuegos en Bogotá, Colombia. Esta política explica qué datos usamos cuando nos escribes por Instagram, WhatsApp o nuestro catálogo en pipegames.com.co.</p>
-
+<div class="cab"><a href="https://pipegames.com.co"><img src="mensajeria/logo-pipegames.jpg" alt="Pipe Games, volver al catálogo"></a></div>
+<main class="wrap">
+  <header>
+    <h1>Política de privacidad</h1>
+    <p class="fecha">Última actualización: 15 de noviembre de 2026</p>
+  </header>
+  <section>
+    <p>Pipe Games (PIPE GAMES MARKETPLACE SAS) es una tienda virtual de videojuegos en Bogotá, Colombia. Esta política explica qué datos usamos cuando nos escribes por Instagram, WhatsApp o nuestro catálogo en pipegames.com.co.</p>
+  </section>
+  <section>
   <h2>Qué datos usamos</h2>
   <ul>
     <li>Los mensajes que nos envías por mensaje directo de Instagram y el identificador de tu cuenta que Instagram nos entrega con cada mensaje.</li>
     <li>Los datos que nos das para un pedido: nombre, teléfono, dirección, ciudad y, si pagas con Addi o Sistecrédito, cédula y correo.</li>
   </ul>
-
+  </section>
+  <section>
   <h2>Para qué los usamos</h2>
   <ul>
     <li>Responder tus preguntas sobre productos, precios, disponibilidad, envíos y formas de pago.</li>
     <li>Procesar y enviar tus pedidos.</li>
   </ul>
   <p>Para responder más rápido, los mensajes de Instagram pueden ser atendidos por un asistente automático con inteligencia artificial (Claude, de Anthropic), que lee tu mensaje y nuestro catálogo para contestarte. Una persona de Pipe Games revisa las conversaciones y responde personalmente cuando hace falta.</p>
-
+  </section>
+  <section>
   <h2>Cuánto tiempo los guardamos</h2>
   <p>El historial que usa el asistente automático se borra solo a las 24 horas del último mensaje. Los datos de pedidos se guardan el tiempo necesario para la entrega, la garantía y las obligaciones contables y tributarias.</p>
-
+  </section>
+  <section>
   <h2>Con quién los compartimos</h2>
   <p>No vendemos tus datos. Solo los compartimos con quienes necesitamos para atenderte: Meta (Instagram, WhatsApp), Anthropic (asistente automático), Cloudflare (servidor del asistente), las transportadoras y mensajeros que entregan tu pedido y las plataformas de pago que elijas.</p>
-
+  </section>
+  <section>
   <h2>Tus derechos y cómo borrar tus datos</h2>
   <p>Según la Ley 1581 de 2012 de Colombia puedes conocer, actualizar, rectificar o pedir que eliminemos tus datos. Escríbenos a <a href="mailto:ventas@pipegames.com.co">ventas@pipegames.com.co</a> o al WhatsApp 311 883 6995 con el asunto "Eliminar mis datos" y lo hacemos en un máximo de 15 días hábiles.</p>
+  </section>
 </main>
 </body>
 </html>
