@@ -1415,7 +1415,7 @@ function pgAbrirAviso(k) {
     <input id="pgAvWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
     <div class="msg" id="pgAvMsg"></div>
     <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" id="pgAvBtn">Avísame</button></div>
-    <p class="msg" style="margin:0;font-size:12px">Solo te escribiremos para este aviso.</p></div>`;
+    <p class="msg" style="margin:0;font-size:12px">Solo te escribiremos para este aviso. ¿Quieres enterarte de todo lo que llegue? <a href="#novedades" onclick="pgCerrarModal();pgIrNovedades();return false;" style="color:#fff">Suscríbete a las novedades</a>.</p></div>`;
   m.addEventListener("click", e => { if (e.target === m) pgCerrarModal(); });
   document.body.appendChild(m);
   document.getElementById("pgAvBtn").onclick = async function () {
@@ -1454,6 +1454,17 @@ function pgOrdenar(arr) {
 <style id="pg-rediseno">
 /* ══ REDISEÑO (parte 2): anuncio, encabezado, menú, portada, confianza, reputación y pie de página ══ */
 .pg-anuncio{background:#e8e8f0;color:#0a0a0f;font:700 12px/1.3 'Barlow',sans-serif;letter-spacing:.04em;text-align:center;padding:8px 12px}
+.pg-anuncio{display:grid;place-items:center;min-height:16px}
+.pg-anuncio>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;color:inherit;text-decoration:none}
+.pg-anuncio>.on{opacity:1;visibility:visible}
+.pg-nov-aviso{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:9500;width:min(360px,calc(100% - 24px));background:#151a2e;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 14px 12px;box-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;transition:transform .35s,opacity .35s;font-family:'Barlow',sans-serif;color:#e8e8f0}
+.pg-nov-aviso.ver{transform:none;opacity:1}
+.pg-nov-aviso b{display:block;font-size:16px;margin:0 22px 4px 0}
+.pg-nov-aviso p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#b9bdd0}
+.pg-nov-aviso .fila{display:flex;gap:8px;flex-wrap:wrap}
+.pg-nov-aviso button{font:700 14px 'Barlow',sans-serif;border-radius:9px;padding:9px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e8e8f0}
+.pg-nov-aviso button.ok{background:#fff;color:#0d0f1a;border-color:#fff}
+.pg-nov-aviso .x{position:absolute;top:6px;right:6px;border:0;padding:6px 9px;font-size:16px;line-height:1;color:#a5a5bf}
 .pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#0d0d14;border-bottom:1px solid rgba(255,255,255,.08)}
 .pg-marca{display:flex;align-items:center;gap:10px;color:#e8e8f0;text-decoration:none}
 .pg-marca img{width:42px;height:42px;border-radius:50%;object-fit:cover}
@@ -1747,7 +1758,7 @@ input,select,textarea{font-size:16px!important}
 <body>
 
 <!-- ══ REDISEÑO: anuncio, encabezado y menú ══ -->
-<div class="pg-anuncio">TODOS NUESTROS JUEGOS SON FÍSICOS · NUEVOS Y SELLADOS</div>
+<div class="pg-anuncio" id="pgAnuncio"><span class="on">TODOS NUESTROS JUEGOS SON FÍSICOS · NUEVOS Y SELLADOS</span><a href="#novedades" onclick="pgIrNovedades();return false;">🔔 ENTÉRATE PRIMERO DE LO QUE LLEGA · <u>SUSCRÍBETE</u></a></div>
 <div class="pg-top">
   <a class="pg-marca" href="./" onclick="pgInicio();return false;" aria-label="Pipe Games, volver al inicio"><img src="portadas/sitio/logo.webp" alt=""><span>PIPE GAMES</span></a>
   <button class="pg-icobtn" type="button" aria-label="Ver carrito" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg><span class="pg-cart-n" id="pgCartN" hidden></span></button>
@@ -5996,6 +6007,47 @@ function pgInicio() {
 if (/[?&]admin\b/.test(location.search)) setTimeout(() => { if (typeof openModal === "function") openModal(); }, 600);
 </script>
 <script>
+/* Lleva al formulario de novedades y enfoca el nombre */
+function pgIrNovedades() {
+  const sec = document.getElementById("novedades"); if (!sec) return;
+  const av = document.getElementById("pgNovAviso"); if (av) av.remove();
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => { const n = document.getElementById("pgNovNom"); if (n) n.focus({ preventScroll: true }); }, 700);
+}
+/* Barra superior: alterna el mensaje de juegos físicos con la invitación a suscribirse */
+(function () {
+  const b = document.getElementById("pgAnuncio"); if (!b) return;
+  const hijos = [...b.children]; let i = 0;
+  let suscrito = false; try { suscrito = localStorage.getItem("pg_nov_ok") === "1"; } catch (e) {}
+  if (suscrito) { hijos[1].remove(); return; }
+  setInterval(() => { hijos[i].classList.remove("on"); i = (i + 1) % hijos.length; hijos[i].classList.add("on"); }, 4500);
+})();
+/* Aviso discreto (una sola vez por visitante): aparece tras 40 s o al bajar más de la mitad de la página */
+(function () {
+  const ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  if (ls("pg_nov_ok") === "1" || /[?&]admin/.test(location.search)) return;
+  const hasta = Number(ls("pg_nov_aviso") || 0); if (hasta > Date.now()) return;
+  let hecho = false;
+  const mostrar = () => {
+    if (hecho || !document.getElementById("novedades") || document.getElementById("novedades").hidden) return;
+    const r = document.getElementById("novedades").getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) return;   // ya está viendo el formulario
+    if (document.querySelector(".modal.open, #pgFicha.open, #pgPortadaModal.open")) return;   // no tapar otra ventana
+    hecho = true;
+    try { localStorage.setItem("pg_nov_aviso", String(Date.now() + 14 * 864e5)); } catch (e) {}
+    const d = document.createElement("div"); d.className = "pg-nov-aviso"; d.id = "pgNovAviso"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Novedades por correo");
+    d.innerHTML = `<button class="x" type="button" aria-label="Cerrar">✕</button><b>🔔 ¿Te aviso cuando llegue algo nuevo?</b>
+      <p>Juegos nuevos, reingresos y preventas de tu consola, directo a tu correo. Sin spam.</p>
+      <div class="fila"><button class="ok" type="button">Suscribirme</button><button type="button" class="no">Ahora no</button></div>`;
+    document.body.appendChild(d); requestAnimationFrame(() => d.classList.add("ver"));
+    const cerrar = () => { d.classList.remove("ver"); setTimeout(() => d.remove(), 400); };
+    d.querySelector(".x").onclick = cerrar; d.querySelector(".no").onclick = cerrar;
+    d.querySelector(".ok").onclick = pgIrNovedades;
+  };
+  setTimeout(mostrar, 40000);
+  const alBajar = () => { if (scrollY > (document.documentElement.scrollHeight - innerHeight) * 0.5 && scrollY > 1500) { removeEventListener("scroll", alBajar); setTimeout(mostrar, 1500); } };
+  addEventListener("scroll", alBajar, { passive: true });
+})();
 /* Suscripción a novedades por correo (la maneja el Worker de Cloudflare) */
 (function () {
   const f = document.getElementById("pgNovForm"); if (!f) return;
@@ -6014,6 +6066,7 @@ if (/[?&]admin\b/.test(location.search)) setTimeout(() => { if (typeof openModal
         body: JSON.stringify({ nombre, correo, intereses, acepto: true, website: document.getElementById("pgNovWeb").value }) });
       const j = await r.json().catch(() => ({}));
       if (!j.ok) throw new Error(j.error || "No se pudo completar.");
+      try { localStorage.setItem("pg_nov_ok", "1"); } catch (e) {}
       const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
       f.outerHTML = j.yaActivo
         ? `<div class="listo"><b>¡Ya estabas suscrito!</b> Actualicé las consolas que elegiste.</div>`
