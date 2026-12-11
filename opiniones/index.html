@@ -87,7 +87,7 @@ input[type=email], input[type=password], input[type=text] { font: 500 16px var(-
 
   <section class="panel" aria-labelledby="tPen">
     <h2 id="tPen">Opiniones pendientes</h2>
-    <p class="sub" style="margin:0">En el catálogo la sección aparece cuando hay al menos 3 opiniones publicadas.</p>
+    <p class="sub" style="margin:0">Sistema anterior de opiniones (ya no se usa en el catálogo: ahora se muestran las de Google).</p>
     <div id="pendientes"></div>
     <div class="acciones" id="accPend" hidden>
       <button class="primary" type="button" id="pubSel">Publicar seleccionadas</button>
@@ -102,11 +102,19 @@ input[type=email], input[type=password], input[type=text] { font: 500 16px var(-
   </section>
 
   <section class="panel" aria-labelledby="tEnl">
-    <h2 id="tEnl">Enlace para pedir opiniones</h2>
-    <p class="sub" style="margin:0">Es el mismo enlace para todos los clientes (envíos nacionales, Mercado Libre, ventas por WhatsApp…). El cliente escribe su nombre, qué compró y califica. Los clientes con guía de Pipe Games también pueden opinar desde el rastreo cuando el pedido sale entregado; esas llevan la marca "✓ Compra verificada".</p>
-    <div class="enlace" id="eTexto">¡Hola! 😊 Gracias por tu compra en Pipe Games. ¿Nos regalas un minuto para contarnos cómo te fue? Tu opinión ayuda a otros clientes:
-https://pipegames.com.co/opinar.html</div>
-    <div class="acciones"><button class="primary" type="button" id="eCopiar">Copiar mensaje</button><span class="status" id="eEstado"></span></div>
+    <h2 id="tEnl">Pedir reseñas en Google</h2>
+    <p class="sub" style="margin:0">Las opiniones ahora se dejan en tu Perfil de Empresa de Google. Envía el mensaje a <b>todos</b> tus clientes de venta directa (WhatsApp, Instagram y Facebook), uno por uno y unos 15 a 25 por día. No escribas a compradores de Mercado Libre, Falabella o Éxito por fuera de esas plataformas, y no ofrezcas nada a cambio.</p>
+    <h3 style="margin:6px 0 0;font-size:15px">Clientes nuevos (después de la entrega)</h3>
+    <div class="enlace" id="eNuevo">¡Gracias por tu compra en Pipe Games! 🎮 Tu opinión me ayuda mucho a seguir mejorando: https://g.page/r/CRNZ8IlfEPtlEBM/review</div>
+    <div class="acciones"><button class="primary" type="button" data-copiar-de="eNuevo">Copiar mensaje</button><span class="status"></span></div>
+    <h3 style="margin:10px 0 0;font-size:15px">Clientes antiguos</h3>
+    <p class="sub" style="margin:0">Cambia [nombre] y [juego] antes de enviarlo.</p>
+    <div class="enlace" id="eAntiguo">¡Hola, [nombre]! 👋 Soy Pipe, de Pipe Games. Hace un tiempo te vendí [juego]. Estoy empezando a recibir opiniones en Google y la tuya me ayudaría muchísimo. Si tienes un minuto, puedes dejarla aquí: https://g.page/r/CRNZ8IlfEPtlEBM/review
+¡Gracias por confiar en mí! 🎮</div>
+    <div class="acciones"><button class="primary" type="button" data-copiar-de="eAntiguo">Copiar mensaje</button><span class="status"></span></div>
+    <h3 style="margin:10px 0 0;font-size:15px">Solo el enlace</h3>
+    <div class="enlace" id="eLink">https://g.page/r/CRNZ8IlfEPtlEBM/review</div>
+    <div class="acciones"><button class="primary" type="button" data-copiar-de="eLink">Copiar enlace</button><span class="status"></span></div>
   </section>
 </div>
 
@@ -188,10 +196,13 @@ $("pubSel").onclick = () => {
 $("pubTodas").onclick = () => { const ids = LISTA.filter(o => o.estado !== "publicada").map(o => o.id); accion("OP_PUBLICAR", { ids }, `${ids.length} publicadas. Aparecen en el catálogo en unos minutos.`); };
 
 // ---- Enlace general para pedir opinión ----
-$("eCopiar").onclick = async () => {
-  try { await navigator.clipboard.writeText($("eTexto").textContent); $("eEstado").className = "status ok"; $("eEstado").textContent = "Copiado"; }
-  catch { const r = document.createRange(); r.selectNodeContents($("eTexto")); getSelection().removeAllRanges(); getSelection().addRange(r); $("eEstado").textContent = "Selecciónalo y cópialo"; }
-};
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copiar-de]"); if (!b) return;
+  const caja = $(b.dataset.copiarDe), st = b.nextElementSibling;
+  try { await navigator.clipboard.writeText(caja.textContent); st.className = "status ok"; st.textContent = "Copiado ✓"; }
+  catch { const r = document.createRange(); r.selectNodeContents(caja); getSelection().removeAllRanges(); getSelection().addRange(r); st.textContent = "Selecciónalo y cópialo"; }
+  setTimeout(() => { st.textContent = ""; }, 2500);
+});
 
 $("vLogin").addEventListener("submit", async ev => {
   ev.preventDefault(); $("lError").textContent = ""; $("lEntrar").disabled = true;
