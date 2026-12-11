@@ -1322,8 +1322,95 @@
   .gh-msg { font-size:0.78rem; margin-top:0.7rem; min-height:1.1em; line-height:1.4; }
   .gh-close { position:absolute; top:8px; right:10px; background:transparent; border:none; color:var(--muted); font-size:1.2rem; cursor:pointer; }
 </style>
+
+<style id="pg-rediseno">
+/* ══ REDISEÑO (parte 2): anuncio, encabezado, menú, portada, confianza, reputación y pie de página ══ */
+.pg-anuncio{background:#e8e8f0;color:#0a0a0f;font:700 12px/1.3 'Barlow',sans-serif;letter-spacing:.04em;text-align:center;padding:8px 12px}
+.pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#0d0d14;border-bottom:1px solid rgba(255,255,255,.08)}
+.pg-marca{display:flex;align-items:center;gap:10px;color:#e8e8f0;text-decoration:none}
+.pg-marca img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.pg-marca span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:21px;letter-spacing:.06em}
+.pg-top-btns{display:flex;gap:6px}
+.pg-icobtn{position:relative;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#e8e8f0;display:grid;place-items:center;cursor:pointer}
+.pg-icobtn svg{width:20px;height:20px}
+.pg-cart-n{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e8e8f0;color:#0a0a0f;font:700 11px/19px 'Barlow',sans-serif;text-align:center}
+.pg-nav{display:flex;gap:8px;padding:10px 16px 12px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.06);scrollbar-width:none}
+.pg-nav::-webkit-scrollbar{display:none}
+.pg-nav .navbtn{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:9px;background:linear-gradient(180deg,#20202e 0%,#16161f 100%);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);color:#d6d6e6;font:600 14px 'Barlow',sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s}
+.pg-nav .navbtn:hover{background:linear-gradient(180deg,#2a2a3a 0%,#1c1c28 100%);color:#fff}
+.pg-nav .navbtn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.55)}
+.pg-nav .navbtn.on{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
+header.pg-hero{padding:26px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;border-bottom:0;background:radial-gradient(ellipse 120% 70% at 50% 0%,rgba(58,123,213,.20) 0%,rgba(10,10,15,0) 70%)}
+header.pg-hero::before{display:none}
+.pg-portadas{display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:120px}
+.pg-portadas img{display:block;width:auto;border-radius:6px;border:3px solid #1d1d28;box-shadow:0 10px 24px rgba(0,0,0,.5);cursor:zoom-in}
+.pg-portadas img.lado{height:132px;max-width:104px}
+.pg-portadas img.lado:first-child{transform:rotate(-6deg)}
+.pg-portadas img.lado:last-child{transform:rotate(6deg)}
+.pg-portadas img.centro{height:156px;position:relative;z-index:1}
+.pg-hero-sub{margin:0;color:#b4b4cc;font-size:15px;max-width:34em;line-height:1.45}
+.pg-hero h1{margin:0;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:34px;line-height:1.05;color:#fff;letter-spacing:0;text-wrap:balance}
+.pg-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:13px}
+.pg-pills span{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px}
+.pg-btn-wa{display:block;width:100%;max-width:420px;text-align:center;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:13px 10px;font:700 15px 'Barlow',sans-serif;color:#e8e8f0;text-decoration:none}
+.pg-btn-wa:hover{background:rgba(255,255,255,.06)}
+.pg-unica{font-size:12px;color:#25D366;font-weight:600;letter-spacing:.03em;margin-top:-6px}
+.pg-admin-portada{display:none;font:600 13px 'Barlow',sans-serif;color:#e8e8f0;background:#1a1a26;border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:8px 12px;cursor:pointer}
+body.pg-es-admin .pg-admin-portada{display:inline-block}
+.pg-confianza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 18px;max-width:760px;margin:0 auto}
+.pg-confianza div{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;overflow-wrap:break-word;min-width:0}
+.pg-confianza svg{width:24px;height:24px}
+.pg-reputacion{margin:0 16px 20px;background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:728px}
+@media (min-width:760px){.pg-reputacion{margin-left:auto;margin-right:auto}}
+.pg-reputacion b.tit{font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.02em}
+.pg-reputacion .lista{display:flex;flex-wrap:wrap;gap:6px}
+.pg-reputacion .lista a,.pg-reputacion .lista span{background:#1a1a26;border-radius:999px;padding:6px 11px;font-size:12px;color:#e8e8f0;text-decoration:none}
+.pg-pie{background:#0d0d14;border-top:1px solid rgba(255,255,255,.08);padding:26px max(16px,env(safe-area-inset-left,0px)) 110px;font-size:14px}
+.pg-pie-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.pg-pie-marca{display:flex;align-items:center;gap:10px}
+.pg-pie-marca img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.pg-pie-marca b{display:block;font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.05em}
+.pg-pie-marca small{color:#a5a5bf;font-size:13px}
+.pg-pie-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+.pg-pie h4{margin:0 0 8px;font:700 12px 'Barlow',sans-serif;letter-spacing:.08em;color:#a5a5bf}
+.pg-pie .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pg-pie a{color:#e8e8f0;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+.pg-pie a:hover{text-decoration:underline}
+.pg-pie .nota{color:#a5a5bf;font-size:13px}
+.pg-pie .medios{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600}
+.pg-pie .medios span{background:#1a1a26;border-radius:6px;padding:6px 10px}
+#pgPortadaModal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
+#pgPortadaModal.open{display:flex}
+#pgPortadaModal .caja{background:#12121a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
+#pgPortadaModal h3{margin:0;font-family:'Rajdhani',sans-serif;font-size:22px}
+#pgPortadaModal label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a5a5bf;font-weight:600}
+#pgPortadaModal input{font:500 14px 'Barlow',sans-serif;color:#e8e8f0;background:#1a1a26;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px}
+#pgPortadaModal .btns{display:flex;gap:8px;margin-top:4px}
+#pgPortadaModal button{flex:1;font:700 14px 'Barlow',sans-serif;border-radius:9px;padding:11px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e8e8f0}
+#pgPortadaModal button.ok{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
+#pgPortadaModal .msg{font-size:13px;color:#a5a5bf;min-height:1em}
+</style>
 </head>
 <body>
+
+<!-- ══ REDISEÑO: anuncio, encabezado y menú ══ -->
+<div class="pg-anuncio">TODOS NUESTROS JUEGOS SON FÍSICOS · NUEVOS Y SELLADOS</div>
+<div class="pg-top">
+  <a class="pg-marca" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="portadas/sitio/logo.webp" alt="Pipe Games"><span>PIPE GAMES</span></a>
+  <div class="pg-top-btns">
+    <button class="pg-icobtn" type="button" aria-label="Buscar" onclick="pgIrBuscar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+    <button class="pg-icobtn" type="button" aria-label="Ver carrito" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg><span class="pg-cart-n" id="pgCartN" hidden></span></button>
+  </div>
+</div>
+<nav class="pg-nav" aria-label="Secciones">
+  <a class="navbtn on" href="#" onclick="pgIr('catalogo');return false;">Catálogo</a>
+  <a class="navbtn" href="#" id="pgNavPre" hidden onclick="pgIr('preventas');return false;">Preventas</a>
+  <a class="navbtn" href="#" onclick="openSimulador(false);return false;">Envíos y cuotas</a>
+  <a class="navbtn" href="#" id="pgNavOp" hidden onclick="pgIr('opiniones');return false;">Opiniones</a>
+  <a class="navbtn" href="mensajeria/rastreo.html">Rastrea tu pedido</a>
+  <a class="navbtn" href="garantias.html">Garantías</a>
+</nav>
+
 
 <!-- ── BANNER PREVENTA GTA VI ── -->
 <!-- Oculto de entrada: solo se muestra si la configuración de preventas lo indica (evita que se vea un instante al abrir) -->
@@ -1395,30 +1482,28 @@
     <button class="phm-btn" onclick="closePhysicalModal()">¡Entendido, ver catálogo!</button>
   </div>
 </div>
-<header>
-  <img src="portadas/sitio/logo.webp" alt="Pipe Games" class="logo-img">
-  <div class="header-wa-title">
-    <div class="hwa-label"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>WhatsApp</div>
-    <div class="hwa-numbers"><a href="https://wa.me/573118836995" target="_blank" rel="noopener">311 8836995</a></div>
-    <div class="hwa-unica-linea">ÚNICA LÍNEA DE WHATSAPP HABILITADA</div>
-  </div>
-  <div class="tagline">Catálogo de videojuegos físicos</div>
-  <div class="social-links">
-    <a href="https://www.instagram.com/pipe_games_/?hl=es" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      Instagram
-    </a>
-    <a href="https://www.facebook.com/PipeGames1/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      Facebook
-    </a>
-  </div>
-  <div class="reputation-badges">
-    <a class="rep-badge rep-link" href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener" title="Ver nuestra tienda en Mercado Libre">🏅 <b>Mercado Líder Gold</b> en Mercado Libre <span class="rep-arrow">↗</span></a>
-    <a class="rep-badge rep-link" href="https://www.falabella.com.co/falabella-co/seller/PIPE%20GAMES%20MARKETPLACE%20SAS" target="_blank" rel="noopener" title="Ver nuestra tienda en Falabella.com">⭐⭐⭐⭐⭐ <b>¡Recomendado por Falabella.com!</b> <span class="rep-arrow">↗</span></a>
-    <span class="rep-badge">🛍️ <b>Vendedor de Grupo ÉXITO</b></span>
-  </div>
+<header class="pg-hero">
+  <div class="pg-portadas" id="pgPortadas"></div>
+  <button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button>
+  <p class="pg-hero-sub">Disco o cartucho, según corresponda, nuevos y sellados de fábrica, para PS4, PS5, Nintendo Switch y Nintendo Switch 2.</p>
+  <h1>Videojuegos Físicos</h1>
+  <div class="pg-pills"><span>6 años en el mercado</span><span>Tienda virtual · Bogotá</span></div>
+  <a class="pg-btn-wa" href="https://wa.me/573118836995" target="_blank" rel="noopener">Escríbenos a WhatsApp · 311 883 6995</a>
+  <div class="pg-unica">Única línea de WhatsApp habilitada</div>
 </header>
+<section class="pg-confianza" aria-label="Por qué comprar con nosotros">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#e8e8f0" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17.5" cy="17.5" r="1.6"></circle></svg>Entregas el mismo día en Bogotá, Chía y Soacha</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#e8e8f0" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Envíos a todo Colombia</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#e8e8f0" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Pagos seguros y a cuotas</div>
+</section>
+<section class="pg-reputacion" aria-label="Reputación">
+  <b class="tit">Nuestra reputación</b>
+  <div class="lista">
+    <a href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener">🏅 Mercado Líder Gold en Mercado Libre ↗</a>
+    <a href="https://www.falabella.com.co/falabella-co/seller/PIPE%20GAMES%20MARKETPLACE%20SAS" target="_blank" rel="noopener">⭐ Recomendado por Falabella.com ↗</a>
+    <span>🛍️ Vendedor de Grupo Éxito</span>
+  </div>
+</section>
 
 <section class="opiniones" id="opiniones" hidden aria-labelledby="opinionesTit">
   <div class="opiniones-cab"><h2 id="opinionesTit">Opiniones de clientes</h2><span class="opiniones-prom" id="opinionesProm"></span></div>
@@ -1600,6 +1685,26 @@
     <div class="modal-error" id="passError" style="display: none;">Contraseña incorrecta</div>
   </div>
 </div>
+
+<!-- ══ REDISEÑO: pie de página ══ -->
+<section class="pg-pie" aria-label="Información de la tienda">
+ <div class="pg-pie-in">
+  <div class="pg-pie-marca"><img src="portadas/sitio/logo.webp" alt=""><div><b>PIPE GAMES</b><small>Tienda virtual en Bogotá · 6 años en el mercado</small></div></div>
+  <div class="pg-pie-cols">
+    <div class="col"><h4>AYUDA</h4>
+      <a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y devoluciones</a>
+      <a onclick="openSimulador(false)">Envíos y cuotas</a><a href="mensajeria/rastreo.html">Rastrea tu pedido</a>
+      <a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a></div>
+    <div class="col"><h4>CONTACTO</h4>
+      <a href="https://wa.me/573118836995" target="_blank" rel="noopener">WhatsApp 311 883 6995</a>
+      <a href="mailto:ventas@pipegames.com.co">ventas@pipegames.com.co</a>
+      <a href="https://www.instagram.com/pipe_games_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/PipeGames1/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="col"><h4>HORARIO DE ATENCIÓN</h4><span>Lunes a sábado, 9:30 a. m. a 7:00 p. m.</span><span class="nota">Domingos y festivos sin atención ni envíos.</span></div>
+  <div class="col"><h4>MEDIOS DE PAGO</h4><div class="medios"><span>Llave Bre-B</span><span>Transferencia</span><span>Tarjeta de crédito</span><span>Addi</span><span>Sistecrédito</span></div></div>
+ </div>
+</section>
 
 <footer>
   <span>PIPE GAMES</span>
@@ -5042,4 +5147,86 @@ function ghOlvidar() {
 </script>
 
 <script type="module" src="asistente/widget.js?modo=cliente&v=20261126e"></script>
+
+<script>
+/* ══ REDISEÑO (parte 2): portada configurable, menú y contador del carrito ══ */
+const PG_PORTADA = ["GRAND THEF AUTO VI (CÓDIGO EN CAJA) LATAM|PS5","ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","RED DEAD REDEMPTION 2|PS4"];
+function pgTodos() { return ["ps4","ps5","switch","acc"].flatMap(t => (datasets[t] || [])); }
+function pgBuscarProd(clave) { const [n, p] = String(clave).split("|"); return pgTodos().find(g => g.name === n && (!p || g.platform === p)); }
+function pgPortadaRender() {
+  const cont = document.getElementById("pgPortadas"); if (!cont) return;
+  const esc = t => String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  cont.innerHTML = PG_PORTADA.map((k, i) => {
+    const g = pgBuscarProd(k); if (!g || !g.img) return "";
+    return `<img class="${i === 1 ? "centro" : "lado"}" src="${esc(g.img)}" alt="${esc(g.name + " para " + g.platform)}">`;
+  }).join("");
+  document.body.classList.toggle("pg-es-admin", !!isAdmin);
+}
+function pgAbrirPortada() {
+  let m = document.getElementById("pgPortadaModal");
+  if (!m) {
+    m = document.createElement("div"); m.id = "pgPortadaModal";
+    m.innerHTML = `<div class="caja"><h3>Fotos de la portada</h3>
+      <p class="msg" style="margin:0">Escribe y elige el producto de la lista. La del medio sale más grande.</p>
+      <label>Izquierda<input list="pgPortadaLista" id="pgP0"></label>
+      <label>Centro<input list="pgPortadaLista" id="pgP1"></label>
+      <label>Derecha<input list="pgPortadaLista" id="pgP2"></label>
+      <datalist id="pgPortadaLista"></datalist><div class="msg" id="pgPMsg"></div>
+      <div class="btns"><button type="button" onclick="document.getElementById('pgPortadaModal').classList.remove('open')">Cancelar</button><button type="button" class="ok" onclick="pgGuardarPortada()">Guardar</button></div></div>`;
+    m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+    document.body.appendChild(m);
+  }
+  const esc = t => String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  document.getElementById("pgPortadaLista").innerHTML = pgTodos().filter(g => g.img).map(g => `<option value="${esc(g.name + "|" + g.platform)}">`).join("");
+  [0,1,2].forEach(i => document.getElementById("pgP" + i).value = PG_PORTADA[i] || "");
+  document.getElementById("pgPMsg").textContent = "";
+  m.classList.add("open");
+}
+function pgGuardarPortada() {
+  const v = [0,1,2].map(i => document.getElementById("pgP" + i).value.trim());
+  const malo = v.find(k => !pgBuscarProd(k));
+  if (malo !== undefined) { document.getElementById("pgPMsg").textContent = "No encontré: " + (malo || "(vacío)") + ". Elígelo de la lista."; return; }
+  PG_PORTADA.splice(0, PG_PORTADA.length, ...v);
+  pgPortadaRender();
+  document.getElementById("pgPortadaModal").classList.remove("open");
+  if (typeof ghProgramar === "function") ghProgramar("Portada del catálogo");
+}
+function pgIrBuscar() {
+  const el = document.getElementById("search"); if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 350);
+}
+function pgIr(donde) {
+  let el = null;
+  if (donde === "catalogo") el = document.querySelector(".tabs");
+  else if (donde === "opiniones") el = document.getElementById("opiniones");
+  else if (donde === "preventas") el = [...document.querySelectorAll(".promo-banner, #extraBannersContainer > *")].find(x => x.offsetParent !== null);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function pgSyncNav() {
+  const pre = [...document.querySelectorAll(".promo-banner, #extraBannersContainer > *")].some(x => x.offsetParent !== null);
+  const bp = document.getElementById("pgNavPre"); if (bp) bp.hidden = !pre;
+  const op = document.getElementById("opiniones"), bo = document.getElementById("pgNavOp");
+  if (bo) bo.hidden = !op || op.hidden;
+}
+function pgSyncCart() {
+  const n = (typeof cart !== "undefined" ? cart : []).reduce((s, i) => s + (i.qty || 0), 0);
+  const el = document.getElementById("pgCartN"); if (!el) return;
+  el.hidden = !n; el.textContent = n;
+}
+(function () {
+  if (typeof updateFab === "function") { const _uf = updateFab; updateFab = function () { _uf.apply(this, arguments); pgSyncCart(); }; }
+  if (typeof render === "function") { const _r = render; render = function (t) { const out = _r.apply(this, arguments); if (t === "acc") pgPortadaRender(); return out; }; }
+  if (typeof ghArmarHTML === "function") {
+    const _arm = ghArmarHTML;
+    ghArmarHTML = function (source) {
+      source = _arm(source);
+      return source.replace(/^const PG_PORTADA = .*;$/m, () => "const PG_PORTADA = " + JSON.stringify(PG_PORTADA) + ";");
+    };
+  }
+  pgPortadaRender(); pgSyncCart(); pgSyncNav();
+  const op = document.getElementById("opiniones");
+  if (op && window.MutationObserver) new MutationObserver(pgSyncNav).observe(op, { attributes: true, attributeFilter: ["hidden"] });
+  [600, 2000, 5000].forEach(ms => setTimeout(() => { pgSyncNav(); pgPortadaRender(); }, ms));
+})();
+</script>
 </body></html>
