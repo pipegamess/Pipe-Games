@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -59,6 +59,10 @@ const Manejador = {
     if (req.method === "POST" && url.pathname === "/espera/instagram") return esperaInstagram(req, env, responder);
     // Lista de espera desde Pipe Bot del catálogo y del Centro de Mando (público, con protecciones)
     if (req.method === "POST" && url.pathname === "/espera/web") return esperaWeb(req, env, responder);
+    // Contador de visitas del catálogo (privado: solo lo ve Felipe) y opiniones de compradores
+    if (req.method === "POST" && url.pathname === "/visita") { ctx.waitUntil(contarVisita(env, req).catch(() => {})); return responder({ ok: true }); }
+    if (req.method === "POST" && url.pathname === "/opinion") return opinionNueva(req, env, responder);
+    if (req.method === "GET" && url.pathname === "/opiniones") return opinionesPublicas(env, responder);
     // Mercado Libre (OAuth): conectar la cuenta y ver el estado
     if (req.method === "GET" && url.pathname.startsWith("/ml/")) return rutasML(req, env, url, responder);
     // Avisos (notificaciones) de Mercado Libre: se responde 200 de inmediato (Mercado Libre exige respuesta rápida)
@@ -130,6 +134,9 @@ const Manejador = {
     }
     if (String(pedido.metodo || "").toUpperCase() === "TOMI_GENERAR") {
       try { const tarea = correrTomi(env, true); ctx.waitUntil(tarea.catch(() => {})); return responder(await tarea); } catch (e) { return responder({ error: "Tomi: " + (e.message || e) }, 500); }
+    }
+    if (/^(OP|VIS)_/.test(String(pedido.metodo || "").toUpperCase())) {
+      try { return responder(await opinionesAdmin(env, pedido)); } catch (e) { return responder({ error: String(e.message || e) }, 500); }
     }
     if (/^MKT_/.test(String(pedido.metodo || "").toUpperCase())) {
       try { return responder(await marketplace(env, pedido)); } catch (e) { return responder({ error: String(e.message || e) }, 500); }
@@ -1104,6 +1111,112 @@ async function irAddi(env, url) {
 }
 
 
+/* ---------- Visitas del catálogo y opiniones de compradores ----------
+   privado/visitas_AAAA-MM = { tDD: páginas vistas del día DD, uDD: visitantes distintos del día DD }
+   privado/opiniones = { lista: JSON [{ id, nombre, estrellas, texto, fecha, estado: "pendiente"|"publicada", origen, ref }] }
+   Solo compradores opinan: desde el rastreo de una guía entregada (guía + clave) o con un enlace firmado que genera Felipe. */
+const diaBogota = (t = Date.now()) => new Date(t - 5 * 3600e3).toISOString().slice(0, 10);
+async function contarVisita(env, req) {
+  if (!env.FIREBASE_SA) return;
+  const b = await req.json().catch(() => ({}));
+  if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp/i.test(req.headers.get("User-Agent") || "")) return;
+  const d = diaBogota(), mes = d.slice(0, 7), dd = d.slice(8, 10);
+  const tk = await tokenServicio(env);
+  const base = "projects/" + env.FIREBASE_PROJECT + "/databases/(default)/documents/";
+  const transforms = [{ fieldPath: "t" + dd, increment: { integerValue: "1" } }];
+  if (b.nuevo) transforms.push({ fieldPath: "u" + dd, increment: { integerValue: "1" } });
+  await fetch("https://firestore.googleapis.com/v1/" + base + ":commit", { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
+    body: JSON.stringify({ writes: [{ transform: { document: base + "privado/visitas_" + mes, fieldTransforms: transforms } }] }) });
+}
+async function firmaOpinion(env, id) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("opinion:" + (env.CLAVE_AGENTE || env.ADMIN_UID || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const f = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(id)));
+  return btoa(String.fromCharCode(...f.slice(0, 12))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+const leerOpiniones = async (env, tk) => JSON.parse(((await leerDocFS(env, tk, "privado/opiniones")) || {}).lista || "[]");
+const guardarOpiniones = (env, tk, lista) => escribirDocFS(env, tk, "privado/opiniones", { t: Date.now(), lista: JSON.stringify(lista) });
+const CACHE_OPINIONES = new Request("https://cache.pipegames.local/opiniones-publicas");
+async function opinionNueva(req, env, responder) {
+  if (!env.FIREBASE_SA) return responder({ ok: false, error: "Falta FIREBASE_SA" }, 500);
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return responder({ ok: true });   // campo trampa
+  const limpio = (v, n) => String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+  const estrellas = Math.round(Number(b.estrellas));
+  const texto = limpio(b.texto, 600), nombre = limpio(b.nombre, 40);
+  if (!(estrellas >= 1 && estrellas <= 5)) return responder({ ok: false, error: "Elige de 1 a 5 estrellas." }, 400);
+  if (texto.length < 5) return responder({ ok: false, error: "Cuéntanos un poco más en tu opinión." }, 400);
+  if (nombre.length < 2) return responder({ ok: false, error: "Escribe tu nombre." }, 400);
+  const ip = req.headers.get("CF-Connecting-IP") || "x";
+  const llaveRL = new Request("https://limite.pipegames/opinion/" + encodeURIComponent(ip));
+  const previo = await caches.default.match(llaveRL).then(r => r ? r.json() : null).catch(() => null);
+  const ahora = Date.now(), intentos = (previo || []).filter(t => ahora - t < 3600000);
+  if (intentos.length >= 5) return responder({ ok: false, error: "Intenta más tarde." }, 429);
+  await caches.default.put(llaveRL, new Response(JSON.stringify([...intentos, ahora]), { headers: { "Cache-Control": "max-age=3600" } })).catch(() => {});
+  const tk = await tokenServicio(env);
+  let id = "", origen = "", ref = "";
+  if (b.t) {
+    // enlace firmado: <ref>.<firma>
+    const t = String(b.t), i = t.lastIndexOf(".");
+    ref = t.slice(0, i).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
+    if (!ref || t.slice(i + 1) !== await firmaOpinion(env, ref)) return responder({ ok: false, error: "El enlace para opinar no es válido." }, 400);
+    id = "e_" + ref; origen = "enlace";
+  } else {
+    // desde el rastreo: la guía tiene que existir con esa clave y estar entregada
+    const g = String(b.g || "").toUpperCase().replace(/[^A-Z0-9-]/g, ""), c = String(b.c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const r = await leerDocFS(env, tk, "rastreo/" + g + "_" + c).catch(() => null);
+    if (!r || r.estado !== "entregada") return responder({ ok: false, error: "Solo se puede opinar sobre un pedido entregado." }, 400);
+    id = "g_" + g; origen = "rastreo"; ref = g;
+  }
+  const lista = await leerOpiniones(env, tk);
+  if (lista.some(o => o.id === id)) return responder({ ok: false, error: "Ya recibimos tu opinión sobre este pedido. ¡Gracias!" }, 409);
+  lista.unshift({ id, nombre, estrellas, texto, fecha: ahora, estado: "pendiente", origen, ref });
+  await guardarOpiniones(env, tk, lista);
+  await notificar(env, "⭐ Nueva opinión (" + estrellas + "/5)", nombre + ": " + texto, 3, ["star"]);
+  return responder({ ok: true });
+}
+async function opinionesPublicas(env, responder) {
+  const h = await caches.default.match(CACHE_OPINIONES).catch(() => null);
+  if (h) return responder(await h.json());
+  if (!env.FIREBASE_SA) return responder({ lista: [] });
+  const tk = await tokenServicio(env);
+  const pub = (await leerOpiniones(env, tk)).filter(o => o.estado === "publicada")
+    .map(o => ({ nombre: o.nombre, estrellas: o.estrellas, texto: o.texto, fecha: o.fecha, verificada: true }));
+  const res = { lista: pub, total: pub.length, promedio: pub.length ? Math.round(pub.reduce((a, o) => a + o.estrellas, 0) / pub.length * 10) / 10 : 0 };
+  await caches.default.put(CACHE_OPINIONES, new Response(JSON.stringify(res), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=600" } })).catch(() => {});
+  return responder(res);
+}
+async function opinionesAdmin(env, pedido) {
+  const tk = await tokenServicio(env), m = String(pedido.metodo).toUpperCase();
+  if (m === "VIS_LEER") {
+    const meses = [], ahora = new Date(Date.now() - 5 * 3600e3);
+    for (let i = 0; i < 3; i++) { const d = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth() - i, 1)); meses.push(d.toISOString().slice(0, 7)); }
+    const dias = {};
+    for (const mes of meses) {
+      const doc = (await leerDocFS(env, tk, "privado/visitas_" + mes)) || {};
+      for (const [k, v] of Object.entries(doc)) { const dd = k.slice(1); const f = mes + "-" + dd; dias[f] = dias[f] || { vistas: 0, visitantes: 0 }; if (k[0] === "t") dias[f].vistas = Number(v) || 0; if (k[0] === "u") dias[f].visitantes = Number(v) || 0; }
+    }
+    return { ok: true, hoy: diaBogota(), dias };
+  }
+  const lista = await leerOpiniones(env, tk);
+  const limpiarCache = () => caches.default.delete(CACHE_OPINIONES).catch(() => {});
+  if (m === "OP_LEER") return { ok: true, lista };
+  if (m === "OP_PUBLICAR" || m === "OP_OCULTAR") {
+    const ids = new Set([].concat(pedido.ids || []));
+    for (const o of lista) if (ids.has(o.id)) o.estado = m === "OP_PUBLICAR" ? "publicada" : "pendiente";
+    await guardarOpiniones(env, tk, lista); await limpiarCache();
+    return { ok: true, lista };
+  }
+  if (m === "OP_BORRAR") {
+    const nueva = lista.filter(o => o.id !== pedido.id);
+    await guardarOpiniones(env, tk, nueva); await limpiarCache();
+    return { ok: true, lista: nueva };
+  }
+  if (m === "OP_ENLACE") {
+    const ref = (String(pedido.ref || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40) || "p") + "-" + Date.now().toString(36);
+    return { ok: true, enlace: "https://pipegames.com.co/opinar.html?t=" + ref + "." + await firmaOpinion(env, ref) };
+  }
+  throw new Error("Método desconocido");
+}
 /* ---------- Notificaciones al celular (ntfy) ----------
    Secreto NTFY_TEMA en este Worker (el mismo tema de la app ntfy). */
 async function notificar(env, titulo, texto, prioridad = 3, etiquetas = []) {

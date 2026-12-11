@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Visitas y opiniones · Pipe Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Panel privado: visitas del catálogo y opiniones de compradores (se publican cuando Felipe las aprueba). */
+:root {
+  --bg: #0a0a0f; --surface: #12121a; --surface2: #1a1a26; --line: rgba(255,255,255,0.09);
+  --text: #e8e8f0; --muted: #8a8aa8; --acc: #f5c400; --acc-ink: #141000; --ok: #3ecf8e; --err: #ff7b7b;
+  --display: 'Rajdhani', 'Arial Narrow', Arial, sans-serif; --body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); margin: 0; }
+body { font-family: var(--body); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 60px; }
+.wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 6vw, 34px); margin: 0; line-height: 1.05; }
+h1 span { color: var(--acc); }
+h2 { font-family: var(--display); font-size: 21px; margin: 0; }
+.sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; max-width: 64ch; }
+.top { display: flex; gap: 8px; flex-wrap: wrap; }
+.top a, button.ghost { font: 600 13px/1 var(--body); color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; text-decoration: none; }
+button.primary { font: 700 14px/1 var(--body); color: var(--acc-ink); background: var(--acc); border: 0; border-radius: 10px; padding: 11px 14px; cursor: pointer; }
+button.chico { font: 600 13px/1 var(--body); border-radius: 8px; padding: 8px 11px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--text); }
+button.chico.peligro { color: var(--err); border-color: rgba(255,123,123,.4); }
+button:disabled { opacity: .5; cursor: default; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.login { max-width: 400px; margin: 10vh auto 0; }
+label { display: grid; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+input[type=email], input[type=password], input[type=text] { font: 500 16px var(--body); color: var(--text); background: var(--surface2); border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; width: 100%; }
+.status { font-size: 13px; color: var(--muted); } .status.err { color: var(--err); } .status.ok { color: var(--ok); }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.cifra { background: var(--surface2); border-radius: 12px; padding: 12px 14px; }
+.cifra b { font-family: var(--display); font-size: 30px; line-height: 1; display: block; color: var(--acc); }
+.cifra span { font-size: 12px; color: var(--muted); }
+.cifra small { display: block; font-size: 12px; color: var(--text); margin-top: 2px; }
+.barras { display: grid; gap: 3px; max-height: 340px; overflow: auto; }
+.barra { display: grid; grid-template-columns: 74px 1fr 64px; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.barra i { display: block; height: 10px; border-radius: 4px; background: var(--acc); min-width: 2px; }
+.barra em { font-style: normal; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.op { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; background: var(--surface2); border-radius: 12px; padding: 12px; align-items: start; }
+.op input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--acc); }
+.op .est { color: var(--acc); letter-spacing: 2px; }
+.op p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.op .meta { font-size: 12px; color: var(--muted); }
+.op .acc { grid-column: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.vacio { color: var(--muted); font-size: 14px; }
+.enlace { background: var(--surface2); border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<form class="panel login" id="vLogin" hidden>
+  <h2>Visitas y opiniones · Pipe Games</h2>
+  <p class="sub">Entra con tu correo y contraseña de administrador de Pipe Games.</p>
+  <label>Correo<input id="lCorreo" type="email" autocomplete="username" required></label>
+  <label>Contraseña<input id="lClave" type="password" autocomplete="current-password" required></label>
+  <button class="primary" type="submit" id="lEntrar">Entrar</button>
+  <div class="status err" id="lError" role="alert"></div>
+</form>
+
+<div class="wrap" id="vApp" hidden>
+  <header>
+    <div>
+      <h1>Visitas y <span>opiniones</span></h1>
+      <p class="sub">Las visitas del catálogo solo las ves tú. Las opiniones las dejan compradores y quedan pendientes hasta que tú las publiques.</p>
+    </div>
+    <div class="top"><a href="../inicio/">Centro de Mando</a><button class="ghost" type="button" id="salir">Salir</button></div>
+  </header>
+
+  <section class="panel" aria-labelledby="tVis">
+    <h2 id="tVis">Visitas del catálogo</h2>
+    <div class="cifras" id="cifras"><div class="status">Cargando…</div></div>
+    <details><summary style="cursor:pointer;font-weight:600">Día por día (últimos 30 días)</summary><div class="barras" id="barras" style="margin-top:10px"></div></details>
+    <p class="sub" style="margin:0">"Visitas" cuenta cada vez que alguien abre el catálogo; "personas" cuenta cada visitante una sola vez por día. Tus propias visitas desde este equipo no se cuentan.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="tPen">
+    <h2 id="tPen">Opiniones pendientes</h2>
+    <p class="sub" style="margin:0">En el catálogo la sección aparece cuando hay al menos 3 opiniones publicadas.</p>
+    <div id="pendientes"></div>
+    <div class="acciones" id="accPend" hidden>
+      <button class="primary" type="button" id="pubSel">Publicar seleccionadas</button>
+      <button class="chico" type="button" id="pubTodas">Publicar todas</button>
+    </div>
+    <div class="status" id="estOp" role="status"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="tPub">
+    <h2 id="tPub">Publicadas en el catálogo</h2>
+    <div id="publicadas"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="tEnl">
+    <h2 id="tEnl">Pedir opinión a un cliente</h2>
+    <p class="sub" style="margin:0">Para envíos nacionales y ventas sin guía local: genera un enlace personal (sirve para una sola opinión) y mándaselo por WhatsApp. Los clientes con guía de Pipe Games también pueden opinar desde el rastreo cuando el pedido sale entregado.</p>
+    <div class="acciones">
+      <label style="flex:1;min-width:160px">Nombre del cliente<input type="text" id="eNombre" maxlength="40" placeholder="Ej. Andrés"></label>
+      <label style="flex:1;min-width:160px">Pedido o referencia (opcional)<input type="text" id="eRef" maxlength="40" placeholder="Ej. FC27-PS4"></label>
+    </div>
+    <div class="acciones"><button class="primary" type="button" id="eGenerar">Generar enlace</button></div>
+    <div id="eSalida" hidden class="panel" style="padding:12px;background:transparent">
+      <div class="enlace" id="eTexto"></div>
+      <div class="acciones"><button class="primary" type="button" id="eCopiar">Copiar mensaje</button><span class="status" id="eEstado"></span></div>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION, SKYDROPX_URL } from "../mensajeria/config.js?v=40261118a";
+const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app.js`);
+const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-auth.js`);
+const auth = getAuth(initializeApp(firebaseConfig));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = n => Math.round(n || 0).toLocaleString("es-CO");
+
+async function worker(metodo, extra) {
+  const token = await auth.currentUser.getIdToken();
+  const r = await fetch(SKYDROPX_URL.replace(/\/+$/, ""), { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ metodo, ...(extra || {}) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || ("Error " + r.status));
+  return j;
+}
+
+// ---- Visitas ----
+async function cargarVisitas() {
+  try {
+    const { hoy, dias } = await worker("VIS_LEER");
+    const fecha = i => new Date(Date.parse(hoy + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10);
+    const suma = n => { let v = 0, p = 0; for (let i = 0; i < n; i++) { const d = dias[fecha(i)]; if (d) { v += d.vistas; p += d.visitantes; } } return { v, p }; };
+    const h = dias[hoy] || { vistas: 0, visitantes: 0 }, s7 = suma(7), s30 = suma(30), ay = dias[fecha(1)] || { vistas: 0, visitantes: 0 };
+    $("cifras").innerHTML = [
+      ["Hoy", h.vistas, h.visitantes], ["Ayer", ay.vistas, ay.visitantes], ["Últimos 7 días", s7.v, s7.p], ["Últimos 30 días", s30.v, s30.p]
+    ].map(([t, v, p]) => `<div class="cifra"><span>${t}</span><b>${num(v)}</b><small>visitas · ${num(p)} personas</small></div>`).join("");
+    const filas = Array.from({ length: 30 }, (_, i) => ({ f: fecha(i), ...(dias[fecha(i)] || { vistas: 0, visitantes: 0 }) }));
+    const max = Math.max(1, ...filas.map(x => x.vistas));
+    $("barras").innerHTML = filas.map(x => `<div class="barra"><span>${new Date(x.f + "T12:00:00Z").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" })}</span><i style="width:${x.vistas / max * 100}%"></i><em>${num(x.vistas)} / ${num(x.visitantes)}</em></div>`).join("");
+  } catch (e) { $("cifras").innerHTML = `<div class="status err">No se pudieron cargar las visitas: ${esc(e.message)}</div>`; }
+}
+
+// ---- Opiniones ----
+let LISTA = [];
+const estrellas = n => "★★★★★".slice(0, n) + `<span style="opacity:.25">${"★★★★★".slice(n)}</span>`;
+const origen = o => o.origen === "rastreo" ? "Guía " + esc(o.ref) : "Enlace" + (o.ref ? " · " + esc(o.ref.replace(/-[a-z0-9]+$/, "")) : "");
+function pintarOp() {
+  const pen = LISTA.filter(o => o.estado !== "publicada"), pub = LISTA.filter(o => o.estado === "publicada");
+  $("tPen").textContent = `Opiniones pendientes (${pen.length})`;
+  $("tPub").textContent = `Publicadas en el catálogo (${pub.length})`;
+  const fila = (o, pendiente) => `<div class="op">
+    ${pendiente ? `<input type="checkbox" data-sel="${esc(o.id)}" aria-label="Seleccionar opinión de ${esc(o.nombre)}">` : `<span></span>`}
+    <div><div class="est" aria-label="${o.estrellas} de 5">${estrellas(o.estrellas)}</div><p>${esc(o.texto)}</p><div class="meta"><b style="color:var(--text)">${esc(o.nombre)}</b> · ${new Date(o.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })} · ${origen(o)}</div></div>
+    <div class="acc">${pendiente ? `<button class="chico" data-pub="${esc(o.id)}">Publicar</button>` : `<button class="chico" data-ocultar="${esc(o.id)}">Quitar del catálogo</button>`}<button class="chico peligro" data-borrar="${esc(o.id)}">Borrar</button></div>
+  </div>`;
+  $("pendientes").innerHTML = pen.length ? `<div style="display:grid;gap:8px">${pen.map(o => fila(o, true)).join("")}</div>` : `<div class="vacio">No hay opiniones pendientes.</div>`;
+  $("publicadas").innerHTML = pub.length ? `<div style="display:grid;gap:8px">${pub.map(o => fila(o, false)).join("")}</div>` : `<div class="vacio">Todavía no hay opiniones publicadas.</div>`;
+  $("accPend").hidden = !pen.length;
+}
+async function cargarOp() {
+  try { LISTA = (await worker("OP_LEER")).lista || []; pintarOp(); }
+  catch (e) { $("pendientes").innerHTML = `<div class="status err">No se pudieron cargar las opiniones: ${esc(e.message)}</div>`; }
+}
+async function accion(metodo, extra, msg) {
+  $("estOp").className = "status"; $("estOp").textContent = "Guardando…";
+  try { LISTA = (await worker(metodo, extra)).lista || LISTA; pintarOp(); $("estOp").className = "status ok"; $("estOp").textContent = msg; }
+  catch (e) { $("estOp").className = "status err"; $("estOp").textContent = e.message; }
+}
+let porBorrar = "";
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pub],[data-ocultar],[data-borrar]");
+  if (!b) return;
+  if (b.dataset.pub) accion("OP_PUBLICAR", { ids: [b.dataset.pub] }, "Publicada. Aparece en el catálogo en unos minutos.");
+  if (b.dataset.ocultar) accion("OP_OCULTAR", { ids: [b.dataset.ocultar] }, "Quitada del catálogo (quedó en pendientes).");
+  if (b.dataset.borrar) {
+    if (porBorrar !== b.dataset.borrar) { porBorrar = b.dataset.borrar; b.textContent = "¿Seguro? Toca otra vez"; setTimeout(() => { if (porBorrar === b.dataset.borrar) { porBorrar = ""; b.textContent = "Borrar"; } }, 4000); return; }
+    porBorrar = ""; accion("OP_BORRAR", { id: b.dataset.borrar }, "Opinión borrada.");
+  }
+});
+$("pubSel").onclick = () => {
+  const ids = [...document.querySelectorAll("[data-sel]:checked")].map(x => x.dataset.sel);
+  if (!ids.length) { $("estOp").className = "status err"; $("estOp").textContent = "Marca las opiniones que quieres publicar."; return; }
+  accion("OP_PUBLICAR", { ids }, `${ids.length} publicada${ids.length > 1 ? "s" : ""}. Aparecen en el catálogo en unos minutos.`);
+};
+$("pubTodas").onclick = () => { const ids = LISTA.filter(o => o.estado !== "publicada").map(o => o.id); accion("OP_PUBLICAR", { ids }, `${ids.length} publicadas. Aparecen en el catálogo en unos minutos.`); };
+
+// ---- Enlace para pedir opinión ----
+$("eGenerar").onclick = async () => {
+  const nom = $("eNombre").value.trim(), ref = $("eRef").value.trim() || nom;
+  $("eGenerar").disabled = true;
+  try {
+    const { enlace } = await worker("OP_ENLACE", { ref });
+    const url = enlace + (nom ? "&n=" + encodeURIComponent(nom.split(" ")[0]) : "");
+    $("eTexto").textContent = `¡Hola${nom ? " " + nom.split(" ")[0] : ""}! 😊 Gracias por tu compra en Pipe Games. ¿Nos regalas un minuto para contarnos cómo te fue? Tu opinión ayuda a otros clientes:\n${url}`;
+    $("eSalida").hidden = false; $("eEstado").textContent = "";
+  } catch (e) { $("eSalida").hidden = false; $("eTexto").textContent = "No se pudo generar: " + e.message; }
+  $("eGenerar").disabled = false;
+};
+$("eCopiar").onclick = async () => {
+  try { await navigator.clipboard.writeText($("eTexto").textContent); $("eEstado").className = "status ok"; $("eEstado").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("eTexto")); getSelection().removeAllRanges(); getSelection().addRange(r); $("eEstado").textContent = "Selecciónalo y cópialo"; }
+};
+
+$("vLogin").addEventListener("submit", async ev => {
+  ev.preventDefault(); $("lError").textContent = ""; $("lEntrar").disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("lCorreo").value.trim(), $("lClave").value); }
+  catch { $("lError").textContent = "Correo o contraseña incorrectos."; }
+  $("lEntrar").disabled = false;
+});
+$("salir").onclick = () => signOut(auth);
+onAuthStateChanged(auth, async u => {
+  if (u && u.uid !== ADMIN_UID) { await signOut(auth); $("lError").textContent = "Esta cuenta no tiene acceso."; return; }
+  $("vLogin").hidden = !!u; $("vApp").hidden = !u;
+  if (u) { try { localStorage.setItem("pg_no_contar", "1"); } catch {} cargarVisitas(); cargarOp(); }
+});
+</script>
+</body>
+</html>
