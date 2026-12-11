@@ -1340,9 +1340,48 @@ function pgEtiquetaHtml(g, enLinea) {
   if (!t || (t === "ago" && isAdmin)) return "";
   return `<span class="pg-tag ${t}${enLinea ? " lin" : ""}">${PG_TAG_TXT[t]}</span>`;
 }
+function pgSetOrden(btn) {
+  const o = btn.dataset.o, nuevo = window.pgOrden === o ? "" : o;
+  window.pgOrden = nuevo;
+  document.querySelectorAll(".pg-orden button").forEach(b => b.classList.toggle("on", b.dataset.o === nuevo));
+  renderActive();
+}
 function pgAvisameHtml(g, enLinea) {
-  const msg = "Hola, me avisan cuando llegue " + g.name + " (" + g.platform + ")? 🙌";
-  return `<a class="pg-avisame${enLinea ? " lin" : ""}" href="https://wa.me/573118836995?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Avísame cuando llegue</a>`;
+  const k = encodeURIComponent(g.name + "|" + g.platform);
+  return `<a class="pg-avisame${enLinea ? " lin" : ""}" href="#" onclick="event.stopPropagation();pgAbrirAviso('${k}');return false;">Avísame cuando llegue</a>`;
+}
+/* Lista de espera: queda anotada en tu panel (la misma lista que usa Pipe Bot) y se avisa por WhatsApp cuando llega */
+function pgAbrirAviso(k) {
+  const [nombre, plat] = decodeURIComponent(k).split("|");
+  const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  let m = document.getElementById("pgPortadaModal"); if (m) m.remove();
+  m = document.createElement("div"); m.id = "pgPortadaModal"; m.className = "open";
+  m.innerHTML = `<div class="caja"><h3>Avísame cuando llegue</h3>
+    <p class="msg" style="margin:0;color:#e8e8f0"><b>${esc(nombre)}</b> · ${esc(plat)}</p>
+    <p class="msg" style="margin:0">Déjanos tu WhatsApp y te escribimos apenas vuelva a estar disponible.</p>
+    <label>Nombre<input id="pgAvNom" maxlength="40" autocomplete="given-name" placeholder="Ej. Andrés"></label>
+    <label>Apellido<input id="pgAvApe" maxlength="40" autocomplete="family-name"></label>
+    <label>WhatsApp<input id="pgAvCel" type="tel" inputmode="numeric" maxlength="16" placeholder="300 123 4567"></label>
+    <input id="pgAvWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+    <div class="msg" id="pgAvMsg"></div>
+    <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" id="pgAvBtn">Avísame</button></div>
+    <p class="msg" style="margin:0;font-size:12px">Solo te escribiremos para este aviso.</p></div>`;
+  m.addEventListener("click", e => { if (e.target === m) pgCerrarModal(); });
+  document.body.appendChild(m);
+  document.getElementById("pgAvBtn").onclick = async function () {
+    const msg = document.getElementById("pgAvMsg"), btn = this;
+    const nom = document.getElementById("pgAvNom").value.trim(), cel = document.getElementById("pgAvCel").value;
+    if (nom.length < 2) { msg.textContent = "Escribe tu nombre."; return; }
+    if (!/^3\d{9}$/.test(cel.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, ""))) { msg.textContent = "Escribe un celular de Colombia de 10 dígitos (empieza por 3)."; return; }
+    btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/espera/web", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: nom, apellido: document.getElementById("pgAvApe").value.trim(), celular: cel, titulo: nombre, consola: plat, website: document.getElementById("pgAvWeb").value, origen: "catalogo" }) });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) throw new Error(j.error || "No se pudo anotar.");
+      m.querySelector(".caja").innerHTML = `<h3>¡Listo!</h3><p class="ok-msg" style="margin:0">Quedaste en la lista de espera de ${esc(nombre)}. Te escribimos por WhatsApp apenas llegue.</p><div class="btns"><button type="button" class="ok" onclick="pgCerrarModal()">Entendido</button></div>`;
+    } catch (e) { btn.disabled = false; msg.textContent = e.message + " También puedes escribirnos al WhatsApp 311 883 6995."; }
+  };
 }
 function pgCiclarEtiqueta(tab, idx) {
   const g = datasets[tab] && datasets[tab][idx]; if (!g) return;
@@ -1353,9 +1392,10 @@ function pgCiclarEtiqueta(tab, idx) {
   if (typeof ghProgramar === "function") ghProgramar("Etiquetas");
 }
 function pgOrdenar(arr) {
-  const o = (document.getElementById("pgOrden") || {}).value || "";
+  const o = window.pgOrden || "";
   const out = arr.slice();
-  if (o) out.sort((a, b) => (priceToNum(a.price) - priceToNum(b.price)) * (o === "menor" ? 1 : -1));
+  if (o === "az") out.sort((a, b) => a.name.localeCompare(b.name, "es"));
+  else if (o) out.sort((a, b) => (priceToNum(a.price) - priceToNum(b.price)) * (o === "menor" ? 1 : -1));
   // los no disponibles (solo aparecen al buscar) van al final
   out.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
   return out;
@@ -1433,13 +1473,17 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 #pgPortadaModal .msg{font-size:13px;color:#a5a5bf;min-height:1em}
 
 /* ══ REDISEÑO (parte 3): pestañas, buscador, orden y etiquetas ══ */
-.tabs{display:flex!important;flex-wrap:nowrap!important;gap:8px;overflow-x:auto!important;padding:12px 16px;background:transparent;border-bottom:0;scrollbar-width:none}
+.pg-tabs-tit{padding:16px 16px 0;font:700 13px 'Barlow',sans-serif;letter-spacing:.08em;color:#a5a5bf;text-transform:uppercase}
+.tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible!important;padding:10px 16px 12px;background:rgba(10,10,15,.96);border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:60;backdrop-filter:blur(6px)}
+.tabs .tab:nth-child(1),.tabs .tab:nth-child(2),.tabs .tab:nth-child(3){grid-column:span 2}
+.tabs .tab:nth-child(4){grid-column:span 4}.tabs .tab:nth-child(5){grid-column:span 2}
 .tabs::-webkit-scrollbar{display:none}
-.tabs .tab{flex:none!important;max-width:none!important;min-width:0;min-height:40px;display:flex;align-items:center;padding:0 15px!important;border-radius:999px;border:1px solid rgba(255,255,255,.16)!important;background:transparent;color:#e8e8f0;font:600 13.5px/1 'Barlow',sans-serif!important;letter-spacing:0!important;text-transform:none;white-space:nowrap!important}
+.tabs .tab{flex:none!important;max-width:none!important;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px!important;border-radius:999px;border:1px solid rgba(255,255,255,.16)!important;background:transparent;color:#e8e8f0;font:600 13.5px/1 'Barlow',sans-serif!important;letter-spacing:0!important;text-transform:none;white-space:nowrap!important}
 .tabs .tab.active,.tabs .tab.active[data-tab]{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0!important}
-.pg-buscar-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.pg-buscar-fila #search{width:100%;margin:0}
-#pgOrden{font:500 14px 'Barlow',sans-serif;color:#e8e8f0;background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:8px;min-height:42px;padding:0 10px;max-width:150px}
+.pg-orden{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.pg-orden button{font:600 12.5px 'Barlow',sans-serif;color:#e8e8f0;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 11px;cursor:pointer}
+.pg-orden button.on{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
+#pgPortadaModal .ok-msg{color:#3ecf8e;font-size:15px;font-weight:600}
 .pg-tag{position:absolute;top:8px;left:8px;z-index:3;font:700 10px/1 'Barlow',sans-serif;letter-spacing:.05em;border-radius:4px;padding:4px 7px;pointer-events:none;white-space:nowrap;max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
 .pg-tag.lin{position:static;display:inline-block;margin-right:6px;vertical-align:2px}
 .pg-tag.pre{background:#2d5fd1;color:#fff}.pg-tag.top{background:#e8e8f0;color:#0a0a0f}.pg-tag.ult{background:#d93a3a;color:#fff}.pg-tag.ago{background:#3a3a4c;color:#e8e8f0}
@@ -1614,10 +1658,11 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
   <button class="btn-exit-admin" onclick="exitAdmin()">Salir</button>
 </div>
 
+<div class="pg-tabs-tit">Elige tu consola</div>
 <div class="tabs">
   <div class="tab active" data-tab="ps4">PS4</div>
   <div class="tab" data-tab="ps5">PS5</div>
-  <div class="tab" data-tab="switch">Switch y Switch 2</div>
+  <div class="tab" data-tab="switch">Switch / Switch 2</div>
   <div class="tab" data-tab="acc">Consolas y accesorios</div>
   <div class="tab" data-tab="estrenos">Estrenos</div>
 </div>
@@ -1629,7 +1674,8 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 </div>
 
 <div class="search-bar">
-  <div class="pg-buscar-fila"><input type="text" id="search" placeholder="Buscar juego o accesorio..."><select id="pgOrden" aria-label="Ordenar" onchange="renderActive()"><option value="">Recomendados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></div>
+  <input type="text" id="search" placeholder="Buscar juego o accesorio...">
+  <div class="pg-orden" role="group" aria-label="Ordenar"><span class="price-filter-label">Ordenar:</span><button type="button" data-o="menor" onclick="pgSetOrden(this)">Precio: menor a mayor</button><button type="button" data-o="mayor" onclick="pgSetOrden(this)">Precio: mayor a menor</button><button type="button" data-o="az" onclick="pgSetOrden(this)">Nombre A–Z</button></div>
   <div class="price-filter">
     <span class="price-filter-label">Precio:</span>
     <div class="price-chips">
