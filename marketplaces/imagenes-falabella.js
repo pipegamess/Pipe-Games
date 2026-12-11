@@ -36,7 +36,7 @@ function fotos(p) {
   const mapa = leer("marketplaces/mapa-falabella.json", {}), codigos = leer("marketplaces/codigos.json", {});
   const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
   const destino = "stock/imagenes-falabella.json", previo = leer(destino, {});
-  const salida = { actualizado: new Date().toISOString(), omitir: previo.omitir || [], fotos: {} };
+  const salida = { actualizado: new Date().toISOString(), omitir: previo.omitir || [], elegir: previo.elegir || {}, fotos: {}, todas: {} };
   let n = 0, conFoto = 0, ejemplo = false;
   for (let off = 0; off < 20000; off += 500) {
     const j = await llamar("GetProducts", { Filter: "all", Limit: "500", Offset: String(off) });
@@ -48,7 +48,12 @@ function fotos(p) {
       const k = mapa[sku] && mapa[sku] !== "CERO" ? mapa[sku] : (porCodigo[sinCeros(ean)] || porCodigo[sinCeros(sku)]);
       const f = fotos(p);
       if (!k || !f.length) continue;
-      if (!salida.fotos[k]) { salida.fotos[k] = f[0]; conFoto++; }
+      if (!salida.todas[k]) {
+        salida.todas[k] = f;
+        // "elegir": { "LLAVE|CONSOLA": n } usa la foto número n (1 = la principal) en vez de la principal
+        const n = Number(salida.elegir[k] || 1);
+        salida.fotos[k] = f[Math.min(Math.max(n, 1), f.length) - 1]; conFoto++;
+      }
     }
     if (ps.length < 500) break;
   }

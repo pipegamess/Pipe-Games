@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "17 9 * * *"   # 4:17 a. m. hora Colombia
   workflow_dispatch:
+    inputs:
+      revisar:
+        description: "Hoja para escoger fotos: texto de la llave (ej. CONTROL,MORTALKOMBAT1|SWITCH). Vacío = normal"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -29,6 +34,14 @@ jobs:
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
         run: node marketplaces/imagenes-falabella.js
+      - name: Hoja de revisión de fotos
+        if: inputs.revisar != ''
+        env:
+          FILTRO: ${{ inputs.revisar }}
+        run: |
+          npm install --no-save --no-package-lock sharp@0.33.5
+          node marketplaces/revisar-fotos-falabella.js
+          git add -f stock/revision-fotos.jpg || true
       - name: Guardar y actualizar el catálogo
         env:
           GH_TOKEN: ${{ github.token }}
