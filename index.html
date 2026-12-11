@@ -1576,6 +1576,13 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
   .tabs .tab:nth-child(n){grid-column:auto!important}
   .pg-tabs-tit{max-width:1100px;margin:0 auto}
 }
+
+@media (max-width:440px){
+  .bottom-fabs{gap:4px!important}
+  .proceso-fab{padding:0.32rem 0.55rem!important;gap:0!important}
+  .proceso-fab-icon{display:none!important}
+  .proceso-fab-text{font-size:12px!important}
+}
 </style>
 </head>
 <body>
@@ -1593,9 +1600,9 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
   <a class="navbtn on" href="#" onclick="pgIr('catalogo');return false;">Catálogo</a>
   <a class="navbtn" href="#" id="pgNavPre" hidden onclick="pgIr('preventas');return false;">Preventas</a>
   <a class="navbtn" href="#" onclick="openProcesoModal();return false;">Cómo Comprar</a>
-  <a class="navbtn" href="#" onclick="openSimulador(false);return false;">Calcula tu costo</a>
+  <a class="navbtn" href="#" onclick="openSimulador(false);return false;">Calcula tu Costo</a>
   <a class="navbtn" href="#" id="pgNavOp" hidden onclick="pgIr('opiniones');return false;">Opiniones</a>
-  <a class="navbtn" href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu pedido</a>
+  <a class="navbtn" href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
   <a class="navbtn" href="garantias.html">Garantías</a>
 </nav>
 
@@ -1632,11 +1639,11 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 </a>
 <a class="proceso-fab" href="#" onclick="openSimulador(false);return false;" title="Calcula el costo total: juego + envío según tu medio de pago">
   <span class="proceso-fab-icon"><svg class="ico-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span>
-  <span class="proceso-fab-text"><span class="fab-full">Calcula tu costo</span><span class="fab-short">Calcula tu costo</span></span>
+  <span class="proceso-fab-text"><span class="fab-full">Calcula tu Costo</span><span class="fab-short">Calcula tu Costo</span></span>
 </a>
 <a class="proceso-fab" href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener" title="Rastrea tu envío fuera de Bogotá">
   <span class="proceso-fab-icon">📦</span>
-  <span class="proceso-fab-text"><span class="fab-full">Rastrear envío</span><span class="fab-short">Rastreo</span></span>
+  <span class="proceso-fab-text"><span class="fab-full">Rastrea tu Pedido</span><span class="fab-short">Rastrea tu Pedido</span></span>
 </a>
 </div>
 
@@ -1777,7 +1784,7 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 <div id="simModal" onclick="if(event.target===this)closeSimulador()">
   <div class="sim-box">
     <button class="sim-close" onclick="closeSimulador()" title="Cerrar">✕</button>
-    <div class="sim-title"><svg class="ico-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg> <span id="simTitleTxt">Calcula tu costo total</span></div>
+    <div class="sim-title"><svg class="ico-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg> <span id="simTitleTxt">Calcula tu Costo</span></div>
     <div class="sim-sub" id="simSubTxt">Elige el artículo, tu ciudad y cómo vas a pagar: te mostramos el precio del juego, el envío y el total según tu medio de pago.</div>
     <div class="sim-label" id="simL1">1. ¿Qué quieres comprar?</div>
     <div id="simPick">
@@ -1883,7 +1890,7 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
       <a onclick="openProcesoModal()">Cómo Comprar</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y devoluciones</a>
-      <a onclick="openSimulador(false)">Calcula tu costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu pedido</a>
+      <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
       <a href="https://wa.me/573118836995" target="_blank" rel="noopener">WhatsApp 311 883 6995</a>
@@ -3266,7 +3273,7 @@ function simActualizarBotones() {
 /* Ajusta títulos según si es simulador libre o pedido */
 function simSetModo() {
   const co = simCheckout;
-  document.getElementById('simTitleTxt').textContent = co ? 'Confirma tu pedido' : 'Calcula tu costo total';
+  document.getElementById('simTitleTxt').textContent = co ? 'Confirma tu pedido' : 'Calcula tu Costo';
   document.getElementById('simSubTxt').textContent = co
     ? 'Elige tu ciudad y medio de pago para conocer el total exacto antes de enviarlo por WhatsApp.'
     : 'Elige el artículo, tu ciudad y cómo vas a pagar: te mostramos el precio del juego, el envío y el total según tu medio de pago.';
