@@ -68,7 +68,8 @@
   "use strict";
 
   // ---------- Estado ----------
-  var APP_PIN = '1795';
+  // El PIN no se guarda en la página: solo su huella (SHA-256)
+  var APP_PIN_HASH = 'ce8affeffbd54c272c947a6dd09856bf0b591a08943f080252164594d90582ae';
 
   var state = {
     unlocked: localStorage.getItem('inv_unlocked') === 'true',
@@ -500,7 +501,13 @@
   }
 
   function checkPin(value) {
-    if (value === APP_PIN) {
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode('pg-inv-' + value)).then(function (b) {
+      var hx = Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      checkPinOk(hx === APP_PIN_HASH);
+    });
+  }
+  function checkPinOk(ok) {
+    if (ok) {
       localStorage.setItem('inv_unlocked', 'true');
       state.unlocked = true;
       state.pinError = false;
