@@ -1,0 +1,12 @@
+name: Prueba novedades por correo
+on: workflow_dispatch
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          W=https://skydropx-pipegames.pipe-games22.workers.dev
+          echo "== salud"; curl -s $W/salud | python3 -c 'import json,sys;d=json.load(sys.stdin);print({k:d.get(k) for k in ["ok","novedades","firebase","alertas"]})'
+          echo "== suscripcion"; curl -s -X POST $W/novedades/suscribir -H "Content-Type: application/json" -H "Origin: https://pipegames.com.co" \
+            -d '{"nombre":"Felipe","correo":"ventas@pipegames.com.co","intereses":["ps5","ps4","sw","acc"],"acepto":true}'
+          echo; echo "== productos"; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" https://pipegames.com.co/novedades/productos.json
