@@ -1,0 +1,21 @@
+name: Diagnóstico - datos de publicaciones ML
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        required: true
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          IDS: ${{ inputs.ids }}
+        run: node marketplaces/diag-item.js
