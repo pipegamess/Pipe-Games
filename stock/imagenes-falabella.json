@@ -1,7 +1,15 @@
 {
  "actualizado": "2026-12-11T07:54:55.939Z",
- "omitir": [],
- "elegir": {},
+ "omitir": [
+  "MORTALKOMBAT1|SWITCH"
+ ],
+ "elegir": {
+  "CONTROLDUALSENSETECHNORED|PS5": 3,
+  "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5": 4,
+  "CONTROLDUALSENSECOBALTBLUE|PS5": 2,
+  "CONTROLDUALSENSEREMIXGREEN|PS5": 2,
+  "CONTROLDUALSENSEGALACTICPURPLE|PS5": 2
+ },
  "fotos": {
   "WATCHDOGSLEGION|PS4": "https://media.falabella.com/falabellaCO/155690649_01",
   "TOMCLANCYSTHEDIVISION2|PS4": "https://media.falabella.com/falabellaCO/155690651_01",
@@ -207,8 +215,8 @@
   "ECHODOT5TAGENERACINNEGRO|AMAZON": "https://media.falabella.com/falabellaCO/155692223_01",
   "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2": "https://media.falabella.com/falabellaCO/155692249_01",
   "TOMCLANCYSTHEDIVISION|PS4": "https://media.falabella.com/falabellaCO/155692256_01",
-  "CONTROLDUALSENSETECHNORED|PS5": "https://media.falabella.com/falabellaCO/155692260_01",
-  "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5": "https://media.falabella.com/falabellaCO/155692262_01",
+  "CONTROLDUALSENSETECHNORED|PS5": "https://media.falabella.com/falabellaCO/155692260_03",
+  "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5": "https://media.falabella.com/falabellaCO/155692262_04",
   "ESTUCHEPREMIUMSWITCH2NEGRO|SWITCH2": "https://media.falabella.com/falabellaCO/155692268_01",
   "CAMARASW2|SWITCH2": "https://media.falabella.com/falabellaCO/155692273_01",
   "MALETAVIAJERASWITCH2NEGRO|SWITCH2": "https://media.falabella.com/falabellaCO/155692276_01",
@@ -248,9 +256,9 @@
   "RETURNAL|PS5": "https://media.falabella.com/falabellaCO/156632352_01",
   "DIGIMONSTORYTIMESTRANGERSW2|SWITCH2": "https://media.falabella.com/falabellaCO/156632532_01",
   "DRAGONBALLZKAKAROT|PS4": "https://media.falabella.com/falabellaCO/156644144_01",
-  "CONTROLDUALSENSECOBALTBLUE|PS5": "https://media.falabella.com/falabellaCO/156646830_01",
-  "CONTROLDUALSENSEREMIXGREEN|PS5": "https://media.falabella.com/falabellaCO/156646972_01",
-  "CONTROLDUALSENSEGALACTICPURPLE|PS5": "https://media.falabella.com/falabellaCO/156647039_01",
+  "CONTROLDUALSENSECOBALTBLUE|PS5": "https://media.falabella.com/falabellaCO/156646830_02",
+  "CONTROLDUALSENSEREMIXGREEN|PS5": "https://media.falabella.com/falabellaCO/156646972_02",
+  "CONTROLDUALSENSEGALACTICPURPLE|PS5": "https://media.falabella.com/falabellaCO/156647039_02",
   "UNCHARTEDTHELOSTLEGACY|PS4": "https://media.falabella.com/falabellaCO/157112229_01",
   "DOOMETERNAL|PS4": "https://media.falabella.com/falabellaCO/157319101_01",
   "STARFOXSW2|SWITCH2": "https://media.falabella.com/falabellaCO/157319207_01",
