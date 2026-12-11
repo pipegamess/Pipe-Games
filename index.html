@@ -1334,6 +1334,20 @@ function pgNombre(g) {
 }
 function pgNotaCodigo(g) { return pgEsCodigo(g) ? `<span class="pg-nota-cod">${PG_CODIGO_NOTA}</span>` : ""; }
 
+
+/* ══ Secciones adicionales: un producto puede salir también en otra consola (al final de esa lista) ══ */
+const PG_SECCIONES = {};
+const PG_SEC_NOM = { ps4: "PS4", ps5: "PS5", switch: "Switch / Switch 2", acc: "Consolas y accesorios" };
+function pgExtrasDe(tab) {
+  if (!PG_SEC_NOM[tab]) return [];
+  const out = [];
+  ["ps4", "ps5", "switch", "acc"].forEach(t => { if (t === tab) return; (datasets[t] || []).forEach((g, idx) => {
+    const sec = PG_SECCIONES[g.name + "|" + g.platform];
+    if (sec && sec.includes(tab)) out.push({ g, tab: t, idx });
+  }); });
+  return out;
+}
+
 /* ══ REDISEÑO (parte 3): etiquetas, orden y agotados ══ */
 const PG_ETIQUETAS = {};
 window.pgCant = new WeakMap();
@@ -1615,6 +1629,39 @@ input,select,textarea{font-size:16px!important}
 .pg-faq summary{min-height:50px;font-weight:600;color:#e8e8f0;font-size:15px}
 .pg-faq details p{padding:0 0 14px}
 .pg-faq a,.pg-plegable a{color:#e8e8f0;text-decoration:underline;cursor:pointer}
+
+/* ══ Selector de consola: tarjetas de colores (y barra compacta al bajar) ══ */
+.tabs.pg-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:10px 16px 14px!important;position:sticky;top:0;z-index:60;background:rgba(10,10,15,.97)}
+.tabs.pg-tiles .tab:nth-child(n){grid-column:auto!important}
+.tabs.pg-tiles .tab:last-child{grid-column:1/-1!important}
+.tabs.pg-tiles .tab{position:relative;display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;min-height:64px!important;padding:10px 12px!important;border-radius:14px!important;border:2px solid transparent!important;color:#fff!important;text-align:left!important;white-space:normal!important;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s,border-color .12s;cursor:pointer}
+.tabs.pg-tiles .tab::after{content:"";position:absolute;right:-18px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.tabs.pg-tiles .tab[data-tab="ps4"]{background:linear-gradient(135deg,#00439c,#00266b)!important}
+.tabs.pg-tiles .tab[data-tab="ps5"]{background:linear-gradient(135deg,#2f6fe8,#0c2d7a)!important}
+.tabs.pg-tiles .tab[data-tab="switch"]{background:linear-gradient(135deg,#e60012,#8c0010)!important}
+.tabs.pg-tiles .tab[data-tab="acc"]{background:linear-gradient(135deg,#3b3b4f,#1b1b26)!important}
+.tabs.pg-tiles .tab[data-tab="estrenos"]{background:linear-gradient(135deg,#7c3aed,#3d127f)!important}
+.tabs.pg-tiles .tab .ic{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.tabs.pg-tiles .tab .ic svg{width:22px;height:22px}
+.tabs.pg-tiles .tab .tx{display:flex;flex-direction:column;min-width:0}
+.tabs.pg-tiles .tab b{font:700 17px/1.1 'Rajdhani',sans-serif;letter-spacing:.02em;color:#fff}
+.tabs.pg-tiles .tab small{font:600 12px 'Barlow',sans-serif;color:rgba(255,255,255,.78);margin-top:2px}
+.tabs.pg-tiles .tab.active{border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.45)!important;transform:translateY(-1px)}
+.tabs.pg-tiles .tab.active::before{content:"✓";position:absolute;top:7px;right:9px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0a0a0f;font:800 12px/20px 'Barlow',sans-serif;text-align:center}
+.tabs.pg-tiles .tab:not(.active){opacity:.82}
+.tabs.pg-tiles .tab:active{transform:scale(.98)}
+/* Al bajar: barra compacta de una línea */
+.tabs.pg-tiles.pg-pegado{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;padding:8px 16px!important;scrollbar-width:none}
+.tabs.pg-tiles.pg-pegado::-webkit-scrollbar{display:none}
+.tabs.pg-tiles.pg-pegado .tab{flex:none!important;min-height:36px!important;padding:0 12px!important;border-radius:999px!important;box-shadow:none;gap:0}
+.tabs.pg-tiles.pg-pegado .tab .ic,.tabs.pg-tiles.pg-pegado .tab small,.tabs.pg-tiles.pg-pegado .tab::after,.tabs.pg-tiles.pg-pegado .tab.active::before{display:none}
+.tabs.pg-tiles.pg-pegado .tab b{font-size:0}
+.tabs.pg-tiles.pg-pegado .tab b::after{content:attr(data-c);font:700 14px 'Barlow',sans-serif}
+.tabs.pg-tiles.pg-pegado .tab:not(.active){opacity:.7}
+@media (min-width:760px){
+  .tabs.pg-tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .tabs.pg-tiles .tab:last-child{grid-column:auto!important}
+}
 </style>
 </head>
 <body>
@@ -1784,12 +1831,13 @@ input,select,textarea{font-size:16px!important}
 </div>
 
 <div class="pg-tabs-tit">Elige tu consola</div>
-<div class="tabs">
-  <div class="tab active" data-tab="ps4">PS4</div>
-  <div class="tab" data-tab="ps5">PS5</div>
-  <div class="tab" data-tab="switch">Switch / Switch 2</div>
-  <div class="tab" data-tab="acc">Consolas y accesorios</div>
-  <div class="tab" data-tab="estrenos">Estrenos</div>
+<div id="pgTabsSentinela"></div>
+<div class="tabs pg-tiles">
+  <div class="tab active" data-tab="ps4" data-corto="PS4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.6 2.9a2.4 2.4 0 0 1-4.2 1l-2-2.4H8.9l-2 2.4a2.4 2.4 0 0 1-4.2-1L2.1 14A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg></span><span class="tx"><b>PS4</b><small id="pgCnt-ps4"></small></span></div>
+  <div class="tab" data-tab="ps5" data-corto="PS5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.6 2.9a2.4 2.4 0 0 1-4.2 1l-2-2.4H8.9l-2 2.4a2.4 2.4 0 0 1-4.2-1L2.1 14A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg></span><span class="tx"><b>PS5</b><small id="pgCnt-ps5"></small></span></div>
+  <div class="tab" data-tab="switch" data-corto="Switch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.6 2.9a2.4 2.4 0 0 1-4.2 1l-2-2.4H8.9l-2 2.4a2.4 2.4 0 0 1-4.2-1L2.1 14A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg></span><span class="tx"><b>Switch / Switch 2</b><small id="pgCnt-switch"></small></span></div>
+  <div class="tab" data-tab="acc" data-corto="Accesorios"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 18v2h10v-2M8 10h3M9.5 8.5v3"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/><circle cx="17" cy="12" r=".9" fill="currentColor"/></svg></span><span class="tx"><b>Consolas y accesorios</b><small id="pgCnt-acc"></small></span></div>
+  <div class="tab" data-tab="estrenos" data-corto="Estrenos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="tx"><b>Estrenos</b><small id="pgCnt-estrenos"></small></span></div>
 </div>
 
 <div class="cart-hint" id="cartHint">
@@ -1926,8 +1974,8 @@ input,select,textarea{font-size:16px!important}
     <p>También nos encuentras en Mercado Libre, donde somos Mercado Líder Gold, en Falabella y en Éxito, además de nuestras redes sociales oficiales.</p>
     <div class="pasos"><b>Así te atendemos</b>
      <div><i>1</i><span><b>Pipe Bot</b> te responde al instante con precios, disponibilidad y envíos.</span></div>
-     <div><i>2</i><span>Luego te atiende <b>directamente el dueño</b> de la tienda para cerrar tu compra.</span></div>
-     <div><i>3</i><span>Por tu seguridad, <b>no cobramos dentro de la página</b>: cada pago se coordina directamente con el dueño por WhatsApp, Instagram o Facebook.</span></div>
+     <div><i>2</i><span>Luego <b>Pipe te atiende directamente</b> para cerrar tu compra.</span></div>
+     <div><i>3</i><span>Por tu seguridad, <b>no cobramos dentro de la página</b>: cada pago lo coordinas directamente con Pipe por WhatsApp, Instagram o Facebook.</span></div>
     </div>
    </div>
   </details>
@@ -1935,7 +1983,7 @@ input,select,textarea{font-size:16px!important}
    <h2>Preguntas Frecuentes</h2>
    <details><summary>¿Los juegos son originales?</summary><p>Sí. Todos son físicos, originales, nuevos y sellados de fábrica. No vendemos juegos digitales.</p></details>
    <details><summary>¿Cuánto se demora el envío?</summary><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 3:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
-   <details><summary>¿Cómo se hace el pago?</summary><p>La página no tiene pasarela de pagos. Por tu seguridad, cada cobro lo hace directamente el dueño de la tienda por WhatsApp, Instagram o Facebook, cuando confirmas tu pedido.</p></details>
+   <details><summary>¿Cómo se hace el pago?</summary><p>La página no tiene pasarela de pagos. Por tu seguridad, cada cobro lo hace Pipe directamente por WhatsApp, Instagram o Facebook, cuando confirmas tu pedido.</p></details>
    <details><summary>¿Puedo pagar a cuotas?</summary><p>Sí, con Addi, Sistecrédito o tarjeta de crédito. También recibimos Llave Bre-B y transferencia. Cada medio tiene su propio recargo: míralo en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
    <details><summary>¿Tienen tienda física?</summary><p>Somos una Tienda Virtual en Bogotá: no tenemos local ni punto de recogida. Todas las compras se entregan a domicilio o por envío.</p></details>
    <details><summary>¿Cómo rastreo mi pedido?</summary><p>Los envíos nacionales se rastrean con tu número de guía en <a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>. Por ahora, las entregas en Bogotá, Chía y Soacha no tienen rastreo en línea: te avisamos por WhatsApp cuando el mensajero realice la entrega.</p></details>
@@ -2214,6 +2262,7 @@ function render(tab, query) {
   } else {
     data = datasets[tab];
     originMap = null;
+    if (typeof pgExtrasDe === "function") { const ex = pgExtrasDe(tab); if (ex.length) { originMap = new Map(); data = data.concat(ex.map(it => { originMap.set(it.g, it); return it.g; })); } }
   }
   const list = document.getElementById("list-" + tab);
   const noRes = document.getElementById("no-" + tab);
@@ -2271,6 +2320,7 @@ function render(tab, query) {
             <button onclick="openMlModal('${itemTab}',${realIdx})" style="color:${g.img ? 'var(--ps5)' : 'var(--muted)'}">🖼</button>
             ${starBtn}
             <button onclick="pgCiclarEtiqueta('${itemTab}',${realIdx})" title="Etiqueta: ninguna / preventa / más vendido">🏷</button>
+            <button onclick="pgAbrirSecciones('${itemTab}',${realIdx})" title="Mostrar también en otras secciones">📂</button>
             <button class="toggle-btn ${g.active ? 'on' : 'off'}" onclick="toggleItem('${itemTab}',${realIdx})"></button>
             <button onclick="eliminarProducto('${itemTab}',${realIdx})" title="Eliminar del catálogo" style="color:#ff6b6b">🗑</button>
            </div>`
@@ -2354,7 +2404,7 @@ function render(tab, query) {
       ${(!isAdmin && !g.active) ? pgAvisameHtml(g, true) : (waBtn ? `<div class="item-actions">${waBtn}</div>` : "")}
       ${imgBtn}
       ${starBtn}
-      ${isAdmin ? `<button class="img-search-btn" onclick="pgCiclarEtiqueta('${itemTab}',${realIdx})" title="Etiqueta: ninguna / preventa / más vendido">🏷</button>` : ""}
+      ${isAdmin ? `<button class="img-search-btn" onclick="pgCiclarEtiqueta('${itemTab}',${realIdx})" title="Etiqueta: ninguna / preventa / más vendido">🏷</button><button class="img-search-btn" onclick="pgAbrirSecciones('${itemTab}',${realIdx})" title="Mostrar también en otras secciones">📂</button>` : ""}
       ${toggleBtn}
       ${isAdmin ? `<button class="img-search-btn" onclick="eliminarProducto('${itemTab}',${realIdx})" title="Eliminar del catálogo" style="color:#ff6b6b">🗑</button>` : ""}
     </div>`;
@@ -5714,5 +5764,52 @@ function pgAbrirSeccion(id) {
   if (el.tagName === "DETAILS") el.open = true; else { const d = el.querySelector("details"); if (d) d.open = true; }
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+</script>
+<script>
+/* Admin: elegir en qué otras secciones aparece un producto */
+function pgAbrirSecciones(tab, idx) {
+  const g = datasets[tab] && datasets[tab][idx]; if (!g) return;
+  const k = g.name + "|" + g.platform, act = PG_SECCIONES[k] || [];
+  const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  let m = document.getElementById("pgPortadaModal"); if (m) m.remove();
+  m = document.createElement("div"); m.id = "pgPortadaModal"; m.className = "open";
+  m.innerHTML = `<div class="caja"><h3>Mostrar también en…</h3>
+    <p class="msg" style="margin:0;color:#e8e8f0"><b>${esc(g.name)}</b> · ${esc(g.platform)}</p>
+    <p class="msg" style="margin:0">Sigue en su sección (${PG_SEC_NOM[tab]}) y además sale al final de las que marques.</p>
+    ${Object.keys(PG_SEC_NOM).filter(t => t !== tab).map(t => `<label class="chk"><input type="checkbox" value="${t}" ${act.includes(t) ? "checked" : ""}> ${PG_SEC_NOM[t]}</label>`).join("")}
+    <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" id="pgSecOk">Guardar</button></div></div>`;
+  m.addEventListener("click", e => { if (e.target === m) pgCerrarModal(); });
+  document.body.appendChild(m);
+  document.getElementById("pgSecOk").onclick = () => {
+    const v = [...m.querySelectorAll("input[type=checkbox]:checked")].map(x => x.value);
+    if (v.length) PG_SECCIONES[k] = v; else delete PG_SECCIONES[k];
+    pgCerrarModal(); renderActive(); pgContarTabs();
+    if (typeof ghProgramar === "function") ghProgramar("Secciones adicionales");
+  };
+}
+/* Contador de productos en cada tarjeta de consola */
+function pgContarTabs() {
+  const n = t => (datasets[t] || []).filter(g => g.active && g.name).length + pgExtrasDe(t).filter(it => it.g.active).length;
+  const txt = { ps4: n("ps4") + " productos", ps5: n("ps5") + " productos", switch: n("switch") + " productos", acc: n("acc") + " productos" };
+  try { txt.estrenos = (getEstrenosItems() || []).filter(it => it.game && it.game.active).length + " novedades"; } catch (e) { txt.estrenos = "Lo más nuevo"; }
+  Object.keys(txt).forEach(t => { const el = document.getElementById("pgCnt-" + t); if (el) el.textContent = txt[t]; });
+}
+(function () {
+  if (typeof ghArmarHTML === "function") {
+    const _arm = ghArmarHTML;
+    ghArmarHTML = function (source) { return _arm(source).replace(/^const PG_SECCIONES = .*;$/m, () => "const PG_SECCIONES = " + JSON.stringify(PG_SECCIONES) + ";"); };
+  }
+  // nombres cortos para la barra compacta
+  document.querySelectorAll(".tabs.pg-tiles .tab").forEach(t => { const b = t.querySelector("b"); if (b) b.setAttribute("data-c", t.dataset.corto || b.textContent); });
+  const tabs = document.querySelector(".tabs.pg-tiles"), sen = document.getElementById("pgTabsSentinela");
+  if (tabs && sen && window.IntersectionObserver) new IntersectionObserver(es => es.forEach(e => tabs.classList.toggle("pg-pegado", !e.isIntersecting && e.boundingClientRect.top < 0))).observe(sen);
+  // al elegir consola desde la barra compacta, sube al inicio de la lista
+  document.querySelectorAll(".tabs.pg-tiles .tab").forEach(t => t.addEventListener("click", () => {
+    if (tabs.classList.contains("pg-pegado")) { const l = document.getElementById("list-" + t.dataset.tab); if (l) setTimeout(() => l.scrollIntoView({ block: "start" }), 30); }
+  }));
+  pgContarTabs(); setTimeout(pgContarTabs, 1500); setTimeout(pgContarTabs, 4000);
+  window.addEventListener("load", () => setTimeout(pgContarTabs, 800));
+  try { renderActive(); } catch (e) {}
+})();
 </script>
 </body></html>
