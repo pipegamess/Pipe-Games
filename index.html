@@ -1357,6 +1357,10 @@ header.pg-hero::before{display:none}
 .pg-unica{font-size:12px;color:#25D366;font-weight:600;letter-spacing:.03em;margin-top:-6px}
 .pg-admin-portada{display:none;font:600 13px 'Barlow',sans-serif;color:#e8e8f0;background:#1a1a26;border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:8px 12px;cursor:pointer}
 body.pg-es-admin .pg-admin-portada{display:inline-block}
+.pg-admin-fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacity:.4;border-style:dashed}
+#pgPortadaModal .chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:#e8e8f0}
+#pgPortadaModal .chk input{width:20px;height:20px;padding:0}
 .pg-confianza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 18px;max-width:760px;margin:0 auto}
 .pg-confianza div{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;overflow-wrap:break-word;min-width:0}
 .pg-confianza svg{width:24px;height:24px}
@@ -1485,7 +1489,7 @@ body.pg-es-admin .pg-admin-portada{display:inline-block}
 </div>
 <header class="pg-hero">
   <div class="pg-portadas" id="pgPortadas"></div>
-  <button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button>
+  <div class="pg-admin-fila"><button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button><button class="pg-admin-portada" type="button" onclick="pgAbrirNav()">👁 Botones del menú</button></div>
   <p class="pg-hero-sub">Disco o cartucho, según corresponda, nuevos y sellados de fábrica, para PS4, PS5, Nintendo Switch y Nintendo Switch 2.</p>
   <h1>Videojuegos Físicos</h1>
   <div class="pg-pills"><span>6 años en el mercado</span><span>Tienda virtual · Bogotá</span></div>
@@ -5151,6 +5155,7 @@ function ghOlvidar() {
 
 <script>
 /* ══ REDISEÑO (parte 2): portada configurable, menú y contador del carrito ══ */
+const PG_NAV = {"preventas":true,"opiniones":false};
 const PG_PORTADA = ["GRAND THEF AUTO VI (CÓDIGO EN CAJA) LATAM|PS5","ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","RED DEAD REDEMPTION 2|PS4"];
 function pgTodos() { return ["ps4","ps5","switch","acc"].flatMap(t => (datasets[t] || [])); }
 function pgBuscarProd(clave) { const [n, p] = String(clave).split("|"); return pgTodos().find(g => g.name === n && (!p || g.platform === p)); }
@@ -5173,8 +5178,8 @@ function pgAbrirPortada() {
       <label>Centro<input list="pgPortadaLista" id="pgP1"></label>
       <label>Derecha<input list="pgPortadaLista" id="pgP2"></label>
       <datalist id="pgPortadaLista"></datalist><div class="msg" id="pgPMsg"></div>
-      <div class="btns"><button type="button" onclick="document.getElementById('pgPortadaModal').classList.remove('open')">Cancelar</button><button type="button" class="ok" onclick="pgGuardarPortada()">Guardar</button></div></div>`;
-    m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+      <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarPortada()">Guardar</button></div></div>`;
+    m.addEventListener("click", e => { if (e.target === m) pgCerrarModal(); });
     document.body.appendChild(m);
   }
   const esc = t => String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -5189,7 +5194,7 @@ function pgGuardarPortada() {
   if (malo !== undefined) { document.getElementById("pgPMsg").textContent = "No encontré: " + (malo || "(vacío)") + ". Elígelo de la lista."; return; }
   PG_PORTADA.splice(0, PG_PORTADA.length, ...v);
   pgPortadaRender();
-  document.getElementById("pgPortadaModal").classList.remove("open");
+  pgCerrarModal();
   if (typeof ghProgramar === "function") ghProgramar("Portada del catálogo");
 }
 function pgIrBuscar() {
@@ -5200,14 +5205,36 @@ function pgIr(donde) {
   let el = null;
   if (donde === "catalogo") el = document.querySelector(".tabs");
   else if (donde === "opiniones") el = document.getElementById("opiniones");
-  else if (donde === "preventas") el = [...document.querySelectorAll(".promo-banner, #extraBannersContainer > *")].find(x => x.offsetParent !== null);
+  else if (donde === "preventas") {
+    el = [...document.querySelectorAll(".promo-banner, #extraBannersContainer > *")].find(x => x.offsetParent !== null);
+    if (!el) { const t = document.querySelector('.tab[data-tab="estrenos"]'); if (t) { t.click(); el = document.querySelector(".tabs"); } }
+  }
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function pgSyncNav() {
-  const pre = [...document.querySelectorAll(".promo-banner, #extraBannersContainer > *")].some(x => x.offsetParent !== null);
-  const bp = document.getElementById("pgNavPre"); if (bp) bp.hidden = !pre;
-  const op = document.getElementById("opiniones"), bo = document.getElementById("pgNavOp");
-  if (bo) bo.hidden = !op || op.hidden;
+  [["pgNavPre", "preventas"], ["pgNavOp", "opiniones"]].forEach(([id, k]) => {
+    const b = document.getElementById(id); if (!b) return;
+    b.hidden = !PG_NAV[k] && !isAdmin;
+    b.classList.toggle("pg-apagado", !PG_NAV[k]);
+  });
+}
+function pgAbrirNav() {
+  pgAbrirPortada(); // reutiliza la misma ventana
+  const caja = document.querySelector("#pgPortadaModal .caja");
+  caja.innerHTML = `<h3>Botones del menú</h3>
+    <p class="msg" style="margin:0">Marca los botones que quieres que vean los clientes.</p>
+    <label class="chk"><input type="checkbox" id="pgNPre"> Preventas</label>
+    <label class="chk"><input type="checkbox" id="pgNOp"> Opiniones</label>
+    <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarNav()">Guardar</button></div>`;
+  document.getElementById("pgNPre").checked = !!PG_NAV.preventas;
+  document.getElementById("pgNOp").checked = !!PG_NAV.opiniones;
+}
+function pgCerrarModal() { const m = document.getElementById("pgPortadaModal"); if (m) { m.classList.remove("open"); m.remove(); } }
+function pgGuardarNav() {
+  PG_NAV.preventas = document.getElementById("pgNPre").checked;
+  PG_NAV.opiniones = document.getElementById("pgNOp").checked;
+  pgSyncNav(); pgCerrarModal();
+  if (typeof ghProgramar === "function") ghProgramar("Botones del menú");
 }
 function pgSyncCart() {
   const n = (typeof cart !== "undefined" ? cart : []).reduce((s, i) => s + (i.qty || 0), 0);
@@ -5216,12 +5243,13 @@ function pgSyncCart() {
 }
 (function () {
   if (typeof updateFab === "function") { const _uf = updateFab; updateFab = function () { _uf.apply(this, arguments); pgSyncCart(); }; }
-  if (typeof render === "function") { const _r = render; render = function (t) { const out = _r.apply(this, arguments); if (t === "acc") pgPortadaRender(); return out; }; }
+  if (typeof render === "function") { const _r = render; render = function (t) { const out = _r.apply(this, arguments); if (t === "acc") { pgPortadaRender(); pgSyncNav(); } return out; }; }
   if (typeof ghArmarHTML === "function") {
     const _arm = ghArmarHTML;
     ghArmarHTML = function (source) {
       source = _arm(source);
-      return source.replace(/^const PG_PORTADA = .*;$/m, () => "const PG_PORTADA = " + JSON.stringify(PG_PORTADA) + ";");
+      return source.replace(/^const PG_PORTADA = .*;$/m, () => "const PG_PORTADA = " + JSON.stringify(PG_PORTADA) + ";")
+                   .replace(/^const PG_NAV = .*;$/m, () => "const PG_NAV = " + JSON.stringify(PG_NAV) + ";");
     };
   }
   pgPortadaRender(); pgSyncCart(); pgSyncNav();
