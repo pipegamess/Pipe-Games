@@ -44,6 +44,7 @@ ul.cond li::before { content:'✓'; color:var(--ok); font-weight:700; }
 .contacto { text-align:center; display:grid; gap:12px; }
 .btn { display:block; background:var(--text); color:var(--acc-ink); font-weight:700; text-decoration:none; border-radius:10px; padding:14px; }
 .contacto a:not(.btn) { color:var(--text); font-weight:600; }
+.aviso { font-size:14px; color:var(--muted); border-left:3px solid rgba(255,255,255,0.25); padding-left:12px; }
 .nota { color:var(--muted); font-size:13px; text-align:center; }
 </style>
 </head>
@@ -56,7 +57,7 @@ ul.cond li::before { content:'✓'; color:var(--ok); font-weight:700; }
   </header>
 
   <nav class="indice" aria-label="Secciones">
-    <a href="#garantia">Garantía</a><a href="#cambios">Cambios</a><a href="#devoluciones">Devoluciones</a>
+    <a href="#garantia">Garantía</a><a href="#cambios">Cambios</a><a href="#devoluciones">Devoluciones</a><a href="#medios">Reembolsos</a>
   </nav>
 
   <section id="garantia">
@@ -102,6 +103,20 @@ ul.cond li::before { content:'✓'; color:var(--ok); font-weight:700; }
       <li>El envío de regreso corre por tu cuenta.</li>
       <li>Te devolvemos el dinero en máximo 15 días calendario después de recibir el juego.</li>
     </ul>
+  </section>
+
+  <section id="medios">
+    <div>
+      <div class="plazo">Garantía, cambios y devoluciones</div>
+      <h2>¿Cómo te devolvemos el dinero?</h2>
+    </div>
+    <p>El reembolso siempre se hace por el mismo medio con el que pagaste:</p>
+    <div class="tabla">
+      <div class="fila"><b>Transferencia o Llave Bre-B</b><span>Te transferimos a la cuenta de quien hizo el pago.</span></div>
+      <div class="fila"><b>Tarjeta de crédito</b><span>Reversamos el cobro y el valor vuelve a tu tarjeta.</span></div>
+      <div class="fila"><b>Addi o Sistecrédito</b><span>Solicitamos la anulación de tu crédito con la plataforma.</span></div>
+    </div>
+    <p class="aviso">En pagos con tarjeta o con plataformas de crédito no podemos devolver el dinero por transferencia ni en efectivo. Los tiempos para ver el reembolso dependen de cada banco o plataforma y de sus políticas.</p>
   </section>
 
   <section class="contacto">
