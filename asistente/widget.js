@@ -82,6 +82,11 @@ const css = `
 /* En el catálogo: encima de la barra de botones de abajo (Proceso, Simulador, Rastreo) */
 .pb-cliente.pb-boton { width: 64px; height: 64px; bottom: calc(env(safe-area-inset-bottom, 0px) + 58px); right: max(14px, env(safe-area-inset-right, 0px)); }
 .pb-cliente.pb-globo { right: max(88px, calc(env(safe-area-inset-right, 0px) + 88px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
+.pb-etiqueta { position: fixed; right: max(84px, calc(env(safe-area-inset-right, 0px) + 84px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); z-index: 899;
+  display: flex; align-items: center; gap: 6px; background: rgba(20,20,26,.94); color: #f4f4f5; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+  padding: 6px 12px 6px 10px; font: 700 12.5px/1.1 'Barlow', Arial, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; }
+.pb-etiqueta i { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 0 3px rgba(62,207,142,.18); }
+.pb-etiqueta[hidden] { display: none !important; }
 .pb-cliente.pb-panel { bottom: calc(env(safe-area-inset-bottom, 0px) + 132px); z-index: 9400; height: min(560px, calc(100vh - 160px)); }
 @media (max-width: 520px) { .pb-cliente.pb-panel { height: min(600px, calc(100vh - 150px)); } }
 .pb-escribiendo { display: inline-flex; gap: 4px; } .pb-escribiendo i { width: 6px; height: 6px; border-radius: 50%; background: #9a9aa2; }
@@ -110,14 +115,17 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const estilo = document.createElement("style"); estilo.textContent = css; document.head.append(estilo);
 const boton = document.createElement("button");
 boton.type = "button"; boton.className = "pb-boton"; boton.setAttribute("aria-label", "Abrir Pipe Bot"); boton.innerHTML = ROBOT;
-const globo = document.createElement("div"); globo.className = "pb-globo"; globo.textContent = CLI ? "¡Hola! Soy Pipe Bot. ¿Te ayudo a encontrar tu juego?" : "¡Hola! Soy Pipe Bot. ¿Qué buscas?";
+const globo = document.createElement("div"); globo.className = "pb-globo"; globo.textContent = CLI ? "¡Hola! Soy Pipe Bot 🤖 Estoy aquí para ayudarte con precios, disponibilidad, envíos y pagos." : "¡Hola! Soy Pipe Bot. ¿Qué buscas?";
 const panel = document.createElement("section");
 panel.className = "pb-panel"; panel.hidden = true; panel.setAttribute("aria-label", "Pipe Bot");
 panel.innerHTML = `<div class="pb-cab"><div class="pb-mini">${ROBOT}</div><div class="pb-esp"><img src="${BASE}../inicio/titulos/pipebot.png" alt="Pipe Bot"><small id="pbEstado">Cargando catálogo…</small></div><button type="button" class="pb-cerrar" aria-label="Cerrar">×</button></div>
   <div class="pb-chat" aria-live="polite"></div>
   <form class="pb-form" autocomplete="off"><textarea rows="1" placeholder="Juego, precio, envío, Addi…" enterkeyhint="send" aria-label="Pregunta para Pipe Bot"></textarea><button type="submit">Enviar</button></form>`;
 if (CLI) [boton, globo, panel].forEach(el => el.classList.add("pb-cliente"));
+const etiqueta = document.createElement("div"); etiqueta.className = "pb-etiqueta"; etiqueta.hidden = true;
+etiqueta.setAttribute("role", "button"); etiqueta.innerHTML = "<i></i>Pipe Bot · ¿Dudas? Pregúntame";
 document.body.append(globo, boton, panel);
+if (CLI) document.body.append(etiqueta);
 const chat = panel.querySelector(".pb-chat"), input = panel.querySelector(".pb-form textarea");
 // Enter envía; Shift+Enter hace salto de línea (al pegar datos del cliente se conservan las líneas)
 const crecer = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight + 2, 140) + "px"; };
@@ -342,5 +350,9 @@ function accion(a, btn) {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
 // El saludo del globo sale una vez por visita y se va solo
 let visto = false; try { visto = sessionStorage.getItem("pb_visto") === "1"; } catch {}
-if (visto) globo.hidden = true; else setTimeout(() => { globo.hidden = true; }, 7000);
+// Después del saludo queda una etiqueta pequeña fija junto al robot (solo en el catálogo), oculta mientras el chat está abierto
+const mostrarEtiqueta = () => { if (CLI) etiqueta.hidden = !panel.hidden; };
+if (visto) { globo.hidden = true; mostrarEtiqueta(); } else setTimeout(() => { globo.hidden = true; mostrarEtiqueta(); }, 7000);
 globo.addEventListener("click", abrir);
+etiqueta.addEventListener("click", abrir);
+new MutationObserver(mostrarEtiqueta).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
