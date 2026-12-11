@@ -28,7 +28,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
     let res = null, err = "";
     for (let intento = 1; intento <= 3 && !res; intento++) {
       try {
-        const r = await fetch(URL_COT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ciudad: c, depto: d }), signal: AbortSignal.timeout(90000) });
+        const r = await fetch(URL_COT, { method: "POST", headers: { "Content-Type": "application/json", "Origin": "https://pipegames.com.co" }, body: JSON.stringify({ ciudad: c, depto: d }), signal: AbortSignal.timeout(90000) });
         const j = await r.json().catch(() => ({}));
         const t = j.tarifas || {};
         if (t.envia || t.inter) res = t; else { err = j.error || ("HTTP " + r.status); if (/limite|429|minuto/i.test(err)) await espera(15000); }

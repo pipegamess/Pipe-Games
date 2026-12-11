@@ -12,7 +12,7 @@ async function get(u, opt) { const a = t0(); try { const r = await fetch(u, { ..
   const s1 = await get(SKY + "/salud"); out.push((s1.s === 200 ? "✅" : "❌") + " Worker Skydropx /salud: " + s1.txt.slice(0, 900));
   const s2 = await get(IG + "/salud"); out.push((s2.s === 200 ? "✅" : "❌") + " Worker Instagram /salud: " + s2.txt.replace(/"cuenta":"[^"]*"/, '"cuenta":"(oculta)"').slice(0, 900));
   for (const [c, d] of [["Medellín", "Antioquia"], ["Cali", "Valle del Cauca"], ["Leticia", "Amazonas"], ["Girardot", "Cundinamarca"]]) {
-    const r = await get(SKY + "/cotizar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ciudad: c, depto: d }) });
+    const r = await get(SKY + "/cotizar", { method: "POST", headers: { "Content-Type": "application/json", "Origin": "https://pipegames.com.co" }, body: JSON.stringify({ ciudad: c, depto: d }) });
     out.push(`${/tarifas/.test(r.txt) && !/error/.test(r.txt) ? "✅" : "❌"} Cotizar ${c}: ${r.txt.slice(0, 160)} · ${r.ms} ms`);
   }
   const op = await get(SKY + "/opiniones"); out.push((op.s === 200 ? "✅" : "❌") + " Opiniones públicas: " + op.s + " · " + op.txt.slice(0, 120));
