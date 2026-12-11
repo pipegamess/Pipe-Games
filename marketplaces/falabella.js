@@ -370,10 +370,10 @@ if (require.main === module) (async () => {
       const conOferta = !!f.oferta;
       if (conOferta && !(r.precio < (f.precio || 0))) motivo = `tiene una oferta vigente y el precio calculado ($${r.precio.toLocaleString("es-CO")}) no queda por debajo del normal ($${(f.precio || 0).toLocaleString("es-CO")}) (SKU ${f.sku})`;
       else if (/delet/i.test(f.estado)) motivo = `la publicación ${f.sku} está eliminada`;
-      else if (muyDistinto(r.precio, (conOferta ? f.oferta : f.precio) || 0)) motivo = `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${(f.precio || 0).toLocaleString("es-CO")} (SKU ${f.sku})`;
+      else if (!e.okDif && muyDistinto(r.precio, (conOferta ? f.oferta : f.precio) || 0)) motivo = `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${(f.precio || 0).toLocaleString("es-CO")} (SKU ${f.sku})`;
       if (motivo) { duda(f, motivo, "rev"); retenidos.push({ ...f, nuevo: o, porque: "llegada por revisar: " + motivo }); continue; }
       cambios.push({ ...f, nuevo: o, precioNuevo: r.precio, enOferta: conOferta, queda: r.queda, detalle: r.detalle + (conOferta ? " (como precio de oferta)" : ""), neto: l.precio, activar: !/^active$/i.test(f.estado) });
-      e.f = o; e.rev = false; e.pa = { p: r.precio, n: l.precio, d: HOY };
+      e.f = o; e.rev = false; delete e.okDif; e.pa = { p: r.precio, n: l.precio, d: HOY };
       if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(f.sku + ":")) delete est._avisos[q];
       activados.push({ nombre: l.nombre, precio: r.precio, stock: o, queda: r.queda });
       continue;

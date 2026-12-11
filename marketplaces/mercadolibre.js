@@ -147,7 +147,7 @@ async function ponerPrecio(id, precio) {
     for (const c of candidatos) {
       try {
         const r = await precioMercadoLibre(ml, uid, c, c.neto);
-        if (muyDistinto(r.precio, c.precio)) { duda(c, `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${c.precio.toLocaleString("es-CO")} (${c.id})`, "dif"); retenidos.push({ ...c, porque: "precio calculado muy distinto del actual" }); continue; }
+        if (!(est[c.id] && est[c.id].okDif) && muyDistinto(r.precio, c.precio)) { duda(c, `precio calculado $${r.precio.toLocaleString("es-CO")} muy distinto del actual $${c.precio.toLocaleString("es-CO")} (${c.id})`, "dif"); retenidos.push({ ...c, porque: "precio calculado muy distinto del actual" }); continue; }
         cambios.push({ ...c, precioNuevo: r.precio, queda: r.queda, detalle: r.detalle });
       } catch (err) { duda(c, `no se pudo calcular el precio (${err.message})`, "calc"); retenidos.push({ ...c, porque: "no se pudo calcular el precio" }); }
     }
@@ -211,7 +211,7 @@ async function ponerPrecio(id, precio) {
           try { await ml("/items/" + c.id, "PUT", { status: "active" }); if (est[c.id]) delete est[c.id].revm; }
           catch (err) { duda(c, `se cargó stock y precio pero Mercado Libre no dejó reactivarla (${err.message.slice(0, 100)}): actívala tú`, "act"); }
         }
-        if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
+        if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; delete est[c.id].okDif; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
       }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }
     }
