@@ -44,7 +44,10 @@ async function foto(src) {
   const archivo = path.join(DIR_IMG, h + ".jpg"), url = `${SITIO}/catalogo-meta/${h}.jpg`;
   if (fs.existsSync(archivo)) return url;
   let buf = null;
-  if (src.startsWith("data:image/")) buf = Buffer.from(src.slice(src.indexOf(",") + 1), "base64");
+  if (src.startsWith("portadas/")) { // portada ya guardada como archivo en el sitio (mensajeria/scripts/portadas.js)
+    try { buf = fs.readFileSync(path.join(RAIZ, src)); } catch { return ""; }
+    if (!sharp) return `${SITIO}/${src}`;
+  } else if (src.startsWith("data:image/")) buf = Buffer.from(src.slice(src.indexOf(",") + 1), "base64");
   else if (/^https?:\/\//.test(src)) {
     if (!sharp) return src;
     try { const r = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0" } }); if (r.ok) buf = Buffer.from(await r.arrayBuffer()); } catch {}
@@ -54,7 +57,7 @@ async function foto(src) {
   fs.mkdirSync(DIR_IMG, { recursive: true });
   if (sharp) {
     try { buf = await sharp(buf).resize(800, 800, { fit: "contain", background: "#ffffff" }).flatten({ background: "#ffffff" }).jpeg({ quality: 82 }).toBuffer(); }
-    catch { if (!src.startsWith("data:")) return src; }
+    catch { if (/^https?:/.test(src)) return src; if (src.startsWith("portadas/")) return `${SITIO}/${src}`; }
   }
   fs.writeFileSync(archivo, buf);
   return url;
