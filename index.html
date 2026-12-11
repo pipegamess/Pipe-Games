@@ -1678,6 +1678,7 @@ input,select,textarea{font-size:16px!important}
 .tabs.pg-tiles .tab[data-tab="switch"] b{font-size:16px}
 .tabs.pg-tiles .tab{min-height:72px!important}
 .pg-tag.lin{max-width:none!important}
+.footer-admin-btn{display:none!important}
 @media (max-width:480px){.tabs.pg-tiles .tab .ic{display:none!important}.tabs.pg-tiles .tab{padding:10px 14px!important}}
 
 /* Encabezado más grande con buscador visible */
@@ -2049,7 +2050,7 @@ input,select,textarea{font-size:16px!important}
 
 <footer>
   <span>PIPE GAMES</span>
-  <button class="footer-admin-btn" onclick="openModal()">⚙ Admin</button>
+  <button class="footer-admin-btn" onclick="openModal()" hidden>⚙ Admin</button>
 </footer>
 
 <!-- MODAL IMAGEN -->
@@ -2104,7 +2105,8 @@ input,select,textarea{font-size:16px!important}
 </div>
 
 <script>
-const PASS = "Airbusa320";
+// La contraseña no se guarda en la página: solo su huella (SHA-256). Para cambiarla, se cambia esta huella.
+const PASS_HASH = "e1c27e5f867d88c5e162ee55a7dd09669a546d14504240755c138654c6664fe2";
 let isAdmin = false;
 const viewMode = { ps4:"list", ps5:"list", switch:"list", acc:"list", estrenos:"list" };
 
@@ -2531,9 +2533,13 @@ function openModal() {
 function closeModal() {
   document.getElementById("modalOverlay").classList.remove("open");
 }
-function checkPass() {
+async function pgHuella(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("pg-2026-" + t));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function checkPass() {
   const val = document.getElementById("passInput").value;
-  if (val === PASS) {
+  if (await pgHuella(val) === PASS_HASH) {
     isAdmin = true;
     document.body.classList.add("admin-on");
     closeModal();
@@ -5858,11 +5864,16 @@ function pgContarTabs() {
 </script>
 <script>
 /* Tocar el logo o el nombre: vuelve al inicio del catálogo */
+/* Entrada escondida al modo admin: tocar el logo 5 veces seguidas (en menos de 3 segundos) o abrir pipegames.com.co/?admin */
+let pgToques = [];
 function pgInicio() {
+  const ahora = Date.now(); pgToques = pgToques.filter(t => ahora - t < 3000); pgToques.push(ahora);
+  if (pgToques.length >= 5) { pgToques = []; if (typeof openModal === "function") openModal(); return; }
   try { if (typeof pgCerrarFicha === "function") pgCerrarFicha(); } catch (e) {}
   ["pgBuscarTop", "search"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
   try { renderActive(""); } catch (e) {}
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+if (/[?&]admin\b/.test(location.search)) setTimeout(() => { if (typeof openModal === "function") openModal(); }, 600);
 </script>
 </body></html>
