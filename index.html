@@ -1324,6 +1324,16 @@
 </style>
 
 <script>
+/* ══ Juegos con código en caja (GTA VI LATAM, Just Dance…): nombre limpio y aclaración ══ */
+const PG_CODIGO_RX = /C[ÓO]DIGO EN CAJA|CODE IN BOX|JUST DANCE/i;
+const PG_CODIGO_NOTA = "🔑 Código en caja · cuentas de Colombia o Latam";
+function pgEsCodigo(g) { return PG_CODIGO_RX.test(g && g.name || ""); }
+function pgNombre(g) {
+  return String(g && g.name || "").replace(/\s*\((?:C[ÓO]DIGO EN CAJA)\)\s*/gi, " ").replace(/\s*CODE IN BOX\s*/gi, " ")
+    .replace(/\bGRAND THEF AUTO\b/g, "GRAND THEFT AUTO").replace(/\s+/g, " ").trim();
+}
+function pgNotaCodigo(g) { return pgEsCodigo(g) ? `<span class="pg-nota-cod">${PG_CODIGO_NOTA}</span>` : ""; }
+
 /* ══ REDISEÑO (parte 3): etiquetas, orden y agotados ══ */
 const PG_ETIQUETAS = {};
 window.pgCant = new WeakMap();
@@ -1504,6 +1514,8 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 .pg-avisame{display:block;margin:0 10px 10px;text-align:center;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:9px 6px;font:700 12.5px 'Barlow',sans-serif;color:#e8e8f0;text-decoration:none}
 .pg-avisame.lin{margin:0;display:inline-block;padding:7px 10px}
 
+.card-body .pg-nota-cod{margin:-2px 0 4px}
+.pg-nota-cod{display:block;margin-top:3px;font:600 11px/1.3 'Barlow',sans-serif;color:#8fb4ff;letter-spacing:0;text-transform:none}
 /* ══ REDISEÑO (parte 4): ficha de cada producto ══ */
 .game-card,.game-item{cursor:pointer}
 #pgFicha{position:fixed;inset:0;z-index:2500;background:#0a0a0f;overflow-y:auto;display:none;overscroll-behavior:contain}
@@ -2171,7 +2183,7 @@ function render(tab, query) {
         : "";
       const cardNameHtml = isAdmin
         ? `<div class="card-name editable" onclick="editName(this,'${itemTab}',${realIdx})">${g.name}</div>`
-        : `<div class="card-name">${g.name}${esOpenBox(g) ? `<span class="ob-nota">${OB_NOTA}</span>` : ""}</div>`;
+        : `<div class="card-name">${pgNombre(g)}${esOpenBox(g) ? `<span class="ob-nota">${OB_NOTA}</span>` : ""}</div>${pgNotaCodigo(g)}`;
       const ob = esOpenBox(g);
       return `<div class="game-card${inactiveClass}${ob ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
         ${galBadge}${pgEtiquetaHtml(g)}${ob ? `<span class="ob-cinta" title="${OB_NOTA}">📦 OPEN BOX</span>` : ""}
@@ -2215,7 +2227,7 @@ function render(tab, query) {
       : `<span class="game-price">${g.price}</span>`;
     const nameHtml = isAdmin
       ? `<span class="game-name editable" onclick="editName(this,'${itemTab}',${realIdx})">${g.name}</span>`
-      : `<span class="game-name">${pgEtiquetaHtml(g, true)}${g.name}${esOpenBox(g) ? `<span class="ob-tag">📦 OPEN BOX</span><span class="ob-nota">${OB_NOTA}</span>` : ""}${galLine}</span>`;
+      : `<span class="game-name">${pgEtiquetaHtml(g, true)}${pgNombre(g)}${pgNotaCodigo(g)}${esOpenBox(g) ? `<span class="ob-tag">📦 OPEN BOX</span><span class="ob-nota">${OB_NOTA}</span>` : ""}${galLine}</span>`;
     const platHtml = isAdmin
       ? `<span class="game-platform editable ${platClass(g.platform)}" onclick="editPlatform(this,'${itemTab}',${realIdx})">${g.platform}</span>`
       : `<span class="game-platform ${platClass(g.platform)}">${g.platform}</span>`;
@@ -5452,7 +5464,7 @@ function pgSyncCart() {
     if (norm(q).trim().length < 2) { cerrar(); return; }
     caja.innerHTML = items.length ? items.map((it, i) => `<button type="button" role="option" data-i="${i}">
         ${it.g.img ? `<img src="${esc(it.g.img)}" alt="" loading="lazy">` : ""}
-        <span class="t">${esc(it.g.name)}<small>${esc(it.g.platform)}${it.g.active ? "" : ' · <span class="nd">No disponible</span>'}</small></span>
+        <span class="t">${esc(pgNombre(it.g))}<small>${esc(it.g.platform)}${pgEsCodigo(it.g) ? " · código en caja" : ""}${it.g.active ? "" : ' · <span class="nd">No disponible</span>'}</small></span>
         <span class="pr">${it.g.active ? esc(it.g.price) : ""}</span></button>`).join("")
       : `<div class="vacio">No encontramos "${esc(q)}". Escríbenos y te ayudamos a conseguirlo.</div>`;
     caja.hidden = false; inp.setAttribute("aria-expanded", "true");
@@ -5495,6 +5507,7 @@ function pgSyncCart() {
     return null;
   }
   function formato(g, tab) {
+    if (pgEsCodigo(g)) return "Caja física con código de descarga";
     if (tab === "acc" || /CONSOLA|CONTROL|AUD[IÍ]FON|MEMORIA|TARJETA|BASE|CARGADOR/i.test(g.name)) return "";
     return /SWITCH/i.test(g.platform) ? "Cartucho físico" : "Disco físico";
   }
@@ -5526,8 +5539,8 @@ function pgSyncCart() {
       <div class="fx">
         <div class="ruta">Catálogo › ${esc(ruta)}</div>
         <div class="foto">${g.img ? `<img src="${esc(g.img)}" alt="${esc(g.name + " para " + plat)}" onclick="${hasGal ? `pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)` : `openImgViewer(this.src)`}">` : `<div style="font-size:48px;padding:80px 0">🎮</div>`}</div>
-        <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}</div>
-        <h1>${esc(g.name)}</h1>
+        <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${pgEsCodigo(g) ? "<span>CÓDIGO EN CAJA</span>" : fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}</div>
+        <h1>${esc(pgNombre(g))}</h1>${pgEsCodigo(g) ? `<div class="disp" style="color:#8fb4ff"><span>🔑 Viene en caja física con un código para descargar el juego. Funciona en cuentas de ${/SWITCH/i.test(plat) ? "Nintendo" : "PlayStation"} de Colombia o Latinoamérica.</span></div>` : ""}
         ${activo ? `<div><div class="precio">${esc(g.price)}</div><div class="cuotas">Precio con transferencia o Llave Bre-B. Con tarjeta, Addi o Sistecrédito el total cambia: calcúlalo abajo.</div></div>
         <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 3:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
         ${hasGal ? `<button class="b1" type="button" onclick="pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)">Elegir color y añadir al carrito</button>`
@@ -5543,10 +5556,11 @@ function pgSyncCart() {
           <div class="dato"><span>Consola</span><span>${esc(consolaTxt)}</span></div>
           ${fmt ? `<div class="dato"><span>Formato</span><span>${fmt}</span></div>` : ""}
           <div class="dato"><span>Estado</span><span>${ob ? "Caja abierta · original revisado" : "Nuevo y sellado de fábrica"}</span></div>
+          ${pgEsCodigo(g) ? `<div class="dato"><span>Cuenta</span><span>Colombia o Latinoamérica</span></div>` : ""}
           <div class="dato"><span>Garantía</span><a href="garantias.html" target="_blank" rel="noopener">30 días · ver condiciones</a></div>
         </div>
         ${rel.length ? `<h2>También te puede interesar</h2><div class="rel">${rel.map(x => `<button type="button" onclick="pgAbrirFicha('${q(x.name + "|" + x.platform)}')">
-            <span class="im"><img src="${esc(x.img)}" alt="" loading="lazy"></span>${esc(x.name)}<b>${esc(x.price)}</b></button>`).join("")}</div>` : ""}
+            <span class="im"><img src="${esc(x.img)}" alt="" loading="lazy"></span>${esc(pgNombre(x))}<b>${esc(x.price)}</b></button>`).join("")}</div>` : ""}
       </div>`;
     c.classList.add("open"); c.scrollTop = 0; document.body.style.overflow = "hidden";
     if (!sinHistorial) {
@@ -5554,7 +5568,7 @@ function pgSyncCart() {
       if (abierta) history.replaceState({ pgFicha: 1 }, "", url); else history.pushState({ pgFicha: 1 }, "", url);
     }
     abierta = true;
-    document.title = g.name + " · " + plat + " · Pipe Games";
+    document.title = pgNombre(g) + " · " + plat + " · Pipe Games";
   };
   const tituloBase = document.title;
   function cerrarVista() {
