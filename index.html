@@ -1679,6 +1679,21 @@ input,select,textarea{font-size:16px!important}
 .tabs.pg-tiles .tab{min-height:72px!important}
 .pg-tag.lin{max-width:none!important}
 @media (max-width:480px){.tabs.pg-tiles .tab .ic{display:none!important}.tabs.pg-tiles .tab{padding:10px 14px!important}}
+
+/* Encabezado más grande con buscador visible */
+.pg-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 10px;padding:14px max(16px,env(safe-area-inset-left,0px)) 14px!important}
+.pg-marca img{width:56px!important;height:56px!important}
+.pg-marca span{font-size:27px!important;letter-spacing:.07em}
+.pg-top .pg-icobtn{width:50px;height:50px;border-radius:12px}
+.pg-top .pg-icobtn svg{width:24px;height:24px}
+.pg-buscar-top{grid-column:1/-1;position:relative}
+.pg-buscar-top .lupa{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#555566;display:flex;pointer-events:none}
+.pg-buscar-top .lupa svg{width:20px;height:20px}
+#pgBuscarTop{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:0;background:#fff;color:#0a0a0f;padding:0 14px 0 44px;font:500 16px 'Barlow',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#pgBuscarTop::placeholder{color:#6b6b7a}
+#pgBuscarTop:focus{outline:3px solid rgba(255,255,255,.35)}
+.pg-buscar-top .pg-sug{z-index:1200}
+@media (min-width:760px){.pg-top{grid-template-columns:auto minmax(0,1fr) auto}.pg-buscar-top{grid-column:auto;order:0}.pg-top .pg-icobtn{order:1}}
 </style>
 </head>
 <body>
@@ -1686,10 +1701,12 @@ input,select,textarea{font-size:16px!important}
 <!-- ══ REDISEÑO: anuncio, encabezado y menú ══ -->
 <div class="pg-anuncio">TODOS NUESTROS JUEGOS SON FÍSICOS · NUEVOS Y SELLADOS</div>
 <div class="pg-top">
-  <a class="pg-marca" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="portadas/sitio/logo.webp" alt="Pipe Games"><span>PIPE GAMES</span></a>
-  <div class="pg-top-btns">
-    <button class="pg-icobtn" type="button" aria-label="Buscar" onclick="pgIrBuscar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
-    <button class="pg-icobtn" type="button" aria-label="Ver carrito" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg><span class="pg-cart-n" id="pgCartN" hidden></span></button>
+  <a class="pg-marca" href="./" onclick="pgInicio();return false;" aria-label="Pipe Games, volver al inicio"><img src="portadas/sitio/logo.webp" alt=""><span>PIPE GAMES</span></a>
+  <button class="pg-icobtn" type="button" aria-label="Ver carrito" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg><span class="pg-cart-n" id="pgCartN" hidden></span></button>
+  <div class="pg-buscar pg-buscar-top">
+    <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+    <input type="search" id="pgBuscarTop" placeholder="Buscar juego, consola o accesorio…" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo" role="combobox" aria-autocomplete="list" aria-controls="pgSugTop" aria-expanded="false">
+    <div class="pg-sug" id="pgSugTop" role="listbox" hidden></div>
   </div>
 </div>
 <nav class="pg-nav" aria-label="Secciones">
@@ -5596,8 +5613,7 @@ function pgSyncCart() {
 </script>
 <script>
 /* ══ Sugerencias del buscador: busca en todas las consolas mientras escribes ══ */
-(function () {
-  const inp = document.getElementById("search"), caja = document.getElementById("pgSug");
+function pgMontarSugerencias(inp, caja) {
   if (!inp || !caja) return;
   const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -5633,8 +5649,9 @@ function pgSyncCart() {
   function elegir(i) {
     const it = items[i]; if (!it) return;
     inp.value = it.g.name; cerrar();
+    const principal = document.getElementById("search"); if (principal && principal !== inp) principal.value = it.g.name;
     const t = document.querySelector('.tab[data-tab="' + it.tab + '"]');
-    if (t && !t.classList.contains("active")) t.click(); else renderActive(inp.value);
+    if (t && !t.classList.contains("active")) t.click(); else renderActive(it.g.name);
     const lista = document.getElementById("list-" + it.tab);
     if (lista) setTimeout(() => lista.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     inp.blur();
@@ -5653,7 +5670,9 @@ function pgSyncCart() {
   caja.addEventListener("mousedown", e => e.preventDefault()); // no pierde el foco antes del clic
   caja.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) elegir(+b.dataset.i); });
   document.addEventListener("click", e => { if (!e.target.closest(".pg-buscar")) cerrar(); });
-})();
+}
+pgMontarSugerencias(document.getElementById("search"), document.getElementById("pgSug"));
+pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementById("pgSugTop"));
 </script>
 <script>
 /* ══ REDISEÑO (parte 4): ficha de cada producto ══ */
@@ -5836,5 +5855,14 @@ function pgContarTabs() {
   window.addEventListener("load", () => setTimeout(pgContarTabs, 800));
   try { renderActive(); } catch (e) {}
 })();
+</script>
+<script>
+/* Tocar el logo o el nombre: vuelve al inicio del catálogo */
+function pgInicio() {
+  try { if (typeof pgCerrarFicha === "function") pgCerrarFicha(); } catch (e) {}
+  ["pgBuscarTop", "search"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+  try { renderActive(""); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 </script>
 </body></html>
