@@ -1336,7 +1336,7 @@ function pgNotaCodigo(g) { return pgEsCodigo(g) ? `<span class="pg-nota-cod">${P
 
 
 /* ══ Secciones adicionales: un producto puede salir también en otra consola (al final de esa lista) ══ */
-const PG_SECCIONES = {};
+const PG_SECCIONES = {"BASE DE CARGA DUALSENSE|PS5":["ps5"],"ESTUCHE VIAJERO SWITCH 2 NEGRO|SWITCH 2":["switch"],"CÁMARA SW2|SWITCH 2":["switch"],"MICROSD EXPRESS SAMSUNG 256GB|SWITCH 2":["switch"],"GAME AND WATCH: SUPER MARIO BROS|OTROS":["switch"],"GAME AND WATCH: THE LEGEND OF ZELDA|OTROS":["switch"],"CONTROL DUALSENSE PS5 GALACTIC PURPLE - CFI-ZCT1W|PS5":["ps5"],"CONTROL DUALSENSE REMIX GREEN - CFI-ZCT2W|PS5":["ps5"],"CONTROL DUALSENSE COBALT BLUE - CFI-ZCT1W|PS5":["ps5"],"CONTROL DUALSENSE PS5 TECHNO RED - CFI-ZCT2W|PS5":["ps5"],"CONTROL DUALSENSE PS5 MARATHON LIMITED EDITION - CFI-ZCT1W|PS5":["ps5"],"MEMORIA MICRO SD EXPRESS 512 GB SANDISK|SWITCH 2":["switch"]};
 const PG_SEC_NOM = { ps4: "PS4", ps5: "PS5", switch: "Switch / Switch 2", acc: "Consolas y accesorios" };
 function pgExtrasDe(tab) {
   if (!PG_SEC_NOM[tab]) return [];
@@ -2086,7 +2086,7 @@ let activeTab = "ps4";
 
 // INIT
 (function() {
-  var VERSION = '2025-export-1796974382599';
+  var VERSION = '2025-export-1796974597200';
   if (localStorage.getItem('pgCatalogVersion') !== VERSION) {
     ['ps4','ps5','switch','acc'].forEach(function(tab) {
       localStorage.removeItem('pgFull_' + tab);
