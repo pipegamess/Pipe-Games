@@ -1503,6 +1503,43 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.inactive{opacity:.8}
 .pg-avisame{display:block;margin:0 10px 10px;text-align:center;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:9px 6px;font:700 12.5px 'Barlow',sans-serif;color:#e8e8f0;text-decoration:none}
 .pg-avisame.lin{margin:0;display:inline-block;padding:7px 10px}
+
+/* ══ REDISEÑO (parte 4): ficha de cada producto ══ */
+.game-card,.game-item{cursor:pointer}
+#pgFicha{position:fixed;inset:0;z-index:2500;background:#0a0a0f;overflow-y:auto;display:none;overscroll-behavior:contain}
+#pgFicha.open{display:block}
+#pgFicha .fx-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(13,13,20,.96);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+#pgFicha .fx-top button{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#e8e8f0;display:grid;place-items:center;cursor:pointer;font-size:20px}
+#pgFicha .fx-top .marca{display:flex;align-items:center;gap:8px;font:700 18px 'Rajdhani',sans-serif;letter-spacing:.06em;color:#e8e8f0}
+#pgFicha .fx-top .marca img{width:32px;height:32px;border-radius:50%}
+#pgFicha .fx{max-width:560px;margin:0 auto;padding:14px 16px 120px;display:flex;flex-direction:column;gap:14px}
+#pgFicha .ruta{font-size:12px;color:#a5a5bf}
+#pgFicha .foto{position:relative;display:flex;justify-content:center;padding:18px 0;border-radius:14px;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(58,123,213,.22) 0%,#12121a 75%);border:1px solid rgba(255,255,255,.07)}
+#pgFicha .foto img{height:300px;max-width:88%;width:auto;object-fit:contain;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.6);cursor:zoom-in}
+#pgFicha .chips{display:flex;gap:6px;flex-wrap:wrap}
+#pgFicha .chips span{font:700 10.5px 'Barlow',sans-serif;letter-spacing:.06em;border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:3px 7px}
+#pgFicha .chips .pg-tag{position:static;border:0;padding:4px 7px}
+#pgFicha h1{margin:0;font:700 28px/1.08 'Rajdhani',sans-serif;color:#fff;text-wrap:balance}
+#pgFicha .precio{font:700 32px/1 'Rajdhani',sans-serif;color:#fff}
+#pgFicha .cuotas{font-size:13px;color:#a5a5bf;margin-top:4px}
+#pgFicha .disp{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.35}
+#pgFicha .disp i{flex:none;width:8px;height:8px;border-radius:50%;background:#3ecf8e;margin-top:6px}
+#pgFicha .disp.no i{background:#ff6b6b}
+#pgFicha .b1{border:0;border-radius:10px;color:#0a0a0f;background:#e8e8f0;font:700 15px 'Barlow',sans-serif;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
+#pgFicha .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pgFicha .b2 button,#pgFicha .b2 a{border:1px solid rgba(255,255,255,.2);border-radius:10px;background:transparent;color:#e8e8f0;font:700 14px 'Barlow',sans-serif;padding:12px 8px;cursor:pointer;text-align:center;text-decoration:none}
+#pgFicha .caja{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+#pgFicha h2{margin:0;font:700 20px 'Rajdhani',sans-serif;color:#fff}
+#pgFicha .dato{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+#pgFicha .dato:last-child{border-bottom:0}
+#pgFicha .dato span:first-child{color:#a5a5bf}
+#pgFicha .dato a{color:#e8e8f0}
+#pgFicha .rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pgFicha .rel button{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;color:#e8e8f0;text-align:left;cursor:pointer;font:600 13px/1.25 'Barlow',sans-serif}
+#pgFicha .rel .im{aspect-ratio:5/6;display:flex;align-items:center;justify-content:center;border-radius:8px;background:radial-gradient(ellipse 90% 80% at 50% 45%,rgba(58,123,213,.16) 0%,#16161f 75%);padding:8px 6px}
+#pgFicha .rel img{height:100%;width:auto;max-width:100%;border-radius:4px}
+#pgFicha .rel b{font:700 17px 'Rajdhani',sans-serif}
+#pgFicha .aviso-copia{font-size:13px;color:#3ecf8e;min-height:1em;text-align:center}
 </style>
 </head>
 <body>
@@ -2136,7 +2173,7 @@ function render(tab, query) {
         ? `<div class="card-name editable" onclick="editName(this,'${itemTab}',${realIdx})">${g.name}</div>`
         : `<div class="card-name">${g.name}${esOpenBox(g) ? `<span class="ob-nota">${OB_NOTA}</span>` : ""}</div>`;
       const ob = esOpenBox(g);
-      return `<div class="game-card${inactiveClass}${ob ? " openbox" : ""}"${galAttr}>
+      return `<div class="game-card${inactiveClass}${ob ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
         ${galBadge}${pgEtiquetaHtml(g)}${ob ? `<span class="ob-cinta" title="${OB_NOTA}">📦 OPEN BOX</span>` : ""}
         ${coverHtml}
         <div class="card-body">
@@ -2202,7 +2239,7 @@ function render(tab, query) {
         </button>
         <button class="cart-btn-list" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">AÑADIR AL CARRITO</span></button>`
       : "";
-    return `<div class="game-item${inactiveClass}${esOpenBox(g) ? " openbox" : ""}"${galAttr}>
+    return `<div class="game-item${inactiveClass}${esOpenBox(g) ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
       <div class="${dotClass(itemTab, g.platform, g.active)}"></div>
       ${thumbHtml}
       ${nameHtml}
@@ -5444,6 +5481,123 @@ function pgSyncCart() {
   caja.addEventListener("mousedown", e => e.preventDefault()); // no pierde el foco antes del clic
   caja.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) elegir(+b.dataset.i); });
   document.addEventListener("click", e => { if (!e.target.closest(".pg-buscar")) cerrar(); });
+})();
+</script>
+<script>
+/* ══ REDISEÑO (parte 4): ficha de cada producto ══ */
+(function () {
+  const TABS = ["ps4", "ps5", "switch", "acc"];
+  const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const q = t => String(t).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  function buscar(pk) {
+    const [n, p] = String(pk).split("|");
+    for (const tab of TABS) { const arr = datasets[tab] || []; const idx = arr.findIndex(g => g.name === n && g.platform === p); if (idx >= 0) return { g: arr[idx], tab, idx }; }
+    return null;
+  }
+  function formato(g, tab) {
+    if (tab === "acc" || /CONSOLA|CONTROL|AUD[IÍ]FON|MEMORIA|TARJETA|BASE|CARGADOR/i.test(g.name)) return "";
+    return /SWITCH/i.test(g.platform) ? "Cartucho físico" : "Disco físico";
+  }
+  function relacionados(it) {
+    const base = priceToNum(it.g.price);
+    return (datasets[it.tab] || []).filter(x => x !== it.g && x.active && x.img && x.name)
+      .map(x => ({ x, d: Math.abs(priceToNum(x.price) - base) + (x.platform === it.g.platform ? 0 : 1e6) }))
+      .sort((a, b) => a.d - b.d).slice(0, 4).map(o => o.x);
+  }
+  let caja = null, abierta = false;
+  function asegurar() {
+    if (caja) return caja;
+    caja = document.createElement("div"); caja.id = "pgFicha"; caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true");
+    document.body.appendChild(caja);
+    return caja;
+  }
+  window.pgAbrirFicha = function (pk, sinHistorial) {
+    const it = buscar(pk); if (!it) return;
+    const g = it.g, c = asegurar(), activo = !!g.active, fmt = formato(g, it.tab);
+    const ob = typeof esOpenBox === "function" && esOpenBox(g);
+    const hasGal = g.imgs && g.imgs.length > 1;
+    const etq = pgEtiquetaHtml(g);
+    const plat = g.platform, consolaTxt = /SWITCH 2/i.test(plat) ? "Nintendo Switch 2" : /SWITCH/i.test(plat) ? "Nintendo Switch" : /PS5/i.test(plat) ? "PlayStation 5" : /PS4/i.test(plat) ? "PlayStation 4" : plat;
+    const ruta = { ps4: "PS4", ps5: "PS5", switch: "Switch / Switch 2", acc: "Consolas y accesorios" }[it.tab];
+    const rel = relacionados(it);
+    c.innerHTML = `<div class="fx-top"><button type="button" aria-label="Volver al catálogo" onclick="pgCerrarFicha()">‹</button>
+        <span class="marca"><img src="portadas/sitio/logo.webp" alt="">PIPE GAMES</span>
+        <button type="button" aria-label="Ver carrito" onclick="pgCerrarFicha();openCart()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="17" cy="19.5" r="1.3"></circle></svg></button></div>
+      <div class="fx">
+        <div class="ruta">Catálogo › ${esc(ruta)}</div>
+        <div class="foto">${g.img ? `<img src="${esc(g.img)}" alt="${esc(g.name + " para " + plat)}" onclick="${hasGal ? `pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)` : `openImgViewer(this.src)`}">` : `<div style="font-size:48px;padding:80px 0">🎮</div>`}</div>
+        <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}</div>
+        <h1>${esc(g.name)}</h1>
+        ${activo ? `<div><div class="precio">${esc(g.price)}</div><div class="cuotas">o págalo a cuotas con Addi, Sistecrédito o tarjeta de crédito</div></div>
+        <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 3:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
+        ${hasGal ? `<button class="b1" type="button" onclick="pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)">Elegir color y añadir al carrito</button>`
+                 : `<button class="b1" type="button" onclick="addToCart('${q(g.name)}','${q(plat)}','${q(g.price)}','${q(g.img || "")}',this)"><span class="cart-txt">Añadir al carrito</span></button>`}
+        <div class="b2"><button type="button" onclick="pgCerrarFicha();openWA('${q(g.name)}','${q(g.price)}','${q(plat)}')">Comprar por WhatsApp</button><button type="button" onclick="pgCompartirFicha('${q(g.name + "|" + plat)}')">Compartir</button></div>`
+        : `<div class="disp no"><i></i><span>No disponible por ahora. Déjanos tu WhatsApp y te avisamos apenas llegue.</span></div>
+        <button class="b1" type="button" onclick="pgAbrirAviso('${encodeURIComponent(g.name + "|" + plat)}')">Avísame cuando llegue</button>
+        <div class="b2"><a href="https://wa.me/573118836995" target="_blank" rel="noopener">Escríbenos</a><button type="button" onclick="pgCompartirFicha('${q(g.name + "|" + plat)}')">Compartir</button></div>`}
+        <div class="aviso-copia" id="pgFichaMsg"></div>
+        ${activo ? `<div class="caja"><h2>Envío y cuotas</h2><span style="font-size:14px;color:#b4b4cc">Calcula cuánto cuesta el envío a tu ciudad y cuánto pagas con cada medio de pago.</span>
+          <button class="b1" type="button" onclick="pgSimularFicha('${q(g.name + "|" + plat)}')">Calcular envío y cuotas</button></div>` : ""}
+        <div class="caja"><h2>Detalles</h2>
+          <div class="dato"><span>Consola</span><span>${esc(consolaTxt)}</span></div>
+          ${fmt ? `<div class="dato"><span>Formato</span><span>${fmt}</span></div>` : ""}
+          <div class="dato"><span>Estado</span><span>${ob ? "Caja abierta · original revisado" : "Nuevo y sellado de fábrica"}</span></div>
+          <div class="dato"><span>Garantía</span><a href="garantias.html" target="_blank" rel="noopener">30 días · ver condiciones</a></div>
+        </div>
+        ${rel.length ? `<h2>También te puede interesar</h2><div class="rel">${rel.map(x => `<button type="button" onclick="pgAbrirFicha('${q(x.name + "|" + x.platform)}')">
+            <span class="im"><img src="${esc(x.img)}" alt="" loading="lazy"></span>${esc(x.name)}<b>${esc(x.price)}</b></button>`).join("")}</div>` : ""}
+      </div>`;
+    c.classList.add("open"); c.scrollTop = 0; document.body.style.overflow = "hidden";
+    if (!sinHistorial) {
+      const url = new URL(location.href); url.searchParams.set("juego", g.name + "|" + plat);
+      if (abierta) history.replaceState({ pgFicha: 1 }, "", url); else history.pushState({ pgFicha: 1 }, "", url);
+    }
+    abierta = true;
+    document.title = g.name + " · " + plat + " · Pipe Games";
+  };
+  const tituloBase = document.title;
+  function cerrarVista() {
+    if (caja) caja.classList.remove("open");
+    document.body.style.overflow = ""; abierta = false; document.title = tituloBase;
+  }
+  window.pgCerrarFicha = function () {
+    if (!abierta) return;
+    if (history.state && history.state.pgFicha) history.back();
+    else { cerrarVista(); const u = new URL(location.href); u.searchParams.delete("juego"); history.replaceState(null, "", u); }
+  };
+  window.addEventListener("popstate", () => {
+    const pk = new URL(location.href).searchParams.get("juego");
+    if (pk) pgAbrirFicha(pk, true); else cerrarVista();
+  });
+  window.pgCompartirFicha = function (pk) {
+    const u = new URL(location.origin + location.pathname); u.searchParams.set("juego", pk);
+    const [n, p] = pk.split("|"), datos = { title: n + " · " + p, text: n + " (" + p + ") en Pipe Games", url: u.toString() };
+    const msg = document.getElementById("pgFichaMsg");
+    if (navigator.share) navigator.share(datos).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).then(() => { if (msg) msg.textContent = "Enlace copiado. Pégalo donde quieras compartirlo."; }, () => { if (msg) msg.textContent = u.toString(); });
+    else if (msg) msg.textContent = u.toString();
+  };
+  window.pgSimularFicha = function (pk) {
+    const it = buscar(pk); if (!it) return;
+    pgCerrarFicha();
+    setTimeout(() => {
+      openSimulador(false);
+      try { simItem = { tipo: "item", name: it.g.name, platform: it.g.platform, price: it.g.price, img: it.g.img || "", qty: 1 }; simRender(); } catch (e) {}
+    }, 60);
+  };
+  // Tocar una tarjeta (fuera de sus botones) abre la ficha
+  document.addEventListener("click", function (e) {
+    if (isAdmin) return;
+    const card = e.target.closest && e.target.closest(".game-card[data-pk], .game-item[data-pk]");
+    if (!card || e.target.closest("button, a, input, select, [onclick]")) return;
+    e.preventDefault(); e.stopPropagation();
+    pgAbrirFicha(decodeURIComponent(card.dataset.pk));
+  }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && abierta) pgCerrarFicha(); });
+  // Enlace directo a un producto: pipegames.com.co/?juego=NOMBRE|CONSOLA
+  const inicial = new URL(location.href).searchParams.get("juego");
+  if (inicial) setTimeout(() => pgAbrirFicha(inicial, true), 400);
 })();
 </script>
 </body></html>
