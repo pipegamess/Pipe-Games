@@ -2003,9 +2003,10 @@ input,select,textarea{font-size:16px!important}
   <details class="pg-plegable" id="quienes-somos">
    <summary><span><b>Quiénes Somos</b><small>Nuestra historia y cómo te atendemos</small></span></summary>
    <div class="cuerpo">
-    <p>Pipe Games nació a finales de 2020 en Bogotá de un gusto que viene desde la infancia: el amor por los videojuegos. Lo que empezó como una forma de generar ingresos extra se convirtió en una Tienda Virtual que hoy cumple 6 años.</p>
-    <p>Vendemos videojuegos físicos originales, consolas y accesorios para PlayStation y Nintendo, y también tecnología como iPad, MacBook y Alexa, entre otros. Todo nuevo y sellado de fábrica, con entregas el mismo día en Bogotá, Chía y Soacha y envíos a todo Colombia.</p>
-    <p>También nos encuentras en Mercado Libre, donde somos Mercado Líder Gold, en Falabella y en Éxito, además de nuestras redes sociales oficiales.</p>
+    <p>Pipe Games nació a finales de 2020 en Bogotá como una tienda 100% virtual, impulsada por una pasión que nos acompaña desde la infancia: los videojuegos. Lo que comenzó como un proyecto para generar ingresos adicionales se ha consolidado, gracias a la confianza de nuestros clientes, en una marca con 6 años de trayectoria.</p>
+    <p>Hoy ofrecemos videojuegos físicos originales, consolas y accesorios para PlayStation y Nintendo, además de tecnología seleccionada como iPad, MacBook y Alexa. Cada producto llega nuevo y sellado de fábrica, con entregas el mismo día en Bogotá, Chía y Soacha, y envíos a todo Colombia.</p>
+    <p>Nuestra trayectoria también nos respalda en los principales marketplaces del país: somos Mercado Líder Gold en Mercado Libre y vendedores en Falabella y Éxito, además de atenderte en nuestras redes sociales oficiales.</p>
+    <p>Creemos en una experiencia de compra cercana, transparente y segura: la misma que esperamos como jugadores.</p>
     <div class="pasos"><b>Así te atendemos</b>
      <div><i>1</i><span><b>Pipe Bot</b> te responde al instante con precios, disponibilidad y envíos.</span></div>
      <div><i>2</i><span>Luego <b>Pipe te atiende directamente</b> para cerrar tu compra.</span></div>
@@ -5856,7 +5857,11 @@ function pgContarTabs() {
   });
   tabs.querySelectorAll(".tab").forEach(t => t.addEventListener("click", marcar));
   marcar();
-  if (window.IntersectionObserver) new IntersectionObserver(es => es.forEach(e => barra.classList.toggle("ver", !e.isIntersecting && e.boundingClientRect.top < 0))).observe(tabs);
+  // Se revisa al desplazarse (también cubre saltos rápidos, que un observador de intersección puede pasar por alto)
+  let pgPend = false;
+  const revisarBarra = () => { pgPend = false; barra.classList.toggle("ver", tabs.getBoundingClientRect().bottom < 0); };
+  window.addEventListener("scroll", () => { if (!pgPend) { pgPend = true; requestAnimationFrame(revisarBarra); } }, { passive: true });
+  window.addEventListener("resize", revisarBarra); revisarBarra();
   pgContarTabs(); setTimeout(pgContarTabs, 1500); setTimeout(pgContarTabs, 4000);
   window.addEventListener("load", () => setTimeout(pgContarTabs, 800));
   try { renderActive(); } catch (e) {}
