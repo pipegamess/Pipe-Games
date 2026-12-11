@@ -248,6 +248,16 @@
   .opinion .quien { font-family:'Barlow',sans-serif; font-size:0.75rem; color:var(--muted); }
   .opinion .quien b { color:var(--text); font-weight:600; }
   .opinion .ok { color:#3ecf8e; }
+  .opinion p { display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden; }
+  .opinion .quien-g { display:flex; align-items:center; gap:9px; }
+  .opinion .quien-g img { width:32px; height:32px; border-radius:50%; flex:none; }
+  .opinion .quien-g span { display:grid; font-family:'Barlow',sans-serif; font-size:0.85rem; color:var(--text); line-height:1.25; min-width:0; }
+  .opinion .quien-g small { color:var(--muted); font-size:0.75rem; }
+  .opiniones-prom .est-g { letter-spacing:1px; color:var(--acc); }
+  .opiniones-pie { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:0.8rem; font-family:'Barlow',sans-serif; font-size:0.9rem; }
+  .opiniones-pie a { color:var(--text); border:1px solid rgba(255,255,255,.2); border-radius:10px; padding:8px 13px; text-decoration:none; font-weight:600; }
+  .opiniones-pie a.principal { background:#fff; color:#0d0f1a; border-color:#fff; }
+  .opiniones-pie .g-atrib { color:var(--muted); font-size:0.8rem; margin-right:auto; }
 
   /* ---- Aviso: añade varios artículos al carrito ---- */
   .cart-hint {
@@ -1854,6 +1864,7 @@ input,select,textarea{font-size:16px!important}
 <section class="opiniones" id="opiniones" hidden aria-labelledby="opinionesTit">
   <div class="opiniones-cab"><h2 id="opinionesTit">Opiniones de clientes</h2><span class="opiniones-prom" id="opinionesProm"></span></div>
   <div class="opiniones-lista" id="opinionesLista"></div>
+  <div class="opiniones-pie" id="opinionesPie"></div>
 </section>
 
 <!-- FAB carrito -->
@@ -2091,7 +2102,7 @@ input,select,textarea{font-size:16px!important}
   <div class="pg-pie-marca"><img src="portadas/sitio/logo.webp" alt=""><div><b>PIPE GAMES</b><small>Tienda Virtual en Bogotá · 6 años en el mercado</small></div></div>
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
-      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a id="pgNovPie" href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
+      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a id="pgNovPie" href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="opinar.html" target="_blank" rel="noopener">Deja tu Opinión</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
       <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y Condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
@@ -5544,14 +5555,20 @@ function ghOlvidar() {
     }
   } catch(e) {}
   var esc = function(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var MIN = 3;   // la sección aparece cuando hay al menos 3 opiniones publicadas
-  fetch(API + '/opiniones').then(function(r){ return r.json(); }).then(function(d){
-    var l = (d && d.lista) || [];
-    if (l.length < MIN) return;
-    document.getElementById('opinionesProm').innerHTML = '<b>' + String(d.promedio).replace('.', ',') + '</b> de 5 · ' + l.length + ' opiniones';
-    document.getElementById('opinionesLista').innerHTML = l.slice(0, 20).map(function(o){
-      return '<article class="opinion"><div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + '★★★★★'.slice(0, o.estrellas) + '<span style="opacity:.25">' + '★★★★★'.slice(o.estrellas) + '</span></div><p>' + esc(o.texto) + '</p>' + (o.compra ? '<div class="quien">Compró: <b>' + esc(o.compra) + '</b></div>' : '') + ((o.gustos || []).length ? '<div class="quien">Le gustó: ' + o.gustos.map(esc).join(' · ') + '</div>' : '') + '<div class="quien"><b>' + esc(o.nombre) + '</b> · ' + (o.verificada ? '<span class="ok">✓ Compra verificada</span>' : 'Cliente de Pipe Games') + '</div></article>';
+  // Opiniones: reseñas del Perfil de Empresa en Google (las lee el Worker una vez al día)
+  fetch(API + '/resenas').then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.ok || !d.total) return;
+    var est = function(n){ n = Math.round(n); return '★★★★★'.slice(0, n) + '<span style="opacity:.25">' + '★★★★★'.slice(n) + '</span>'; };
+    document.getElementById('opinionesTit').textContent = 'Opiniones en Google';
+    document.getElementById('opinionesProm').innerHTML = '<b>' + Number(d.rating).toFixed(1).replace('.', ',') + '</b> <span class="est-g" aria-hidden="true">' + est(d.rating) + '</span> · ' + d.total + (d.total === 1 ? ' reseña' : ' reseñas');
+    document.getElementById('opinionesLista').innerHTML = (d.lista || []).filter(function(o){ return o.texto; }).map(function(o){
+      return '<article class="opinion"><div class="quien-g">' + (o.foto ? '<img src="' + esc(o.foto) + '" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">' : '') +
+        '<span><b>' + esc(o.autor) + '</b><small>' + esc(o.cuando) + '</small></span></div>' +
+        '<div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + est(o.estrellas) + '</div><p>' + esc(o.texto) + '</p></article>';
     }).join('');
+    document.getElementById('opinionesPie').innerHTML = '<span class="g-atrib">Reseñas de Google</span>' +
+      (d.maps ? '<a href="' + esc(d.maps) + '" target="_blank" rel="noopener">Ver todas en Google</a>' : '') +
+      '<a class="principal" href="' + esc(d.escribir) + '" target="_blank" rel="noopener">Dejar mi opinión</a>';
     document.getElementById('opiniones').hidden = false;
   }).catch(function(){});
 })();

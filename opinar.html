@@ -7,89 +7,33 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Tu opinión · Pipe Games</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap">
 <style>
-/* Opinión de un comprador. El enlace lo genera Felipe (firmado) o se abre desde el rastreo de una guía entregada. */
-:root { --bg:#0a0a0f; --surface:#12121a; --surface2:#1a1a26; --line:rgba(255,255,255,0.07); --ps4:#3a7bd5; --ps5:#00c896; --switch:#e84040; --text:#e8e8f0; --muted:#7a7a9a; --acc:#f5c400; --acc-ink:#141000; --ok:#00c896; --err:#ff6b6b; color-scheme:dark; }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-html, body { background:var(--bg); color:var(--text); margin:0; }
-body { font-family:'Barlow','Helvetica Neue',Arial,sans-serif; font-size:16px; line-height:1.5; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 60px; }
-/* Cabecera como la del catálogo: logo redondo, brillo azul y franja con los colores de cada consola */
-.cab { position:relative; overflow:hidden; text-align:center; padding:26px 0 18px; border-bottom:1px solid var(--line); margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; }
-.cab::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; max-width:140%; height:200px; background:radial-gradient(ellipse, rgba(58,123,213,0.18) 0%, transparent 70%); pointer-events:none; }
-.cab img { width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid rgba(245,196,0,0.4); position:relative; }
-.cab .tag { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:clamp(0.68rem, 3.2vw, 0.85rem); letter-spacing:clamp(2px, 0.8vw, 4px); text-transform:uppercase; color:var(--muted); margin-top:6px; position:relative; }
-.wrap { max-width:520px; margin:18px auto 0; display:grid; gap:18px; }
-h1 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:clamp(28px, 7vw, 36px); margin:0; line-height:1.05; text-wrap:balance; }
-h1 span { color:inherit; }
-.sub { color:var(--muted); margin:6px 0 0; }
-form, .panel { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--acc); border-radius:14px; padding:18px; display:grid; gap:14px; }
-label { display:grid; gap:6px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
-input[type=text], textarea { font:500 16px 'Barlow',sans-serif; color:var(--text); background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:11px 12px; width:100%; }
-input[type=text]:focus, textarea:focus { outline:none; border-color:var(--acc); }
-textarea { min-height:120px; resize:vertical; }
-.estrellas { display:flex; gap:6px; }
-.estrellas button { font-size:34px; line-height:1; background:none; border:0; color:#3a3a4c; cursor:pointer; padding:2px; }
-.estrellas button.on { color:var(--acc); }
-button.enviar { font:700 16px/1 'Barlow',sans-serif; color:var(--acc-ink); background:var(--acc); border:0; border-radius:10px; padding:14px; cursor:pointer; }
-button:disabled { opacity:.55; cursor:default; }
-.estado { font-size:14px; min-height:1.2em; } .estado.err { color:var(--err); } .estado.ok { color:var(--ok); }
-.trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-a { color:var(--acc); }
-.gustos { display:flex; flex-wrap:wrap; gap:8px; }
-.gustos button { font:600 14px/1 'Barlow',sans-serif; color:var(--text); background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:9px 13px; cursor:pointer; }
-.gustos button[aria-pressed=true] { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
-.opc { text-transform:none; letter-spacing:0; font-weight:500; }
+/* Las opiniones ahora se dejan en Google (Perfil de Empresa). Esta página lleva directo al formulario de reseña;
+   los enlaces viejos (incluidos los firmados que se enviaban después de una entrega) siguen funcionando. */
+html, body { margin:0; min-height:100%; background:#0a0a0f; color:#e8e8f0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { display:grid; place-items:center; min-height:100vh; padding:20px max(16px, env(safe-area-inset-left, 0px)); box-sizing:border-box; }
+.c { max-width:420px; background:#12121a; border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:28px; text-align:center; display:grid; gap:14px; }
+.c img { width:84px; height:84px; border-radius:50%; margin:0 auto; }
+h1 { font-size:22px; margin:0; text-wrap:balance; }
+p { margin:0; color:#b9bdd0; line-height:1.55; }
+a.btn { display:inline-block; background:#fff; color:#0a0a0f; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:10px; }
 </style>
 </head>
 <body>
-<div class="cab"><img src="mensajeria/logo-pipegames.jpg" alt="Pipe Games"><div class="tag">Videojuegos · Consolas · Accesorios</div></div>
-<div class="wrap">
-  <header><h1>¿Cómo te fue con <span>Pipe Games</span>?</h1><p class="sub">Tu opinión ayuda a otros clientes a comprar con confianza. Solo toma un minuto.</p></header>
-  <form id="f" novalidate>
-    <label>Calificación<div class="estrellas" id="est" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas"></div></label>
-    <label>Tu nombre<input type="text" id="nombre" maxlength="40" autocomplete="given-name" placeholder="Ej. Andrés"></label>
-    <label>¿Qué compraste?<input type="text" id="compra" maxlength="80" placeholder="Ej. EA Sports FC 27 para PS4"></label>
-    <label>¿Qué fue lo que más te gustó? <span class="opc">(opcional, puedes elegir varios)</span><div class="gustos" id="gustos"></div></label>
-    <label>Tu opinión<textarea id="texto" maxlength="600" placeholder="Cuéntanos cómo fue tu experiencia con la atención, el envío y el producto."></textarea></label>
-    <div class="trampa" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
-    <button class="enviar" id="btn" type="submit">Enviar mi opinión</button>
-    <div class="estado" id="estado" role="status"></div>
-  </form>
-  <div class="panel" id="gracias" hidden><h1>¡Gracias! <span>⭐</span></h1><p class="sub">Recibimos tu opinión. La publicaremos en nuestro catálogo muy pronto.</p><p><a href="https://pipegames.com.co">Ir al catálogo</a></p></div>
+<div class="c">
+  <img src="/portadas/sitio/logo.webp" alt="Pipe Games">
+  <h1>¡Gracias por tu compra!</h1>
+  <p id="txt">Te estoy llevando a Google para que dejes tu opinión sobre Pipe Games…</p>
+  <a class="btn" id="ir" href="https://www.google.com/search?q=Pipe+Games+Bogot%C3%A1" rel="noopener">Dejar mi opinión en Google</a>
 </div>
 <script>
-(function(){
-  var API = 'https://skydropx-pipegames.pipe-games22.workers.dev/opinion';
-  var q = new URLSearchParams(location.search), t = q.get('t') || '', n = q.get('n') || '';
-  var $ = function(id){ return document.getElementById(id); };
-  ['Atención', 'Rapidez de entrega', 'Precio', 'Empaque', 'Producto original'].forEach(function(g){
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.setAttribute('aria-pressed', 'false');
-    b.onclick = function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); };
-    $('gustos').appendChild(b);
-  });
-  if (n) $('nombre').value = n.slice(0, 40);
-  var val = 0, cont = $('est');
-  for (var i = 1; i <= 5; i++) (function(k){
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', k + (k === 1 ? ' estrella' : ' estrellas'));
-    b.onclick = function(){ val = k; [].forEach.call(cont.children, function(x, j){ x.classList.toggle('on', j < k); x.setAttribute('aria-checked', j === k - 1 ? 'true' : 'false'); }); };
-    cont.appendChild(b);
-  })(i);
-  $('f').onsubmit = function(e){
-    e.preventDefault();
-    var est = $('estado');
-    if (!val) { est.className = 'estado err'; est.textContent = 'Elige de 1 a 5 estrellas.'; return; }
-    if (!t && $('compra').value.trim().length < 3) { est.className = 'estado err'; est.textContent = 'Cuéntanos qué compraste.'; return; }
-    var gustos = [].map.call(document.querySelectorAll('#gustos button[aria-pressed=true]'), function(b){ return b.textContent; });
-    $('btn').disabled = true; est.className = 'estado'; est.textContent = 'Enviando…';
-    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ t:t, estrellas:val, nombre:$('nombre').value, compra:$('compra').value, gustos:gustos, texto:$('texto').value, website:$('website').value }) })
-      .then(function(r){ return r.json(); }).then(function(j){
-        if (j.ok) { $('f').hidden = true; $('gracias').hidden = false; return; }
-        est.className = 'estado err'; est.textContent = j.error || 'No se pudo enviar. Intenta de nuevo.'; $('btn').disabled = false;
-      }).catch(function(){ est.className = 'estado err'; est.textContent = 'No se pudo enviar. Revisa tu conexión e intenta de nuevo.'; $('btn').disabled = false; });
-  };
+(function () {
+  var ir = document.getElementById("ir"), listo = false;
+  var fallo = setTimeout(function () { if (!listo) document.getElementById("txt").textContent = "Toca el botón para dejar tu opinión en Google."; }, 4000);
+  fetch("https://skydropx-pipegames.pipe-games22.workers.dev/resenas").then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.ok || !d.escribir || /placeid=$/.test(d.escribir)) throw 0;
+    listo = true; clearTimeout(fallo); ir.href = d.escribir; location.replace(d.escribir);
+  }).catch(function () { clearTimeout(fallo); document.getElementById("txt").textContent = "Toca el botón para dejar tu opinión en Google."; });
 })();
 </script>
 </body>

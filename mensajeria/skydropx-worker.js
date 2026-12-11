@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -61,6 +61,8 @@ const Manejador = {
     if (req.method === "POST" && url.pathname === "/espera/web") return esperaWeb(req, env, responder);
     // Novedades por correo: suscripción, confirmación y baja
     if (url.pathname.startsWith("/novedades/")) return novedadesRuta(req, env, url, responder);
+    // Reseñas de Google para el catálogo
+    if (req.method === "GET" && url.pathname === "/resenas") return resenasPublicas(env, responder);
     // Contador de visitas del catálogo (privado: solo lo ve Felipe) y opiniones de compradores
     if (req.method === "POST" && url.pathname === "/visita") { ctx.waitUntil(contarVisita(env, req).catch(() => {})); return responder({ ok: true }); }
     if (req.method === "POST" && url.pathname === "/opinion") return opinionNueva(req, env, responder);
@@ -311,6 +313,8 @@ export default {
     ctx.waitUntil(revisarPanel(env).catch(e => alertaError(env, "Revisión del panel", String(e && e.message || e))));
     // Novedades por correo: juegos nuevos, reingresos y preventas para los suscriptores
     ctx.waitUntil(revisarNovedades(env).catch(e => alertaError(env, "Novedades por correo", String(e && e.message || e))));
+    // Reseñas de Google: se actualizan una vez al día
+    ctx.waitUntil(actualizarResenasGoogle(env).catch(e => alertaError(env, "Reseñas de Google", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
@@ -1210,6 +1214,58 @@ ${resto > 0 ? `<p style="margin:14px 0 0;font-size:14px">Y ${resto} producto${re
 <p style="margin:10px 0 0;font-size:13px;color:#6b6f80;line-height:1.5">Las unidades son limitadas: la disponibilidad puede cambiar mientras lees este correo.</p>`,
     `Te llega este correo porque te suscribiste a las novedades en pipegames.com.co.<br><a href="${novEsc(baja)}" style="color:#6b6f80">Cancelar suscripción</a> · <a href="${NOV_SITIO}/privacidad.html" style="color:#6b6f80">Política de Privacidad</a><br>Pipe Games · Tienda Virtual · Bogotá, Colombia · WhatsApp 311 883 6995`);
   return { asunto, html };
+}
+
+/* ---------- Reseñas de Google (Perfil de Empresa) para el catálogo ----------
+   Una vez al día (desde la revisión programada) se leen la calificación y hasta 5 reseñas con Places API (New)
+   y se guardan en Firestore (resenas/google). El catálogo las pide en GET /resenas (con caché de 1 hora).
+   Secretos del Worker: GOOGLE_PLACES_KEY (clave de Google Cloud restringida a Places API (New))
+   · GOOGLE_PLACE_ID (opcional: si falta, se busca una sola vez "Pipe Games" en Bogotá y se guarda el resultado). */
+const RES_CACHE = new Request("https://cache.pipegames.local/resenas-google-v1");
+async function resenasBuscarLugar(env) {
+  const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST",
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "places.id,places.displayName" },
+    body: JSON.stringify({ textQuery: "Pipe Games Bogotá videojuegos", languageCode: "es", regionCode: "CO",
+      locationBias: { circle: { center: { latitude: 4.65, longitude: -74.1 }, radius: 40000 } } }) });
+  if (!r.ok) throw new Error("Google Places " + r.status + ": " + (await r.text()).slice(0, 200));
+  const lugar = ((await r.json()).places || []).find(p => /pipe\s*games/i.test(p.displayName?.text || ""));
+  if (!lugar) throw new Error("No encontré 'Pipe Games' en Google Maps");
+  return { id: lugar.id, nombre: lugar.displayName.text };
+}
+async function actualizarResenasGoogle(env, forzar) {
+  if (!env.GOOGLE_PLACES_KEY || !env.FIREBASE_SA) return null;
+  const actual = await novLeer(env, "resenas/google") || {};
+  if (!forzar && actual.t && Date.now() - actual.t < 20 * 3600000) return actual;   // una vez al día
+  if (!forzar && actual.intento && Date.now() - actual.intento < 6 * 3600000) return actual;   // si falló, reintenta cada 6 horas (sin llenar de alertas)
+  await novGuardar(env, "resenas/google", { intento: Date.now() });
+  let placeId = env.GOOGLE_PLACE_ID || actual.placeId, nombreLugar = actual.nombreLugar || "";
+  if (!placeId) { const l = await resenasBuscarLugar(env); placeId = l.id; nombreLugar = l.nombre; }
+  const r = await fetch("https://places.googleapis.com/v1/places/" + encodeURIComponent(placeId) + "?languageCode=es&regionCode=CO", {
+    headers: { "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": "displayName,rating,userRatingCount,googleMapsUri,reviews" } });
+  if (!r.ok) throw new Error("Google Places " + r.status + ": " + (await r.text()).slice(0, 200));
+  const d = await r.json();
+  const lista = (d.reviews || []).map(v => ({
+    autor: v.authorAttribution?.displayName || "Cliente de Google", foto: v.authorAttribution?.photoUri || "", perfil: v.authorAttribution?.uri || "",
+    estrellas: v.rating || 0, texto: (v.text?.text || v.originalText?.text || "").slice(0, 1200), cuando: v.relativePublishTimeDescription || "",
+    fecha: v.publishTime || "", enlace: v.googleMapsUri || ""
+  }));
+  const datos = { t: Date.now(), placeId, nombreLugar: d.displayName?.text || nombreLugar, rating: d.rating || 0, total: d.userRatingCount || 0,
+    maps: d.googleMapsUri || "", lista: JSON.stringify(lista) };
+  await novGuardar(env, "resenas/google", datos);
+  await caches.default.delete(RES_CACHE).catch(() => {});
+  return datos;
+}
+async function resenasPublicas(env, responder) {
+  const enCache = await caches.default.match(RES_CACHE).catch(() => null);
+  if (enCache) return responder(await enCache.json());
+  let d = null;
+  try { d = await novLeer(env, "resenas/google"); if (!d || !d.t) d = await actualizarResenasGoogle(env, true); }
+  catch (e) { await alertaError(env, "Reseñas de Google", String(e.message || e)); }
+  if (!d) return responder({ ok: false, error: "Reseñas no disponibles" }, 503);
+  const salida = { ok: true, nombre: d.nombreLugar || "Pipe Games", rating: d.rating || 0, total: d.total || 0, maps: d.maps || "",
+    escribir: "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(d.placeId || ""), lista: JSON.parse(d.lista || "[]"), actualizado: d.t };
+  await caches.default.put(RES_CACHE, new Response(JSON.stringify(salida), { headers: { "Cache-Control": "max-age=3600" } })).catch(() => {});
+  return responder(salida);
 }
 
 async function leerCredito(env, reserva) {
