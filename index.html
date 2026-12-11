@@ -1591,6 +1591,30 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:16px!important}
 .pg-portadas{height:170px;min-height:0!important}
 #cartPanel{max-width:100vw}
+
+/* ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ */
+.pg-info{padding:26px max(16px,env(safe-area-inset-left,0px)) 10px}
+.pg-info-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.pg-plegable{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:0 14px;scroll-margin-top:130px}
+.pg-plegable summary,.pg-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pg-plegable summary{min-height:58px}
+.pg-plegable summary::-webkit-details-marker,.pg-faq summary::-webkit-details-marker{display:none}
+.pg-plegable summary::after,.pg-faq summary::after{content:"+";font-size:22px;color:#a5a5bf;flex:none}
+.pg-plegable[open] summary::after,.pg-faq details[open] summary::after{content:"−"}
+.pg-plegable summary b{display:block;font:700 22px/1.1 'Rajdhani',sans-serif;color:#fff}
+.pg-plegable summary small{display:block;font-size:13px;color:#a5a5bf}
+.pg-plegable .cuerpo{display:flex;flex-direction:column;gap:12px;padding:0 0 16px}
+.pg-plegable p,.pg-faq p{margin:0;color:#b4b4cc;font-size:14.5px;line-height:1.55}
+.pg-plegable .pasos{background:#0d0d14;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pg-plegable .pasos>div{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;color:#b4b4cc}
+.pg-plegable .pasos i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#1a1a26;display:grid;place-items:center;font-weight:700;color:#e8e8f0}
+.pg-plegable b,.pg-faq b{color:#e8e8f0}
+.pg-faq{display:flex;flex-direction:column;gap:8px;scroll-margin-top:130px}
+.pg-faq h2{margin:0 0 4px;font:700 26px 'Rajdhani',sans-serif;color:#fff}
+.pg-faq details{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:0 14px}
+.pg-faq summary{min-height:50px;font-weight:600;color:#e8e8f0;font-size:15px}
+.pg-faq details p{padding:0 0 14px}
+.pg-faq a,.pg-plegable a{color:#e8e8f0;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1891,13 +1915,43 @@ input,select,textarea{font-size:16px!important}
   </div>
 </div>
 
+<!-- ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ -->
+<section class="pg-info" aria-label="Información">
+ <div class="pg-info-in">
+  <details class="pg-plegable" id="quienes-somos">
+   <summary><span><b>Quiénes somos</b><small>Nuestra historia y cómo te atendemos</small></span></summary>
+   <div class="cuerpo">
+    <p>Pipe Games nació a finales de 2020 en Bogotá de un gusto que viene desde la infancia: el amor por los videojuegos. Lo que empezó como una forma de generar ingresos extra se convirtió en una Tienda Virtual que hoy cumple 6 años.</p>
+    <p>Vendemos videojuegos físicos originales, consolas y accesorios para PlayStation y Nintendo, y también tecnología como iPad, MacBook y Alexa, entre otros. Todo nuevo y sellado de fábrica, con entregas el mismo día en Bogotá, Chía y Soacha y envíos a todo Colombia.</p>
+    <p>También nos encuentras en Mercado Libre, donde somos Mercado Líder Gold, en Falabella y en Éxito, además de nuestras redes sociales oficiales.</p>
+    <div class="pasos"><b>Así te atendemos</b>
+     <div><i>1</i><span><b>Pipe Bot</b> te responde al instante con precios, disponibilidad y envíos.</span></div>
+     <div><i>2</i><span>Luego te atiende <b>directamente el dueño</b> de la tienda para cerrar tu compra.</span></div>
+     <div><i>3</i><span>Por tu seguridad, <b>no cobramos dentro de la página</b>: cada pago se coordina directamente con el dueño por WhatsApp, Instagram o Facebook.</span></div>
+    </div>
+   </div>
+  </details>
+  <div class="pg-faq" id="preguntas-frecuentes">
+   <h2>Preguntas frecuentes</h2>
+   <details><summary>¿Los juegos son originales?</summary><p>Sí. Todos son físicos, originales, nuevos y sellados de fábrica. No vendemos juegos digitales.</p></details>
+   <details><summary>¿Cuánto se demora el envío?</summary><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 3:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
+   <details><summary>¿Cómo se hace el pago?</summary><p>La página no tiene pasarela de pagos. Por tu seguridad, cada cobro lo hace directamente el dueño de la tienda por WhatsApp, Instagram o Facebook, cuando confirmas tu pedido.</p></details>
+   <details><summary>¿Puedo pagar a cuotas?</summary><p>Sí, con Addi, Sistecrédito o tarjeta de crédito. También recibimos Llave Bre-B y transferencia. Cada medio tiene su propio recargo: míralo en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
+   <details><summary>¿Tienen tienda física?</summary><p>Somos una Tienda Virtual en Bogotá: no tenemos local ni punto de recogida. Todas las compras se entregan a domicilio o por envío.</p></details>
+   <details><summary>¿Cómo rastreo mi pedido?</summary><p>Los envíos nacionales se rastrean con tu número de guía en <a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>. Por ahora, las entregas en Bogotá, Chía y Soacha no tienen rastreo en línea: te avisamos por WhatsApp cuando el mensajero realice la entrega.</p></details>
+   <details><summary>¿Cuál es el horario de atención?</summary><p>Atendemos de lunes a sábado, de 9:30 a.&nbsp;m. a 7:00 p.&nbsp;m. Los domingos y festivos no tenemos atención ni hacemos envíos.</p></details>
+   <details><summary>¿Y si el juego sale con falla?</summary><p>Tienes 30 días de garantía con reembolso total. Mira las <a href="garantias.html">garantías y cambios</a>.</p></details>
+  </div>
+ </div>
+</section>
+
 <!-- ══ REDISEÑO: pie de página ══ -->
 <section class="pg-pie" aria-label="Información de la tienda">
  <div class="pg-pie-in">
   <div class="pg-pie-marca"><img src="portadas/sitio/logo.webp" alt=""><div><b>PIPE GAMES</b><small>Tienda Virtual en Bogotá · 6 años en el mercado</small></div></div>
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
-      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y devoluciones</a>
+      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes somos</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y devoluciones</a>
       <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
@@ -5653,5 +5707,12 @@ function pgSyncCart() {
   const inicial = new URL(location.href).searchParams.get("juego");
   if (inicial) setTimeout(() => pgAbrirFicha(inicial, true), 400);
 })();
+</script>
+<script>
+function pgAbrirSeccion(id) {
+  const el = document.getElementById(id); if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true; else { const d = el.querySelector("details"); if (d) d.open = true; }
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 </script>
 </body></html>
