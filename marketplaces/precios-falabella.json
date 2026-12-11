@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-11T13:26:32.736Z","productos":{
+{"actualizado":"2026-12-11T13:27:34.638Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -215,7 +215,7 @@
 "POKEMONLEGENDSARCEUS|SWITCH":[{"sku":"0127","publicado":208990,"precio":275000,"oferta":208990,"estado":"active","stock":0}],
 "POKEMONLEGENDSZASW2|SWITCH2":[{"sku":"0606","publicado":286990,"precio":399000,"oferta":286990,"estado":"active","stock":1}],
 "POKEMONLETSGOEEVEE|SWITCH":[{"sku":"0418","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":0}],
-"POKEMONLETSGOPIKACHU|SWITCH":[{"sku":"0503","publicado":215990,"precio":282000,"oferta":215990,"estado":"active","stock":5}],
+"POKEMONLETSGOPIKACHU|SWITCH":[{"sku":"0503","publicado":215990,"precio":282000,"oferta":215990,"estado":"active","stock":4}],
 "POKEMONLEYENDASZA|SWITCH":[{"sku":"0605","publicado":208990,"precio":350000,"oferta":208990,"estado":"active","stock":0}],
 "POKEMONPOKOPIA|SWITCH2":[{"sku":"0712","publicado":294990,"precio":399000,"oferta":294990,"estado":"active","stock":7}],
 "POKEMONSCARLET|SWITCH":[{"sku":"0212","publicado":208990,"precio":255000,"oferta":208990,"estado":"active","stock":0}],
