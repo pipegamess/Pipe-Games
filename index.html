@@ -1508,7 +1508,7 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .pg-orden button.on{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
 #pgPortadaModal .ok-msg{color:#3ecf8e;font-size:15px;font-weight:600}
 .pg-tag{position:absolute;top:8px;left:8px;z-index:3;font:700 10px/1 'Barlow',sans-serif;letter-spacing:.05em;border-radius:4px;padding:4px 7px;pointer-events:none;white-space:nowrap;max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
-.pg-tag.lin{position:static;display:inline-block;margin-right:6px;vertical-align:2px}
+.pg-tag.lin{position:static;display:inline-block;margin-right:6px;vertical-align:2px;max-width:none}
 .pg-tag.pre{background:#2d5fd1;color:#fff}.pg-tag.top{background:#e8e8f0;color:#0a0a0f}.pg-tag.ult{background:#d93a3a;color:#fff}.pg-tag.ago{background:#3a3a4c;color:#e8e8f0}
 body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.inactive{opacity:.8}
 .pg-avisame{display:block;margin:0 10px 10px;text-align:center;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:9px 6px;font:700 12.5px 'Barlow',sans-serif;color:#e8e8f0;text-decoration:none}
@@ -1552,6 +1552,16 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 #pgFicha .rel img{height:100%;width:auto;max-width:100%;border-radius:4px}
 #pgFicha .rel b{font:700 17px 'Rajdhani',sans-serif}
 #pgFicha .aviso-copia{font-size:13px;color:#3ecf8e;min-height:1em;text-align:center}
+
+/* ══ Botón de WhatsApp con texto (antes solo el logo) ══ */
+.game-card .card-actions{flex-direction:column;align-items:stretch;gap:6px}
+.game-card .card-actions .card-cart{width:100%}
+.game-card .card-actions .card-wa{position:static!important;display:flex;width:100%;height:auto;min-height:38px;border-radius:9px;padding:8px;gap:7px;box-shadow:none;background:#1faa52;color:#fff}
+.game-card .card-actions .card-wa svg{width:16px;height:16px}
+.game-card .card-actions .card-wa::after{content:"Pedir por WhatsApp";font:700 12px 'Barlow',sans-serif;color:#fff;white-space:nowrap}
+.item-actions .wa-btn{width:auto!important;min-width:0!important;height:32px!important;border-radius:999px!important;padding:0 12px!important;gap:6px;background:#1faa52;display:flex!important;align-items:center;flex:none}
+.item-actions .wa-btn::after{content:"Pedir por WhatsApp";font:700 12px 'Barlow',sans-serif;color:#fff;white-space:nowrap}
+.game-card .card-actions .card-wa:hover,.item-actions .wa-btn:hover{background:#25D366;transform:none}
 </style>
 </head>
 <body>
