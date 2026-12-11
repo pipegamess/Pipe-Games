@@ -1840,7 +1840,7 @@ input,select,textarea{font-size:16px!important}
 </div>
 <header class="pg-hero">
   <div class="pg-portadas" id="pgPortadas"></div>
-  <div class="pg-admin-fila"><button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button><button class="pg-admin-portada" type="button" onclick="pgAbrirNav()">👁 Botones del menú</button></div>
+  <div class="pg-admin-fila"><button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button><button class="pg-admin-portada" type="button" onclick="pgAbrirNav()">👁 Botones del menú</button><button class="pg-admin-portada" type="button" onclick="pgAbrirResenas()">⭐ Reseñas de Google</button></div>
   <p class="pg-hero-sub">Videojuegos en disco, cartucho o código en caja, nuevos y sellados de fábrica, para PS4, PS5, Nintendo Switch y Nintendo Switch 2.</p>
   <h1>Videojuegos Físicos</h1>
   <div class="pg-pills"><span>6 años en el mercado</span><span>Tienda Virtual · Bogotá</span></div>
@@ -5542,6 +5542,28 @@ function ghOlvidar() {
 </script>
 
 <script>
+/* Reseñas de Google: calificación y enlaces que Felipe escribe en el modo admin (⭐ Reseñas de Google) */
+const PG_RESENAS = {"rating":0,"total":0,"maps":"","escribir":""};
+function pgPintarResenas(d) {
+  var sec = document.getElementById('opiniones'); if (!sec) return;
+  if (!d || !(d.total > 0)) { sec.hidden = true; return; }
+  var esc = function(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var est = function(n){ n = Math.round(n); return '★★★★★'.slice(0, n) + '<span style="opacity:.25">' + '★★★★★'.slice(n) + '</span>'; };
+  var lista = (d.lista || []).filter(function(o){ return o.texto; });
+  document.getElementById('opinionesTit').textContent = 'Opiniones en Google';
+  document.getElementById('opinionesProm').innerHTML = '<b>' + Number(d.rating).toFixed(1).replace('.', ',') + '</b> <span class="est-g" aria-hidden="true">' + est(d.rating) + '</span> · ' + d.total + (d.total == 1 ? ' reseña' : ' reseñas');
+  var ul = document.getElementById('opinionesLista');
+  ul.hidden = !lista.length;
+  ul.innerHTML = lista.map(function(o){
+    return '<article class="opinion"><div class="quien-g">' + (o.foto ? '<img src="' + esc(o.foto) + '" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">' : '') +
+      '<span><b>' + esc(o.autor) + '</b><small>' + esc(o.cuando) + '</small></span></div>' +
+      '<div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + est(o.estrellas) + '</div><p>' + esc(o.texto) + '</p></article>';
+  }).join('');
+  document.getElementById('opinionesPie').innerHTML = '<span class="g-atrib">' + (lista.length ? 'Reseñas de Google' : 'Calificación de clientes en Google') + '</span>' +
+    (d.maps ? '<a href="' + esc(d.maps) + '" target="_blank" rel="noopener">Ver reseñas en Google</a>' : '') +
+    '<a class="principal" href="' + esc(d.escribir || 'opinar.html') + '" target="_blank" rel="noopener">Dejar mi opinión</a>';
+  sec.hidden = false;
+}
 /* Visitas (privado: solo las ve Felipe) y opiniones publicadas de compradores */
 (function(){
   var API = 'https://skydropx-pipegames.pipe-games22.workers.dev';
@@ -5555,21 +5577,10 @@ function ghOlvidar() {
     }
   } catch(e) {}
   var esc = function(t){ return String(t==null?'':t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  // Opiniones: reseñas del Perfil de Empresa en Google (las lee el Worker una vez al día)
+  // Opiniones: calificación de Google escrita en el modo admin; si el Worker tiene la clave de Google, trae también el texto de las reseñas
+  pgPintarResenas(PG_RESENAS);
   fetch(API + '/resenas').then(function(r){ return r.json(); }).then(function(d){
-    if (!d || !d.ok || !d.total) return;
-    var est = function(n){ n = Math.round(n); return '★★★★★'.slice(0, n) + '<span style="opacity:.25">' + '★★★★★'.slice(n) + '</span>'; };
-    document.getElementById('opinionesTit').textContent = 'Opiniones en Google';
-    document.getElementById('opinionesProm').innerHTML = '<b>' + Number(d.rating).toFixed(1).replace('.', ',') + '</b> <span class="est-g" aria-hidden="true">' + est(d.rating) + '</span> · ' + d.total + (d.total === 1 ? ' reseña' : ' reseñas');
-    document.getElementById('opinionesLista').innerHTML = (d.lista || []).filter(function(o){ return o.texto; }).map(function(o){
-      return '<article class="opinion"><div class="quien-g">' + (o.foto ? '<img src="' + esc(o.foto) + '" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">' : '') +
-        '<span><b>' + esc(o.autor) + '</b><small>' + esc(o.cuando) + '</small></span></div>' +
-        '<div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + est(o.estrellas) + '</div><p>' + esc(o.texto) + '</p></article>';
-    }).join('');
-    document.getElementById('opinionesPie').innerHTML = '<span class="g-atrib">Reseñas de Google</span>' +
-      (d.maps ? '<a href="' + esc(d.maps) + '" target="_blank" rel="noopener">Ver todas en Google</a>' : '') +
-      '<a class="principal" href="' + esc(d.escribir) + '" target="_blank" rel="noopener">Dejar mi opinión</a>';
-    document.getElementById('opiniones').hidden = false;
+    if (d && d.ok && d.total) pgPintarResenas({ rating: d.rating, total: d.total, lista: d.lista, maps: d.maps || PG_RESENAS.maps, escribir: PG_RESENAS.escribir || d.escribir });
   }).catch(function(){});
 })();
 </script>
@@ -5662,6 +5673,34 @@ function pgAbrirNav() {
     <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarNav()">Guardar</button></div>`;
   document.getElementById("pgNPre").checked = !!PG_NAV.preventas;
   document.getElementById("pgNOp").checked = !!PG_NAV.opiniones;
+}
+function pgAbrirResenas() {
+  pgAbrirPortada(); // reutiliza la misma ventana
+  const caja = document.querySelector("#pgPortadaModal .caja"), r = PG_RESENAS;
+  caja.innerHTML = `<h3>Reseñas de Google</h3>
+    <p class="msg" style="margin:0">Copia estos datos de tu Perfil de Empresa en Google. Actualízalos cuando cambie tu calificación.</p>
+    <label>Calificación (ej. 4,9)<input id="pgRRat" inputmode="decimal" maxlength="3"></label>
+    <label>Número de reseñas<input id="pgRTot" inputmode="numeric" maxlength="5"></label>
+    <label>Enlace para ver tu perfil (Compartir perfil)<input id="pgRMaps" placeholder="https://maps.app.goo.gl/..."></label>
+    <label>Enlace para pedir reseñas (Pedir reseñas)<input id="pgREsc" placeholder="https://g.page/r/.../review"></label>
+    <div class="msg" id="pgRMsg"></div>
+    <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarResenas()">Guardar</button></div>`;
+  document.getElementById("pgRRat").value = r.rating ? String(r.rating).replace(".", ",") : "";
+  document.getElementById("pgRTot").value = r.total || "";
+  document.getElementById("pgRMaps").value = r.maps || "";
+  document.getElementById("pgREsc").value = r.escribir || "";
+}
+function pgGuardarResenas() {
+  const msg = document.getElementById("pgRMsg");
+  const rating = parseFloat(document.getElementById("pgRRat").value.replace(",", ".")) || 0;
+  const total = parseInt(document.getElementById("pgRTot").value.replace(/\D/g, ""), 10) || 0;
+  const url = v => { v = v.trim(); return /^https:\/\/[^\s"'<>]+$/.test(v) ? v : ""; };
+  const maps = url(document.getElementById("pgRMaps").value), escribir = url(document.getElementById("pgREsc").value);
+  if (total && (rating < 1 || rating > 5)) { msg.textContent = "La calificación debe estar entre 1 y 5."; return; }
+  if ((document.getElementById("pgRMaps").value.trim() && !maps) || (document.getElementById("pgREsc").value.trim() && !escribir)) { msg.textContent = "Los enlaces deben empezar por https://"; return; }
+  PG_RESENAS.rating = Math.round(rating * 10) / 10; PG_RESENAS.total = total; PG_RESENAS.maps = maps; PG_RESENAS.escribir = escribir;
+  pgPintarResenas(PG_RESENAS); pgCerrarModal();
+  if (typeof ghProgramar === "function") ghProgramar("Reseñas de Google");
 }
 function pgCerrarModal() { const m = document.getElementById("pgPortadaModal"); if (m) { m.classList.remove("open"); m.remove(); } }
 function pgGuardarNav() {
@@ -5913,7 +5952,8 @@ function pgContarTabs() {
 (function () {
   if (typeof ghArmarHTML === "function") {
     const _arm = ghArmarHTML;
-    ghArmarHTML = function (source) { return _arm(source).replace(/^const PG_SECCIONES = .*;$/m, () => "const PG_SECCIONES = " + JSON.stringify(PG_SECCIONES) + ";"); };
+    ghArmarHTML = function (source) { return _arm(source).replace(/^const PG_SECCIONES = .*;$/m, () => "const PG_SECCIONES = " + JSON.stringify(PG_SECCIONES) + ";")
+      .replace(/^const PG_RESENAS = .*;$/m, () => "const PG_RESENAS = " + JSON.stringify(PG_RESENAS) + ";"); };
   }
   // nombres cortos para la barra compacta
   document.querySelectorAll(".tabs.pg-tiles .tab").forEach(t => { const b = t.querySelector("b"); if (b) b.setAttribute("data-c", t.dataset.corto || b.textContent); });

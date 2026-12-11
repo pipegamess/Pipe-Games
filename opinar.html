@@ -30,9 +30,15 @@ a.btn { display:inline-block; background:#fff; color:#0a0a0f; text-decoration:no
 (function () {
   var ir = document.getElementById("ir"), listo = false;
   var fallo = setTimeout(function () { if (!listo) document.getElementById("txt").textContent = "Toca el botón para dejar tu opinión en Google."; }, 4000);
-  fetch("https://skydropx-pipegames.pipe-games22.workers.dev/resenas").then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || !d.ok || !d.escribir || /placeid=$/.test(d.escribir)) throw 0;
-    listo = true; clearTimeout(fallo); ir.href = d.escribir; location.replace(d.escribir);
+  var ir_a = function (u) { listo = true; clearTimeout(fallo); ir.href = u; location.replace(u); };
+  // 1) enlace "Pedir reseñas" guardado en el catálogo (modo admin → ⭐ Reseñas de Google)
+  fetch("/?r=" + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+    var m = t.match(/^const PG_RESENAS = (\{.*\});$/m), d = m ? JSON.parse(m[1]) : {};
+    if (d.escribir) return ir_a(d.escribir);
+    // 2) si no, el que arma el Worker cuando tiene la clave de Google
+    return fetch("https://skydropx-pipegames.pipe-games22.workers.dev/resenas").then(function (r) { return r.json(); }).then(function (w) {
+      if (w && w.ok && w.escribir && !/placeid=$/.test(w.escribir)) ir_a(w.escribir); else throw 0;
+    });
   }).catch(function () { clearTimeout(fallo); document.getElementById("txt").textContent = "Toca el botón para dejar tu opinión en Google."; });
 })();
 </script>
