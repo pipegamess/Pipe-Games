@@ -7700,7 +7700,7 @@ function ghOlvidar() {
     document.getElementById('opinionesProm').innerHTML = '<b>' + String(d.promedio).replace('.', ',') + '</b> de 5 · ' + l.length + ' opiniones';
     document.getElementById('opinionesLista').innerHTML = l.slice(0, 20).map(function(o){
       var f = new Date(o.fecha).toLocaleDateString('es-CO', { month:'short', year:'numeric' });
-      return '<article class="opinion"><div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + '★★★★★'.slice(0, o.estrellas) + '<span style="opacity:.25">' + '★★★★★'.slice(o.estrellas) + '</span></div><p>' + esc(o.texto) + '</p><div class="quien"><b>' + esc(o.nombre) + '</b> · ' + f + ' · <span class="ok">✓ Compra verificada</span></div></article>';
+      return '<article class="opinion"><div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + '★★★★★'.slice(0, o.estrellas) + '<span style="opacity:.25">' + '★★★★★'.slice(o.estrellas) + '</span></div><p>' + esc(o.texto) + '</p>' + (o.compra ? '<div class="quien">Compró: <b>' + esc(o.compra) + '</b></div>' : '') + ((o.gustos || []).length ? '<div class="quien">Le gustó: ' + o.gustos.map(esc).join(' · ') + '</div>' : '') + '<div class="quien"><b>' + esc(o.nombre) + '</b> · ' + f + ' · ' + (o.verificada ? '<span class="ok">✓ Compra verificada</span>' : 'Cliente de Pipe Games') + '</div></article>';
     }).join('');
     document.getElementById('opiniones').hidden = false;
   }).catch(function(){});

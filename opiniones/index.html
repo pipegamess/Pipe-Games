@@ -102,17 +102,11 @@ input[type=email], input[type=password], input[type=text] { font: 500 16px var(-
   </section>
 
   <section class="panel" aria-labelledby="tEnl">
-    <h2 id="tEnl">Pedir opinión a un cliente</h2>
-    <p class="sub" style="margin:0">Para envíos nacionales y ventas sin guía local: genera un enlace personal (sirve para una sola opinión) y mándaselo por WhatsApp. Los clientes con guía de Pipe Games también pueden opinar desde el rastreo cuando el pedido sale entregado.</p>
-    <div class="acciones">
-      <label style="flex:1;min-width:160px">Nombre del cliente<input type="text" id="eNombre" maxlength="40" placeholder="Ej. Andrés"></label>
-      <label style="flex:1;min-width:160px">Pedido o referencia (opcional)<input type="text" id="eRef" maxlength="40" placeholder="Ej. FC27-PS4"></label>
-    </div>
-    <div class="acciones"><button class="primary" type="button" id="eGenerar">Generar enlace</button></div>
-    <div id="eSalida" hidden class="panel" style="padding:12px;background:transparent">
-      <div class="enlace" id="eTexto"></div>
-      <div class="acciones"><button class="primary" type="button" id="eCopiar">Copiar mensaje</button><span class="status" id="eEstado"></span></div>
-    </div>
+    <h2 id="tEnl">Enlace para pedir opiniones</h2>
+    <p class="sub" style="margin:0">Es el mismo enlace para todos los clientes (envíos nacionales, Mercado Libre, ventas por WhatsApp…). El cliente escribe su nombre, qué compró y califica. Los clientes con guía de Pipe Games también pueden opinar desde el rastreo cuando el pedido sale entregado; esas llevan la marca "✓ Compra verificada".</p>
+    <div class="enlace" id="eTexto">¡Hola! 😊 Gracias por tu compra en Pipe Games. ¿Nos regalas un minuto para contarnos cómo te fue? Tu opinión ayuda a otros clientes:
+https://pipegames.com.co/opinar.html</div>
+    <div class="acciones"><button class="primary" type="button" id="eCopiar">Copiar mensaje</button><span class="status" id="eEstado"></span></div>
   </section>
 </div>
 
@@ -152,14 +146,14 @@ async function cargarVisitas() {
 // ---- Opiniones ----
 let LISTA = [];
 const estrellas = n => "★★★★★".slice(0, n) + `<span style="opacity:.25">${"★★★★★".slice(n)}</span>`;
-const origen = o => o.origen === "rastreo" ? "Guía " + esc(o.ref) : "Enlace" + (o.ref ? " · " + esc(o.ref.replace(/-[a-z0-9]+$/, "")) : "");
+const origen = o => o.origen === "rastreo" ? "Guía " + esc(o.ref) + " ✓" : o.origen === "general" ? "Enlace general" : "Enlace personal" + (o.ref ? " · " + esc(o.ref.replace(/-[a-z0-9]+$/, "")) : "");
 function pintarOp() {
   const pen = LISTA.filter(o => o.estado !== "publicada"), pub = LISTA.filter(o => o.estado === "publicada");
   $("tPen").textContent = `Opiniones pendientes (${pen.length})`;
   $("tPub").textContent = `Publicadas en el catálogo (${pub.length})`;
   const fila = (o, pendiente) => `<div class="op">
     ${pendiente ? `<input type="checkbox" data-sel="${esc(o.id)}" aria-label="Seleccionar opinión de ${esc(o.nombre)}">` : `<span></span>`}
-    <div><div class="est" aria-label="${o.estrellas} de 5">${estrellas(o.estrellas)}</div><p>${esc(o.texto)}</p><div class="meta"><b style="color:var(--text)">${esc(o.nombre)}</b> · ${new Date(o.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })} · ${origen(o)}</div></div>
+    <div><div class="est" aria-label="${o.estrellas} de 5">${estrellas(o.estrellas)}</div><p>${esc(o.texto)}</p>${o.compra ? `<div class="meta">Compró: <b style="color:var(--text)">${esc(o.compra)}</b></div>` : ""}${(o.gustos || []).length ? `<div class="meta">Le gustó: ${o.gustos.map(esc).join(" · ")}</div>` : ""}<div class="meta"><b style="color:var(--text)">${esc(o.nombre)}</b> · ${new Date(o.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })} · ${origen(o)}</div></div>
     <div class="acc">${pendiente ? `<button class="chico" data-pub="${esc(o.id)}">Publicar</button>` : `<button class="chico" data-ocultar="${esc(o.id)}">Quitar del catálogo</button>`}<button class="chico peligro" data-borrar="${esc(o.id)}">Borrar</button></div>
   </div>`;
   $("pendientes").innerHTML = pen.length ? `<div style="display:grid;gap:8px">${pen.map(o => fila(o, true)).join("")}</div>` : `<div class="vacio">No hay opiniones pendientes.</div>`;
@@ -193,18 +187,7 @@ $("pubSel").onclick = () => {
 };
 $("pubTodas").onclick = () => { const ids = LISTA.filter(o => o.estado !== "publicada").map(o => o.id); accion("OP_PUBLICAR", { ids }, `${ids.length} publicadas. Aparecen en el catálogo en unos minutos.`); };
 
-// ---- Enlace para pedir opinión ----
-$("eGenerar").onclick = async () => {
-  const nom = $("eNombre").value.trim(), ref = $("eRef").value.trim() || nom;
-  $("eGenerar").disabled = true;
-  try {
-    const { enlace } = await worker("OP_ENLACE", { ref });
-    const url = enlace + (nom ? "&n=" + encodeURIComponent(nom.split(" ")[0]) : "");
-    $("eTexto").textContent = `¡Hola${nom ? " " + nom.split(" ")[0] : ""}! 😊 Gracias por tu compra en Pipe Games. ¿Nos regalas un minuto para contarnos cómo te fue? Tu opinión ayuda a otros clientes:\n${url}`;
-    $("eSalida").hidden = false; $("eEstado").textContent = "";
-  } catch (e) { $("eSalida").hidden = false; $("eTexto").textContent = "No se pudo generar: " + e.message; }
-  $("eGenerar").disabled = false;
-};
+// ---- Enlace general para pedir opinión ----
 $("eCopiar").onclick = async () => {
   try { await navigator.clipboard.writeText($("eTexto").textContent); $("eEstado").className = "status ok"; $("eEstado").textContent = "Copiado"; }
   catch { const r = document.createRange(); r.selectNodeContents($("eTexto")); getSelection().removeAllRanges(); getSelection().addRange(r); $("eEstado").textContent = "Selecciónalo y cópialo"; }

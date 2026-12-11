@@ -1142,7 +1142,9 @@ async function opinionNueva(req, env, responder) {
   if (b.website) return responder({ ok: true });   // campo trampa
   const limpio = (v, n) => String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
   const estrellas = Math.round(Number(b.estrellas));
-  const texto = limpio(b.texto, 600), nombre = limpio(b.nombre, 40);
+  const texto = limpio(b.texto, 600), nombre = limpio(b.nombre, 40), compra = limpio(b.compra, 80);
+  const GUSTOS = ["Atención", "Rapidez de entrega", "Precio", "Empaque", "Producto original"];
+  const gustos = [].concat(b.gustos || []).map(String).filter(x => GUSTOS.includes(x)).slice(0, 5);
   if (!(estrellas >= 1 && estrellas <= 5)) return responder({ ok: false, error: "Elige de 1 a 5 estrellas." }, 400);
   if (texto.length < 5) return responder({ ok: false, error: "Cuéntanos un poco más en tu opinión." }, 400);
   if (nombre.length < 2) return responder({ ok: false, error: "Escribe tu nombre." }, 400);
@@ -1160,6 +1162,10 @@ async function opinionNueva(req, env, responder) {
     ref = t.slice(0, i).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
     if (!ref || t.slice(i + 1) !== await firmaOpinion(env, ref)) return responder({ ok: false, error: "El enlace para opinar no es válido." }, 400);
     id = "e_" + ref; origen = "enlace";
+  } else if (!b.g) {
+    // enlace general (pipegames.com.co/opinar.html): cualquier cliente; Felipe la aprueba antes de publicarla
+    if (compra.length < 3) return responder({ ok: false, error: "Cuéntanos qué compraste." }, 400);
+    id = "w_" + ahora.toString(36) + Math.random().toString(36).slice(2, 6); origen = "general";
   } else {
     // desde el rastreo: la guía tiene que existir con esa clave y estar entregada
     const g = String(b.g || "").toUpperCase().replace(/[^A-Z0-9-]/g, ""), c = String(b.c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -1169,9 +1175,9 @@ async function opinionNueva(req, env, responder) {
   }
   const lista = await leerOpiniones(env, tk);
   if (lista.some(o => o.id === id)) return responder({ ok: false, error: "Ya recibimos tu opinión sobre este pedido. ¡Gracias!" }, 409);
-  lista.unshift({ id, nombre, estrellas, texto, fecha: ahora, estado: "pendiente", origen, ref });
+  lista.unshift({ id, nombre, estrellas, texto, compra, gustos, fecha: ahora, estado: "pendiente", origen, ref });
   await guardarOpiniones(env, tk, lista);
-  await notificar(env, "⭐ Nueva opinión (" + estrellas + "/5)", nombre + ": " + texto, 3, ["star"]);
+  await notificar(env, "⭐ Nueva opinión (" + estrellas + "/5)", nombre + (compra ? " (" + compra + ")" : "") + ": " + texto, 3, ["star"]);
   return responder({ ok: true });
 }
 async function opinionesPublicas(env, responder) {
@@ -1180,7 +1186,7 @@ async function opinionesPublicas(env, responder) {
   if (!env.FIREBASE_SA) return responder({ lista: [] });
   const tk = await tokenServicio(env);
   const pub = (await leerOpiniones(env, tk)).filter(o => o.estado === "publicada")
-    .map(o => ({ nombre: o.nombre, estrellas: o.estrellas, texto: o.texto, fecha: o.fecha, verificada: true }));
+    .map(o => ({ nombre: o.nombre, estrellas: o.estrellas, texto: o.texto, compra: o.compra || "", gustos: o.gustos || [], fecha: o.fecha, verificada: o.origen !== "general" }));
   const res = { lista: pub, total: pub.length, promedio: pub.length ? Math.round(pub.reduce((a, o) => a + o.estrellas, 0) / pub.length * 10) / 10 : 0 };
   await caches.default.put(CACHE_OPINIONES, new Response(JSON.stringify(res), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=600" } })).catch(() => {});
   return responder(res);

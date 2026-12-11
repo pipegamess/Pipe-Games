@@ -32,6 +32,10 @@ button:disabled { opacity:.55; cursor:default; }
 .estado { font-size:14px; min-height:1.2em; } .estado.err { color:var(--err); } .estado.ok { color:var(--ok); }
 .trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 a { color:var(--acc); }
+.gustos { display:flex; flex-wrap:wrap; gap:8px; }
+.gustos button { font:600 14px/1 'Barlow',sans-serif; color:var(--text); background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:9px 13px; cursor:pointer; }
+.gustos button[aria-pressed=true] { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
+.opc { text-transform:none; letter-spacing:0; font-weight:500; }
 </style>
 </head>
 <body>
@@ -40,7 +44,9 @@ a { color:var(--acc); }
   <form id="f" novalidate>
     <label>Calificación<div class="estrellas" id="est" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas"></div></label>
     <label>Tu nombre<input type="text" id="nombre" maxlength="40" autocomplete="given-name" placeholder="Ej. Andrés"></label>
-    <label>Tu opinión<textarea id="texto" maxlength="600" placeholder="¿Qué compraste? ¿Cómo fue la atención y la entrega?"></textarea></label>
+    <label>¿Qué compraste?<input type="text" id="compra" maxlength="80" placeholder="Ej. EA Sports FC 27 para PS4"></label>
+    <label>¿Qué fue lo que más te gustó? <span class="opc">(opcional, puedes elegir varios)</span><div class="gustos" id="gustos"></div></label>
+    <label>Tu opinión<textarea id="texto" maxlength="600" placeholder="Cuéntanos cómo fue tu experiencia con la atención, el envío y el producto."></textarea></label>
     <div class="trampa" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
     <button class="enviar" id="btn" type="submit">Enviar mi opinión</button>
     <div class="estado" id="estado" role="status"></div>
@@ -52,7 +58,11 @@ a { color:var(--acc); }
   var API = 'https://skydropx-pipegames.pipe-games22.workers.dev/opinion';
   var q = new URLSearchParams(location.search), t = q.get('t') || '', n = q.get('n') || '';
   var $ = function(id){ return document.getElementById(id); };
-  if (!t) { $('estado').className = 'estado err'; $('estado').textContent = 'Este enlace no es válido. Pídele a Pipe Games uno nuevo por WhatsApp.'; $('btn').disabled = true; }
+  ['Atención', 'Rapidez de entrega', 'Precio', 'Empaque', 'Producto original'].forEach(function(g){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.setAttribute('aria-pressed', 'false');
+    b.onclick = function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); };
+    $('gustos').appendChild(b);
+  });
   if (n) $('nombre').value = n.slice(0, 40);
   var val = 0, cont = $('est');
   for (var i = 1; i <= 5; i++) (function(k){
@@ -64,8 +74,10 @@ a { color:var(--acc); }
     e.preventDefault();
     var est = $('estado');
     if (!val) { est.className = 'estado err'; est.textContent = 'Elige de 1 a 5 estrellas.'; return; }
+    if (!t && $('compra').value.trim().length < 3) { est.className = 'estado err'; est.textContent = 'Cuéntanos qué compraste.'; return; }
+    var gustos = [].map.call(document.querySelectorAll('#gustos button[aria-pressed=true]'), function(b){ return b.textContent; });
     $('btn').disabled = true; est.className = 'estado'; est.textContent = 'Enviando…';
-    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ t:t, estrellas:val, nombre:$('nombre').value, texto:$('texto').value, website:$('website').value }) })
+    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ t:t, estrellas:val, nombre:$('nombre').value, compra:$('compra').value, gustos:gustos, texto:$('texto').value, website:$('website').value }) })
       .then(function(r){ return r.json(); }).then(function(j){
         if (j.ok) { $('f').hidden = true; $('gracias').hidden = false; return; }
         est.className = 'estado err'; est.textContent = j.error || 'No se pudo enviar. Intenta de nuevo.'; $('btn').disabled = false;
