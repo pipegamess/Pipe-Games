@@ -1562,6 +1562,11 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 .item-actions .wa-btn{width:auto!important;min-width:0!important;height:32px!important;border-radius:999px!important;padding:0 12px!important;gap:6px;background:#1faa52;display:flex!important;align-items:center;flex:none}
 .item-actions .wa-btn::after{content:"Pedir por WhatsApp";font:700 12px 'Barlow',sans-serif;color:#fff;white-space:nowrap}
 .game-card .card-actions .card-wa:hover,.item-actions .wa-btn:hover{background:#25D366;transform:none}
+
+/* Botones con mayúscula inicial (no todo en mayúsculas) */
+.proceso-fab-text,.phm-btn,.promo-banner-btn,.card-cart,.cart-btn-list,.cart-txt{text-transform:none!important;letter-spacing:.01em!important}
+.card-cart .cart-txt,.cart-btn-list .cart-txt{font-size:13px!important;font-weight:700}
+.proceso-fab-text{font-size:12.5px!important}
 </style>
 </head>
 <body>
@@ -1741,7 +1746,7 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 
 <div class="cart-hint" id="cartHint">
   <span class="cart-emoji" style="font-size:1.3rem;">🛒➕</span>
-  <span>Toca <b>"🛒 AÑADIR AL CARRITO"</b> en cada juego que quieras, agrega todos los que necesites y envía <b>un solo pedido</b> por WhatsApp desde el carrito.</span>
+  <span>Toca <b>"🛒 Añadir al carrito"</b> en cada juego que quieras, agrega todos los que necesites y envía <b>un solo pedido</b> por WhatsApp desde el carrito.</span>
   <button class="cart-hint-close" onclick="dismissCartHint()" title="Cerrar aviso">✕</button>
 </div>
 
@@ -2210,8 +2215,8 @@ function render(tab, query) {
           </div>
         </div>
         ${(!isAdmin && !g.active) ? pgAvisameHtml(g) : ""}${(!isAdmin && g.active) ? `<div class="card-actions">
-        ${(!isAdmin && hasGal) ? `<button class="card-cart" onclick="openProductGallery('${itemTab}',${realIdx},0)" title="Elegir color"><span class="cart-emoji">🛒</span><span class="cart-txt">AÑADIR AL CARRITO</span></button>` : ''}
-        ${(!isAdmin && !hasGal) ? `<button class="card-cart" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">AÑADIR AL CARRITO</span></button>` : ''}
+        ${(!isAdmin && hasGal) ? `<button class="card-cart" onclick="openProductGallery('${itemTab}',${realIdx},0)" title="Elegir color"><span class="cart-emoji">🛒</span><span class="cart-txt">Añadir al carrito</span></button>` : ''}
+        ${(!isAdmin && !hasGal) ? `<button class="card-cart" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">Añadir al carrito</span></button>` : ''}
         ${waHtml}
         </div>` : ''}
         ${adminBar}
@@ -2254,12 +2259,12 @@ function render(tab, query) {
       : "";
     const waBtn = (!isAdmin && hasGal)
       ? `<button class="wa-btn" onclick="openProductGallery('${itemTab}',${realIdx},0)" title="Ver colores y preguntar por WhatsApp"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg></button>
-        <button class="cart-btn-list" onclick="openProductGallery('${itemTab}',${realIdx},0)" title="Elegir color"><span class="cart-emoji">🛒</span><span class="cart-txt">AÑADIR AL CARRITO</span></button>`
+        <button class="cart-btn-list" onclick="openProductGallery('${itemTab}',${realIdx},0)" title="Elegir color"><span class="cart-emoji">🛒</span><span class="cart-txt">Añadir al carrito</span></button>`
       : !isAdmin
       ? `<button class="wa-btn" onclick="openWA('${g.name.replace(/'/g,"\\'")}','${g.price.replace(/'/g,"\\'")}','${g.platform.replace(/'/g,"\\'")}')" title="Preguntar por WhatsApp">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </button>
-        <button class="cart-btn-list" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">AÑADIR AL CARRITO</span></button>`
+        <button class="cart-btn-list" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">Añadir al carrito</span></button>`
       : "";
     return `<div class="game-item${inactiveClass}${esOpenBox(g) ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
       <div class="${dotClass(itemTab, g.platform, g.active)}"></div>
@@ -2781,12 +2786,12 @@ function addToCart(name, platform, price, img, triggerEl) {
     const txt = triggerEl.querySelector(".cart-txt");
     const ico = triggerEl.querySelector(".cart-emoji");
     triggerEl.classList.add("added");
-    if (txt) txt.textContent = "AÑADIDO";
+    if (txt) txt.textContent = "Añadido";
     if (ico) ico.textContent = "✓";
     clearTimeout(triggerEl._addedT);
     triggerEl._addedT = setTimeout(() => {
       triggerEl.classList.remove("added");
-      if (txt) txt.textContent = "AÑADIR AL CARRITO";
+      if (txt) txt.textContent = "Añadir al carrito";
       if (ico) ico.textContent = "🛒";
     }, 1400);
   }
