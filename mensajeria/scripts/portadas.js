@@ -84,6 +84,23 @@ async function portada(src, juego) {
   return (await enCurso.get(h)) || src;
 }
 
+// Fotos de Falabella (marketplaces/imagenes-falabella.js): se prefieren a la foto del catálogo
+let FALA = { fotos: {}, omitir: [] };
+try { FALA = Object.assign(FALA, JSON.parse(fs.readFileSync(path.join(RAIZ, "stock", "imagenes-falabella.json"), "utf8"))); } catch {}
+const mMapa = html.match(/^const PG_STOCK_MAP = (\{.*\});\s*$/m);
+const STOCK_MAP = mMapa ? JSON.parse(mMapa[1]) : {};
+const llave = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const llavePlat = v => { const x = llave(v); return ({ SW2: "SWITCH2", NS2: "SWITCH2", SW: "SWITCH", NS: "SWITCH" })[x] || x; };
+function fotoFalabella(x) {
+  const nk = x.name + "|" + x.platform;
+  const ks = [].concat(Object.prototype.hasOwnProperty.call(STOCK_MAP, nk) ? STOCK_MAP[nk] : llave(x.name) + "|" + llavePlat(x.platform));
+  if (ks.some(k => FALA.omitir.includes(k))) return null;
+  for (const k of ks) if (FALA.fotos[k]) return FALA.fotos[k];
+  return null;
+}
+const rutaDe = src => RUTA + crypto.createHash("sha1").update(src).digest("hex").slice(0, 16) + ".webp";
+let deFalabella = 0;
+
 (async () => {
   const usadas = new Set();
   let nuevas = 0, pendientes = 0;
@@ -95,6 +112,11 @@ async function portada(src, juego) {
     const arr = JSON.parse(m[1]);
     for (const x of arr) {
       const juego = lista !== "acc" && !NO_JUEGO.test(x.name || "");
+      const fa = (!Array.isArray(x.imgs) || x.imgs.length < 2) ? fotoFalabella(x) : null;
+      if (fa && x.img !== rutaDe(fa)) {
+        const r = await portada(fa, juego);
+        if (r.startsWith(RUTA)) { x.img = r; deFalabella++; }
+      }
       if (x.img) {
         const antes = x.img; x.img = await portada(x.img, juego);
         if (x.img !== antes) nuevas++; else if (!x.img.startsWith(RUTA) && /^(data:|https?:)/.test(x.img)) pendientes++;
@@ -122,5 +144,5 @@ async function portada(src, juego) {
   if (fs.existsSync(DIR)) for (const f of fs.readdirSync(DIR)) {
     if (f.endsWith(".webp") && !usadas.has(f)) { fs.unlinkSync(path.join(DIR, f)); borradas++; }
   }
-  console.log(`Portadas: ${usadas.size} en uso · ${nuevas} convertidas ahora · ${pendientes} externas sin poder bajar · ${borradas} borradas · index.html ${(html.length / 1048576).toFixed(2)} MB`);
+  console.log(`Portadas: ${deFalabella} cambiadas por la foto de Falabella · ${usadas.size} en uso · ${nuevas} convertidas ahora · ${pendientes} externas sin poder bajar · ${borradas} borradas · index.html ${(html.length / 1048576).toFixed(2)} MB`);
 })();

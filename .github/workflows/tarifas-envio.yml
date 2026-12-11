@@ -15,6 +15,7 @@ on:
       - "mensajeria/scripts/aplicar-llegados.js"
       - "mensajeria/scripts/fechas-llegada.js"
       - "mensajeria/scripts/portadas.js"
+      - "stock/imagenes-falabella.json"
   workflow_dispatch:
 
 permissions:

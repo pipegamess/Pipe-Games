@@ -1,0 +1,43 @@
+name: Fotos de Falabella para el catálogo
+
+# Trae la foto principal de cada publicación de Falabella y la usa como portada del producto en el catálogo.
+# Corre una vez al día y se puede correr a mano (Actions → "Fotos de Falabella para el catálogo" → Run workflow).
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 4:17 a. m. hora Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: imagenes-falabella
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Traer fotos de Falabella
+        env:
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+        run: node marketplaces/imagenes-falabella.js
+      - name: Guardar y actualizar el catálogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898799+github-actions[bot]@users.noreply.github.com"
+          git add stock/imagenes-falabella.json
+          if git diff --cached --quiet; then echo "Sin cambios en las fotos"; exit 0; fi
+          git commit -q -m "Fotos de Falabella para el catálogo"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          # el catálogo aplica las fotos nuevas (recorta, comprime y cambia las portadas)
+          gh workflow run tarifas-envio.yml --ref main || echo "No se pudo pedir la actualización del catálogo"
