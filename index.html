@@ -1,6 +1,6 @@
 <html lang="es"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1584,6 +1584,13 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
   .proceso-fab-icon{display:none!important}
   .proceso-fab-text{font-size:12px!important}
 }
+
+/* Página firme en el celular: sin movimientos de lado, sin zoom al escribir y sin saltos mientras cargan las fotos */
+html,body{overflow-x:clip;max-width:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
+.pg-portadas{height:170px;min-height:0!important}
+#cartPanel{max-width:100vw}
 </style>
 </head>
 <body>
