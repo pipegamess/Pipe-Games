@@ -1953,7 +1953,7 @@ let activeTab = "ps4";
 
 // INIT
 (function() {
-  var VERSION = '2025-export-1796957655912';
+  var VERSION = '2025-export-1796972897582';
   if (localStorage.getItem('pgCatalogVersion') !== VERSION) {
     ['ps4','ps5','switch','acc'].forEach(function(tab) {
       localStorage.removeItem('pgFull_' + tab);
@@ -5341,7 +5341,7 @@ function ghOlvidar() {
 })();
 
 /* ══ REDISEÑO (parte 2): portada configurable, menú y contador del carrito ══ */
-const PG_NAV = {"preventas":true,"opiniones":false};
+const PG_NAV = {"preventas":false,"opiniones":false};
 const PG_PORTADA = ["GRAND THEF AUTO VI (CÓDIGO EN CAJA) LATAM|PS5","ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","RED DEAD REDEMPTION 2|PS4"];
 function pgTodos() { return ["ps4","ps5","switch","acc"].flatMap(t => (datasets[t] || [])); }
 function pgBuscarProd(clave) { const [n, p] = String(clave).split("|"); return pgTodos().find(g => g.name === n && (!p || g.platform === p)); }
