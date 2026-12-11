@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -59,6 +59,8 @@ const Manejador = {
     if (req.method === "POST" && url.pathname === "/espera/instagram") return esperaInstagram(req, env, responder);
     // Lista de espera desde Pipe Bot del catálogo y del Centro de Mando (público, con protecciones)
     if (req.method === "POST" && url.pathname === "/espera/web") return esperaWeb(req, env, responder);
+    // Novedades por correo: suscripción, confirmación y baja
+    if (url.pathname.startsWith("/novedades/")) return novedadesRuta(req, env, url, responder);
     // Contador de visitas del catálogo (privado: solo lo ve Felipe) y opiniones de compradores
     if (req.method === "POST" && url.pathname === "/visita") { ctx.waitUntil(contarVisita(env, req).catch(() => {})); return responder({ ok: true }); }
     if (req.method === "POST" && url.pathname === "/opinion") return opinionNueva(req, env, responder);
@@ -307,6 +309,8 @@ export default {
   },
   async scheduled(evento, env, ctx) {
     ctx.waitUntil(revisarPanel(env).catch(e => alertaError(env, "Revisión del panel", String(e && e.message || e))));
+    // Novedades por correo: juegos nuevos, reingresos y preventas para los suscriptores
+    ctx.waitUntil(revisarNovedades(env).catch(e => alertaError(env, "Novedades por correo", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
@@ -933,6 +937,279 @@ async function esperaWeb(req, env, responder) {
     await notificar(env, "🆕 Nuevo en lista de espera (" + origen + ")", `${campos.nombre.stringValue} quiere ${titulo}${consola !== "OTRA" ? " (" + consola + ")" : ""}`, 3, ["video_game"]);
     return responder({ ok: true, id });
   } catch (e) { await alertaError(env, "Lista de espera desde el " + origen, String(e.message || e)); return responder({ ok: false, error: "No se pudo anotar. Escríbenos por WhatsApp." }, 500); }
+}
+
+/* ---------- Novedades por correo (suscripción desde el catálogo) ----------
+   El cliente se suscribe en el catálogo con su nombre, correo y consolas que le interesan; le llega un correo
+   para confirmar (así nadie puede suscribir a otra persona). Cada 5 minutos la revisión programada compara
+   pipegames.com.co/novedades/productos.json con lo último que vio y, cuando hay juegos nuevos, reingresos o
+   preventas, espera 15 minutos sin cambios (por si se publican varios seguidos) y manda UN correo con todo.
+   No se envía de 9:00 p. m. a 7:00 a. m. (hora Colombia): queda para la mañana.
+   Secretos del Worker: BREVO_API_KEY (obligatorio) · NOVEDADES_REMITENTE (correo del dominio verificado en Brevo,
+   por defecto novedades@pipegames.com.co) · NOVEDADES_RESPONDER (opcional: a dónde llegan las respuestas; por defecto ventas@pipegames.com.co)
+   · NOVEDADES_LIMITE_DIA (opcional, por defecto 280: el plan gratis de Brevo permite 300 correos al día).
+   Datos en Firestore: colección "suscriptores" (un documento por correo) y documento "novedades/estado". */
+const NOV_SITIO = "https://pipegames.com.co";
+const NOV_WORKER = "https://skydropx-pipegames.pipe-games22.workers.dev";
+const NOV_WA = "573118836995";
+const NOV_INTERESES = { ps5: "PS5", ps4: "PS4", sw: "Nintendo Switch y Switch 2", acc: "Consolas y accesorios" };
+const novFS = env => "https://firestore.googleapis.com/v1/projects/" + env.FIREBASE_PROJECT + "/databases/(default)/documents/";
+const novEsc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const novPesos = v => "$" + Number(v || 0).toLocaleString("es-CO");
+const novDia = () => new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+const novHora = () => new Date(Date.now() - 5 * 3600000).getUTCHours();
+async function novHuella(t) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  return [...h].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function novAzar(n = 24) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, n); }
+// Firestore: valores simples <-> formato de la API
+function novAFS(v) {
+  if (typeof v === "boolean") return { booleanValue: v };
+  if (typeof v === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(novAFS) } };
+  return { stringValue: String(v == null ? "" : v) };
+}
+function novDeFS(f) {
+  const o = {};
+  for (const [k, v] of Object.entries(f || {})) {
+    if ("stringValue" in v) o[k] = v.stringValue; else if ("integerValue" in v) o[k] = Number(v.integerValue);
+    else if ("booleanValue" in v) o[k] = v.booleanValue; else if ("doubleValue" in v) o[k] = v.doubleValue;
+    else if ("arrayValue" in v) o[k] = (v.arrayValue.values || []).map(x => x.stringValue ?? x.integerValue ?? x.booleanValue);
+  }
+  return o;
+}
+async function novLeer(env, ruta) {
+  const r = await fetch(novFS(env) + ruta, { headers: { Authorization: "Bearer " + await tokenServicio(env) } });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("Firestore " + r.status + " al leer " + ruta);
+  return novDeFS((await r.json()).fields);
+}
+async function novGuardar(env, ruta, datos) {
+  const qs = Object.keys(datos).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
+  const fields = {}; for (const [k, v] of Object.entries(datos)) fields[k] = novAFS(v);
+  const r = await fetch(novFS(env) + ruta + "?" + qs, { method: "PATCH", headers: { Authorization: "Bearer " + await tokenServicio(env), "Content-Type": "application/json" }, body: JSON.stringify({ fields }) });
+  if (!r.ok) throw new Error("Firestore " + r.status + " al guardar " + ruta + ": " + (await r.text()).slice(0, 150));
+}
+async function novBorrar(env, ruta) {
+  await fetch(novFS(env) + ruta, { method: "DELETE", headers: { Authorization: "Bearer " + await tokenServicio(env) } });
+}
+async function novSuscriptores(env) {
+  const lista = []; let pagina = "";
+  do {
+    const r = await fetch(novFS(env) + "suscriptores?pageSize=300" + (pagina ? "&pageToken=" + encodeURIComponent(pagina) : ""), { headers: { Authorization: "Bearer " + await tokenServicio(env) } });
+    if (!r.ok) throw new Error("Firestore " + r.status + " al listar suscriptores");
+    const j = await r.json();
+    for (const d of j.documents || []) lista.push({ id: d.name.split("/").pop(), ...novDeFS(d.fields) });
+    pagina = j.nextPageToken || "";
+  } while (pagina);
+  return lista;
+}
+// Cupo diario de Brevo (se comparte entre confirmaciones y novedades)
+async function novCupo(env, gastar) {
+  const limite = Number(env.NOVEDADES_LIMITE_DIA) || 280, est = await novLeer(env, "novedades/cupo") || {};
+  const usados = est.dia === novDia() ? (est.usados || 0) : 0;
+  if (gastar === undefined) return Math.max(0, limite - usados);
+  await novGuardar(env, "novedades/cupo", { dia: novDia(), usados: usados + gastar });
+}
+async function novEnviar(env, versiones, asunto, html) {
+  // versiones: [{ correo, nombre, asunto?, html?, baja? }] → una sola llamada a Brevo (hasta 1000 por llamada)
+  const remitente = env.NOVEDADES_REMITENTE || "novedades@pipegames.com.co";
+  const cuerpo = {
+    sender: { email: remitente, name: "Pipe Games" }, subject: asunto, htmlContent: html, tags: ["novedades"],
+    messageVersions: versiones.map(v => ({ to: [{ email: v.correo, name: v.nombre || undefined }], ...(v.asunto ? { subject: v.asunto } : {}), ...(v.html ? { htmlContent: v.html } : {}),
+      ...(v.baja ? { headers: { "List-Unsubscribe": "<" + v.baja + ">", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}) }))
+  };
+  cuerpo.replyTo = { email: env.NOVEDADES_RESPONDER || "ventas@pipegames.com.co", name: "Pipe Games" };
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(cuerpo) });
+  if (!r.ok) throw new Error("Brevo " + r.status + ": " + (await r.text()).slice(0, 200));
+  await novCupo(env, versiones.length);
+}
+// Diseño base de los correos (tablas y estilos en línea: así se ve bien en Gmail, Outlook y el celular)
+function novCorreo(contenido, pie) {
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#eef0f5;font-family:Arial,Helvetica,sans-serif;color:#1d1f2b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f5"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">
+<tr><td style="background:#0d0f1a;padding:18px 22px"><a href="${NOV_SITIO}" style="text-decoration:none"><img src="${NOV_SITIO}/apple-touch-icon.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:8px;border:0"> <span style="color:#ffffff;font-size:20px;font-weight:bold;vertical-align:middle;letter-spacing:.5px">&nbsp;PIPE GAMES</span></a></td></tr>
+<tr><td style="padding:22px 22px 8px">${contenido}</td></tr>
+<tr><td style="padding:16px 22px 22px;font-size:12px;line-height:1.5;color:#6b6f80;border-top:1px solid #e6e8ef">${pie}</td></tr>
+</table></td></tr></table></body></html>`;
+}
+const novBoton = (txt, href, fondo = "#1f6feb") => `<a href="${novEsc(href)}" style="display:inline-block;background:${fondo};color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 16px;border-radius:9px">${txt}</a>`;
+
+async function novedadesRuta(req, env, url, responder) {
+  const p = url.pathname;
+  if (req.method === "POST" && p === "/novedades/suscribir") return novSuscribir(req, env, responder);
+  if (p === "/novedades/confirmar" || p === "/novedades/baja") return novEnlace(req, env, url);
+  return responder({ ok: false, error: "No encontrado" }, 404);
+}
+async function novSuscribir(req, env, responder) {
+  if (!env.FIREBASE_SA || !env.BREVO_API_KEY) return responder({ ok: false, error: "La suscripción aún no está activa. Escríbeme por WhatsApp." }, 503);
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return responder({ ok: true });   // campo trampa: solo lo llenan los robots
+  const nombre = String(b.nombre || "").replace(/[\u0000-\u001f<>"]/g, " ").replace(/\s+/g, " ").trim().slice(0, 50);
+  const correo = String(b.correo || "").trim().toLowerCase().slice(0, 120);
+  const intereses = [...new Set([].concat(b.intereses || []).filter(x => x in NOV_INTERESES))];
+  if (nombre.length < 2) return responder({ ok: false, error: "Escribe tu nombre." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(correo)) return responder({ ok: false, error: "Revisa tu correo: parece que está mal escrito." }, 400);
+  if (!intereses.length) return responder({ ok: false, error: "Elige al menos una consola." }, 400);
+  if (b.acepto !== true) return responder({ ok: false, error: "Para suscribirte debes aceptar la Política de Privacidad." }, 400);
+  // límite por conexión: 4 intentos por hora
+  const ip = req.headers.get("CF-Connecting-IP") || "x", ahora = Date.now();
+  const llaveRL = new Request("https://limite.pipegames/novedades/" + encodeURIComponent(ip));
+  const previo = await caches.default.match(llaveRL).then(r => r ? r.json() : null).catch(() => null);
+  const intentos = (previo || []).filter(t => ahora - t < 3600000);
+  if (intentos.length >= 4) return responder({ ok: false, error: "Hiciste varios intentos seguidos. Intenta de nuevo en un rato." }, 429);
+  await caches.default.put(llaveRL, new Response(JSON.stringify([...intentos, ahora]), { headers: { "Cache-Control": "max-age=3600" } })).catch(() => {});
+  try {
+    const id = (await novHuella("pg-correo:" + correo)).slice(0, 24), ruta = "suscriptores/" + id;
+    const actual = await novLeer(env, ruta);
+    if (actual && actual.estado === "activo") {
+      await novGuardar(env, ruta, { nombre, intereses });   // ya estaba: solo se actualizan sus consolas
+      return responder({ ok: true, yaActivo: true });
+    }
+    if (actual && actual.enviado && ahora - actual.enviado < 10 * 60000) return responder({ ok: true, pendiente: true });   // no reenviar la confirmación tan seguido
+    if (await novCupo(env) < 1) return responder({ ok: false, error: "Hoy ya no puedo enviar más correos. Intenta mañana, por favor." }, 503);
+    const token = actual?.token || novAzar();
+    await novGuardar(env, ruta, { correo, nombre, intereses, estado: "pendiente", token, creado: actual?.creado || ahora, enviado: ahora, acepto: new Date(ahora).toISOString() });
+    const enlace = NOV_WORKER + "/novedades/confirmar?id=" + id + "&t=" + token;
+    const html = novCorreo(`<h1 style="margin:0 0 10px;font-size:22px">¡Hola, ${novEsc(nombre.split(" ")[0])}!</h1>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.55">Confirma tu correo para recibir las novedades de Pipe Games: juegos nuevos, reingresos y preventas de <b>${novEsc(intereses.map(i => NOV_INTERESES[i]).join(", "))}</b>.</p>
+<p style="margin:0 0 18px">${novBoton("Confirmar mi suscripción", enlace)}</p>
+<p style="margin:0;font-size:13px;color:#6b6f80;line-height:1.5">Si no fuiste tú, ignora este correo: no te llegará nada más.</p>`,
+      `Pipe Games · Tienda Virtual de videojuegos físicos · Bogotá, Colombia<br><a href="${NOV_SITIO}/privacidad.html" style="color:#6b6f80">Política de Privacidad</a>`);
+    await novEnviar(env, [{ correo, nombre }], "Confirma tu suscripción a las novedades de Pipe Games", html);
+    return responder({ ok: true, pendiente: true });
+  } catch (e) { await alertaError(env, "Suscripción a novedades", String(e.message || e)); return responder({ ok: false, error: "No se pudo completar. Intenta de nuevo o escríbeme por WhatsApp." }, 500); }
+}
+function novPagina(titulo, texto, estado = 200) {
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${novEsc(titulo)} · Pipe Games</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0f1a;color:#e8e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px;box-sizing:border-box}
+.c{max-width:420px;background:#171a2b;border:1px solid #2a2e45;border-radius:16px;padding:28px;text-align:center}h1{font-size:22px;margin:0 0 10px}p{line-height:1.55;color:#b9bdd0;margin:0 0 18px}
+a{display:inline-block;background:#fff;color:#0d0f1a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px}</style></head>
+<body><div class="c"><h1>${novEsc(titulo)}</h1><p>${texto}</p><a href="${NOV_SITIO}">Ir al catálogo</a></div></body></html>`;
+  return new Response(html, { status: estado, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
+async function novEnlace(req, env, url) {
+  const id = String(url.searchParams.get("id") || "").replace(/[^a-f0-9]/g, "").slice(0, 24), t = String(url.searchParams.get("t") || "");
+  const confirmar = url.pathname === "/novedades/confirmar";
+  const sub = id && t ? await novLeer(env, "suscriptores/" + id).catch(() => null) : null;
+  const valido = sub && sub.token && sub.token === t;
+  if (confirmar) {
+    if (!valido) return novPagina("Enlace no válido", "Este enlace venció o ya no existe. Puedes suscribirte de nuevo desde el catálogo.", 404);
+    if (sub.estado !== "activo") {
+      await novGuardar(env, "suscriptores/" + id, { estado: "activo", confirmado: Date.now() });
+      await notificar(env, "🔔 Nuevo suscriptor de novedades", (sub.nombre || "") + " · " + (sub.intereses || []).map(i => NOV_INTERESES[i]).join(", "), 2, ["bell"]);
+    }
+    return novPagina("¡Listo, " + String(sub.nombre || "").split(" ")[0] + "!", "Tu suscripción quedó activa. Te escribiré apenas lleguen juegos nuevos, reingresos o preventas de lo que elegiste.");
+  }
+  // Baja: con GET se muestra un botón (los revisores de enlaces de los correos abren los links solos);
+  // con POST (el botón o la baja de un clic de Gmail) se borra el registro
+  if (req.method === "POST") {
+    if (valido) await novBorrar(env, "suscriptores/" + id);
+    return novPagina("Suscripción cancelada", "Ya no te llegarán correos de novedades. Si cambias de opinión, puedes suscribirte de nuevo desde el catálogo.");
+  }
+  if (!valido) return novPagina("Suscripción cancelada", "Este correo ya no está suscrito a las novedades.");
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cancelar suscripción · Pipe Games</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0f1a;color:#e8e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px;box-sizing:border-box}
+.c{max-width:420px;background:#171a2b;border:1px solid #2a2e45;border-radius:16px;padding:28px;text-align:center}h1{font-size:22px;margin:0 0 10px}p{line-height:1.55;color:#b9bdd0;margin:0 0 18px}
+button{font:inherit;background:#fff;color:#0d0f1a;border:0;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer}</style></head>
+<body><form class="c" method="post"><h1>¿Cancelar las novedades?</h1><p>Dejarán de llegarte los correos de juegos nuevos, reingresos y preventas a ${novEsc(sub.correo)}.</p><button type="submit">Sí, cancelar suscripción</button></form></body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
+
+// Revisión programada (cada 5 minutos desde scheduled)
+async function revisarNovedades(env) {
+  if (!env.FIREBASE_SA || !env.BREVO_API_KEY) return;
+  const txt = await (await fetch(NOV_SITIO + "/novedades/productos.json?t=" + Math.floor(Date.now() / 60000))).text();
+  const huella = (await novHuella(txt)).slice(0, 20);
+  const est = await novLeer(env, "novedades/estado") || {};
+  const ahora = Date.now();
+  let pendientes = JSON.parse(est.pendientes || "{}"), cambio = est.cambio || 0;
+  let cola = est.cola ? JSON.parse(est.cola) : null;
+  const guardar = {};
+  if (est.huella !== huella) {
+    const productos = JSON.parse(txt);
+    if (!Array.isArray(productos) || productos.length < 50) throw new Error("Lista de productos incompleta (" + (productos.length || 0) + ")");
+    const vistos = JSON.parse(est.vistos || "null");
+    const nuevosVistos = {};
+    for (const x of productos) nuevosVistos[x.k] = (x.a ? 1 : 0) + (x.pre ? 2 : 0);
+    if (vistos) {
+      const cambios = [];
+      for (const x of productos) {
+        const antes = vistos[x.k];
+        let tipo = "";
+        if (x.a && x.pre && !(antes & 2 && antes & 1)) tipo = "pre";
+        else if (x.a && antes === undefined) tipo = "nuevo";
+        else if (x.a && antes !== undefined && !(antes & 1)) tipo = "vuelve";
+        if (tipo) cambios.push({ tipo, k: x.k, c: x.c, t: x.t, p: x.p, v: x.v, img: x.img, link: x.link });
+        if (!x.a && pendientes[x.k]) delete pendientes[x.k];   // se agotó antes de avisar: ya no se anuncia
+      }
+      if (cambios.length > 60) {
+        // demasiados cambios de una vez: probablemente un error del stock, no una llegada real
+        await notificar(env, "⚠️ Novedades sin enviar", cambios.length + " productos cambiaron de una vez. No se envió correo por seguridad; si fue una llegada real, avísame.", 4, ["warning"]);
+      } else if (cambios.length) {
+        for (const c of cambios) pendientes[c.k] = c;
+        cambio = ahora;
+      }
+    }
+    Object.assign(guardar, { huella, vistos: JSON.stringify(nuevosVistos), pendientes: JSON.stringify(pendientes), cambio });
+  }
+  const hora = novHora(), deDia = hora >= 7 && hora < 21;
+  // 15 minutos sin cambios → se arma el envío para todos los suscriptores activos
+  if (!cola && Object.keys(pendientes).length && ahora - cambio >= 15 * 60000 && deDia) {
+    const subs = (await novSuscriptores(env)).filter(s => s.estado === "activo");
+    cola = { items: Object.values(pendientes), ids: subs.map(s => s.id), creado: ahora };
+    pendientes = {};
+    Object.assign(guardar, { pendientes: "{}" });
+  }
+  if (cola && deDia) {
+    const cupo = await novCupo(env);
+    if (cupo > 0 && cola.ids.length) {
+      const lote = cola.ids.splice(0, Math.min(cupo, 200));
+      const subs = new Map((await novSuscriptores(env)).map(s => [s.id, s]));
+      const versiones = [];
+      for (const id of lote) {
+        const s = subs.get(id);
+        if (!s || s.estado !== "activo") continue;
+        const intereses = new Set(s.intereses || []);
+        const items = cola.items.filter(x => intereses.has(x.c === "acc" ? "acc" : x.c));
+        if (!items.length) continue;
+        const baja = NOV_WORKER + "/novedades/baja?id=" + id + "&t=" + s.token;
+        versiones.push({ correo: s.correo, nombre: s.nombre, baja, ...novCorreoNovedades(s, items, baja) });
+      }
+      if (versiones.length) await novEnviar(env, versiones, versiones[0].asunto, versiones[0].html);
+      if (versiones.length) await notificar(env, "📬 Novedades enviadas", versiones.length + " correos · " + cola.items.length + " productos" + (cola.ids.length ? " · faltan " + cola.ids.length + " (se envían cuando haya cupo)" : ""), 2, ["email"]);
+    }
+    guardar.cola = cola.ids.length ? JSON.stringify(cola) : "";
+  }
+  if (Object.keys(guardar).length) await novGuardar(env, "novedades/estado", guardar);
+}
+function novCorreoNovedades(s, items, baja) {
+  const orden = { pre: 0, nuevo: 1, vuelve: 2 };
+  items = items.slice().sort((a, b) => orden[a.tipo] - orden[b.tipo] || a.t.localeCompare(b.t));
+  const visibles = items.slice(0, 12), resto = items.length - visibles.length;
+  const etq = { pre: ["PREVENTA", "#7c3aed"], nuevo: ["NUEVO", "#1f9d55"], vuelve: ["DE VUELTA", "#1f6feb"] };
+  const tarjeta = x => {
+    const wa = "https://wa.me/" + NOV_WA + "?text=" + encodeURIComponent("Hola Pipe, me interesa " + x.t + " (" + x.p + ") por " + novPesos(x.v) + ". ¿Está disponible?");
+    return `<tr><td style="padding:10px 0;border-bottom:1px solid #eef0f5"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="96" valign="top"><a href="${novEsc(x.link)}"><img src="${novEsc(x.img || NOV_SITIO + "/apple-touch-icon.png")}" width="88" height="88" alt="" style="display:block;border-radius:10px;border:1px solid #e6e8ef;object-fit:contain;background:#fff"></a></td>
+<td valign="top" style="padding-left:12px"><span style="display:inline-block;font-size:10px;font-weight:bold;letter-spacing:.6px;color:#fff;background:${etq[x.tipo][1]};padding:3px 7px;border-radius:5px">${etq[x.tipo][0]}</span>
+<div style="font-size:15px;font-weight:bold;margin:5px 0 2px;line-height:1.3"><a href="${novEsc(x.link)}" style="color:#1d1f2b;text-decoration:none">${novEsc(x.t)}</a></div>
+<div style="font-size:13px;color:#6b6f80">${novEsc(x.p)} · <b style="color:#1d1f2b">${novPesos(x.v)}</b></div>
+<div style="margin-top:8px"><a href="${novEsc(wa)}" style="font-size:13px;font-weight:bold;color:#1a8f4b;text-decoration:none">Pedir por WhatsApp →</a></div></td></tr></table></td></tr>`;
+  };
+  const primero = items[0], nombre = String(s.nombre || "").split(" ")[0];
+  const asunto = (primero.tipo === "pre" ? "Preventa: " : primero.tipo === "vuelve" ? "Volvió: " : "Llegó: ") + primero.t + " (" + primero.p + ")" + (items.length > 1 ? " y " + (items.length - 1) + " más" : "");
+  const html = novCorreo(`<h1 style="margin:0 0 6px;font-size:22px">¡Hola, ${novEsc(nombre)}! 🎮</h1>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55">Esto acaba de llegar a Pipe Games. Todo es físico, original y sellado de fábrica.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${visibles.map(tarjeta).join("")}</table>
+${resto > 0 ? `<p style="margin:14px 0 0;font-size:14px">Y ${resto} producto${resto > 1 ? "s" : ""} más en el catálogo.</p>` : ""}
+<p style="margin:18px 0 6px">${novBoton("Ver el catálogo", NOV_SITIO)}</p>
+<p style="margin:10px 0 0;font-size:13px;color:#6b6f80;line-height:1.5">Las unidades son limitadas: la disponibilidad puede cambiar mientras lees este correo.</p>`,
+    `Te llega este correo porque te suscribiste a las novedades en pipegames.com.co.<br><a href="${novEsc(baja)}" style="color:#6b6f80">Cancelar suscripción</a> · <a href="${NOV_SITIO}/privacidad.html" style="color:#6b6f80">Política de Privacidad</a><br>Pipe Games · Tienda Virtual · Bogotá, Colombia · WhatsApp 311 883 6995`);
+  return { asunto, html };
 }
 
 async function leerCredito(env, reserva) {

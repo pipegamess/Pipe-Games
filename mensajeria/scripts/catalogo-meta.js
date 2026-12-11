@@ -63,8 +63,11 @@ async function foto(src) {
   return url;
 }
 
+const mEtq = catalogo.match(/^const PG_ETIQUETAS = (\{.*\});\s*$/m);
+const ETIQUETAS = mEtq ? JSON.parse(mEtq[1]) : {};
+
 (async () => {
-  const filas = [], usadas = new Set(), ids = new Set();
+  const filas = [], usadas = new Set(), ids = new Set(), novedades = [];
   const categoria = { ps4: "Videojuegos", ps5: "Videojuegos", sw: "Videojuegos", acc: "Accesorios" };
   for (const lista of ["ps4", "ps5", "sw", "acc"]) {
     const m = catalogo.match(new RegExp("^const " + lista + " = (\\[.*\\]);\\s*$", "m"));
@@ -96,6 +99,9 @@ async function foto(src) {
       const img = await foto(x.img);
       if (img.includes("/catalogo-meta/")) usadas.add(path.basename(img));
       const nombre = titulo(x.name), cat = /CONSOLA/i.test(x.name) ? "Consolas" : categoria[lista];
+      // Lista para los avisos de novedades por correo (la lee el Worker de Cloudflare)
+      novedades.push({ k: id, c: lista, t: nombre, p: plat, v, a: activo, pre: ETIQUETAS[x.name + "|" + plat] === "pre", img,
+        link: `${SITIO}/?juego=${encodeURIComponent(x.name + "|" + plat)}` });
       filas.push({
         id, title: `${nombre} - ${plat}`.slice(0, 150),
         description: `${nombre} para ${plat}. ${/OPEN\s*BOX/i.test(x.name) ? "Open Box: caja abierta, producto original revisado." : cat === "Videojuegos" ? "Juego físico nuevo y sellado de fábrica." : "Producto nuevo y sellado de fábrica."} Envíos a toda Colombia; domicilio en Bogotá, Chía y Soacha.`,
@@ -111,6 +117,9 @@ async function foto(src) {
   const antes = fs.existsSync(destino) ? fs.readFileSync(destino, "utf8") : "";
   if (antes !== salida) fs.writeFileSync(destino, salida);
   paginaStock(filas);
+  const dirNov = path.join(RAIZ, "novedades"), archNov = path.join(dirNov, "productos.json"), txtNov = JSON.stringify(novedades);
+  fs.mkdirSync(dirNov, { recursive: true });
+  if (!fs.existsSync(archNov) || fs.readFileSync(archNov, "utf8") !== txtNov) fs.writeFileSync(archNov, txtNov);
   // Borra fotos que ya no usa ningún producto
   if (fs.existsSync(DIR_IMG)) for (const f of fs.readdirSync(DIR_IMG)) if (f.endsWith(".jpg") && !usadas.has(f)) fs.unlinkSync(path.join(DIR_IMG, f));
   console.log(`catalogo-meta.csv: ${filas.length} productos (${filas.filter(f => f.availability === "in stock").length} disponibles)${antes === salida ? " · sin cambios" : ""}`);

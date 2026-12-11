@@ -1610,6 +1610,27 @@ input,select,textarea{font-size:16px!important}
 /* ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ */
 .pg-info{padding:26px max(16px,env(safe-area-inset-left,0px)) 10px}
 .pg-info-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.pg-nov{background:linear-gradient(160deg,#151a2e,#12121a 70%);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 16px;scroll-margin-top:70px}
+.pg-nov h2{margin:0 0 6px;font-size:21px;line-height:1.25;text-wrap:balance}
+.pg-nov>p{margin:0 0 14px;color:#b9bdd0;line-height:1.5;font-size:14.5px}
+.pg-nov form{display:grid;gap:10px}
+.pg-nov .fila{display:grid;gap:10px}
+@media(min-width:560px){.pg-nov .fila{grid-template-columns:1fr 1.4fr}}
+.pg-nov input[type=text],.pg-nov input[type=email]{width:100%;box-sizing:border-box;background:#fff;color:#111;border:0;border-radius:10px;padding:12px;font-size:16px}
+.pg-nov fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pg-nov legend{font-size:13px;color:#a5a5bf;margin-bottom:8px;padding:0}
+.pg-nov .chip{position:relative}
+.pg-nov .chip input{position:absolute;opacity:0;pointer-events:none}
+.pg-nov .chip span{display:inline-block;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#d6d8e6;cursor:pointer;user-select:none}
+.pg-nov .chip input:checked+span{background:#fff;color:#0d0f1a;border-color:#fff;font-weight:700}
+.pg-nov .chip input:focus-visible+span{outline:2px solid #6aa0ff;outline-offset:2px}
+.pg-nov .acepto{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#b9bdd0;line-height:1.45}
+.pg-nov .acepto input{margin-top:2px;width:18px;height:18px;flex:none}
+.pg-nov .acepto a{color:#fff}
+.pg-nov button{justify-self:start;background:#fff;color:#0d0f1a;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.pg-nov button:disabled{opacity:.6}
+.pg-nov .msg{font-size:13.5px;min-height:1em;color:#ffb4b4}
+.pg-nov .listo{background:rgba(46,160,90,.14);border:1px solid rgba(46,160,90,.45);border-radius:12px;padding:14px;color:#d9f7e4;line-height:1.5}
 .pg-plegable{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:0 14px;scroll-margin-top:70px}
 .pg-plegable summary,.pg-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pg-plegable summary{min-height:58px}
@@ -2000,6 +2021,26 @@ input,select,textarea{font-size:16px!important}
 <!-- ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ -->
 <section class="pg-info" aria-label="Información">
  <div class="pg-info-in">
+  <div class="pg-nov" id="novedades">
+   <h2>🔔 Entérate primero de lo que llega</h2>
+   <p>Suscríbete y te escribo al correo apenas lleguen juegos nuevos, reingresos o preventas de tu consola. Sin spam: solo novedades, y puedes cancelar cuando quieras.</p>
+   <form id="pgNovForm" novalidate>
+    <div class="fila">
+     <input type="text" id="pgNovNom" maxlength="50" autocomplete="given-name" placeholder="Tu nombre" aria-label="Tu nombre">
+     <input type="email" id="pgNovCor" maxlength="120" autocomplete="email" inputmode="email" placeholder="Tu correo" aria-label="Tu correo">
+    </div>
+    <fieldset><legend>¿De qué quieres enterarte?</legend>
+     <label class="chip"><input type="checkbox" value="ps5" checked><span>PS5</span></label>
+     <label class="chip"><input type="checkbox" value="ps4" checked><span>PS4</span></label>
+     <label class="chip"><input type="checkbox" value="sw" checked><span>Switch y Switch 2</span></label>
+     <label class="chip"><input type="checkbox" value="acc" checked><span>Consolas y accesorios</span></label>
+    </fieldset>
+    <label class="acepto"><input type="checkbox" id="pgNovAcepto"><span>Acepto recibir correos de novedades de Pipe Games y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
+    <input id="pgNovWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+    <div class="msg" id="pgNovMsg" role="status"></div>
+    <button type="submit" id="pgNovBtn">Suscribirme</button>
+   </form>
+  </div>
   <details class="pg-plegable" id="quienes-somos">
    <summary><span><b>Quiénes Somos</b></span></summary>
    <div class="cuerpo">
@@ -2034,7 +2075,7 @@ input,select,textarea{font-size:16px!important}
   <div class="pg-pie-marca"><img src="portadas/sitio/logo.webp" alt=""><div><b>PIPE GAMES</b><small>Tienda Virtual en Bogotá · 6 años en el mercado</small></div></div>
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
-      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
+      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
       <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y Condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
@@ -5880,5 +5921,32 @@ function pgInicio() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 if (/[?&]admin\b/.test(location.search)) setTimeout(() => { if (typeof openModal === "function") openModal(); }, 600);
+</script>
+<script>
+/* Suscripción a novedades por correo (la maneja el Worker de Cloudflare) */
+(function () {
+  const f = document.getElementById("pgNovForm"); if (!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("pgNovMsg"), btn = document.getElementById("pgNovBtn");
+    const nombre = document.getElementById("pgNovNom").value.trim(), correo = document.getElementById("pgNovCor").value.trim();
+    const intereses = [...f.querySelectorAll("fieldset input:checked")].map(x => x.value);
+    if (nombre.length < 2) { msg.textContent = "Escribe tu nombre."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(correo)) { msg.textContent = "Revisa tu correo: parece que está mal escrito."; return; }
+    if (!intereses.length) { msg.textContent = "Elige al menos una opción."; return; }
+    if (!document.getElementById("pgNovAcepto").checked) { msg.textContent = "Para suscribirte debes aceptar la Política de Privacidad."; return; }
+    btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/novedades/suscribir", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, correo, intereses, acepto: true, website: document.getElementById("pgNovWeb").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) throw new Error(j.error || "No se pudo completar.");
+      const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      f.outerHTML = j.yaActivo
+        ? `<div class="listo"><b>¡Ya estabas suscrito!</b> Actualicé las consolas que elegiste.</div>`
+        : `<div class="listo"><b>¡Casi listo, ${esc(nombre.split(" ")[0])}!</b> Te envié un correo a <b>${esc(correo)}</b>: ábrelo y toca <b>Confirmar mi suscripción</b>. Si no lo ves, revisa la carpeta de spam o promociones.</div>`;
+    } catch (err) { btn.disabled = false; msg.textContent = err.message; }
+  });
+})();
 </script>
 </body></html>
