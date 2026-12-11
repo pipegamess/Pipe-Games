@@ -1,0 +1,48 @@
+name: Probar cotizador de envíos
+
+# Prueba el cotizador con todos los municipios del país (se corre a mano desde Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      depto:
+        description: "Solo un departamento (vacío = todo el país)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probar-cotizador
+  cancel-in-progress: false
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Cotizar todos los municipios
+        env:
+          SOLO_DEPTO: ${{ inputs.depto }}
+        run: node mensajeria/scripts/probar-cotizador.js
+      - name: Guardar resultado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898799+github-actions[bot]@users.noreply.github.com"
+          git add stock/cotizador-prueba.json
+          git commit -q -m "Resultado de la prueba del cotizador de envíos" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+      - name: Avisar al celular
+        if: always()
+        env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$NTFY_TEMA" ] && exit 0
+          R=$(node -e "try{const j=require('./stock/cotizador-prueba.json');console.log(j.bien+' de '+j.total+' municipios cotizan · '+j.fallan+' fallan')}catch(e){console.log('Terminó la prueba')}")
+          jq -n --arg t "$NTFY_TEMA" --arg m "$R" --arg u "$ENLACE" '{topic:$t, title:"🚚 Prueba del cotizador", message:$m, click:$u}' \
+            | curl -s -X POST -H "Content-Type: application/json" --data @- https://ntfy.sh/ > /dev/null || true
