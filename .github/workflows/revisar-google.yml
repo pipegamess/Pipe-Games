@@ -1,0 +1,11 @@
+name: Revisar archivos para Google
+on: workflow_dispatch
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in sitemap.xml robots.txt portadas/sitio/compartir.jpg; do
+            echo "== $u"; curl -s -A "Googlebot" -o /tmp/f -D - "https://pipegames.com.co/$u?x=$RANDOM" | grep -iE "^HTTP|content-type"; head -c 300 /tmp/f | tr -d '\0' | head -5; echo
+          done
+          echo "== index"; curl -s https://pipegames.com.co/ | grep -o '<title>[^<]*\|og:image" content="[^"]*\|ld+json' | head
