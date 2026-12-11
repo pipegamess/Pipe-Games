@@ -220,7 +220,7 @@
   }
 
   /* ---- Opiniones de clientes (solo compradores verificados; Felipe las aprueba antes de publicarlas) ---- */
-  .opiniones { max-width: 1100px; margin: 2.5rem auto 1.5rem; padding: 0 1rem; }
+  .opiniones { max-width: 1100px; margin: 1.25rem auto 0.5rem; padding: 0 1rem; }
   .opiniones-cab { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:0.9rem; }
   .opiniones h2 { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.5rem; margin:0; color:var(--text); letter-spacing:0.02em; }
   .opiniones-prom { font-family:'Barlow',sans-serif; font-size:0.9rem; color:var(--muted); }
@@ -1417,6 +1417,11 @@
     <span class="rep-badge">🛍️ <b>Vendedor de Grupo ÉXITO</b></span>
   </div>
 </header>
+
+<section class="opiniones" id="opiniones" hidden aria-labelledby="opinionesTit">
+  <div class="opiniones-cab"><h2 id="opinionesTit">Opiniones de clientes</h2><span class="opiniones-prom" id="opinionesProm"></span></div>
+  <div class="opiniones-lista" id="opinionesLista"></div>
+</section>
 
 <!-- FAB carrito -->
 <button id="cartFab" onclick="openCart()" title="Ver carrito" style="display:none;">
@@ -4259,11 +4264,6 @@
     <div class="modal-error" id="passError" style="display: none;">Contraseña incorrecta</div>
   </div>
 </div>
-
-<section class="opiniones" id="opiniones" hidden aria-labelledby="opinionesTit">
-  <div class="opiniones-cab"><h2 id="opinionesTit">Opiniones de clientes</h2><span class="opiniones-prom" id="opinionesProm"></span></div>
-  <div class="opiniones-lista" id="opinionesLista"></div>
-</section>
 
 <footer>
   <span>PIPE GAMES</span>
@@ -7699,8 +7699,7 @@ function ghOlvidar() {
     if (l.length < MIN) return;
     document.getElementById('opinionesProm').innerHTML = '<b>' + String(d.promedio).replace('.', ',') + '</b> de 5 · ' + l.length + ' opiniones';
     document.getElementById('opinionesLista').innerHTML = l.slice(0, 20).map(function(o){
-      var f = new Date(o.fecha).toLocaleDateString('es-CO', { month:'short', year:'numeric' });
-      return '<article class="opinion"><div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + '★★★★★'.slice(0, o.estrellas) + '<span style="opacity:.25">' + '★★★★★'.slice(o.estrellas) + '</span></div><p>' + esc(o.texto) + '</p>' + (o.compra ? '<div class="quien">Compró: <b>' + esc(o.compra) + '</b></div>' : '') + ((o.gustos || []).length ? '<div class="quien">Le gustó: ' + o.gustos.map(esc).join(' · ') + '</div>' : '') + '<div class="quien"><b>' + esc(o.nombre) + '</b> · ' + f + ' · ' + (o.verificada ? '<span class="ok">✓ Compra verificada</span>' : 'Cliente de Pipe Games') + '</div></article>';
+      return '<article class="opinion"><div class="est" aria-label="' + o.estrellas + ' de 5 estrellas">' + '★★★★★'.slice(0, o.estrellas) + '<span style="opacity:.25">' + '★★★★★'.slice(o.estrellas) + '</span></div><p>' + esc(o.texto) + '</p>' + (o.compra ? '<div class="quien">Compró: <b>' + esc(o.compra) + '</b></div>' : '') + ((o.gustos || []).length ? '<div class="quien">Le gustó: ' + o.gustos.map(esc).join(' · ') + '</div>' : '') + '<div class="quien"><b>' + esc(o.nombre) + '</b> · ' + (o.verificada ? '<span class="ok">✓ Compra verificada</span>' : 'Cliente de Pipe Games') + '</div></article>';
     }).join('');
     document.getElementById('opiniones').hidden = false;
   }).catch(function(){});
