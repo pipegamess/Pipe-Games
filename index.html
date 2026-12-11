@@ -1480,6 +1480,19 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .tabs::-webkit-scrollbar{display:none}
 .tabs .tab{flex:none!important;max-width:none!important;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px!important;border-radius:999px;border:1px solid rgba(255,255,255,.16)!important;background:transparent;color:#e8e8f0;font:600 13.5px/1 'Barlow',sans-serif!important;letter-spacing:0!important;text-transform:none;white-space:nowrap!important}
 .tabs .tab.active,.tabs .tab.active[data-tab]{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0!important}
+.pg-buscar{position:relative}
+#search,.game-list,.pg-buscar{scroll-margin-top:130px}
+.pg-buscar #search{width:100%}
+.pg-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;background:#14141d;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.6);overflow:hidden;max-height:60vh;overflow-y:auto}
+.pg-sug button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.06);padding:8px 10px;color:#e8e8f0;font:500 14px 'Barlow',sans-serif;cursor:pointer}
+.pg-sug button:last-child{border-bottom:0}
+.pg-sug button:hover,.pg-sug button.sel{background:#1f1f2c}
+.pg-sug img{width:34px;height:42px;object-fit:contain;flex:none;border-radius:3px;background:#0d0d14}
+.pg-sug .t{flex:1;min-width:0;line-height:1.25}
+.pg-sug .t small{display:block;color:#a5a5bf;font-size:12px}
+.pg-sug .pr{flex:none;font:700 14px 'Rajdhani',sans-serif}
+.pg-sug .nd{color:#ff8a8a}
+.pg-sug .vacio{padding:12px;color:#a5a5bf;font-size:14px}
 .pg-orden{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .pg-orden button{font:600 12.5px 'Barlow',sans-serif;color:#e8e8f0;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 11px;cursor:pointer}
 .pg-orden button.on{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
@@ -1674,7 +1687,7 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 </div>
 
 <div class="search-bar">
-  <input type="text" id="search" placeholder="Buscar juego o accesorio...">
+  <div class="pg-buscar"><input type="text" id="search" placeholder="Buscar juego o accesorio..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="pgSug" aria-expanded="false"><div class="pg-sug" id="pgSug" role="listbox" hidden></div></div>
   <div class="pg-orden" role="group" aria-label="Ordenar"><span class="price-filter-label">Ordenar:</span><button type="button" data-o="menor" onclick="pgSetOrden(this)">Precio: menor a mayor</button><button type="button" data-o="mayor" onclick="pgSetOrden(this)">Precio: mayor a menor</button><button type="button" data-o="az" onclick="pgSetOrden(this)">Nombre A–Z</button></div>
   <div class="price-filter">
     <span class="price-filter-label">Precio:</span>
@@ -5370,6 +5383,67 @@ function pgSyncCart() {
   const op = document.getElementById("opiniones");
   if (op && window.MutationObserver) new MutationObserver(pgSyncNav).observe(op, { attributes: true, attributeFilter: ["hidden"] });
   [600, 2000, 5000].forEach(ms => setTimeout(() => { pgSyncNav(); pgPortadaRender(); }, ms));
+})();
+</script>
+<script>
+/* ══ Sugerencias del buscador: busca en todas las consolas mientras escribes ══ */
+(function () {
+  const inp = document.getElementById("search"), caja = document.getElementById("pgSug");
+  if (!inp || !caja) return;
+  const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const TABS = [["ps4", "PS4"], ["ps5", "PS5"], ["switch", "Switch"], ["acc", "Consolas y accesorios"]];
+  let items = [], sel = -1;
+  function buscar(q) {
+    const nq = norm(q).trim(); if (nq.length < 2) return [];
+    const partes = nq.split(/\s+/);
+    const out = [];
+    TABS.forEach(([tab]) => (datasets[tab] || []).forEach((g, idx) => {
+      if (!g.name || (!g.active && nq.length < 3)) return;
+      const n = norm(g.name + " " + g.platform), palabras = n.split(/[^a-z0-9]+/);
+      if (!partes.every(p => n.includes(p))) return;
+      let punt = norm(g.name).startsWith(nq) ? 0 : palabras.some(w => w.startsWith(partes[0])) ? 1 : 2;
+      if (!g.active) punt += 10;
+      out.push({ g, tab, idx, punt });
+    }));
+    out.sort((a, b) => a.punt - b.punt || a.g.name.localeCompare(b.g.name, "es"));
+    return out.slice(0, 8);
+  }
+  function pintar() {
+    const q = inp.value;
+    items = buscar(q); sel = -1;
+    if (norm(q).trim().length < 2) { cerrar(); return; }
+    caja.innerHTML = items.length ? items.map((it, i) => `<button type="button" role="option" data-i="${i}">
+        ${it.g.img ? `<img src="${esc(it.g.img)}" alt="" loading="lazy">` : ""}
+        <span class="t">${esc(it.g.name)}<small>${esc(it.g.platform)}${it.g.active ? "" : ' · <span class="nd">No disponible</span>'}</small></span>
+        <span class="pr">${it.g.active ? esc(it.g.price) : ""}</span></button>`).join("")
+      : `<div class="vacio">No encontramos "${esc(q)}". Escríbenos y te ayudamos a conseguirlo.</div>`;
+    caja.hidden = false; inp.setAttribute("aria-expanded", "true");
+  }
+  function cerrar() { caja.hidden = true; caja.innerHTML = ""; inp.setAttribute("aria-expanded", "false"); }
+  function elegir(i) {
+    const it = items[i]; if (!it) return;
+    inp.value = it.g.name; cerrar();
+    const t = document.querySelector('.tab[data-tab="' + it.tab + '"]');
+    if (t && !t.classList.contains("active")) t.click(); else renderActive(inp.value);
+    const lista = document.getElementById("list-" + it.tab);
+    if (lista) setTimeout(() => lista.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    inp.blur();
+  }
+  inp.addEventListener("input", pintar);
+  inp.addEventListener("focus", () => { if (inp.value) pintar(); });
+  inp.addEventListener("keydown", e => {
+    if (caja.hidden) return;
+    const bs = caja.querySelectorAll("button");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
+      bs.forEach((b, i) => b.classList.toggle("sel", i === sel));
+    } else if (e.key === "Enter") { e.preventDefault(); elegir(sel >= 0 ? sel : 0); }
+    else if (e.key === "Escape") cerrar();
+  });
+  caja.addEventListener("mousedown", e => e.preventDefault()); // no pierde el foco antes del clic
+  caja.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) elegir(+b.dataset.i); });
+  document.addEventListener("click", e => { if (!e.target.closest(".pg-buscar")) cerrar(); });
 })();
 </script>
 </body></html>
