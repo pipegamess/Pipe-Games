@@ -10,15 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-:root { --bg:#0a0a0f; --surface:#12121a; --surface2:#1a1a26; --line:rgba(255,255,255,0.07); --text:#e8e8f0; --muted:#9a9ab8; --acc:#f5c400; --acc-ink:#141000; --ok:#3ecf8e; color-scheme:dark; }
+:root { --bg:#0a0a0f; --surface:#12121a; --surface2:#1a1a26; --line:rgba(255,255,255,0.07); --text:#e8e8f0; --muted:#9a9ab8; --acc:#e8e8f0; --acc-ink:#141000; --ok:#3ecf8e; color-scheme:dark; }
 * { box-sizing:border-box; }
 html, body { background:var(--bg); color:var(--text); margin:0; }
 body { font-family:'Barlow','Helvetica Neue',Arial,sans-serif; font-size:16px; line-height:1.55; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 56px; }
-a { color:var(--acc); }
+a { color:var(--text); }
 .cab { position:relative; overflow:hidden; text-align:center; padding:24px 0 16px; border-bottom:1px solid var(--line); margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
 .cab::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; max-width:140%; height:200px; background:radial-gradient(ellipse, rgba(58,123,213,0.18) 0%, transparent 70%); pointer-events:none; }
 .cab a { position:relative; display:inline-block; }
-.cab img { width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid rgba(245,196,0,0.4); }
+.cab img { width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.25); }
 .wrap { max-width:560px; margin:22px auto 0; display:grid; gap:20px; }
 h1 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:clamp(30px, 8vw, 40px); line-height:1.05; margin:0; text-wrap:balance; }
 .sub { color:var(--muted); margin:8px 0 0; max-width:48ch; }
