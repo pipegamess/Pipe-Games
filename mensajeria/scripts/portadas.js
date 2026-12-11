@@ -32,7 +32,7 @@ async function bajar(src) {
 
 // Quita solo el margen blanco liso de los bordes. Si el recorte se come casi toda la foto
 // (por ejemplo una foto de producto con fondo blanco y poco contraste), se deja la foto completa.
-async function procesar(buf) {
+async function procesar(buf, juego) {
   const base = sharp(buf, { failOn: "none" }).rotate().flatten({ background: "#ffffff" });
   const { data, info } = await base.clone().png().toBuffer({ resolveWithObject: true });
   let img = sharp(data);
@@ -42,11 +42,30 @@ async function procesar(buf) {
     const sigue = w >= info.width * 0.3 && h >= info.height * 0.3;
     if (sigue) img = sharp(rec.data);
   } catch { /* foto sin margen que recortar */ }
+  if (juego) img = await bordesClaros(await img.png().toBuffer()); // solo cajas de juegos (no consolas ni accesorios blancos)
   return img.resize(600, 800, { fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
 }
 
+// Segunda pasada: franjas claras a los lados que no son blanco puro (sombras, compresión, fondo gris claro).
+// Quita columnas de los costados mientras casi toda la columna sea gris claro o blanco. Arriba y abajo no se toca
+// para no comerse la franja blanca de las cajas de PS5.
+async function bordesClaros(png) {
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info, c = info.channels;
+  const claro = (x, y) => { const i = (y * W + x) * c, r = data[i], g = data[i + 1], b = data[i + 2];
+    return Math.min(r, g, b) > 205 && Math.max(r, g, b) - Math.min(r, g, b) < 28; };
+  const colClara = x => { let n = 0; for (let y = 0; y < H; y++) if (claro(x, y)) n++; return n / H >= 0.88; };
+  let izq = 0, der = W - 1;
+  while (izq < W * 0.3 && colClara(izq)) izq++;
+  while (der > W * 0.7 && colClara(der)) der--;
+  const ancho = der - izq + 1;
+  if (izq === 0 && der === W - 1) return sharp(png);
+  return sharp(png).extract({ left: izq, top: 0, width: ancho, height: H });
+}
+
+const NO_JUEGO = /CONSOLA|CONTROL|DUALSENSE|DUALSHOCK|AUD[IÍ]FON|HEADSET|MEMORIA|TARJETA|BASE|CARGADOR|ESTUCHE|FUNDA|VOLANTE/i;
 const enCurso = new Map();
-async function portada(src) {
+async function portada(src, juego) {
   src = String(src || "");
   if (!src || src.startsWith(RUTA) || !(src.startsWith("data:image/") || /^https?:\/\//.test(src))) return src;
   const h = crypto.createHash("sha1").update(src).digest("hex").slice(0, 16);
@@ -56,7 +75,7 @@ async function portada(src) {
     const buf = await bajar(src);
     if (!buf) return null;
     try {
-      const out = await procesar(buf);
+      const out = await procesar(buf, juego);
       fs.mkdirSync(DIR, { recursive: true });
       fs.writeFileSync(archivo, out);
       return RUTA + nombre;
@@ -75,14 +94,15 @@ async function portada(src) {
     if (!m) { console.error("No encontré la lista " + lista); process.exit(1); }
     const arr = JSON.parse(m[1]);
     for (const x of arr) {
+      const juego = lista !== "acc" && !NO_JUEGO.test(x.name || "");
       if (x.img) {
-        const antes = x.img; x.img = await portada(x.img);
+        const antes = x.img; x.img = await portada(x.img, juego);
         if (x.img !== antes) nuevas++; else if (!x.img.startsWith(RUTA) && /^(data:|https?:)/.test(x.img)) pendientes++;
         marcar(x.img);
       }
       if (Array.isArray(x.imgs)) for (const it of x.imgs) {
         if (it && typeof it === "object" && it.src) {
-          const antes = it.src; it.src = await portada(it.src);
+          const antes = it.src; it.src = await portada(it.src, juego);
           if (it.src !== antes) nuevas++; else if (!it.src.startsWith(RUTA) && /^(data:|https?:)/.test(it.src)) pendientes++;
           marcar(it.src);
         }
