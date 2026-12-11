@@ -1,6 +1,7 @@
 {
- "actualizado": "2026-12-11T07:38:44.994Z",
+ "actualizado": "2026-12-11T07:54:55.939Z",
  "omitir": [],
+ "elegir": {},
  "fotos": {
   "WATCHDOGSLEGION|PS4": "https://media.falabella.com/falabellaCO/155690649_01",
   "TOMCLANCYSTHEDIVISION2|PS4": "https://media.falabella.com/falabellaCO/155690651_01",
@@ -312,5 +313,1904 @@
   "MALETAVIAJERAPLAYSTATION5|PS5": "https://media.falabella.com/falabellaCO/160924195_01",
   "MICROSDEXPRESSSAMSUNG256GB|SWITCH2": "https://media.falabella.com/falabellaCO/161015339_01",
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01"
+ },
+ "todas": {
+  "WATCHDOGSLEGION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690649_01",
+   "https://media.falabella.com/falabellaCO/155690649_02",
+   "https://media.falabella.com/falabellaCO/155690649_03"
+  ],
+  "TOMCLANCYSTHEDIVISION2|PS4": [
+   "https://media.falabella.com/falabellaCO/155690651_01",
+   "https://media.falabella.com/falabellaCO/155690651_02",
+   "https://media.falabella.com/falabellaCO/155690651_03",
+   "https://media.falabella.com/falabellaCO/155690651_04"
+  ],
+  "THEWALKINGDEADTHETELLTALEDEFINITIVESERIES|PS4": [
+   "https://media.falabella.com/falabellaCO/155690653_01",
+   "https://media.falabella.com/falabellaCO/155690653_02",
+   "https://media.falabella.com/falabellaCO/155690653_03",
+   "https://media.falabella.com/falabellaCO/155690653_04"
+  ],
+  "SONICFORCES|PS4": [
+   "https://media.falabella.com/falabellaCO/155690655_01",
+   "https://media.falabella.com/falabellaCO/155690655_02",
+   "https://media.falabella.com/falabellaCO/155690655_03",
+   "https://media.falabella.com/falabellaCO/155690655_04"
+  ],
+  "CYBERPUNK2077COLLECTOREDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690657_01",
+   "https://media.falabella.com/falabellaCO/155690657_02",
+   "https://media.falabella.com/falabellaCO/155690657_03",
+   "https://media.falabella.com/falabellaCO/155690657_04"
+  ],
+  "GRANDTHEFTAUTOVPREMIUMEDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690661_01",
+   "https://media.falabella.com/falabellaCO/155690661_02",
+   "https://media.falabella.com/falabellaCO/155690661_03",
+   "https://media.falabella.com/falabellaCO/155690661_04"
+  ],
+  "THELASTOFUSPART2EUR|PS4": [
+   "https://media.falabella.com/falabellaCO/155690663_01",
+   "https://media.falabella.com/falabellaCO/155690663_02",
+   "https://media.falabella.com/falabellaCO/155690663_03",
+   "https://media.falabella.com/falabellaCO/155690663_04",
+   "https://media.falabella.com/falabellaCO/155690663_05"
+  ],
+  "MORTALKOMBAT11ULTIMATE|PS4": [
+   "https://media.falabella.com/falabellaCO/155690667_01",
+   "https://media.falabella.com/falabellaCO/155690667_02",
+   "https://media.falabella.com/falabellaCO/155690667_03",
+   "https://media.falabella.com/falabellaCO/155690667_04"
+  ],
+  "REDDEADREDEMPTION2|PS4": [
+   "https://media.falabella.com/falabellaCO/155690683_01",
+   "https://media.falabella.com/falabellaCO/155690683_02",
+   "https://media.falabella.com/falabellaCO/155690683_03"
+  ],
+  "NIERAUTOMATAGAMEOFTHEYORHAEDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690689_01",
+   "https://media.falabella.com/falabellaCO/155690689_02",
+   "https://media.falabella.com/falabellaCO/155690689_03",
+   "https://media.falabella.com/falabellaCO/155690689_04"
+  ],
+  "CUPHEAD|PS4": [
+   "https://media.falabella.com/falabellaCO/155690691_01",
+   "https://media.falabella.com/falabellaCO/155690691_02",
+   "https://media.falabella.com/falabellaCO/155690691_03",
+   "https://media.falabella.com/falabellaCO/155690691_04"
+  ],
+  "CTRCRASHTEAMRACINGNITROFUELED|PS4": [
+   "https://media.falabella.com/falabellaCO/155690693_01",
+   "https://media.falabella.com/falabellaCO/155690693_02",
+   "https://media.falabella.com/falabellaCO/155690693_03",
+   "https://media.falabella.com/falabellaCO/155690693_04"
+  ],
+  "MAFIATRILOGY|PS4": [
+   "https://media.falabella.com/falabellaCO/155690699_01",
+   "https://media.falabella.com/falabellaCO/155690699_02",
+   "https://media.falabella.com/falabellaCO/155690699_03",
+   "https://media.falabella.com/falabellaCO/155690699_04"
+  ],
+  "LITTLENIGHTMARESII|PS4": [
+   "https://media.falabella.com/falabellaCO/155690703_01",
+   "https://media.falabella.com/falabellaCO/155690703_02",
+   "https://media.falabella.com/falabellaCO/155690703_03",
+   "https://media.falabella.com/falabellaCO/155690703_04"
+  ],
+  "LEGOSTARWARSTHESKYWALKERSAGA|PS4": [
+   "https://media.falabella.com/falabellaCO/155690707_01",
+   "https://media.falabella.com/falabellaCO/155690707_02",
+   "https://media.falabella.com/falabellaCO/155690707_03",
+   "https://media.falabella.com/falabellaCO/155690707_04"
+  ],
+  "GRANDTHEFTAUTOTHETRILOGYTHEDEFINITIVEEDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690711_01",
+   "https://media.falabella.com/falabellaCO/155690711_02",
+   "https://media.falabella.com/falabellaCO/155690711_03",
+   "https://media.falabella.com/falabellaCO/155690711_04"
+  ],
+  "ASSASSINSCREEDVALHALLA|PS4": [
+   "https://media.falabella.com/falabellaCO/155690713_01",
+   "https://media.falabella.com/falabellaCO/155690713_02",
+   "https://media.falabella.com/falabellaCO/155690713_03",
+   "https://media.falabella.com/falabellaCO/155690713_04"
+  ],
+  "STRANGEROFPARADISEFINALFANTASYORIGIN|PS4": [
+   "https://media.falabella.com/falabellaCO/155690715_01",
+   "https://media.falabella.com/falabellaCO/155690715_02",
+   "https://media.falabella.com/falabellaCO/155690715_03",
+   "https://media.falabella.com/falabellaCO/155690715_04",
+   "https://media.falabella.com/falabellaCO/155690715_05"
+  ],
+  "SNOWRUNNER|PS4": [
+   "https://media.falabella.com/falabellaCO/155690718_01",
+   "https://media.falabella.com/falabellaCO/155690718_02",
+   "https://media.falabella.com/falabellaCO/155690718_03",
+   "https://media.falabella.com/falabellaCO/155690718_04"
+  ],
+  "TINYTINASWONDERLANDS|PS4": [
+   "https://media.falabella.com/falabellaCO/155690723_01",
+   "https://media.falabella.com/falabellaCO/155690723_02",
+   "https://media.falabella.com/falabellaCO/155690723_03",
+   "https://media.falabella.com/falabellaCO/155690723_04",
+   "https://media.falabella.com/falabellaCO/155690723_05"
+  ],
+  "THECALLISTOPROTOCOL|PS4": [
+   "https://media.falabella.com/falabellaCO/155690725_01",
+   "https://media.falabella.com/falabellaCO/155690725_02",
+   "https://media.falabella.com/falabellaCO/155690725_03",
+   "https://media.falabella.com/falabellaCO/155690725_04"
+  ],
+  "DARKSOULSTRILOGY|PS4": [
+   "https://media.falabella.com/falabellaCO/155690729_01",
+   "https://media.falabella.com/falabellaCO/155690729_02",
+   "https://media.falabella.com/falabellaCO/155690729_03",
+   "https://media.falabella.com/falabellaCO/155690729_04"
+  ],
+  "REDDEADREDEMPTION|PS4": [
+   "https://media.falabella.com/falabellaCO/155690731_01",
+   "https://media.falabella.com/falabellaCO/155690731_02",
+   "https://media.falabella.com/falabellaCO/155690731_03",
+   "https://media.falabella.com/falabellaCO/155690731_04"
+  ],
+  "RESIDENTEVIL4REMAKE|PS4": [
+   "https://media.falabella.com/falabellaCO/155690735_01",
+   "https://media.falabella.com/falabellaCO/155690735_02",
+   "https://media.falabella.com/falabellaCO/155690735_03",
+   "https://media.falabella.com/falabellaCO/155690735_04"
+  ],
+  "GODOFWARRAGNARK|PS4": [
+   "https://media.falabella.com/falabellaCO/155690739_01",
+   "https://media.falabella.com/falabellaCO/155690739_02",
+   "https://media.falabella.com/falabellaCO/155690739_03",
+   "https://media.falabella.com/falabellaCO/155690739_04"
+  ],
+  "LIKEADRAGONISHIN|PS4": [
+   "https://media.falabella.com/falabellaCO/155690743_01",
+   "https://media.falabella.com/falabellaCO/155690743_02",
+   "https://media.falabella.com/falabellaCO/155690743_03",
+   "https://media.falabella.com/falabellaCO/155690743_04"
+  ],
+  "RESIDENTEVILVILLAGE|PS5": [
+   "https://media.falabella.com/falabellaCO/155690745_01",
+   "https://media.falabella.com/falabellaCO/155690745_02",
+   "https://media.falabella.com/falabellaCO/155690745_03",
+   "https://media.falabella.com/falabellaCO/155690745_04"
+  ],
+  "MORTALKOMBAT11ULTIMATE|PS5": [
+   "https://media.falabella.com/falabellaCO/155690749_01",
+   "https://media.falabella.com/falabellaCO/155690749_02",
+   "https://media.falabella.com/falabellaCO/155690749_03",
+   "https://media.falabella.com/falabellaCO/155690749_04"
+  ],
+  "KENABRIDGEOFSPIRITSDELUXEEDITIONEUR|PS5": [
+   "https://media.falabella.com/falabellaCO/155690751_01",
+   "https://media.falabella.com/falabellaCO/155690751_02",
+   "https://media.falabella.com/falabellaCO/155690751_03",
+   "https://media.falabella.com/falabellaCO/155690751_04"
+  ],
+  "SIFU|PS5": [
+   "https://media.falabella.com/falabellaCO/155690753_01",
+   "https://media.falabella.com/falabellaCO/155690753_02",
+   "https://media.falabella.com/falabellaCO/155690753_03",
+   "https://media.falabella.com/falabellaCO/155690753_04"
+  ],
+  "HOTWHEELSUNLEASHED2TURBOCHARGED|PS5": [
+   "https://media.falabella.com/falabellaCO/155690757_01",
+   "https://media.falabella.com/falabellaCO/155690757_02",
+   "https://media.falabella.com/falabellaCO/155690757_03",
+   "https://media.falabella.com/falabellaCO/155690757_04"
+  ],
+  "THELASTOFUSPARTI|PS5": [
+   "https://media.falabella.com/falabellaCO/155690761_01",
+   "https://media.falabella.com/falabellaCO/155690761_02",
+   "https://media.falabella.com/falabellaCO/155690761_03",
+   "https://media.falabella.com/falabellaCO/155690761_04"
+  ],
+  "FINALFANTASYXVI|PS5": [
+   "https://media.falabella.com/falabellaCO/155690769_01",
+   "https://media.falabella.com/falabellaCO/155690769_02",
+   "https://media.falabella.com/falabellaCO/155690769_03",
+   "https://media.falabella.com/falabellaCO/155690769_04"
+  ],
+  "GODOFWARRAGNARKLAUNCHEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155690773_01",
+   "https://media.falabella.com/falabellaCO/155690773_02",
+   "https://media.falabella.com/falabellaCO/155690773_03",
+   "https://media.falabella.com/falabellaCO/155690773_04"
+  ],
+  "MINECRAFT|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690775_01",
+   "https://media.falabella.com/falabellaCO/155690775_02",
+   "https://media.falabella.com/falabellaCO/155690775_03",
+   "https://media.falabella.com/falabellaCO/155690775_04"
+  ],
+  "NEWSUPERMARIOBROSUDELUXE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690781_01",
+   "https://media.falabella.com/falabellaCO/155690781_02",
+   "https://media.falabella.com/falabellaCO/155690781_03"
+  ],
+  "SUPERMARIOMAKER2|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690783_01",
+   "https://media.falabella.com/falabellaCO/155690783_02",
+   "https://media.falabella.com/falabellaCO/155690783_03"
+  ],
+  "ELDENRING|PS5": [
+   "https://media.falabella.com/falabellaCO/155690785_01",
+   "https://media.falabella.com/falabellaCO/155690785_02",
+   "https://media.falabella.com/falabellaCO/155690785_03",
+   "https://media.falabella.com/falabellaCO/155690785_04"
+  ],
+  "LIESOFP|PS5": [
+   "https://media.falabella.com/falabellaCO/155690787_01",
+   "https://media.falabella.com/falabellaCO/155690787_02",
+   "https://media.falabella.com/falabellaCO/155690787_03",
+   "https://media.falabella.com/falabellaCO/155690787_04"
+  ],
+  "CUPHEAD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690789_01",
+   "https://media.falabella.com/falabellaCO/155690789_02",
+   "https://media.falabella.com/falabellaCO/155690789_03",
+   "https://media.falabella.com/falabellaCO/155690789_04"
+  ],
+  "SUPERMARIOODYSSEY|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690793_01",
+   "https://media.falabella.com/falabellaCO/155690793_02",
+   "https://media.falabella.com/falabellaCO/155690793_03",
+   "https://media.falabella.com/falabellaCO/155690793_04"
+  ],
+  "SUPERSMASHBROSULTIMATE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690795_01",
+   "https://media.falabella.com/falabellaCO/155690795_02",
+   "https://media.falabella.com/falabellaCO/155690795_03",
+   "https://media.falabella.com/falabellaCO/155690795_04"
+  ],
+  "POKEMONLEGENDSARCEUS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690797_01",
+   "https://media.falabella.com/falabellaCO/155690797_02",
+   "https://media.falabella.com/falabellaCO/155690797_03",
+   "https://media.falabella.com/falabellaCO/155690797_04"
+  ],
+  "SUPERMARIO3DWORLDBOWSERSFURY|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690799_01",
+   "https://media.falabella.com/falabellaCO/155690799_02",
+   "https://media.falabella.com/falabellaCO/155690799_03",
+   "https://media.falabella.com/falabellaCO/155690799_04"
+  ],
+  "LUIGISMANSION3|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690801_01",
+   "https://media.falabella.com/falabellaCO/155690801_02",
+   "https://media.falabella.com/falabellaCO/155690801_03",
+   "https://media.falabella.com/falabellaCO/155690801_04"
+  ],
+  "YOSHISCRAFTEDWORLD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690803_01",
+   "https://media.falabella.com/falabellaCO/155690803_02",
+   "https://media.falabella.com/falabellaCO/155690803_03",
+   "https://media.falabella.com/falabellaCO/155690803_04"
+  ],
+  "MARIOKART8DELUXE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690805_01",
+   "https://media.falabella.com/falabellaCO/155690805_02",
+   "https://media.falabella.com/falabellaCO/155690805_03",
+   "https://media.falabella.com/falabellaCO/155690805_04"
+  ],
+  "ZELDABREATHOFTHEWILD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690807_01",
+   "https://media.falabella.com/falabellaCO/155690807_02",
+   "https://media.falabella.com/falabellaCO/155690807_03",
+   "https://media.falabella.com/falabellaCO/155690807_04"
+  ],
+  "KIRBYANDTHEFORGOTTENLAND|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690809_01",
+   "https://media.falabella.com/falabellaCO/155690809_02",
+   "https://media.falabella.com/falabellaCO/155690809_03",
+   "https://media.falabella.com/falabellaCO/155690809_04"
+  ],
+  "ANIMALCROSSINGNEWHORIZONS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690811_01",
+   "https://media.falabella.com/falabellaCO/155690811_02",
+   "https://media.falabella.com/falabellaCO/155690811_03",
+   "https://media.falabella.com/falabellaCO/155690811_04"
+  ],
+  "ZELDATEARSOFTHEKINGDOM|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690813_01",
+   "https://media.falabella.com/falabellaCO/155690813_02",
+   "https://media.falabella.com/falabellaCO/155690813_03",
+   "https://media.falabella.com/falabellaCO/155690813_04"
+  ],
+  "MARVELSSPIDERMAN2|PS5": [
+   "https://media.falabella.com/falabellaCO/155690819_01",
+   "https://media.falabella.com/falabellaCO/155690819_02",
+   "https://media.falabella.com/falabellaCO/155690819_03",
+   "https://media.falabella.com/falabellaCO/155690819_04"
+  ],
+  "ITTAKESTWOEUR|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690821_01",
+   "https://media.falabella.com/falabellaCO/155690821_02",
+   "https://media.falabella.com/falabellaCO/155690821_03"
+  ],
+  "HELLONEIGHBOR2|PS4": [
+   "https://media.falabella.com/falabellaCO/155690823_01",
+   "https://media.falabella.com/falabellaCO/155690823_02",
+   "https://media.falabella.com/falabellaCO/155690823_03",
+   "https://media.falabella.com/falabellaCO/155690823_04"
+  ],
+  "DRAGONBALLZKAKAROT|PS5": [
+   "https://media.falabella.com/falabellaCO/155690825_01",
+   "https://media.falabella.com/falabellaCO/155690825_02",
+   "https://media.falabella.com/falabellaCO/155690825_03",
+   "https://media.falabella.com/falabellaCO/155690825_04"
+  ],
+  "BATMANARKHAMKNIGHTPLAYSTATIONHITS|PS4": [
+   "https://media.falabella.com/falabellaCO/155690827_01",
+   "https://media.falabella.com/falabellaCO/155690827_02",
+   "https://media.falabella.com/falabellaCO/155690827_03",
+   "https://media.falabella.com/falabellaCO/155690827_04"
+  ],
+  "BASEDECARGADUALSENSE|PS5": [
+   "https://media.falabella.com/falabellaCO/155690829_01",
+   "https://media.falabella.com/falabellaCO/155690829_02",
+   "https://media.falabella.com/falabellaCO/155690829_03"
+  ],
+  "SUPERMARIOBROSWONDER|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690831_01",
+   "https://media.falabella.com/falabellaCO/155690831_02",
+   "https://media.falabella.com/falabellaCO/155690831_03"
+  ],
+  "HOGWARTSLEGACY|PS5": [
+   "https://media.falabella.com/falabellaCO/155690833_01",
+   "https://media.falabella.com/falabellaCO/155690833_02",
+   "https://media.falabella.com/falabellaCO/155690833_03",
+   "https://media.falabella.com/falabellaCO/155690833_04"
+  ],
+  "MORTALKOMBAT1|PS5": [
+   "https://media.falabella.com/falabellaCO/155690837_01",
+   "https://media.falabella.com/falabellaCO/155690837_02",
+   "https://media.falabella.com/falabellaCO/155690837_03",
+   "https://media.falabella.com/falabellaCO/155690837_04"
+  ],
+  "ARMOREDCOREVI|PS4": [
+   "https://media.falabella.com/falabellaCO/155690841_01",
+   "https://media.falabella.com/falabellaCO/155690841_02",
+   "https://media.falabella.com/falabellaCO/155690841_03",
+   "https://media.falabella.com/falabellaCO/155690841_04"
+  ],
+  "GRANTURISMO7|PS5": [
+   "https://media.falabella.com/falabellaCO/155690849_01",
+   "https://media.falabella.com/falabellaCO/155690849_02",
+   "https://media.falabella.com/falabellaCO/155690849_03",
+   "https://media.falabella.com/falabellaCO/155690849_04"
+  ],
+  "NIERAUTOMATATHEENDOFYORHAEDITION|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690851_01",
+   "https://media.falabella.com/falabellaCO/155690851_02",
+   "https://media.falabella.com/falabellaCO/155690851_03",
+   "https://media.falabella.com/falabellaCO/155690851_04"
+  ],
+  "GRANTURISMO7|PS4": [
+   "https://media.falabella.com/falabellaCO/155690853_01",
+   "https://media.falabella.com/falabellaCO/155690853_02",
+   "https://media.falabella.com/falabellaCO/155690853_03",
+   "https://media.falabella.com/falabellaCO/155690853_04"
+  ],
+  "THECREWMOTORFEST|PS5": [
+   "https://media.falabella.com/falabellaCO/155690855_01",
+   "https://media.falabella.com/falabellaCO/155690855_02",
+   "https://media.falabella.com/falabellaCO/155690855_03",
+   "https://media.falabella.com/falabellaCO/155690855_04"
+  ],
+  "GHOSTOFTSUSHIMADIRECTORSCUT|PS4": [
+   "https://media.falabella.com/falabellaCO/155690857_01",
+   "https://media.falabella.com/falabellaCO/155690857_02",
+   "https://media.falabella.com/falabellaCO/155690857_03",
+   "https://media.falabella.com/falabellaCO/155690857_04"
+  ],
+  "KIRBYSRETURNTODREAMLANDDELUXE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690863_01",
+   "https://media.falabella.com/falabellaCO/155690863_02",
+   "https://media.falabella.com/falabellaCO/155690863_03",
+   "https://media.falabella.com/falabellaCO/155690863_04"
+  ],
+  "GRANDTHEFTAUTOV|PS5": [
+   "https://media.falabella.com/falabellaCO/155690867_01",
+   "https://media.falabella.com/falabellaCO/155690867_02",
+   "https://media.falabella.com/falabellaCO/155690867_03",
+   "https://media.falabella.com/falabellaCO/155690867_04"
+  ],
+  "RESIDENTEVIL2|PS4": [
+   "https://media.falabella.com/falabellaCO/155690869_01",
+   "https://media.falabella.com/falabellaCO/155690869_02",
+   "https://media.falabella.com/falabellaCO/155690869_03"
+  ],
+  "POKEMONSHININGPEARL|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690871_01",
+   "https://media.falabella.com/falabellaCO/155690871_02",
+   "https://media.falabella.com/falabellaCO/155690871_03"
+  ],
+  "THETEXASCHAINSAWMASSACRE|PS5": [
+   "https://media.falabella.com/falabellaCO/155690873_01",
+   "https://media.falabella.com/falabellaCO/155690873_02",
+   "https://media.falabella.com/falabellaCO/155690873_03",
+   "https://media.falabella.com/falabellaCO/155690873_04"
+  ],
+  "POKEMONSCARLET|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690878_01",
+   "https://media.falabella.com/falabellaCO/155690878_02",
+   "https://media.falabella.com/falabellaCO/155690878_03",
+   "https://media.falabella.com/falabellaCO/155690878_04"
+  ],
+  "POKEMONVIOLET|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690881_01",
+   "https://media.falabella.com/falabellaCO/155690881_02",
+   "https://media.falabella.com/falabellaCO/155690881_03",
+   "https://media.falabella.com/falabellaCO/155690881_04"
+  ],
+  "SPIDERMANMILESMORALES|PS4": [
+   "https://media.falabella.com/falabellaCO/155690893_01",
+   "https://media.falabella.com/falabellaCO/155690893_02",
+   "https://media.falabella.com/falabellaCO/155690893_03"
+  ],
+  "HITMANWORLDOFASSASSINATION|PS5": [
+   "https://media.falabella.com/falabellaCO/155690895_01",
+   "https://media.falabella.com/falabellaCO/155690895_02",
+   "https://media.falabella.com/falabellaCO/155690895_03",
+   "https://media.falabella.com/falabellaCO/155690895_04"
+  ],
+  "FORSPOKEN|PS5": [
+   "https://media.falabella.com/falabellaCO/155690906_01",
+   "https://media.falabella.com/falabellaCO/155690906_02",
+   "https://media.falabella.com/falabellaCO/155690906_03",
+   "https://media.falabella.com/falabellaCO/155690906_04"
+  ],
+  "PIKMIN12|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690908_01",
+   "https://media.falabella.com/falabellaCO/155690908_02",
+   "https://media.falabella.com/falabellaCO/155690908_03"
+  ],
+  "PIKMIN4|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690910_01",
+   "https://media.falabella.com/falabellaCO/155690910_02",
+   "https://media.falabella.com/falabellaCO/155690910_03"
+  ],
+  "LIKEADRAGONISHIN|PS5": [
+   "https://media.falabella.com/falabellaCO/155690912_01",
+   "https://media.falabella.com/falabellaCO/155690912_02",
+   "https://media.falabella.com/falabellaCO/155690912_03",
+   "https://media.falabella.com/falabellaCO/155690912_04",
+   "https://media.falabella.com/falabellaCO/155690912_05"
+  ],
+  "THELASTOFUSPART2EUR|PS5": [
+   "https://media.falabella.com/falabellaCO/155690914_01",
+   "https://media.falabella.com/falabellaCO/155690914_02",
+   "https://media.falabella.com/falabellaCO/155690914_03",
+   "https://media.falabella.com/falabellaCO/155690914_04"
+  ],
+  "PRINCEOFPERSIATHELOSTCROWN|PS5": [
+   "https://media.falabella.com/falabellaCO/155690918_01",
+   "https://media.falabella.com/falabellaCO/155690918_02",
+   "https://media.falabella.com/falabellaCO/155690918_03",
+   "https://media.falabella.com/falabellaCO/155690918_04"
+  ],
+  "LIKEADRAGONINFINITEWEALTH|PS4": [
+   "https://media.falabella.com/falabellaCO/155690922_01",
+   "https://media.falabella.com/falabellaCO/155690922_02",
+   "https://media.falabella.com/falabellaCO/155690922_03",
+   "https://media.falabella.com/falabellaCO/155690922_04",
+   "https://media.falabella.com/falabellaCO/155690922_05"
+  ],
+  "ADINFINITUM|PS5": [
+   "https://media.falabella.com/falabellaCO/155690930_01",
+   "https://media.falabella.com/falabellaCO/155690930_02",
+   "https://media.falabella.com/falabellaCO/155690930_03",
+   "https://media.falabella.com/falabellaCO/155690930_04"
+  ],
+  "SNOWRUNNER|PS5": [
+   "https://media.falabella.com/falabellaCO/155690932_01",
+   "https://media.falabella.com/falabellaCO/155690932_02",
+   "https://media.falabella.com/falabellaCO/155690932_03",
+   "https://media.falabella.com/falabellaCO/155690932_04"
+  ],
+  "ZELDALINKSAWAKENING|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690934_01",
+   "https://media.falabella.com/falabellaCO/155690934_02",
+   "https://media.falabella.com/falabellaCO/155690934_03",
+   "https://media.falabella.com/falabellaCO/155690934_04"
+  ],
+  "SUBNAUTICABELOWZERO|PS4": [
+   "https://media.falabella.com/falabellaCO/155690942_01",
+   "https://media.falabella.com/falabellaCO/155690942_02",
+   "https://media.falabella.com/falabellaCO/155690942_03",
+   "https://media.falabella.com/falabellaCO/155690942_04"
+  ],
+  "UFC5|PS5": [
+   "https://media.falabella.com/falabellaCO/155690944_01",
+   "https://media.falabella.com/falabellaCO/155690944_02",
+   "https://media.falabella.com/falabellaCO/155690944_03",
+   "https://media.falabella.com/falabellaCO/155690944_04"
+  ],
+  "LUIGISMANSION2HD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690946_01",
+   "https://media.falabella.com/falabellaCO/155690946_02",
+   "https://media.falabella.com/falabellaCO/155690946_03",
+   "https://media.falabella.com/falabellaCO/155690946_04"
+  ],
+  "STRANGEROFPARADISEFINALFANTASYORIGIN|PS5": [
+   "https://media.falabella.com/falabellaCO/155690948_01",
+   "https://media.falabella.com/falabellaCO/155690948_02",
+   "https://media.falabella.com/falabellaCO/155690948_03",
+   "https://media.falabella.com/falabellaCO/155690948_04"
+  ],
+  "PAPERMARIOTHETHOUSANDYEARDOOR|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690950_01",
+   "https://media.falabella.com/falabellaCO/155690950_02",
+   "https://media.falabella.com/falabellaCO/155690950_03",
+   "https://media.falabella.com/falabellaCO/155690950_04"
+  ],
+  "CTRCRASHTEAMRACINGNITROFUELED|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690952_01",
+   "https://media.falabella.com/falabellaCO/155690952_02",
+   "https://media.falabella.com/falabellaCO/155690952_03",
+   "https://media.falabella.com/falabellaCO/155690952_04"
+  ],
+  "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690955_01",
+   "https://media.falabella.com/falabellaCO/155690955_02",
+   "https://media.falabella.com/falabellaCO/155690955_03",
+   "https://media.falabella.com/falabellaCO/155690955_04",
+   "https://media.falabella.com/falabellaCO/155690955_05"
+  ],
+  "WARHAMMER40000SPACEMARINE2|PS5": [
+   "https://media.falabella.com/falabellaCO/155690957_01",
+   "https://media.falabella.com/falabellaCO/155690957_02",
+   "https://media.falabella.com/falabellaCO/155690957_03",
+   "https://media.falabella.com/falabellaCO/155690957_04",
+   "https://media.falabella.com/falabellaCO/155690957_05"
+  ],
+  "SUPERMARIOPARTYJAMBOREE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690959_01",
+   "https://media.falabella.com/falabellaCO/155690959_02",
+   "https://media.falabella.com/falabellaCO/155690959_03",
+   "https://media.falabella.com/falabellaCO/155690959_04",
+   "https://media.falabella.com/falabellaCO/155690959_05"
+  ],
+  "DRAGONBALLSPARKINGZERO|PS5": [
+   "https://media.falabella.com/falabellaCO/155690961_01",
+   "https://media.falabella.com/falabellaCO/155690961_02",
+   "https://media.falabella.com/falabellaCO/155690961_03",
+   "https://media.falabella.com/falabellaCO/155690961_04",
+   "https://media.falabella.com/falabellaCO/155690961_05",
+   "https://media.falabella.com/falabellaCO/155690961_06"
+  ],
+  "MARIOANDLUIGIBROTHERSHIP|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690963_01",
+   "https://media.falabella.com/falabellaCO/155690963_02",
+   "https://media.falabella.com/falabellaCO/155690963_03",
+   "https://media.falabella.com/falabellaCO/155690963_04"
+  ],
+  "STAROCEANTHEDIVINEFORCE|PS4": [
+   "https://media.falabella.com/falabellaCO/155690967_01",
+   "https://media.falabella.com/falabellaCO/155690967_02",
+   "https://media.falabella.com/falabellaCO/155690967_03",
+   "https://media.falabella.com/falabellaCO/155690967_04"
+  ],
+  "METAPHORREFANTAZIO|PS5": [
+   "https://media.falabella.com/falabellaCO/155690973_01",
+   "https://media.falabella.com/falabellaCO/155690973_02",
+   "https://media.falabella.com/falabellaCO/155690973_03",
+   "https://media.falabella.com/falabellaCO/155690973_04"
+  ],
+  "SILENTHILL2|PS5": [
+   "https://media.falabella.com/falabellaCO/155690975_01",
+   "https://media.falabella.com/falabellaCO/155690975_02",
+   "https://media.falabella.com/falabellaCO/155690975_03",
+   "https://media.falabella.com/falabellaCO/155690975_04"
+  ],
+  "CYBERPUNK2077ULTIMATEEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155690979_01",
+   "https://media.falabella.com/falabellaCO/155690979_02",
+   "https://media.falabella.com/falabellaCO/155690979_03",
+   "https://media.falabella.com/falabellaCO/155690979_04",
+   "https://media.falabella.com/falabellaCO/155690979_05"
+  ],
+  "SONICXSHADOWGENERATIONS|PS5": [
+   "https://media.falabella.com/falabellaCO/155690981_01",
+   "https://media.falabella.com/falabellaCO/155690981_02",
+   "https://media.falabella.com/falabellaCO/155690981_03",
+   "https://media.falabella.com/falabellaCO/155690981_04",
+   "https://media.falabella.com/falabellaCO/155690981_05"
+  ],
+  "POKEMONLETSGOEEVEE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155690985_01",
+   "https://media.falabella.com/falabellaCO/155690985_02",
+   "https://media.falabella.com/falabellaCO/155690985_03",
+   "https://media.falabella.com/falabellaCO/155690985_04"
+  ],
+  "CRASH4BANDICOOTITSABOUTTIME|PS4": [
+   "https://media.falabella.com/falabellaCO/155690991_01",
+   "https://media.falabella.com/falabellaCO/155690991_02",
+   "https://media.falabella.com/falabellaCO/155690991_03",
+   "https://media.falabella.com/falabellaCO/155690991_04"
+  ],
+  "RESIDENTEVIL2|PS5": [
+   "https://media.falabella.com/falabellaCO/155690995_01",
+   "https://media.falabella.com/falabellaCO/155690995_02",
+   "https://media.falabella.com/falabellaCO/155690995_03",
+   "https://media.falabella.com/falabellaCO/155690995_04"
+  ],
+  "RESIDENTEVIL3|PS5": [
+   "https://media.falabella.com/falabellaCO/155690997_01",
+   "https://media.falabella.com/falabellaCO/155690997_02",
+   "https://media.falabella.com/falabellaCO/155690997_03",
+   "https://media.falabella.com/falabellaCO/155690997_04"
+  ],
+  "NINTENDOSWITCHSPORTS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691003_01",
+   "https://media.falabella.com/falabellaCO/155691003_02",
+   "https://media.falabella.com/falabellaCO/155691003_03",
+   "https://media.falabella.com/falabellaCO/155691003_04",
+   "https://media.falabella.com/falabellaCO/155691003_05"
+  ],
+  "BATMANARKHAMCOLLECTION|PS4": [
+   "https://media.falabella.com/falabellaCO/155691009_01",
+   "https://media.falabella.com/falabellaCO/155691009_02",
+   "https://media.falabella.com/falabellaCO/155691009_03",
+   "https://media.falabella.com/falabellaCO/155691009_04"
+  ],
+  "HOLLOWKNIGHT|PS4": [
+   "https://media.falabella.com/falabellaCO/155691011_01",
+   "https://media.falabella.com/falabellaCO/155691011_02",
+   "https://media.falabella.com/falabellaCO/155691011_03",
+   "https://media.falabella.com/falabellaCO/155691011_04"
+  ],
+  "STELLARBLADE|PS5": [
+   "https://media.falabella.com/falabellaCO/155691017_01",
+   "https://media.falabella.com/falabellaCO/155691017_02",
+   "https://media.falabella.com/falabellaCO/155691017_03",
+   "https://media.falabella.com/falabellaCO/155691017_04"
+  ],
+  "LIKEADRAGONPIRATEYAKUZAINHAWAII|PS5": [
+   "https://media.falabella.com/falabellaCO/155691021_01",
+   "https://media.falabella.com/falabellaCO/155691021_02",
+   "https://media.falabella.com/falabellaCO/155691021_03",
+   "https://media.falabella.com/falabellaCO/155691021_04"
+  ],
+  "CRASHBANDICOOT4|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691023_01",
+   "https://media.falabella.com/falabellaCO/155691023_02",
+   "https://media.falabella.com/falabellaCO/155691023_03",
+   "https://media.falabella.com/falabellaCO/155691023_04",
+   "https://media.falabella.com/falabellaCO/155691023_05"
+  ],
+  "MORTALKOMBAT1|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691027_01",
+   "https://media.falabella.com/falabellaCO/155691027_02",
+   "https://media.falabella.com/falabellaCO/155691027_03",
+   "https://media.falabella.com/falabellaCO/155691027_04"
+  ],
+  "DONKEYKONGCOUNTRYRETURNSHD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691029_01",
+   "https://media.falabella.com/falabellaCO/155691029_02",
+   "https://media.falabella.com/falabellaCO/155691029_03",
+   "https://media.falabella.com/falabellaCO/155691029_04"
+  ],
+  "THEQUARRY|PS4": [
+   "https://media.falabella.com/falabellaCO/155691031_01",
+   "https://media.falabella.com/falabellaCO/155691031_02",
+   "https://media.falabella.com/falabellaCO/155691031_03",
+   "https://media.falabella.com/falabellaCO/155691031_04"
+  ],
+  "XENOBLADECHRONICLESXDEFINITIVEEDITION|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691033_01",
+   "https://media.falabella.com/falabellaCO/155691033_02",
+   "https://media.falabella.com/falabellaCO/155691033_03",
+   "https://media.falabella.com/falabellaCO/155691033_04"
+  ],
+  "POKEMONLETSGOPIKACHU|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691035_01",
+   "https://media.falabella.com/falabellaCO/155691035_02",
+   "https://media.falabella.com/falabellaCO/155691035_03",
+   "https://media.falabella.com/falabellaCO/155691035_04"
+  ],
+  "ASSASSINSCREEDSHADOWS|PS5": [
+   "https://media.falabella.com/falabellaCO/155691039_01",
+   "https://media.falabella.com/falabellaCO/155691039_02",
+   "https://media.falabella.com/falabellaCO/155691039_03",
+   "https://media.falabella.com/falabellaCO/155691039_04"
+  ],
+  "KINGDOMCOMEDELIVERANCEII|PS5": [
+   "https://media.falabella.com/falabellaCO/155691041_01",
+   "https://media.falabella.com/falabellaCO/155691041_02",
+   "https://media.falabella.com/falabellaCO/155691041_03",
+   "https://media.falabella.com/falabellaCO/155691041_04"
+  ],
+  "TONYHAWKPROSKATER12EUR|PS5": [
+   "https://media.falabella.com/falabellaCO/155691045_01",
+   "https://media.falabella.com/falabellaCO/155691045_02",
+   "https://media.falabella.com/falabellaCO/155691045_03",
+   "https://media.falabella.com/falabellaCO/155691045_04"
+  ],
+  "BLEACHREBIRTHOFSOULS|PS5": [
+   "https://media.falabella.com/falabellaCO/155691047_01",
+   "https://media.falabella.com/falabellaCO/155691047_02",
+   "https://media.falabella.com/falabellaCO/155691047_03",
+   "https://media.falabella.com/falabellaCO/155691047_04"
+  ],
+  "GODOFWAR2018|PS4": [
+   "https://media.falabella.com/falabellaCO/155691055_01",
+   "https://media.falabella.com/falabellaCO/155691055_02",
+   "https://media.falabella.com/falabellaCO/155691055_03",
+   "https://media.falabella.com/falabellaCO/155691055_04"
+  ],
+  "THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4": [
+   "https://media.falabella.com/falabellaCO/155691057_01",
+   "https://media.falabella.com/falabellaCO/155691057_02",
+   "https://media.falabella.com/falabellaCO/155691057_03",
+   "https://media.falabella.com/falabellaCO/155691057_04"
+  ],
+  "TOMCLANCYSGHOSTRECONWILDLANDS|PS4": [
+   "https://media.falabella.com/falabellaCO/155691061_01",
+   "https://media.falabella.com/falabellaCO/155691061_02",
+   "https://media.falabella.com/falabellaCO/155691061_03",
+   "https://media.falabella.com/falabellaCO/155691061_04"
+  ],
+  "COLLEGEFOOTBALL25|PS5": [
+   "https://media.falabella.com/falabellaCO/155691065_01",
+   "https://media.falabella.com/falabellaCO/155691065_02",
+   "https://media.falabella.com/falabellaCO/155691065_03",
+   "https://media.falabella.com/falabellaCO/155691065_04"
+  ],
+  "ELDENRINGNIGHTREIGN|PS5": [
+   "https://media.falabella.com/falabellaCO/155691067_01",
+   "https://media.falabella.com/falabellaCO/155691067_02",
+   "https://media.falabella.com/falabellaCO/155691067_03",
+   "https://media.falabella.com/falabellaCO/155691067_04"
+  ],
+  "MINECRAFT|PS5": [
+   "https://media.falabella.com/falabellaCO/155691071_01",
+   "https://media.falabella.com/falabellaCO/155691071_02",
+   "https://media.falabella.com/falabellaCO/155691071_03",
+   "https://media.falabella.com/falabellaCO/155691071_04"
+  ],
+  "MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4": [
+   "https://media.falabella.com/falabellaCO/155691077_01",
+   "https://media.falabella.com/falabellaCO/155691077_02",
+   "https://media.falabella.com/falabellaCO/155691077_03",
+   "https://media.falabella.com/falabellaCO/155691077_04"
+  ],
+  "DONKEYKONGBANANZA|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691087_01",
+   "https://media.falabella.com/falabellaCO/155691087_02",
+   "https://media.falabella.com/falabellaCO/155691087_03",
+   "https://media.falabella.com/falabellaCO/155691087_04"
+  ],
+  "CLAIROBSCUREXPEDITION33EUR|PS5": [
+   "https://media.falabella.com/falabellaCO/155691089_01",
+   "https://media.falabella.com/falabellaCO/155691089_02",
+   "https://media.falabella.com/falabellaCO/155691089_03",
+   "https://media.falabella.com/falabellaCO/155691089_04",
+   "https://media.falabella.com/falabellaCO/155691089_05"
+  ],
+  "OVERCOOKEDANDOVERCOOKED2|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691091_01",
+   "https://media.falabella.com/falabellaCO/155691091_02",
+   "https://media.falabella.com/falabellaCO/155691091_03",
+   "https://media.falabella.com/falabellaCO/155691091_04"
+  ],
+  "OVERCOOKEDALLYOUCANEAT|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691093_01",
+   "https://media.falabella.com/falabellaCO/155691093_02",
+   "https://media.falabella.com/falabellaCO/155691093_03",
+   "https://media.falabella.com/falabellaCO/155691093_04"
+  ],
+  "CYBERPUNK2077ULTIMATEEDITION|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691095_01",
+   "https://media.falabella.com/falabellaCO/155691095_02",
+   "https://media.falabella.com/falabellaCO/155691095_03",
+   "https://media.falabella.com/falabellaCO/155691095_04"
+  ],
+  "MAFIATHEOLDCOUNTRY|PS5": [
+   "https://media.falabella.com/falabellaCO/155691103_01",
+   "https://media.falabella.com/falabellaCO/155691103_02",
+   "https://media.falabella.com/falabellaCO/155691103_03",
+   "https://media.falabella.com/falabellaCO/155691103_04"
+  ],
+  "METALGEARSOLIDDELTASNAKE|PS5": [
+   "https://media.falabella.com/falabellaCO/155691115_01",
+   "https://media.falabella.com/falabellaCO/155691115_02",
+   "https://media.falabella.com/falabellaCO/155691115_03",
+   "https://media.falabella.com/falabellaCO/155691115_04"
+  ],
+  "LOSTSOULASIDE|PS5": [
+   "https://media.falabella.com/falabellaCO/155691119_01",
+   "https://media.falabella.com/falabellaCO/155691119_02",
+   "https://media.falabella.com/falabellaCO/155691119_03",
+   "https://media.falabella.com/falabellaCO/155691119_04"
+  ],
+  "WUCHANGFALLENFEATHERDAY|PS5": [
+   "https://media.falabella.com/falabellaCO/155691121_01",
+   "https://media.falabella.com/falabellaCO/155691121_02",
+   "https://media.falabella.com/falabellaCO/155691121_03",
+   "https://media.falabella.com/falabellaCO/155691121_04",
+   "https://media.falabella.com/falabellaCO/155691121_05"
+  ],
+  "DRAGONBALLZKAKAROTDAIMAEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691123_01",
+   "https://media.falabella.com/falabellaCO/155691123_02",
+   "https://media.falabella.com/falabellaCO/155691123_03",
+   "https://media.falabella.com/falabellaCO/155691123_04",
+   "https://media.falabella.com/falabellaCO/155691123_05"
+  ],
+  "UNCHARTEDLEGACYOFTHIEVESCOLLECTION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691125_01",
+   "https://media.falabella.com/falabellaCO/155691125_02",
+   "https://media.falabella.com/falabellaCO/155691125_03",
+   "https://media.falabella.com/falabellaCO/155691125_04",
+   "https://media.falabella.com/falabellaCO/155691125_05"
+  ],
+  "KIRBYSTARALLIES|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691127_01",
+   "https://media.falabella.com/falabellaCO/155691127_02",
+   "https://media.falabella.com/falabellaCO/155691127_03",
+   "https://media.falabella.com/falabellaCO/155691127_04"
+  ],
+  "GHOSTOFTSUSHIMA|PS4": [
+   "https://media.falabella.com/falabellaCO/155691133_01",
+   "https://media.falabella.com/falabellaCO/155691133_02",
+   "https://media.falabella.com/falabellaCO/155691133_03",
+   "https://media.falabella.com/falabellaCO/155691133_04"
+  ],
+  "POKEMONLEYENDASZA|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691135_01",
+   "https://media.falabella.com/falabellaCO/155691135_02",
+   "https://media.falabella.com/falabellaCO/155691135_03",
+   "https://media.falabella.com/falabellaCO/155691135_04"
+  ],
+  "POKEMONLEGENDSZASW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691137_01",
+   "https://media.falabella.com/falabellaCO/155691137_02",
+   "https://media.falabella.com/falabellaCO/155691137_03",
+   "https://media.falabella.com/falabellaCO/155691137_04"
+  ],
+  "GHOSTOFYOTEI|PS5": [
+   "https://media.falabella.com/falabellaCO/155691141_01",
+   "https://media.falabella.com/falabellaCO/155691141_02",
+   "https://media.falabella.com/falabellaCO/155691141_03",
+   "https://media.falabella.com/falabellaCO/155691141_04"
+  ],
+  "DARKSOULSREMASTERED|PS4": [
+   "https://media.falabella.com/falabellaCO/155691143_01",
+   "https://media.falabella.com/falabellaCO/155691143_02",
+   "https://media.falabella.com/falabellaCO/155691143_03",
+   "https://media.falabella.com/falabellaCO/155691143_04"
+  ],
+  "LITTLENIGHTMARES3|PS5": [
+   "https://media.falabella.com/falabellaCO/155691147_01",
+   "https://media.falabella.com/falabellaCO/155691147_02",
+   "https://media.falabella.com/falabellaCO/155691147_03",
+   "https://media.falabella.com/falabellaCO/155691147_04"
+  ],
+  "TOMBRAIDERIVVIREMASTERED|PS5": [
+   "https://media.falabella.com/falabellaCO/155691149_01",
+   "https://media.falabella.com/falabellaCO/155691149_02",
+   "https://media.falabella.com/falabellaCO/155691149_03",
+   "https://media.falabella.com/falabellaCO/155691149_04"
+  ],
+  "CRONOSTHENEWDAWN|PS5": [
+   "https://media.falabella.com/falabellaCO/155691158_01",
+   "https://media.falabella.com/falabellaCO/155691158_02",
+   "https://media.falabella.com/falabellaCO/155691158_03",
+   "https://media.falabella.com/falabellaCO/155691158_04",
+   "https://media.falabella.com/falabellaCO/155691158_05"
+  ],
+  "HYRULEWARRIORSAGEOFIMPRISONMENTSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691170_01",
+   "https://media.falabella.com/falabellaCO/155691170_02",
+   "https://media.falabella.com/falabellaCO/155691170_03",
+   "https://media.falabella.com/falabellaCO/155691170_04"
+  ],
+  "METROIDPRIMEREMASTERED|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691173_01",
+   "https://media.falabella.com/falabellaCO/155691173_02",
+   "https://media.falabella.com/falabellaCO/155691173_03",
+   "https://media.falabella.com/falabellaCO/155691173_04"
+  ],
+  "BORDERLANDS4|PS5": [
+   "https://media.falabella.com/falabellaCO/155691186_01",
+   "https://media.falabella.com/falabellaCO/155691186_02",
+   "https://media.falabella.com/falabellaCO/155691186_03",
+   "https://media.falabella.com/falabellaCO/155691186_04"
+  ],
+  "CALLOFDUTYBLACKOPS7|PS5": [
+   "https://media.falabella.com/falabellaCO/155691193_01",
+   "https://media.falabella.com/falabellaCO/155691193_02",
+   "https://media.falabella.com/falabellaCO/155691193_03",
+   "https://media.falabella.com/falabellaCO/155691193_04"
+  ],
+  "METROIDPRIME4BEYOND|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691197_01",
+   "https://media.falabella.com/falabellaCO/155691197_02",
+   "https://media.falabella.com/falabellaCO/155691197_03",
+   "https://media.falabella.com/falabellaCO/155691197_04"
+  ],
+  "KIRBYAIRRIDERS|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691201_01",
+   "https://media.falabella.com/falabellaCO/155691201_02",
+   "https://media.falabella.com/falabellaCO/155691201_03",
+   "https://media.falabella.com/falabellaCO/155691201_04"
+  ],
+  "METROIDPRIME4BEYOND|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691203_01",
+   "https://media.falabella.com/falabellaCO/155691203_02",
+   "https://media.falabella.com/falabellaCO/155691203_03",
+   "https://media.falabella.com/falabellaCO/155691203_04"
+  ],
+  "BLOODBORNEESTNDAR|PS4": [
+   "https://media.falabella.com/falabellaCO/155691205_01",
+   "https://media.falabella.com/falabellaCO/155691205_02",
+   "https://media.falabella.com/falabellaCO/155691205_03",
+   "https://media.falabella.com/falabellaCO/155691205_04"
+  ],
+  "GHOSTOFTSUSHIMADIRECTORSCUT|PS5": [
+   "https://media.falabella.com/falabellaCO/155691209_01",
+   "https://media.falabella.com/falabellaCO/155691209_02",
+   "https://media.falabella.com/falabellaCO/155691209_03",
+   "https://media.falabella.com/falabellaCO/155691209_04"
+  ],
+  "SUPERMARIOGALAXYSUPERMARIOGALAXY2|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691211_01",
+   "https://media.falabella.com/falabellaCO/155691211_02",
+   "https://media.falabella.com/falabellaCO/155691211_03",
+   "https://media.falabella.com/falabellaCO/155691211_04"
+  ],
+  "NIOH3STEELBOOKLAUNCHEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691215_01",
+   "https://media.falabella.com/falabellaCO/155691215_02",
+   "https://media.falabella.com/falabellaCO/155691215_03",
+   "https://media.falabella.com/falabellaCO/155691215_04",
+   "https://media.falabella.com/falabellaCO/155691215_05"
+  ],
+  "FINALFANTASYIVICOLLECTIONANNIVERSARY|PS4": [
+   "https://media.falabella.com/falabellaCO/155691223_01",
+   "https://media.falabella.com/falabellaCO/155691223_02",
+   "https://media.falabella.com/falabellaCO/155691223_03",
+   "https://media.falabella.com/falabellaCO/155691223_04",
+   "https://media.falabella.com/falabellaCO/155691223_05"
+  ],
+  "JURASSICWORLDEVOLUTION3|PS5": [
+   "https://media.falabella.com/falabellaCO/155691227_01",
+   "https://media.falabella.com/falabellaCO/155691227_02",
+   "https://media.falabella.com/falabellaCO/155691227_03",
+   "https://media.falabella.com/falabellaCO/155691227_04"
+  ],
+  "MANEATER|PS5": [
+   "https://media.falabella.com/falabellaCO/155691229_01",
+   "https://media.falabella.com/falabellaCO/155691229_02",
+   "https://media.falabella.com/falabellaCO/155691229_03",
+   "https://media.falabella.com/falabellaCO/155691229_04"
+  ],
+  "MORTALKOMBATLEGACYKOLLECTION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691233_01",
+   "https://media.falabella.com/falabellaCO/155691233_02",
+   "https://media.falabella.com/falabellaCO/155691233_03",
+   "https://media.falabella.com/falabellaCO/155691233_04"
+  ],
+  "OVERCOOKEDALLYOUCANEAT|PS5": [
+   "https://media.falabella.com/falabellaCO/155691237_01",
+   "https://media.falabella.com/falabellaCO/155691237_02",
+   "https://media.falabella.com/falabellaCO/155691237_03",
+   "https://media.falabella.com/falabellaCO/155691237_04"
+  ],
+  "SONICRACINGCROSSWORLDS|PS5": [
+   "https://media.falabella.com/falabellaCO/155691239_01",
+   "https://media.falabella.com/falabellaCO/155691239_02",
+   "https://media.falabella.com/falabellaCO/155691239_03",
+   "https://media.falabella.com/falabellaCO/155691239_04"
+  ],
+  "PRINCESSPEACHSHOWTIME|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691251_01",
+   "https://media.falabella.com/falabellaCO/155691251_02",
+   "https://media.falabella.com/falabellaCO/155691251_03",
+   "https://media.falabella.com/falabellaCO/155691251_04"
+  ],
+  "OCTOPATHTRAVELER0|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691253_01",
+   "https://media.falabella.com/falabellaCO/155691253_02",
+   "https://media.falabella.com/falabellaCO/155691253_03",
+   "https://media.falabella.com/falabellaCO/155691253_04"
+  ],
+  "OCTOPATHTRAVELER|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691255_01",
+   "https://media.falabella.com/falabellaCO/155691255_02",
+   "https://media.falabella.com/falabellaCO/155691255_03",
+   "https://media.falabella.com/falabellaCO/155691255_04"
+  ],
+  "FATALFRAMEIICRIMSONBUTERFLYREMAKE|PS5": [
+   "https://media.falabella.com/falabellaCO/155691257_01",
+   "https://media.falabella.com/falabellaCO/155691257_02",
+   "https://media.falabella.com/falabellaCO/155691257_03",
+   "https://media.falabella.com/falabellaCO/155691257_04"
+  ],
+  "SPIDERMANMILESMORALESULTIMATEEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691259_01",
+   "https://media.falabella.com/falabellaCO/155691259_02",
+   "https://media.falabella.com/falabellaCO/155691259_03",
+   "https://media.falabella.com/falabellaCO/155691259_04"
+  ],
+  "HOLLOWKNIGHT|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691271_01",
+   "https://media.falabella.com/falabellaCO/155691271_02",
+   "https://media.falabella.com/falabellaCO/155691271_03",
+   "https://media.falabella.com/falabellaCO/155691271_04"
+  ],
+  "ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691273_01",
+   "https://media.falabella.com/falabellaCO/155691273_02",
+   "https://media.falabella.com/falabellaCO/155691273_03",
+   "https://media.falabella.com/falabellaCO/155691273_04"
+  ],
+  "POKEMONPOKOPIA|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155691285_01",
+   "https://media.falabella.com/falabellaCO/155691285_02",
+   "https://media.falabella.com/falabellaCO/155691285_03",
+   "https://media.falabella.com/falabellaCO/155691285_04"
+  ],
+  "LEGOBATMANLEGACYOFTHEDARKKNIGHT|PS5": [
+   "https://media.falabella.com/falabellaCO/155691291_01",
+   "https://media.falabella.com/falabellaCO/155691291_02",
+   "https://media.falabella.com/falabellaCO/155691291_03",
+   "https://media.falabella.com/falabellaCO/155691291_04"
+  ],
+  "FATALFRAMEMAIDENOFBLACKWATERJPN|PS4": [
+   "https://media.falabella.com/falabellaCO/155691295_01",
+   "https://media.falabella.com/falabellaCO/155691295_02",
+   "https://media.falabella.com/falabellaCO/155691295_03",
+   "https://media.falabella.com/falabellaCO/155691295_04"
+  ],
+  "SAROS|PS5": [
+   "https://media.falabella.com/falabellaCO/155691304_01",
+   "https://media.falabella.com/falabellaCO/155691304_02",
+   "https://media.falabella.com/falabellaCO/155691304_03",
+   "https://media.falabella.com/falabellaCO/155691304_04"
+  ],
+  "STARFIELD|PS5": [
+   "https://media.falabella.com/falabellaCO/155691306_01",
+   "https://media.falabella.com/falabellaCO/155691306_02",
+   "https://media.falabella.com/falabellaCO/155691306_03",
+   "https://media.falabella.com/falabellaCO/155691306_04"
+  ],
+  "WRC10|PS5": [
+   "https://media.falabella.com/falabellaCO/155691308_01",
+   "https://media.falabella.com/falabellaCO/155691308_02",
+   "https://media.falabella.com/falabellaCO/155691308_03",
+   "https://media.falabella.com/falabellaCO/155691308_04"
+  ],
+  "REDDEADREDEMPTION|PS5": [
+   "https://media.falabella.com/falabellaCO/155691310_01",
+   "https://media.falabella.com/falabellaCO/155691310_02",
+   "https://media.falabella.com/falabellaCO/155691310_03",
+   "https://media.falabella.com/falabellaCO/155691310_04"
+  ],
+  "007FIRSTLIGHT|PS5": [
+   "https://media.falabella.com/falabellaCO/155691314_01",
+   "https://media.falabella.com/falabellaCO/155691314_02",
+   "https://media.falabella.com/falabellaCO/155691314_03",
+   "https://media.falabella.com/falabellaCO/155691314_04"
+  ],
+  "ASSETTOCORSACOMPETIZIONE|PS5": [
+   "https://media.falabella.com/falabellaCO/155691596_01",
+   "https://media.falabella.com/falabellaCO/155691596_02",
+   "https://media.falabella.com/falabellaCO/155691596_03"
+  ],
+  "RESIDENTEVIL3|PS4": [
+   "https://media.falabella.com/falabellaCO/155691598_01",
+   "https://media.falabella.com/falabellaCO/155691598_02",
+   "https://media.falabella.com/falabellaCO/155691598_03"
+  ],
+  "THECREW2|PS4": [
+   "https://media.falabella.com/falabellaCO/155691600_01",
+   "https://media.falabella.com/falabellaCO/155691600_02",
+   "https://media.falabella.com/falabellaCO/155691600_03",
+   "https://media.falabella.com/falabellaCO/155691600_04"
+  ],
+  "HOGWARTSLEGACY|PS4": [
+   "https://media.falabella.com/falabellaCO/155691642_01",
+   "https://media.falabella.com/falabellaCO/155691642_02",
+   "https://media.falabella.com/falabellaCO/155691642_03",
+   "https://media.falabella.com/falabellaCO/155691642_04"
+  ],
+  "MARIOPARTYSUPERSTARS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691717_01",
+   "https://media.falabella.com/falabellaCO/155691717_02",
+   "https://media.falabella.com/falabellaCO/155691717_03",
+   "https://media.falabella.com/falabellaCO/155691717_04"
+  ],
+  "JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691787_01",
+   "https://media.falabella.com/falabellaCO/155691787_02",
+   "https://media.falabella.com/falabellaCO/155691787_03",
+   "https://media.falabella.com/falabellaCO/155691787_04"
+  ],
+  "THECREWMOTORFEST|PS4": [
+   "https://storage.googleapis.com/provider-media-service-production/c756991e-872f-4be1-9dda-09442187a503",
+   "https://storage.googleapis.com/provider-media-service-production/ed8957ed-0aa1-4572-8c63-58181e4f55e9",
+   "https://storage.googleapis.com/provider-media-service-production/7d27ce3a-4c24-4f81-9404-f777974bc0e1",
+   "https://storage.googleapis.com/provider-media-service-production/3cee4759-d6cb-439d-9310-7d06b2421e92"
+  ],
+  "CRASHTEAMRUMBLEDELUXE|PS4": [
+   "https://storage.googleapis.com/provider-media-service-production/f0320d3d-d9bd-4f9a-9b3c-d2dabf5e44e9",
+   "https://storage.googleapis.com/provider-media-service-production/595d25ef-cc83-40dc-a6e7-5f5e371ad3a6",
+   "https://storage.googleapis.com/provider-media-service-production/454ba191-3e82-4106-951c-46f11c01638e"
+  ],
+  "SPLATOON3|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691836_01",
+   "https://media.falabella.com/falabellaCO/155691836_02",
+   "https://media.falabella.com/falabellaCO/155691836_03",
+   "https://media.falabella.com/falabellaCO/155691836_04"
+  ],
+  "TEKKEN8|PS5": [
+   "https://media.falabella.com/falabellaCO/155691873_01",
+   "https://media.falabella.com/falabellaCO/155691873_02",
+   "https://media.falabella.com/falabellaCO/155691873_03"
+  ],
+  "FARCRY6|PS4": [
+   "https://media.falabella.com/falabellaCO/155691911_01",
+   "https://media.falabella.com/falabellaCO/155691911_02",
+   "https://media.falabella.com/falabellaCO/155691911_03",
+   "https://media.falabella.com/falabellaCO/155691911_04"
+  ],
+  "MEMORIAMICROSD256GBSANDISK|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691982_01",
+   "https://media.falabella.com/falabellaCO/155691982_02",
+   "https://media.falabella.com/falabellaCO/155691982_03"
+  ],
+  "ASSETTOCORSAULTIMATEEDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/155692059_01",
+   "https://media.falabella.com/falabellaCO/155692059_02",
+   "https://media.falabella.com/falabellaCO/155692059_03",
+   "https://media.falabella.com/falabellaCO/155692059_04"
+  ],
+  "NARUTOXBORUTOULTIMATENINJASTORMCONNECTIONS|PS4": [
+   "https://media.falabella.com/falabellaCO/155692072_01",
+   "https://media.falabella.com/falabellaCO/155692072_02",
+   "https://media.falabella.com/falabellaCO/155692072_03",
+   "https://media.falabella.com/falabellaCO/155692072_04"
+  ],
+  "ASSASSINSCREEDODYSSEY|PS4": [
+   "https://media.falabella.com/falabellaCO/155692080_01",
+   "https://media.falabella.com/falabellaCO/155692080_02",
+   "https://media.falabella.com/falabellaCO/155692080_03",
+   "https://media.falabella.com/falabellaCO/155692080_04"
+  ],
+  "DISNEYEPICMICKEYREBRUSHED|PS5": [
+   "https://media.falabella.com/falabellaCO/155692090_01",
+   "https://media.falabella.com/falabellaCO/155692090_02",
+   "https://media.falabella.com/falabellaCO/155692090_03",
+   "https://media.falabella.com/falabellaCO/155692090_04"
+  ],
+  "MORTALKOMBAT11|PS4": [
+   "https://media.falabella.com/falabellaCO/155692097_01",
+   "https://media.falabella.com/falabellaCO/155692097_02",
+   "https://media.falabella.com/falabellaCO/155692097_03",
+   "https://media.falabella.com/falabellaCO/155692097_04"
+  ],
+  "NO": [
+   "https://media.falabella.com/falabellaCO/155692132_01",
+   "https://media.falabella.com/falabellaCO/155692132_02",
+   "https://media.falabella.com/falabellaCO/155692132_03",
+   "https://media.falabella.com/falabellaCO/155692132_04"
+  ],
+  "ASSASSINSCREEDROGUEREMASTERED|PS4": [
+   "https://media.falabella.com/falabellaCO/155692171_01",
+   "https://media.falabella.com/falabellaCO/155692171_02",
+   "https://media.falabella.com/falabellaCO/155692171_03",
+   "https://media.falabella.com/falabellaCO/155692171_04"
+  ],
+  "OVERCOOKEDALLYOUCANEAT|PS4": [
+   "https://media.falabella.com/falabellaCO/155692179_01",
+   "https://media.falabella.com/falabellaCO/155692179_02",
+   "https://media.falabella.com/falabellaCO/155692179_03",
+   "https://media.falabella.com/falabellaCO/155692179_04"
+  ],
+  "TONYHAWKPROSKATER34|PS5": [
+   "https://media.falabella.com/falabellaCO/155692185_01",
+   "https://media.falabella.com/falabellaCO/155692185_02",
+   "https://media.falabella.com/falabellaCO/155692185_03",
+   "https://media.falabella.com/falabellaCO/155692185_04"
+  ],
+  "MARIOKARTWORLD|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155692189_01",
+   "https://media.falabella.com/falabellaCO/155692189_02",
+   "https://media.falabella.com/falabellaCO/155692189_03",
+   "https://media.falabella.com/falabellaCO/155692189_04"
+  ],
+  "ECHODOT5TAGENERACINNEGRO|AMAZON": [
+   "https://media.falabella.com/falabellaCO/155692223_01",
+   "https://media.falabella.com/falabellaCO/155692223_02",
+   "https://media.falabella.com/falabellaCO/155692223_03",
+   "https://media.falabella.com/falabellaCO/155692223_04",
+   "https://media.falabella.com/falabellaCO/155692223_05",
+   "https://media.falabella.com/falabellaCO/155692223_06",
+   "https://media.falabella.com/falabellaCO/155692223_07"
+  ],
+  "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155692249_01",
+   "https://media.falabella.com/falabellaCO/155692249_02",
+   "https://media.falabella.com/falabellaCO/155692249_03",
+   "https://media.falabella.com/falabellaCO/155692249_04"
+  ],
+  "TOMCLANCYSTHEDIVISION|PS4": [
+   "https://media.falabella.com/falabellaCO/155692256_01",
+   "https://media.falabella.com/falabellaCO/155692256_02",
+   "https://media.falabella.com/falabellaCO/155692256_03",
+   "https://media.falabella.com/falabellaCO/155692256_04"
+  ],
+  "CONTROLDUALSENSETECHNORED|PS5": [
+   "https://media.falabella.com/falabellaCO/155692260_01",
+   "https://media.falabella.com/falabellaCO/155692260_02",
+   "https://media.falabella.com/falabellaCO/155692260_03",
+   "https://media.falabella.com/falabellaCO/155692260_04",
+   "https://media.falabella.com/falabellaCO/155692260_05"
+  ],
+  "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155692262_01",
+   "https://media.falabella.com/falabellaCO/155692262_02",
+   "https://media.falabella.com/falabellaCO/155692262_03",
+   "https://media.falabella.com/falabellaCO/155692262_04",
+   "https://media.falabella.com/falabellaCO/155692262_05"
+  ],
+  "ESTUCHEPREMIUMSWITCH2NEGRO|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155692268_01",
+   "https://media.falabella.com/falabellaCO/155692268_02",
+   "https://media.falabella.com/falabellaCO/155692268_03",
+   "https://media.falabella.com/falabellaCO/155692268_04"
+  ],
+  "CAMARASW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155692273_01",
+   "https://media.falabella.com/falabellaCO/155692273_02",
+   "https://media.falabella.com/falabellaCO/155692273_03",
+   "https://media.falabella.com/falabellaCO/155692273_04"
+  ],
+  "MALETAVIAJERASWITCH2NEGRO|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/155692276_01",
+   "https://media.falabella.com/falabellaCO/155692276_02",
+   "https://media.falabella.com/falabellaCO/155692276_03",
+   "https://media.falabella.com/falabellaCO/155692276_04"
+  ],
+  "MULTITOMA9EN1|ONEBEAT": [
+   "https://media.falabella.com/falabellaCO/155766893_01",
+   "https://media.falabella.com/falabellaCO/155766893_02",
+   "https://media.falabella.com/falabellaCO/155766893_03",
+   "https://media.falabella.com/falabellaCO/155766893_04"
+  ],
+  "HORIZONFORBIDDENWESTCOMPLETEEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/155835035_01",
+   "https://media.falabella.com/falabellaCO/155835035_02",
+   "https://media.falabella.com/falabellaCO/155835035_03",
+   "https://media.falabella.com/falabellaCO/155835035_04"
+  ],
+  "UFC6|PS5": [
+   "https://media.falabella.com/falabellaCO/155842497_01",
+   "https://media.falabella.com/falabellaCO/155842497_02",
+   "https://media.falabella.com/falabellaCO/155842497_03",
+   "https://media.falabella.com/falabellaCO/155842497_04"
+  ],
+  "MONSTERHUNTERSTORIES3TWISTEDREFLECTION|PS5": [
+   "https://media.falabella.com/falabellaCO/155843024_01",
+   "https://media.falabella.com/falabellaCO/155843024_02",
+   "https://media.falabella.com/falabellaCO/155843024_03",
+   "https://media.falabella.com/falabellaCO/155843024_04"
+  ],
+  "LEGOBATMAN2DCSUPERHEROES|PS3": [
+   "https://media.falabella.com/falabellaCO/155843757_01",
+   "https://media.falabella.com/falabellaCO/155843757_02",
+   "https://media.falabella.com/falabellaCO/155843757_03",
+   "https://media.falabella.com/falabellaCO/155843757_04",
+   "https://media.falabella.com/falabellaCO/155843757_05"
+  ],
+  "ASSASSINSCREEDBLACKFLAGRESYNCED|PS5": [
+   "https://media.falabella.com/falabellaCO/155989417_01",
+   "https://media.falabella.com/falabellaCO/155989417_02",
+   "https://media.falabella.com/falabellaCO/155989417_03",
+   "https://media.falabella.com/falabellaCO/155989417_04"
+  ],
+  "TOMODACHILIFELIVINGTHEDREAM|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155991263_01",
+   "https://media.falabella.com/falabellaCO/155991263_02",
+   "https://media.falabella.com/falabellaCO/155991263_03",
+   "https://media.falabella.com/falabellaCO/155991263_04"
+  ],
+  "PIKMIN3DELUXE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155992771_01",
+   "https://media.falabella.com/falabellaCO/155992771_02",
+   "https://media.falabella.com/falabellaCO/155992771_03",
+   "https://media.falabella.com/falabellaCO/155992771_04"
+  ],
+  "YAKUZAKIWAMI3ANDDARKTIES|PS5": [
+   "https://media.falabella.com/falabellaCO/156140640_01",
+   "https://media.falabella.com/falabellaCO/156140640_02",
+   "https://media.falabella.com/falabellaCO/156140640_03",
+   "https://media.falabella.com/falabellaCO/156140640_04"
+  ],
+  "POKEMONSWORD|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156535150_01",
+   "https://media.falabella.com/falabellaCO/156535150_02",
+   "https://media.falabella.com/falabellaCO/156535150_03",
+   "https://media.falabella.com/falabellaCO/156535150_04"
+  ],
+  "DIGIMONSTORYTIMESTRANGER|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156535869_01",
+   "https://media.falabella.com/falabellaCO/156535869_02",
+   "https://media.falabella.com/falabellaCO/156535869_03",
+   "https://media.falabella.com/falabellaCO/156535869_04"
+  ],
+  "ASSASSINSCREEDMIRAGE|PS4": [
+   "https://media.falabella.com/falabellaCO/156535947_01",
+   "https://media.falabella.com/falabellaCO/156535947_02",
+   "https://media.falabella.com/falabellaCO/156535947_03",
+   "https://media.falabella.com/falabellaCO/156535947_04"
+  ],
+  "THEFIRSTBERSERKERKHAZAN|PS5": [
+   "https://media.falabella.com/falabellaCO/156591597_01",
+   "https://media.falabella.com/falabellaCO/156591597_02",
+   "https://media.falabella.com/falabellaCO/156591597_03",
+   "https://media.falabella.com/falabellaCO/156591597_04"
+  ],
+  "UNCHARTED4ATHIEFSEND|PS4": [
+   "https://media.falabella.com/falabellaCO/156591617_01",
+   "https://media.falabella.com/falabellaCO/156591617_02",
+   "https://media.falabella.com/falabellaCO/156591617_03",
+   "https://media.falabella.com/falabellaCO/156591617_04"
+  ],
+  "XENOBLADECHRONICLESDEFINITIVEEDITION|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/156618375_01",
+   "https://media.falabella.com/falabellaCO/156618375_02",
+   "https://media.falabella.com/falabellaCO/156618375_03",
+   "https://media.falabella.com/falabellaCO/156618375_04"
+  ],
+  "ASSASSINSCREEDTHEEZIOCOLLECTION|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618443_01",
+   "https://media.falabella.com/falabellaCO/156618443_02",
+   "https://media.falabella.com/falabellaCO/156618443_03",
+   "https://media.falabella.com/falabellaCO/156618443_04"
+  ],
+  "COOKINGMAMACOOKSTAR|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618475_01",
+   "https://media.falabella.com/falabellaCO/156618475_02",
+   "https://media.falabella.com/falabellaCO/156618475_03",
+   "https://media.falabella.com/falabellaCO/156618475_04"
+  ],
+  "CRASHBANDICOOTNSANETRILOGY|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618509_01",
+   "https://media.falabella.com/falabellaCO/156618509_02",
+   "https://media.falabella.com/falabellaCO/156618509_03",
+   "https://media.falabella.com/falabellaCO/156618509_04"
+  ],
+  "DONKEYKONGCOUNTRYTROPICALFREEZE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618537_01",
+   "https://media.falabella.com/falabellaCO/156618537_02",
+   "https://media.falabella.com/falabellaCO/156618537_03",
+   "https://media.falabella.com/falabellaCO/156618537_04"
+  ],
+  "POKEMONBRILLIANTDIAMOND|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618645_01",
+   "https://media.falabella.com/falabellaCO/156618645_02",
+   "https://media.falabella.com/falabellaCO/156618645_03",
+   "https://media.falabella.com/falabellaCO/156618645_04"
+  ],
+  "REDDEADREDEMPTION|SWITCH": [
+   "https://media.falabella.com/falabellaCO/156618868_01",
+   "https://media.falabella.com/falabellaCO/156618868_02",
+   "https://media.falabella.com/falabellaCO/156618868_03",
+   "https://media.falabella.com/falabellaCO/156618868_04"
+  ],
+  "BORDERLANDSGAMEOFTHEYEAREDITION|PS4": [
+   "https://media.falabella.com/falabellaCO/156619149_01",
+   "https://media.falabella.com/falabellaCO/156619149_02",
+   "https://media.falabella.com/falabellaCO/156619149_03",
+   "https://media.falabella.com/falabellaCO/156619149_04"
+  ],
+  "CRASHBANDICOOTNSANETRILOGYGOTY|PS4": [
+   "https://media.falabella.com/falabellaCO/156619277_01",
+   "https://media.falabella.com/falabellaCO/156619277_02",
+   "https://media.falabella.com/falabellaCO/156619277_03",
+   "https://media.falabella.com/falabellaCO/156619277_04"
+  ],
+  "DAYSGONE|PS4": [
+   "https://media.falabella.com/falabellaCO/156619323_01",
+   "https://media.falabella.com/falabellaCO/156619323_02",
+   "https://media.falabella.com/falabellaCO/156619323_03",
+   "https://media.falabella.com/falabellaCO/156619323_04"
+  ],
+  "DEATHSTRANDING|PS4": [
+   "https://media.falabella.com/falabellaCO/156619509_01",
+   "https://media.falabella.com/falabellaCO/156619509_02",
+   "https://media.falabella.com/falabellaCO/156619509_03",
+   "https://media.falabella.com/falabellaCO/156619509_04"
+  ],
+  "ELDENRING|PS4": [
+   "https://media.falabella.com/falabellaCO/156619545_01",
+   "https://media.falabella.com/falabellaCO/156619545_02",
+   "https://media.falabella.com/falabellaCO/156619545_03",
+   "https://media.falabella.com/falabellaCO/156619545_04"
+  ],
+  "FARCRYPRIMAL|PS4": [
+   "https://media.falabella.com/falabellaCO/156619599_01",
+   "https://media.falabella.com/falabellaCO/156619599_02",
+   "https://media.falabella.com/falabellaCO/156619599_03",
+   "https://media.falabella.com/falabellaCO/156619599_04"
+  ],
+  "INJUSTICE2|PS4": [
+   "https://media.falabella.com/falabellaCO/156619675_01",
+   "https://media.falabella.com/falabellaCO/156619675_02",
+   "https://media.falabella.com/falabellaCO/156619675_03",
+   "https://media.falabella.com/falabellaCO/156619675_04"
+  ],
+  "MINECRAFTSTARTERCOLLECTION|PS4": [
+   "https://media.falabella.com/falabellaCO/156625622_01",
+   "https://media.falabella.com/falabellaCO/156625622_02",
+   "https://media.falabella.com/falabellaCO/156625622_03",
+   "https://media.falabella.com/falabellaCO/156625622_04"
+  ],
+  "CRIMSONDESERT|PS5": [
+   "https://media.falabella.com/falabellaCO/156631791_01",
+   "https://media.falabella.com/falabellaCO/156631791_02",
+   "https://media.falabella.com/falabellaCO/156631791_03",
+   "https://media.falabella.com/falabellaCO/156631791_04"
+  ],
+  "BLACKMYTHWUKONG|PS5": [
+   "https://media.falabella.com/falabellaCO/156631809_01",
+   "https://media.falabella.com/falabellaCO/156631809_02",
+   "https://media.falabella.com/falabellaCO/156631809_03",
+   "https://media.falabella.com/falabellaCO/156631809_04"
+  ],
+  "DEATHSTRANDING2ONTHEBEACH|PS5": [
+   "https://media.falabella.com/falabellaCO/156631823_01",
+   "https://media.falabella.com/falabellaCO/156631823_02",
+   "https://media.falabella.com/falabellaCO/156631823_03",
+   "https://media.falabella.com/falabellaCO/156631823_04"
+  ],
+  "DEMONSSOULS|PS5": [
+   "https://media.falabella.com/falabellaCO/156631885_01",
+   "https://media.falabella.com/falabellaCO/156631885_02",
+   "https://media.falabella.com/falabellaCO/156631885_03",
+   "https://media.falabella.com/falabellaCO/156631885_04"
+  ],
+  "RETURNAL|PS5": [
+   "https://media.falabella.com/falabellaCO/156632352_01",
+   "https://media.falabella.com/falabellaCO/156632352_02",
+   "https://media.falabella.com/falabellaCO/156632352_03",
+   "https://media.falabella.com/falabellaCO/156632352_04"
+  ],
+  "DIGIMONSTORYTIMESTRANGERSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/156632532_01",
+   "https://media.falabella.com/falabellaCO/156632532_02",
+   "https://media.falabella.com/falabellaCO/156632532_03",
+   "https://media.falabella.com/falabellaCO/156632532_04"
+  ],
+  "DRAGONBALLZKAKAROT|PS4": [
+   "https://media.falabella.com/falabellaCO/156644144_01",
+   "https://media.falabella.com/falabellaCO/156644144_02",
+   "https://media.falabella.com/falabellaCO/156644144_03"
+  ],
+  "CONTROLDUALSENSECOBALTBLUE|PS5": [
+   "https://media.falabella.com/falabellaCO/156646830_01",
+   "https://media.falabella.com/falabellaCO/156646830_02",
+   "https://media.falabella.com/falabellaCO/156646830_03",
+   "https://media.falabella.com/falabellaCO/156646830_04"
+  ],
+  "CONTROLDUALSENSEREMIXGREEN|PS5": [
+   "https://media.falabella.com/falabellaCO/156646972_01",
+   "https://media.falabella.com/falabellaCO/156646972_02",
+   "https://media.falabella.com/falabellaCO/156646972_03",
+   "https://media.falabella.com/falabellaCO/156646972_04"
+  ],
+  "CONTROLDUALSENSEGALACTICPURPLE|PS5": [
+   "https://media.falabella.com/falabellaCO/156647039_01",
+   "https://media.falabella.com/falabellaCO/156647039_02",
+   "https://media.falabella.com/falabellaCO/156647039_03",
+   "https://media.falabella.com/falabellaCO/156647039_04"
+  ],
+  "UNCHARTEDTHELOSTLEGACY|PS4": [
+   "https://media.falabella.com/falabellaCO/157112229_01",
+   "https://media.falabella.com/falabellaCO/157112229_02",
+   "https://media.falabella.com/falabellaCO/157112229_03",
+   "https://media.falabella.com/falabellaCO/157112229_04"
+  ],
+  "DOOMETERNAL|PS4": [
+   "https://media.falabella.com/falabellaCO/157319101_01",
+   "https://media.falabella.com/falabellaCO/157319101_02",
+   "https://media.falabella.com/falabellaCO/157319101_03",
+   "https://media.falabella.com/falabellaCO/157319101_04"
+  ],
+  "STARFOXSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/157319207_01",
+   "https://media.falabella.com/falabellaCO/157319207_02",
+   "https://media.falabella.com/falabellaCO/157319207_03"
+  ],
+  "YOSHIANDTHEMYSTERIOUSBOOK|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/157319341_01",
+   "https://media.falabella.com/falabellaCO/157319341_02",
+   "https://media.falabella.com/falabellaCO/157319341_03",
+   "https://media.falabella.com/falabellaCO/157319341_04"
+  ],
+  "DRAGONBALLSPARKINGZERO|SWITCH": [
+   "https://media.falabella.com/falabellaCO/157319700_01",
+   "https://media.falabella.com/falabellaCO/157319700_02",
+   "https://media.falabella.com/falabellaCO/157319700_03",
+   "https://media.falabella.com/falabellaCO/157319700_04"
+  ],
+  "STRAY|SWITCH": [
+   "https://media.falabella.com/falabellaCO/157319771_01",
+   "https://media.falabella.com/falabellaCO/157319771_02",
+   "https://media.falabella.com/falabellaCO/157319771_03",
+   "https://media.falabella.com/falabellaCO/157319771_04"
+  ],
+  "HALOCAMPAIGNEVOLVED|PS5": [
+   "https://media.falabella.com/falabellaCO/157670516_01",
+   "https://media.falabella.com/falabellaCO/157670516_02",
+   "https://media.falabella.com/falabellaCO/157670516_03",
+   "https://media.falabella.com/falabellaCO/157670516_04",
+   "https://media.falabella.com/falabellaCO/157670516_05"
+  ],
+  "IPADA16128GBSILVER|APPLE": [
+   "https://media.falabella.com/falabellaCO/157672708_01",
+   "https://media.falabella.com/falabellaCO/157672708_02",
+   "https://media.falabella.com/falabellaCO/157672708_03",
+   "https://media.falabella.com/falabellaCO/157672708_04"
+  ],
+  "RINGFITADVENTURE|SWITCH": [
+   "https://media.falabella.com/falabellaCO/157804519_01",
+   "https://media.falabella.com/falabellaCO/157804519_02",
+   "https://media.falabella.com/falabellaCO/157804519_03",
+   "https://media.falabella.com/falabellaCO/157804519_04"
+  ],
+  "CAPTAINTSUBASA2WORLDFIGHTERS|PS5": [
+   "https://media.falabella.com/falabellaCO/158014801_01",
+   "https://media.falabella.com/falabellaCO/158014801_02",
+   "https://media.falabella.com/falabellaCO/158014801_03",
+   "https://media.falabella.com/falabellaCO/158014801_04"
+  ],
+  "METALGEARSOLIDMASTERCOLLECTIONVOL2|PS5": [
+   "https://media.falabella.com/falabellaCO/158089999_01",
+   "https://media.falabella.com/falabellaCO/158089999_02",
+   "https://media.falabella.com/falabellaCO/158089999_03",
+   "https://media.falabella.com/falabellaCO/158089999_04",
+   "https://media.falabella.com/falabellaCO/158089999_05"
+  ],
+  "CAPTAINTSUBASA2WORLDFIGHTERS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/158090242_01",
+   "https://media.falabella.com/falabellaCO/158090242_02",
+   "https://media.falabella.com/falabellaCO/158090242_03",
+   "https://media.falabella.com/falabellaCO/158090242_04"
+  ],
+  "ONIMUSHAWAYOFTHESWORD|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/158091052_01",
+   "https://media.falabella.com/falabellaCO/158091052_02",
+   "https://media.falabella.com/falabellaCO/158091052_03",
+   "https://media.falabella.com/falabellaCO/158091052_04"
+  ],
+  "ONIMUSHAWAYOFTHESWORDSTEELBOOKEDITIONSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/158091277_01",
+   "https://media.falabella.com/falabellaCO/158091277_02",
+   "https://media.falabella.com/falabellaCO/158091277_03",
+   "https://media.falabella.com/falabellaCO/158091277_04"
+  ],
+  "EASPORTSFC27|PS5": [
+   "https://media.falabella.com/falabellaCO/158264307_01",
+   "https://media.falabella.com/falabellaCO/158264307_02",
+   "https://media.falabella.com/falabellaCO/158264307_03",
+   "https://media.falabella.com/falabellaCO/158264307_04"
+  ],
+  "CONSOLANINTENDOSWITCHOLEDBLANCA|SWITCH": [
+   "https://media.falabella.com/falabellaCO/158309569_01",
+   "https://media.falabella.com/falabellaCO/158309569_02",
+   "https://media.falabella.com/falabellaCO/158309569_03",
+   "https://media.falabella.com/falabellaCO/158309569_04"
+  ],
+  "PARLANTEMARSHALLACTONIIICOLORCREMA|MARSHALL": [
+   "https://media.falabella.com/falabellaCO/158683846_01",
+   "https://media.falabella.com/falabellaCO/158683846_02",
+   "https://media.falabella.com/falabellaCO/158683846_03",
+   "https://media.falabella.com/falabellaCO/158683846_04",
+   "https://media.falabella.com/falabellaCO/158683846_05",
+   "https://media.falabella.com/falabellaCO/158683846_06"
+  ],
+  "CONSOLANINTENDOSWITCH2MARIO3MESESONLINE|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/158714478_01",
+   "https://media.falabella.com/falabellaCO/158714478_02",
+   "https://media.falabella.com/falabellaCO/158714478_03",
+   "https://media.falabella.com/falabellaCO/158714478_04",
+   "https://media.falabella.com/falabellaCO/158714478_05",
+   "https://media.falabella.com/falabellaCO/158714478_06",
+   "https://media.falabella.com/falabellaCO/158714478_07"
+  ],
+  "CONSOLANINTENDOSWITCH2ESTANDAR|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/158716406_01",
+   "https://media.falabella.com/falabellaCO/158716406_02",
+   "https://media.falabella.com/falabellaCO/158716406_03",
+   "https://media.falabella.com/falabellaCO/158716406_04",
+   "https://media.falabella.com/falabellaCO/158716406_05"
+  ],
+  "GORRATOMMYHILFIGERCOLORBLANCO|TOMMY": [
+   "https://media.falabella.com/falabellaCO/158791381_01",
+   "https://media.falabella.com/falabellaCO/158791381_02",
+   "https://media.falabella.com/falabellaCO/158791381_03",
+   "https://media.falabella.com/falabellaCO/158791381_04"
+  ],
+  "FIREEMBLEMFORTUNESWEAVE|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/159244880_01",
+   "https://media.falabella.com/falabellaCO/159244880_02",
+   "https://media.falabella.com/falabellaCO/159244880_03",
+   "https://media.falabella.com/falabellaCO/159244880_04"
+  ],
+  "SPLATOONRAIDERS|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/159245006_01",
+   "https://media.falabella.com/falabellaCO/159245006_02",
+   "https://media.falabella.com/falabellaCO/159245006_03",
+   "https://media.falabella.com/falabellaCO/159245006_04"
+  ],
+  "XENOBLADECHRONICLES2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/159245292_01",
+   "https://media.falabella.com/falabellaCO/159245292_02",
+   "https://media.falabella.com/falabellaCO/159245292_03"
+  ],
+  "XENOBLADECHRONICLESXDEFINITIVEEDITION|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/159282009_01",
+   "https://media.falabella.com/falabellaCO/159282009_02",
+   "https://media.falabella.com/falabellaCO/159282009_03",
+   "https://media.falabella.com/falabellaCO/159282009_04"
+  ],
+  "GAMEANDWATCHSUPERMARIOBROS|NINTENDO": [
+   "https://media.falabella.com/falabellaCO/159284447_01",
+   "https://media.falabella.com/falabellaCO/159284447_02",
+   "https://media.falabella.com/falabellaCO/159284447_03",
+   "https://media.falabella.com/falabellaCO/159284447_04"
+  ],
+  "GAMEANDWATCHZELDA|NINTENDO": [
+   "https://media.falabella.com/falabellaCO/159284792_01",
+   "https://media.falabella.com/falabellaCO/159284792_02",
+   "https://media.falabella.com/falabellaCO/159284792_03",
+   "https://media.falabella.com/falabellaCO/159284792_04"
+  ],
+  "ASSASSINSCREEDORIGINS|PS4": [
+   "https://media.falabella.com/falabellaCO/159286638_01",
+   "https://media.falabella.com/falabellaCO/159286638_02",
+   "https://media.falabella.com/falabellaCO/159286638_03",
+   "https://media.falabella.com/falabellaCO/159286638_04"
+  ],
+  "ACECOMBAT8WINGSOFTHEVE|PS5": [
+   "https://media.falabella.com/falabellaCO/159289203_01",
+   "https://media.falabella.com/falabellaCO/159289203_02",
+   "https://media.falabella.com/falabellaCO/159289203_03",
+   "https://media.falabella.com/falabellaCO/159289203_04"
+  ],
+  "MOUSEPIFORHIRE|PS5": [
+   "https://media.falabella.com/falabellaCO/159289367_01",
+   "https://media.falabella.com/falabellaCO/159289367_02",
+   "https://media.falabella.com/falabellaCO/159289367_03",
+   "https://media.falabella.com/falabellaCO/159289367_04"
+  ],
+  "TORMENTEDSOULS2|PS5": [
+   "https://media.falabella.com/falabellaCO/159289670_01",
+   "https://media.falabella.com/falabellaCO/159289670_02",
+   "https://media.falabella.com/falabellaCO/159289670_03",
+   "https://media.falabella.com/falabellaCO/159289670_04"
+  ],
+  "THEBLOODOFDAWNWALKER|PS5": [
+   "https://media.falabella.com/falabellaCO/159289825_01",
+   "https://media.falabella.com/falabellaCO/159289825_02",
+   "https://media.falabella.com/falabellaCO/159289825_03",
+   "https://media.falabella.com/falabellaCO/159289825_04"
+  ],
+  "CONSOLAPLAYSTATION5SLIMDISCO|PS5": [
+   "https://media.falabella.com/falabellaCO/159290048_01",
+   "https://media.falabella.com/falabellaCO/159290048_02",
+   "https://media.falabella.com/falabellaCO/159290048_03",
+   "https://media.falabella.com/falabellaCO/159290048_04",
+   "https://media.falabella.com/falabellaCO/159290048_05"
+  ],
+  "MARVELSWOLVERINE|PS5": [
+   "https://media.falabella.com/falabellaCO/159330091_01",
+   "https://media.falabella.com/falabellaCO/159330091_02",
+   "https://media.falabella.com/falabellaCO/159330091_03",
+   "https://media.falabella.com/falabellaCO/159330091_04"
+  ],
+  "PARLANTEMARSHALLACTONIIICOLORNEGRO|MARSHALL": [
+   "https://media.falabella.com/falabellaCO/160348052_01",
+   "https://media.falabella.com/falabellaCO/160348052_02",
+   "https://media.falabella.com/falabellaCO/160348052_03",
+   "https://media.falabella.com/falabellaCO/160348052_04",
+   "https://media.falabella.com/falabellaCO/160348052_05"
+  ],
+  "CALLOFDUTYMODERNWARFARE4|PS5": [
+   "https://media.falabella.com/falabellaCO/160373262_01",
+   "https://media.falabella.com/falabellaCO/160373262_02",
+   "https://media.falabella.com/falabellaCO/160373262_03",
+   "https://media.falabella.com/falabellaCO/160373262_04"
+  ],
+  "CALLOFDUTYMODERNWARFARE4CODEINBOX|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160478022_01",
+   "https://media.falabella.com/falabellaCO/160478022_02",
+   "https://media.falabella.com/falabellaCO/160478022_03",
+   "https://media.falabella.com/falabellaCO/160478022_04",
+   "https://media.falabella.com/falabellaCO/160478022_05"
+  ],
+  "DRAGONQUESTXISECHOESOFANELUSIVEAGEDEFINITIVEEDITION|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160480737_01",
+   "https://media.falabella.com/falabellaCO/160480737_02",
+   "https://media.falabella.com/falabellaCO/160480737_03",
+   "https://media.falabella.com/falabellaCO/160480737_04"
+  ],
+  "ELDENRINGTARNISHEDEDITION|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160483418_01",
+   "https://media.falabella.com/falabellaCO/160483418_02",
+   "https://media.falabella.com/falabellaCO/160483418_03",
+   "https://media.falabella.com/falabellaCO/160483418_04",
+   "https://media.falabella.com/falabellaCO/160483418_05"
+  ],
+  "ITTAKESTWO|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160484091_01",
+   "https://media.falabella.com/falabellaCO/160484091_02",
+   "https://media.falabella.com/falabellaCO/160484091_03",
+   "https://media.falabella.com/falabellaCO/160484091_04",
+   "https://media.falabella.com/falabellaCO/160484091_05",
+   "https://media.falabella.com/falabellaCO/160484091_06"
+  ],
+  "LEGOBATMANLEGACYOFTHEDARKKNIGHT|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160484429_01",
+   "https://media.falabella.com/falabellaCO/160484429_02",
+   "https://media.falabella.com/falabellaCO/160484429_03",
+   "https://media.falabella.com/falabellaCO/160484429_04",
+   "https://media.falabella.com/falabellaCO/160484429_05"
+  ],
+  "MINECRAFT|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160488349_01",
+   "https://media.falabella.com/falabellaCO/160488349_02",
+   "https://media.falabella.com/falabellaCO/160488349_03",
+   "https://media.falabella.com/falabellaCO/160488349_04"
+  ],
+  "NINTENDOSWITCHSPORTSRESORT|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160488676_01",
+   "https://media.falabella.com/falabellaCO/160488676_02",
+   "https://media.falabella.com/falabellaCO/160488676_03",
+   "https://media.falabella.com/falabellaCO/160488676_04",
+   "https://media.falabella.com/falabellaCO/160488676_05"
+  ],
+  "EASPORTSFC27|PS4": [
+   "https://media.falabella.com/falabellaCO/160488775_01",
+   "https://media.falabella.com/falabellaCO/160488775_02",
+   "https://media.falabella.com/falabellaCO/160488775_03",
+   "https://media.falabella.com/falabellaCO/160488775_04"
+  ],
+  "SILENTHILLTOWNFALL|PS5": [
+   "https://media.falabella.com/falabellaCO/160490254_01",
+   "https://media.falabella.com/falabellaCO/160490254_02",
+   "https://media.falabella.com/falabellaCO/160490254_03",
+   "https://media.falabella.com/falabellaCO/160490254_04"
+  ],
+  "MEMORIAMICROSDEXPRESS512GBSANDISK|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160543293_01",
+   "https://media.falabella.com/falabellaCO/160543293_02",
+   "https://media.falabella.com/falabellaCO/160543293_03",
+   "https://media.falabella.com/falabellaCO/160543293_04",
+   "https://media.falabella.com/falabellaCO/160543293_05",
+   "https://media.falabella.com/falabellaCO/160543293_06"
+  ],
+  "NBA2K27|PS5": [
+   "https://media.falabella.com/falabellaCO/160543961_01",
+   "https://media.falabella.com/falabellaCO/160543961_02",
+   "https://media.falabella.com/falabellaCO/160543961_03",
+   "https://media.falabella.com/falabellaCO/160543961_04",
+   "https://media.falabella.com/falabellaCO/160543961_05"
+  ],
+  "SSDM2S880R1TBCONDISIPADOR|FANXIANG": [
+   "https://media.falabella.com/falabellaCO/160547206_01",
+   "https://media.falabella.com/falabellaCO/160547206_02",
+   "https://media.falabella.com/falabellaCO/160547206_03",
+   "https://media.falabella.com/falabellaCO/160547206_04",
+   "https://media.falabella.com/falabellaCO/160547206_05",
+   "https://media.falabella.com/falabellaCO/160547206_06"
+  ],
+  "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5": [
+   "https://media.falabella.com/falabellaCO/160840658_01",
+   "https://media.falabella.com/falabellaCO/160840658_02",
+   "https://media.falabella.com/falabellaCO/160840658_03",
+   "https://media.falabella.com/falabellaCO/160840658_04"
+  ],
+  "GORRATOMMYHILFIGERCOLORNEGRO|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923791_01",
+   "https://media.falabella.com/falabellaCO/160923791_02",
+   "https://media.falabella.com/falabellaCO/160923791_03",
+   "https://media.falabella.com/falabellaCO/160923791_04"
+  ],
+  "GORRATOMMYHILFIGERCOLORROJO|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923793_01",
+   "https://media.falabella.com/falabellaCO/160923793_02"
+  ],
+  "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923795_01",
+   "https://media.falabella.com/falabellaCO/160923795_02",
+   "https://media.falabella.com/falabellaCO/160923795_03"
+  ],
+  "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923797_01",
+   "https://media.falabella.com/falabellaCO/160923797_02",
+   "https://media.falabella.com/falabellaCO/160923797_03"
+  ],
+  "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923799_01",
+   "https://media.falabella.com/falabellaCO/160923799_02",
+   "https://media.falabella.com/falabellaCO/160923799_03",
+   "https://media.falabella.com/falabellaCO/160923799_04"
+  ],
+  "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY": [
+   "https://media.falabella.com/falabellaCO/160923801_01",
+   "https://media.falabella.com/falabellaCO/160923801_02"
+  ],
+  "BEASTOFREINCARNATION|PS5": [
+   "https://media.falabella.com/falabellaCO/160923805_01",
+   "https://media.falabella.com/falabellaCO/160923805_02",
+   "https://media.falabella.com/falabellaCO/160923805_03",
+   "https://media.falabella.com/falabellaCO/160923805_04",
+   "https://media.falabella.com/falabellaCO/160923805_05",
+   "https://media.falabella.com/falabellaCO/160923805_06"
+  ],
+  "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5": [
+   "https://media.falabella.com/falabellaCO/160923808_01",
+   "https://media.falabella.com/falabellaCO/160923808_02",
+   "https://media.falabella.com/falabellaCO/160923808_03",
+   "https://media.falabella.com/falabellaCO/160923808_04",
+   "https://media.falabella.com/falabellaCO/160923808_05"
+  ],
+  "MARVELTOKONFIGHTINGSOULS|PS5": [
+   "https://media.falabella.com/falabellaCO/160923810_01",
+   "https://media.falabella.com/falabellaCO/160923810_02",
+   "https://media.falabella.com/falabellaCO/160923810_03",
+   "https://media.falabella.com/falabellaCO/160923810_04",
+   "https://media.falabella.com/falabellaCO/160923810_05",
+   "https://media.falabella.com/falabellaCO/160923810_06",
+   "https://media.falabella.com/falabellaCO/160923810_07",
+   "https://media.falabella.com/falabellaCO/160923810_08",
+   "https://media.falabella.com/falabellaCO/160923810_09",
+   "https://media.falabella.com/falabellaCO/160923810_90"
+  ],
+  "RESONANCEAPLAGUETALELEGACY|PS5": [
+   "https://media.falabella.com/falabellaCO/160923812_01",
+   "https://media.falabella.com/falabellaCO/160923812_02",
+   "https://media.falabella.com/falabellaCO/160923812_03",
+   "https://media.falabella.com/falabellaCO/160923812_04",
+   "https://media.falabella.com/falabellaCO/160923812_05",
+   "https://media.falabella.com/falabellaCO/160923812_06"
+  ],
+  "GRANBLUEFANTASYRELINKENDLESSRAGNAROKSW2|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/160923814_01",
+   "https://media.falabella.com/falabellaCO/160923814_02",
+   "https://media.falabella.com/falabellaCO/160923814_03",
+   "https://media.falabella.com/falabellaCO/160923814_04",
+   "https://media.falabella.com/falabellaCO/160923814_05"
+  ],
+  "MALETAVIAJERAPLAYSTATION5|PS5": [
+   "https://media.falabella.com/falabellaCO/160924195_01",
+   "https://media.falabella.com/falabellaCO/160924195_02",
+   "https://media.falabella.com/falabellaCO/160924195_03",
+   "https://media.falabella.com/falabellaCO/160924195_04",
+   "https://media.falabella.com/falabellaCO/160924195_05",
+   "https://media.falabella.com/falabellaCO/160924195_06",
+   "https://media.falabella.com/falabellaCO/160924195_07"
+  ],
+  "MICROSDEXPRESSSAMSUNG256GB|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/161015339_01",
+   "https://media.falabella.com/falabellaCO/161015339_02"
+  ],
+  "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": [
+   "https://media.falabella.com/falabellaCO/161015507_01",
+   "https://media.falabella.com/falabellaCO/161015507_02",
+   "https://media.falabella.com/falabellaCO/161015507_03",
+   "https://media.falabella.com/falabellaCO/161015507_04",
+   "https://media.falabella.com/falabellaCO/161015507_05",
+   "https://media.falabella.com/falabellaCO/161015507_06"
+  ]
  }
 }
