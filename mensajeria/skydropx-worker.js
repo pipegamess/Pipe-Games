@@ -2294,9 +2294,11 @@ async function rutasSync(req, env, url, responder, ctx) {
         if (!x || !/^FA-\d+$/.test(String(x.id)) || Date.parse(x.fecha) < p.desde) continue;
         const ped = { id: String(x.id), canal: "FA", fecha: String(x.fecha), estado: String(x.estado || "pending").slice(0, 60),
           items: (x.items || []).slice(0, 20).map(i => ({ ref: String(i.ref || "").slice(0, 40), var: "", titulo: String(i.titulo || "").slice(0, 200), cant: Number(i.cant) || 1, unit: Number(i.unit) || 0 })),
-          cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: String(x.plataforma || "FALABELLA IBIS").slice(0, 40), neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300) };
+          cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: String(x.plataforma || "FALABELLA IBIS").slice(0, 40), neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300),
+          // número de ORDEN de Falabella (el que empieza por 32…), para la nota del Excel en lugar del número de envío
+          envio: /^\d{6,15}$/.test(String(x.numero || "")) ? "ORDEN " + x.numero : "" };
         const v = p.lista[ped.id];
-        if (v && v.estado === ped.estado) continue;
+        if (v && v.estado === ped.estado && (v.envio || !ped.envio)) continue;
         p.lista[ped.id] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
         if (!v && ped.estado !== "cancelled") { nuevos++; await avisarVentaUnaVez(env, ped.id, "🟢 Venta en Falabella", `${ped.items.map(i => i.titulo).join(", ")} · ${ped.plataforma}`); }
         else cambios++;

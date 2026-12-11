@@ -173,7 +173,7 @@ async function enviarPedidosFA() {
     const pct = [...new Set(lineas.map(x => Math.round(tasa(x.titulo) * 100) + "%"))].join("/") || "15%";
     const neto = Math.round(bruto - bruto * 0.02 - comision - (lineas.length ? envio : 0));
     const estados = lista(o.Statuses && (o.Statuses.Status || o.Statuses)).map(x => x && typeof x === "object" ? Object.values(x).join(",") : String(x)).join(",");
-    return { id: "FA-" + o.OrderId, fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
+    return { id: "FA-" + o.OrderId, numero: String(o.OrderNumber || ""), fecha: new Date(String(o.CreatedAt).replace(" ", "T") + "-05:00").toISOString(),
       estado: !lineas.length ? "cancelled" : estados || "pending", items: lineas,
       cliente: nombreCorto(o.CustomerFirstName, o.CustomerLastName), plataforma, neto,
       detalle: `Falabella pedido ${o.OrderNumber || o.OrderId}: venta $${bruto} − impuesto 2% − comisión ${pct} − envío $${envio} = $${neto}` };
