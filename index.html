@@ -2021,7 +2021,7 @@ input,select,textarea{font-size:16px!important}
 <!-- ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ -->
 <section class="pg-info" aria-label="Información">
  <div class="pg-info-in">
-  <div class="pg-nov" id="novedades">
+  <div class="pg-nov" id="novedades" hidden>
    <h2>🔔 Entérate primero de lo que llega</h2>
    <p>Suscríbete y te escribo al correo apenas lleguen juegos nuevos, reingresos o preventas de tu consola. Sin spam: solo novedades, y puedes cancelar cuando quieras.</p>
    <form id="pgNovForm" novalidate>
@@ -2075,7 +2075,7 @@ input,select,textarea{font-size:16px!important}
   <div class="pg-pie-marca"><img src="portadas/sitio/logo.webp" alt=""><div><b>PIPE GAMES</b><small>Tienda Virtual en Bogotá · 6 años en el mercado</small></div></div>
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
-      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
+      <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a id="pgNovPie" hidden href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
       <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y Condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
