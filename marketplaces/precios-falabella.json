@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-12T03:01:28.306Z","productos":{
+{"actualizado":"2026-12-12T03:04:02.720Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -46,7 +46,7 @@
 "CRASHBANDICOOT4|SWITCH":[{"sku":"0485","publicado":155990,"precio":240000,"oferta":155990,"estado":"active","stock":6}],
 "CRASHBANDICOOTNSANETRILOGYGOTY|PS4":[{"sku":"0767","publicado":159990,"precio":225000,"oferta":159990,"estado":"active","stock":4}],
 "CRASHBANDICOOTNSANETRILOGY|SWITCH":[{"sku":"0769","publicado":155990,"precio":199000,"oferta":155990,"estado":"active","stock":6}],
-"CRASHTEAMRUMBLEDELUXE|PS4":[{"sku":"0220","publicado":100990,"precio":150000,"oferta":100990,"estado":"active","stock":2}],
+"CRASHTEAMRUMBLEDELUXE|PS4":[{"sku":"0220","publicado":100990,"precio":150000,"oferta":100990,"estado":"active","stock":1}],
 "CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":1}],
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":0}],
@@ -90,7 +90,7 @@
 "FATALFRAMEMAIDENOFBLACKWATERJPN|PS4":[{"sku":"0717","publicado":249990,"precio":350000,"oferta":249990,"estado":"active","stock":4}],
 "FINALFANTASYIVICOLLECTIONANNIVERSARY|PS4":[{"sku":"0663","publicado":245990,"precio":299000,"oferta":245990,"estado":"active","stock":1}],
 "FINALFANTASYXVI|PS5":[{"sku":"0103","publicado":145990,"precio":290000,"oferta":145990,"estado":"active","stock":2},{"sku":"0783","publicado":145990,"precio":190990,"oferta":145990,"estado":"active","stock":2}],
-"FIREEMBLEMFORTUNESWEAVE|SWITCH2":[{"sku":"0980","publicado":335990,"precio":399990,"oferta":335990,"estado":"active","stock":1}],
+"FIREEMBLEMFORTUNESWEAVE|SWITCH2":[{"sku":"0980","publicado":335990,"precio":399990,"oferta":335990,"estado":"active","stock":0}],
 "FORSPOKEN|PS5":[{"sku":"0226","publicado":119990,"precio":180000,"oferta":119990,"estado":"active","stock":1}],
 "GAMEANDWATCHSUPERMARIOBROS|NINTENDO":[{"sku":"0990","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":8}],
 "GAMEANDWATCHZELDA|NINTENDO":[{"sku":"0995","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":11}],
@@ -174,7 +174,7 @@
 "METROIDPRIME4BEYOND|SWITCH2":[{"sku":"0638","publicado":259990,"precio":399000,"oferta":259990,"estado":"active","stock":3}],
 "METROIDPRIMEREMASTERED|SWITCH":[{"sku":"0627","publicado":197990,"precio":299000,"oferta":197990,"estado":"active","stock":1}],
 "MICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":28}],
-"MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4":[{"sku":"0537","publicado":169990,"precio":235990,"oferta":169990,"estado":"active","stock":1}],
+"MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4":[{"sku":"0537","publicado":169990,"precio":235990,"oferta":169990,"estado":"active","stock":0}],
 "MINECRAFTSTARTERCOLLECTION|PS4":[{"sku":"0779","publicado":155990,"precio":230000,"oferta":155990,"estado":"active","stock":3}],
 "MINECRAFT|PS5":[{"sku":"0533","publicado":167990,"precio":230000,"oferta":167990,"estado":"active","stock":9}],
 "MINECRAFT|SWITCH":[{"sku":"0113","publicado":143990,"precio":250000,"oferta":143990,"estado":"active","stock":10}],
