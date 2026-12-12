@@ -1528,7 +1528,7 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 #pgPortadaModal .caja{background:#12121a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
 #pgPortadaModal h3{margin:0;font-family:'Rajdhani',sans-serif;font-size:22px}
 #pgPortadaModal label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a5a5bf;font-weight:600}
-#pgPortadaModal input{font:500 14px 'Barlow',sans-serif;color:#e8e8f0;background:#1a1a26;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px}
+#pgPortadaModal input,#pgPortadaModal textarea{font:500 14px 'Barlow',sans-serif;color:#e8e8f0;background:#1a1a26;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px}
 #pgPortadaModal .btns{display:flex;gap:8px;margin-top:4px}
 #pgPortadaModal button{flex:1;font:700 14px 'Barlow',sans-serif;border-radius:9px;padding:11px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e8e8f0}
 #pgPortadaModal button.ok{background:#e8e8f0;color:#0a0a0f;border-color:#e8e8f0}
@@ -5689,7 +5689,9 @@ function pgAbrirResenas() {
   pgAbrirPortada(); // reutiliza la misma ventana
   const caja = document.querySelector("#pgPortadaModal .caja"), r = PG_RESENAS;
   caja.innerHTML = `<h3>Reseñas de Google</h3>
-    <p class="msg" style="margin:0">Copia estos datos de tu Perfil de Empresa en Google. Actualízalos cuando cambie tu calificación.</p>
+    <p class="msg" style="margin:0">1) Abre tu perfil · 2) Copia la calificación y el número de reseñas · 3) Pégalo abajo y Guardar.</p>
+    <button type="button" onclick="pgResAbrirPerfil()">🔗 Abrir mi Perfil de Google</button>
+    <label>Pega aquí lo que copiaste (opcional)<textarea id="pgRPegar" rows="2" placeholder="Ej: 5,0 ★★★★★ 31 reseñas" oninput="pgResLeerPegado()" style="resize:vertical"></textarea></label>
     <label>Calificación (ej. 4,9)<input id="pgRRat" inputmode="decimal" maxlength="3"></label>
     <label>Número de reseñas<input id="pgRTot" inputmode="numeric" maxlength="5"></label>
     <label>Enlace para ver tu perfil (Compartir perfil)<input id="pgRMaps" placeholder="https://maps.app.goo.gl/..."></label>
@@ -5700,6 +5702,21 @@ function pgAbrirResenas() {
   document.getElementById("pgRTot").value = r.total || "";
   document.getElementById("pgRMaps").value = r.maps || "";
   document.getElementById("pgREsc").value = r.escribir || "";
+}
+function pgResAbrirPerfil() {
+  const u = (PG_RESENAS.maps || "https://g.page/r/CRNZ8IlfEPtlEBM");
+  window.open(u, "_blank", "noopener");
+}
+/* Lee calificación y total de un texto copiado de Google (ej. "5,0 ★★★★★ (31)" o "4,9 · 31 reseñas") */
+function pgResLeerPegado() {
+  const t = (document.getElementById("pgRPegar").value || "").replace(/\u00a0/g, " ");
+  const msg = document.getElementById("pgRMsg");
+  const rat = t.match(/\b([1-5])[,.](\d)\b/);
+  let tot = t.match(/(\d[\d.]*)\s*(?:reseñas|reseña|opiniones|opinión|reviews?|calificaciones)/i) || t.match(/\((\d[\d.]*)\)/);
+  if (!tot) { const nums = (t.replace(/\b[1-5][,.]\d\b/, " ").match(/\b\d{1,5}\b/g) || []); if (nums.length) tot = [0, nums[0]]; }
+  if (rat) document.getElementById("pgRRat").value = rat[1] + "," + rat[2];
+  if (tot) document.getElementById("pgRTot").value = String(tot[1]).replace(/\D/g, "");
+  msg.textContent = (rat || tot) ? "Listo: revisa los números y toca Guardar." : (t.trim() ? "No encontré los números; escríbelos a mano." : "");
 }
 function pgGuardarResenas() {
   const msg = document.getElementById("pgRMsg");
