@@ -127,6 +127,30 @@ const ETIQUETAS = mEtq ? JSON.parse(mEtq[1]) : {};
 
 // Página de texto simple (pipegames.com.co/stock/) para que el agente de IA de WhatsApp (Meta Business Agent)
 // la lea como "sitio web": cada producto con consola, precio y si está disponible o agotado.
+function paginaDisponibles(texto) {
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const lineas = texto.trim().split("\n");
+  let html = "", enLista = false;
+  for (const l of lineas) {
+    if (/^- /.test(l)) { if (!enLista) { html += "<ul>\n"; enLista = true; } html += "<li>" + esc(l.slice(2)) + "</li>\n"; continue; }
+    if (enLista) { html += "</ul>\n"; enLista = false; }
+    if (!l.trim()) continue;
+    html += (/^[A-Z0-9 ]+ \(\d+\)$/.test(l) && !/^PRODUCTOS/.test(l) ? "<h2>" : "<p>") + esc(l) + (/^[A-Z0-9 ]+ \(\d+\)$/.test(l) && !/^PRODUCTOS/.test(l) ? "</h2>" : "</p>") + "\n";
+  }
+  if (enLista) html += "</ul>\n";
+  const contenido = `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pipe Games - Productos disponibles</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px;line-height:1.45}h2{margin-top:2em;border-bottom:2px solid #ccc}li{margin:2px 0}</style>
+</head><body>
+<h1>Pipe Games - Productos disponibles</h1>
+${html}</body></html>
+`;
+  const dir = path.join(RAIZ, "stock", "disponibles"), destino = path.join(dir, "index.html");
+  fs.mkdirSync(dir, { recursive: true });
+  if (!fs.existsSync(destino) || fs.readFileSync(destino, "utf8") !== contenido) fs.writeFileSync(destino, contenido);
+}
+
 function paginaStock(filas) {
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const precio = f => "$" + Number(f.price.replace(/\D/g, "")).toLocaleString("es-CO");
@@ -185,6 +209,8 @@ ${cuerpo}</body></html>
   const dTxt = path.join(dir, "disponibles.txt");
   const viejoTxt = fs.existsSync(dTxt) ? fs.readFileSync(dTxt, "utf8") : "";
   if (viejoTxt.replace(/^Lista actualizada.*\n/, "") !== cuerpoTxt) fs.writeFileSync(dTxt, "Lista actualizada el " + fechaTxt + ".\n" + cuerpoTxt);
+  // La misma lista como página web (pipegames.com.co/stock/disponibles/): la app de WhatsApp Business no acepta enlaces .txt
+  paginaDisponibles(fs.readFileSync(dTxt, "utf8"));
   const antes = fs.existsSync(destino) ? fs.readFileSync(destino, "utf8") : "";
   const sinFecha = t => t.replace(/Actualizado: [^(]*\(/, "Actualizado: (");
   if (sinFecha(antes) === sinFecha(contenido)) return; // solo se reescribe si cambió algo además de la fecha
