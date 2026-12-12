@@ -194,19 +194,9 @@
   "ean": "887256115364",
   "desde": "2026-12-12T16:16:32.372Z"
  },
- "SPLATOON3|SWITCH": {
-  "nombre": "SPLATOON 3 (SWITCH)",
-  "ean": "",
-  "desde": "2026-12-12T17:31:29.154Z"
- },
  "MARIOKARTWORLD|SWITCH2": {
   "nombre": "MARIO KART WORLD (SWITCH 2)",
   "ean": "",
   "desde": "2026-12-12T18:01:33.873Z"
- },
- "KIRBYANDTHEFORGOTTENLAND|SWITCH": {
-  "nombre": "KIRBY AND THE FORGOTTEN LAND (SWITCH)",
-  "ean": "045496597955",
-  "desde": "2026-12-12T19:08:27.798Z"
  }
 }
