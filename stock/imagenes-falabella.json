@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T07:54:55.939Z",
+ "actualizado": "2026-12-12T02:31:01.524Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -197,7 +197,7 @@
   "HOGWARTSLEGACY|PS4": "https://media.falabella.com/falabellaCO/155691642_01",
   "MARIOPARTYSUPERSTARS|SWITCH": "https://media.falabella.com/falabellaCO/155691717_01",
   "JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/155691787_01",
-  "THECREWMOTORFEST|PS4": "https://storage.googleapis.com/provider-media-service-production/c756991e-872f-4be1-9dda-09442187a503",
+  "THECREWMOTORFEST|PS4": "https://media.falabella.com/falabellaCO/155691789_01",
   "CRASHTEAMRUMBLEDELUXE|PS4": "https://storage.googleapis.com/provider-media-service-production/f0320d3d-d9bd-4f9a-9b3c-d2dabf5e44e9",
   "SPLATOON3|SWITCH": "https://media.falabella.com/falabellaCO/155691836_01",
   "TEKKEN8|PS5": "https://media.falabella.com/falabellaCO/155691873_01",
@@ -1442,10 +1442,10 @@
    "https://media.falabella.com/falabellaCO/155691787_04"
   ],
   "THECREWMOTORFEST|PS4": [
-   "https://storage.googleapis.com/provider-media-service-production/c756991e-872f-4be1-9dda-09442187a503",
-   "https://storage.googleapis.com/provider-media-service-production/ed8957ed-0aa1-4572-8c63-58181e4f55e9",
-   "https://storage.googleapis.com/provider-media-service-production/7d27ce3a-4c24-4f81-9404-f777974bc0e1",
-   "https://storage.googleapis.com/provider-media-service-production/3cee4759-d6cb-439d-9310-7d06b2421e92"
+   "https://media.falabella.com/falabellaCO/155691789_01",
+   "https://media.falabella.com/falabellaCO/155691789_02",
+   "https://media.falabella.com/falabellaCO/155691789_03",
+   "https://media.falabella.com/falabellaCO/155691789_04"
   ],
   "CRASHTEAMRUMBLEDELUXE|PS4": [
    "https://storage.googleapis.com/provider-media-service-production/f0320d3d-d9bd-4f9a-9b3c-d2dabf5e44e9",
