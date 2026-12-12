@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-12T19:08:27.967Z","productos":{
+{"actualizado":"2026-12-12T19:09:23.831Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":3}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -136,7 +136,7 @@
 "KINGDOMCOMEDELIVERANCEII|PS5":[{"sku":"0507","publicado":194990,"precio":399000,"oferta":194990,"estado":"active","stock":1}],
 "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5":[{"sku":"01031","publicado":199990,"precio":249990,"oferta":199990,"estado":"active","stock":3}],
 "KIRBYAIRRIDERS|SWITCH2":[{"sku":"0637","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":6}],
-"KIRBYANDTHEFORGOTTENLAND|SWITCH":[{"sku":"0135","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":1}],
+"KIRBYANDTHEFORGOTTENLAND|SWITCH":[{"sku":"0135","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":0}],
 "KIRBYSRETURNTODREAMLANDDELUXE|SWITCH":[{"sku":"0204","publicado":227990,"precio":257000,"oferta":227990,"estado":"active","stock":0}],
 "KIRBYSTARALLIES|SWITCH":[{"sku":"0578","publicado":227990,"precio":299000,"oferta":227990,"estado":"active","stock":1}],
 "LEGOBATMAN2DCSUPERHEROES|PS3":[{"sku":"0733","publicado":109990,"precio":199000,"oferta":109990,"estado":"active","stock":1}],
@@ -173,7 +173,7 @@
 "METROIDPRIME4BEYOND|SWITCH":[{"sku":"0635","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":4}],
 "METROIDPRIME4BEYOND|SWITCH2":[{"sku":"0638","publicado":259990,"precio":399000,"oferta":259990,"estado":"active","stock":3}],
 "METROIDPRIMEREMASTERED|SWITCH":[{"sku":"0627","publicado":197990,"precio":299000,"oferta":197990,"estado":"active","stock":1}],
-"MICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":27}],
+"MICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":26}],
 "MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4":[{"sku":"0537","publicado":169990,"precio":235990,"oferta":169990,"estado":"active","stock":0}],
 "MINECRAFTSTARTERCOLLECTION|PS4":[{"sku":"0779","publicado":155990,"precio":230000,"oferta":155990,"estado":"active","stock":2}],
 "MINECRAFT|PS5":[{"sku":"0533","publicado":167990,"precio":230000,"oferta":167990,"estado":"active","stock":8}],
@@ -223,7 +223,7 @@
 "POKEMONSWORD|SWITCH":[{"sku":"0752","publicado":229990,"precio":350000,"oferta":229990,"estado":"active","stock":0}],
 "POKEMONVIOLET|SWITCH":[{"sku":"0213","publicado":219990,"precio":282000,"oferta":219990,"estado":"active","stock":0}],
 "PRINCEOFPERSIATHELOSTCROWN|PS5":[{"sku":"0257","publicado":199990,"precio":325000,"oferta":199990,"estado":"active","stock":1}],
-"PRINCESSPEACHSHOWTIME|SWITCH":[{"sku":"0683","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":3}],
+"PRINCESSPEACHSHOWTIME|SWITCH":[{"sku":"0683","publicado":215990,"precio":299000,"oferta":215990,"estado":"active","stock":2}],
 "REDDEADREDEMPTION2|PS4":[{"sku":"0023","publicado":109990,"precio":225000,"oferta":109990,"estado":"active","stock":0}],
 "REDDEADREDEMPTION|PS4":[{"sku":"0061","publicado":113990,"precio":259000,"oferta":113990,"estado":"active","stock":2}],
 "REDDEADREDEMPTION|PS5":[{"sku":"0724","publicado":137990,"precio":250000,"oferta":137990,"estado":"active","stock":3}],
