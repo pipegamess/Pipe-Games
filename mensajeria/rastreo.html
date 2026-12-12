@@ -147,33 +147,12 @@ function pintarOpinion() {
   if (!aplica) { caja.innerHTML = ""; opinionDe = ""; return; }
   if (opinionDe === id) return;
   opinionDe = id;
-  let ya = false; try { ya = localStorage.getItem("pg_opino_" + g.numero) === "1"; } catch {}
-  if (ya) { caja.innerHTML = `<div class="panel"><h3>¡Gracias por tu opinión! ⭐</h3><p class="nota" style="margin:0">La publicaremos en nuestro catálogo muy pronto.</p></div>`; return; }
-  caja.innerHTML = `<form class="panel" id="fOp" novalidate>
-    <h3>¿Cómo te fue con tu compra?</h3>
-    <p class="nota" style="margin:0">Tu opinión ayuda a otros clientes. Solo toma un minuto.</p>
-    <div id="opEst" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas" style="display:flex;gap:6px">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-k="${k}" role="radio" aria-label="${k} ${k === 1 ? "estrella" : "estrellas"}" style="font-size:32px;line-height:1;background:none;border:0;color:#3a3a4c;cursor:pointer;padding:2px">★</button>`).join("")}</div>
-    <label>Tu nombre<input id="opNom" maxlength="40" value="${esc(C.primerNombre(g.clienteNombre || ""))}"></label>
-    <label>Tu opinión<textarea id="opTxt" maxlength="600" rows="4" placeholder="¿Qué compraste? ¿Cómo fue la atención y la entrega?"></textarea></label>
-    <input id="opWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <button class="btn" type="submit" id="opBtn">Enviar mi opinión</button>
-    <div class="nota" id="opEstado" role="status"></div>
-  </form>`;
-  let val = 0;
-  caja.querySelectorAll("#opEst button").forEach(b => b.onclick = () => { val = +b.dataset.k; caja.querySelectorAll("#opEst button").forEach((x, j) => { x.style.color = j < val ? "var(--acc, #f5c400)" : "#3a3a4c"; x.setAttribute("aria-checked", j === val - 1 ? "true" : "false"); }); });
-  $("#fOp").onsubmit = async e => {
-    e.preventDefault();
-    const est = $("#opEstado");
-    if (!val) { est.textContent = "Elige de 1 a 5 estrellas."; return; }
-    $("#opBtn").disabled = true; est.textContent = "Enviando…";
-    try {
-      const r = await fetch(SKYDROPX_URL.replace(/\/+$/, "") + "/opinion", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ g: g.numero, c: $("#clave").value, estrellas: val, nombre: $("#opNom").value, texto: $("#opTxt").value, website: $("#opWeb").value }) });
-      const j = await r.json().catch(() => ({}));
-      if (j.ok || r.status === 409) { try { localStorage.setItem("pg_opino_" + g.numero, "1"); } catch {} opinionDe = ""; pintarOpinion(); return; }
-      est.textContent = j.error || "No se pudo enviar. Intenta de nuevo."; $("#opBtn").disabled = false;
-    } catch { est.textContent = "No se pudo enviar. Revisa tu conexión e intenta de nuevo."; $("#opBtn").disabled = false; }
-  };
+  // Las opiniones ahora se dejan directamente en Google (Perfil de Empresa de Pipe Games)
+  caja.innerHTML = `<div class="panel">
+    <h3>¿Cómo te fue con tu compra? ⭐</h3>
+    <p class="nota" style="margin:0">Me ayudarías mucho calificando cómo te pareció el servicio en Google. Te toma menos de un minuto.</p>
+    <a class="btn" href="https://g.page/r/CRNZ8IlfEPtlEBM/review" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Calificar en Google</a>
+  </div>`;
 }
 function pintarMapa(enRuta) {
   const el = $("#mapa");
