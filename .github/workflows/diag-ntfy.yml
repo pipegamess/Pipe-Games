@@ -1,6 +1,15 @@
 name: Diagnóstico - prueba ntfy y Worker
 on:
   workflow_dispatch:
+    inputs:
+      titulo:
+        description: "Título del aviso de prueba (vacío = prueba genérica)"
+        required: false
+        default: ""
+      mensaje:
+        description: "Texto del aviso de prueba"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -11,8 +20,15 @@ jobs:
       - env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          TITULO: ${{ inputs.titulo }}
+          MENSAJE: ${{ inputs.mensaje }}
         run: |
           echo "tema configurado: $([ -n "$NTFY_TEMA" ] && echo si || echo NO)"
+          if [ -n "$TITULO" ]; then
+            jq -n --arg t "$NTFY_TEMA" --arg ti "$TITULO" --arg m "$MENSAJE" '{topic:$t, title:$ti, message:$m, priority:3, tags:["shopping_cart"]}' \
+              | curl -s -o /dev/null -w "ntfy: %{http_code}\n" -X POST -H "Content-Type: application/json" --data @- https://ntfy.sh/
+            exit 0
+          fi
           curl -s -o /dev/null -w "ntfy: %{http_code}\n" -H "Title: Prueba Pipe Games" -H "Tags: bell" -d "Prueba de notificaciones $(TZ=America/Bogota date '+%H:%M')" "https://ntfy.sh/$NTFY_TEMA"
           curl -s -o /dev/null -w "worker pedidos: %{http_code}\n" -H "X-Clave: $ML_WORKER_CLAVE" "https://skydropx-pipegames.pipe-games22.workers.dev/sync/pedidos?para=sync"
           curl -s -w "\nworker raiz: %{http_code}\n" "https://skydropx-pipegames.pipe-games22.workers.dev/" | tail -c 300
