@@ -220,7 +220,6 @@ Pikmin 1 + 2 170 mil
 Pikmin 3 Deluxe 150 mil
 Pokemon Brilliant Diamond 178 mil
 Pokemon Shining Pearl 185 mil
-Pokemon Violet 160 mil
 Pokemon: Let's Go, Pikachu! 170 mil
 Princess Peach: Showtime! 170 mil
 Red Dead Redemption 125 mil
