@@ -6628,7 +6628,7 @@ function pgIrNovedades() {
   var dia = ""; try { dia = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short" }).format(new Date()); } catch (e) { dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()]; }
   if (dia !== "Sun" && !/[?&]domingo/.test(location.search)) return;
   window.PG_DOMINGO = true;
-  var txt = "<b class=\"t\">Atención de lunes a sábado</b>Puedes dejar tu pedido o mensaje hoy; será confirmado el <b>lunes a partir de las 9:30&nbsp;a.&nbsp;m.</b>";
+  var txt = "<b class=\"t\">Los domingos no hay atención</b>Puedes dejar tu pedido o mensaje hoy y será confirmado el <b>lunes a partir de las 9:30&nbsp;a.&nbsp;m.</b>";
   function nota(antesDe, extra) {
     if (!antesDe) return;
     var d = document.createElement("div"); d.className = "pg-domingo" + (extra ? " " + extra : "");
@@ -6638,7 +6638,7 @@ function pgIrNovedades() {
   nota(document.querySelector("#physicalModal .phm-pagos"), "phm");
   nota(document.querySelector(".cart-footer .btn-vaciar"));
   nota(document.querySelector(".name-modal-btns"));
-  var an = document.querySelector("#pgAnuncio > span"); if (an) an.textContent = "ATENCIÓN DE LUNES A SÁBADO · TU PEDIDO SERÁ CONFIRMADO EL LUNES DESDE LAS 9:30 A. M.";
+  var an = document.querySelector("#pgAnuncio > span"); if (an) an.textContent = "LOS DOMINGOS NO HAY ATENCIÓN · TU PEDIDO SERÁ CONFIRMADO EL LUNES DESDE LAS 9:30 A. M.";
 })();
 </script>
 </body></html>
