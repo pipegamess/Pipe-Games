@@ -2723,7 +2723,18 @@ async function rutasSync(req, env, url, responder, ctx) {
         // para la macro: pedidos sin anotar, con cliente y precio (texto plano por línea, fácil de leer en VBA)
         const pend = todos.filter(x => !x.anotado && x.estado !== "cancelled");
         const lin = [];
-        for (const x of pend) x.items.forEach((it, i) => lin.push([x.id, i, new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, i === 0 ? x.neto : 0, it.cant, x.detalle, x.envio || ""].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")));
+        // PEDIDOS CON VARIOS ARTÍCULOS (13-dic-2026): el neto del pedido se reparte entre los artículos según su precio
+        // (antes iba todo en el primero y los demás quedaban en $0). La suma de las partes es igual al neto del pedido.
+        const partes = x => {
+          const pesos = x.items.map(it => (Number(it.unit) || 0) * (Number(it.cant) || 1));
+          const suma = pesos.reduce((a, b) => a + b, 0), total = Number(x.neto) || 0;
+          if (x.items.length < 2) return [total];
+          const r = pesos.map(w => Math.round(total * (suma ? w / suma : 1 / x.items.length)));
+          r[r.length - 1] += total - r.reduce((a, b) => a + b, 0);
+          return r;
+        };
+        for (const x of pend) { const nx = partes(x); x.items.forEach((it, i) => lin.push([x.id, i, new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), (x.llaves && x.llaves[i]) || "", it.titulo, x.cliente, x.plataforma, nx[i], it.cant,
+          x.detalle + (x.items.length > 1 ? ` · este artículo $${nx[i]} de ${x.items.length}` : ""), x.envio || ""].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"))); }
         // pedidos ENTREGADOS (Mercado Libre y Falabella, últimos ~60 días): la macro pasa ENVIADO → ENTREGADO
         // líneas de 5 campos: E, canal, id, fecha aaaa-mm-dd, nombre (las macros viejas las ignoran: piden 10 campos)
         try {
