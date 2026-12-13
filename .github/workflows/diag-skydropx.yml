@@ -1,0 +1,14 @@
+name: Diagnóstico de envíos de Skydropx (para el Excel)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+        run: |
+          curl -s -H "X-Clave: $ML_WORKER_CLAVE" "https://skydropx-pipegames.pipe-games22.workers.dev/sync/skydropx" | head -c 6000
+          echo

@@ -317,6 +317,8 @@ export default {
     ctx.waitUntil(actualizarResenasGoogle(env).catch(e => alertaError(env, "Reseñas de Google", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
+    // Envíos nacionales de Skydropx (Envía, Interrapidísimo): despachados y entregados para el Excel (cada ~25 minutos)
+    ctx.waitUntil(revisarSkydropx(env).catch(e => alertaError(env, "Envíos de Skydropx", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
     // (el horario propio de GitHub es poco confiable: a veces pasa más de una hora sin correr)
     if (env.GITHUB_TOKEN) ctx.waitUntil(fetch("https://api.github.com/repos/pipegamess/Pipe-Games/dispatches", { method: "POST",
@@ -2677,6 +2679,105 @@ async function dispararSync(env) {
     headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "pipe-games-worker" },
     body: JSON.stringify({ event_type: "pedido-nuevo" }) }).catch(() => {});
 }
+/* ---------- Envíos nacionales de Skydropx (Envía, Interrapidísimo) → Excel (13-dic-2026) ----------
+   Cada ~25 minutos se leen los envíos recientes de Skydropx y su estado de rastreo. Se guardan en privado/entregados
+   con el mismo formato de Mercado Libre y Falabella: canal "SK" = entregado, "SKS" = despachado (en camino).
+   La macro del Excel (MarcarEntregados) los reconoce por nombre del cliente + fecha en las ventas con PLATAFORMA
+   ENVIA o INTERRAPIDISIMO: PEND IMPRESION / PEND ENVIO → ENVIADO y ENVIADO → ENTREGADO.
+   privado/skx_envios = { t, lista: JSON { idEnvío: { f (aaaa-mm-dd), c (transportadora), n (destinatario), st ("" | "S" | "E"), r, raw } } } */
+const SKX_ENTREGADO = /deliver|entregad/i;
+const SKX_EN_CAMINO = /picked|pick_up|transit|recolect|camino|ruta|route|reparto|out_for|despach|distribu|shipped|en_proceso|arrived|llego|bodega|warehouse|delivery_attempt|intento/i;
+function hallarSkx(o, clave, prof = 0) {
+  if (!o || typeof o !== "object" || prof > 8) return undefined;
+  if (o[clave] != null && o[clave] !== "") return o[clave];
+  for (const v of Object.values(o)) { const x = hallarSkx(v, clave, prof + 1); if (x != null && x !== "") return x; }
+  return undefined;
+}
+// todos los textos de estado de rastreo (sin el estado de la etiqueta ni del pago)
+function estadosSkx(o, prof = 0, out = []) {
+  if (!o || typeof o !== "object" || prof > 7) return out;
+  for (const [k, v] of Object.entries(o)) {
+    if (typeof v === "string" && /status|estado|state/i.test(k) && !/workflow|payment|pago|label|etiqueta|address|country/i.test(k)) out.push(v);
+    else if (v && typeof v === "object") estadosSkx(v, prof + 1, out);
+  }
+  return out;
+}
+function destinatarioSkx(j) {
+  const inc = (j && j.included) || [];
+  const dirs = inc.filter(x => /address/i.test(String(x.type || ""))).map(x => x.attributes || {});
+  const esRemitente = d => /PIPE ?GAMES|FELIPE CASAS/i.test(String(d.name || "") + " " + String(d.company || ""));
+  const a = dirs.find(d => /to|destin|recipient/i.test(String(d.address_type || d.kind || d.role || "")) && !esRemitente(d)) || dirs.find(d => d.name && !esRemitente(d));
+  if (a) return String(a.name || "");
+  const t = hallarSkx(j, "address_to");
+  return String((t && t.name) || "");
+}
+async function revisarSkydropx(env, diag = false) {
+  if (!env.SKYDROPX_CLIENT_ID || !env.SKYDROPX_CLIENT_SECRET || !env.FIREBASE_SA) return { omitido: "faltan credenciales" };
+  const tk = await tokenServicio(env);
+  const est = (await leerDocFS(env, tk, "privado/skx_envios")) || {};
+  if (!diag && Date.now() - (Number(est.t) || 0) < 25 * 60e3) return { omitido: "reciente" };
+  let vistos = {}; try { vistos = JSON.parse(est.lista || "{}"); } catch {}
+  const guardar = () => escribirDocFS(env, tk, "privado/skx_envios", { t: Date.now(), lista: JSON.stringify(vistos) });
+  const info = { revisados: [], nuevos: 0 };
+  try {
+    const base = (env.SKYDROPX_BASE || BASE_POR_DEFECTO).replace(/\/+$/, "");
+    const tkS = await tokenDeSkydropx(env, base);
+    const get = async ruta => {
+      const r = await llamar(base, ruta, "GET", null, tkS);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error("Skydropx " + r.status + " " + ruta.split("?")[0]);
+      return j;
+    };
+    const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);
+    // la lista viene de la más vieja a la más nueva: se leen las dos últimas páginas
+    const p1 = await get("/shipments?page=1");
+    const meta = p1.meta || {}, links = p1.links || {};
+    const deLink = String(links.last || "").match(/page(?:%5Bnumber%5D|\[number\])?=(\d+)/);
+    let pag = +(deLink && deLink[1] || meta.total_pages || meta.last_page || (meta.pagination && meta.pagination.total_pages) || 0);
+    const total = +(meta.total_count || meta.total || (meta.pagination && meta.pagination.total_count) || 0), porPag = (p1.data || []).length || 1;
+    if (!pag && total) pag = Math.ceil(total / porPag);
+    let lista = p1.data || [];
+    if (pag > 1) { lista = (await get("/shipments?page=" + pag)).data || []; if (pag > 2 && lista.length < 15) lista = ((await get("/shipments?page=" + (pag - 1))).data || []).concat(lista); }
+    info.paginas = pag; info.enLista = lista.length;
+    const limite = Date.now() - 40 * 864e5;
+    for (const x of lista) {
+      const a = x.attributes || x, id = String(x.id || a.id || "");
+      if (!id || !a.created_at || Date.parse(a.created_at) < limite) continue;
+      if (/cancel|error|fail/i.test(String(a.workflow_status || ""))) continue;
+      if (!vistos[id]) { vistos[id] = { f: dia(a.created_at), c: String(a.carrier_name || "").slice(0, 30), n: "", st: "", r: 0 }; info.nuevos++; }
+    }
+    // se revisan hasta 6 envíos no entregados por vez (los que llevan más tiempo sin revisar)
+    for (const [id, v] of Object.entries(vistos)) if (Date.parse(v.f) < limite) delete vistos[id];
+    const pend = Object.entries(vistos).filter(([, v]) => v.st !== "E").sort((a, b) => (a[1].r || 0) - (b[1].r || 0)).slice(0, 6);
+    let muestra = null;
+    for (const [id, v] of pend) {
+      const j = await get("/shipments/" + id);
+      if (!muestra) muestra = j;
+      if (!v.n) v.n = destinatarioSkx(j).toUpperCase().slice(0, 80);
+      let sts = estadosSkx(j.data || j);
+      const tn = hallarSkx(j, "tracking_number");
+      if (!sts.some(t => SKX_ENTREGADO.test(t) || SKX_EN_CAMINO.test(t)) && tn) {
+        try { sts = sts.concat(estadosSkx(await get("/shipments/tracking/" + encodeURIComponent(tn)))); } catch {}
+      }
+      v.st = sts.some(t => SKX_ENTREGADO.test(t)) ? "E" : sts.some(t => SKX_EN_CAMINO.test(t)) ? "S" : v.st || "";
+      v.r = Date.now(); v.raw = [...new Set(sts)].slice(0, 6).join(",").slice(0, 120);
+      info.revisados.push({ id, fecha: v.f, transportadora: v.c, estado: v.st, textos: v.raw, conNombre: !!v.n });
+    }
+    // al Excel (privado/entregados): SK = entregado, SKS = despachado
+    const ent = await leerDocFS(env, tk, "privado/entregados");
+    const le = JSON.parse((ent && ent.lista) || "{}");
+    let cambios = 0;
+    for (const [id, v] of Object.entries(vistos)) {
+      if (!v.n) continue;
+      if (v.st === "E" && !le["SK-" + id]) { le["SK-" + id] = { c: "SK", f: v.f, n: v.n }; delete le["S-SK-" + id]; cambios++; }
+      else if (v.st === "S" && !le["S-SK-" + id] && !le["SK-" + id]) { le["S-SK-" + id] = { c: "SKS", f: v.f, n: v.n, b: 1 }; cambios++; }
+    }
+    if (cambios) await escribirDocFS(env, tk, "privado/entregados", { t: Date.now(), lista: JSON.stringify(le) });
+    info.alExcel = cambios;
+    if (diag && muestra) info.muestra = JSON.stringify(muestra, (k, val) => typeof val === "string" && k && !/status|state|estado|type|carrier|provider|service|kind|role|created_at|updated_at|occurred_at/i.test(k) ? "…" : val).slice(0, 4000);   // solo estados y tipos: el registro de GitHub es público
+  } finally { await guardar(); }
+  return info;
+}
 async function rutasSync(req, env, url, responder, ctx) {
   if (!env.CLAVE_AGENTE || (req.headers.get("X-Clave") || url.searchParams.get("clave")) !== env.CLAVE_AGENTE) return responder({ ok: false, error: "No autorizado" }, 401);
   const tk = await tokenServicio(env);
@@ -2806,6 +2907,8 @@ async function rutasSync(req, env, url, responder, ctx) {
         return responder({ ok: true, nuevos, total: Object.keys(le).length });
       }
     }
+    // Envíos de Skydropx: GET /sync/skydropx (revisa ya y muestra el resultado, sin datos de clientes; para probar)
+    if (req.method === "GET" && url.pathname === "/sync/skydropx") return responder({ ok: true, ...(await revisarSkydropx(env, true)) });
     if (req.method === "POST" && url.pathname === "/sync/llaves") {
       // la sincronización informa a qué producto del Excel corresponde cada ítem: { "ML-123": ["LLAVE|PS5"], ... }
       const b = await req.json();
