@@ -5790,7 +5790,7 @@ const PG_BANNERS = [{"k":"ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","
 const PG_BN_AVISO = { tag: "🎄 Temporada Navideña", con: "Horarios de despacho", tit: "Nuevos Horarios de Corte",
   filas: [["🛵", "Bogotá, Chía y Soacha", "Paga antes de las <b>2:00 p.&nbsp;m.</b> y recibes el mismo día."], ["🚚", "Resto del país", "Paga antes de las <b>3:30 p.&nbsp;m.</b> y te despacho el mismo día."]],
   horas: ["2:00 PM", "3:30 PM"] };
-const PG_BN_DUR = 5500;
+const PG_BN_DUR = 8000;
 let pgBnIdx = 0, pgBnTimer = null, pgBnPausa = false;
 function pgBnColor(p) { return /SWITCH/i.test(p) ? "#e60012" : /PS5/i.test(p) ? "#00b386" : /PS4/i.test(p) ? "#1f6fe0" : "#3a7bd5"; }
 function pgBnConsola(p) { return /SWITCH 2/i.test(p) ? "Nintendo Switch 2" : /SWITCH/i.test(p) ? "Nintendo Switch" : /PS5/i.test(p) ? "PlayStation 5" : /PS4/i.test(p) ? "PlayStation 4" : p; }
