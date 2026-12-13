@@ -1016,7 +1016,30 @@
     overflow-y:auto; border-radius:14px;
     box-shadow:0 12px 60px rgba(0,0,0,0.8);
   }
-  .proceso-modal-box img { width:100%; display:block; border-radius:14px; }
+  .proceso-modal-box.cc-box { background:#0a0a0f; border:1px solid rgba(255,255,255,.12); padding:22px 16px; display:grid; gap:16px; color:#e8e8f0; line-height:1.5; text-align:left; }
+  .cc-box .cc-cab { text-align:center; }
+  .cc-box .cc-cab img { width:64px; height:64px; border-radius:50%; border:2px solid rgba(255,255,255,.25); display:inline-block; }
+  .cc-box .cc-plazo { margin-top:8px; font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#9a9ab8; }
+  .cc-box h2 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:30px; line-height:1.05; margin:4px 0 0; text-transform:uppercase; }
+  .cc-box h3 { font-family:'Rajdhani','Arial Narrow',Arial,sans-serif; font-weight:700; font-size:22px; margin:0; }
+  .cc-box p { margin:0; }
+  .cc-sec { background:#12121a; border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:18px 16px; display:grid; gap:12px; }
+  .cc-sec ol { list-style:none; margin:0; padding:0; display:grid; gap:12px; counter-reset:cc; }
+  .cc-sec ol li { counter-increment:cc; display:grid; grid-template-columns:28px 1fr; gap:10px; }
+  .cc-sec ol li::before { content:counter(cc); width:28px; height:28px; border-radius:50%; background:#1a1a26; display:grid; place-items:center; font-weight:700; font-size:14px; }
+  .cc-sec ol b { display:block; }
+  .cc-sec ol span, .cc-intro { color:#9a9ab8; font-size:15px; }
+  .cc-aviso { background:rgba(62,207,142,.08); border:1px solid rgba(62,207,142,.35); border-radius:10px; padding:10px 12px; font-size:14px; }
+  .cc-tabla { display:grid; gap:8px; }
+  .cc-fila { background:#1a1a26; border-radius:10px; padding:11px 14px; display:grid; gap:2px; }
+  .cc-fila b { font-size:15px; display:flex; justify-content:space-between; gap:8px; }
+  .cc-fila b em { font-style:normal; font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:1px 9px; white-space:nowrap; align-self:flex-start; flex-shrink:0; }
+  .cc-fila span { color:#9a9ab8; font-size:14px; }
+  .cc-fila a { color:#e8e8f0; font-weight:600; text-decoration:underline; cursor:pointer; }
+  .cc-claves { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+  .cc-claves span { background:#1a1a26; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; }
+  .cc-btn { display:block; text-align:center; background:#e8e8f0; color:#141000; font-weight:700; text-decoration:none; border-radius:10px; padding:14px; cursor:pointer; }
+  .cc-nota { color:#9a9ab8; font-size:13px; text-align:center; }
   .proceso-close {
     position:fixed; top:1rem; right:1rem; z-index:10000;
     background:rgba(0,0,0,0.7); border:1px solid rgba(255,255,255,0.2);
@@ -1905,8 +1928,34 @@ input,select,textarea{font-size:16px!important}
 <!-- ── MODAL PROCESO DE COMPRA ── -->
 <div id="procesoModal">
   <button class="proceso-close" onclick="closeProcesoModal()" title="Cerrar">✕</button>
-  <div class="proceso-modal-box">
-    <img src="portadas/sitio/como-comprar.webp" alt="Cómo comprar en Pipe Games">
+  <div class="proceso-modal-box cc-box" role="dialog" aria-modal="true" aria-labelledby="ccTit">
+    <div class="cc-cab"><img src="portadas/sitio/logo.webp" alt="Pipe Games"><div class="cc-plazo">Así de fácil es comprar</div><h2 id="ccTit">Cómo Comprar</h2></div>
+    <div class="cc-sec"><h3>Paso a Paso</h3>
+      <ol>
+        <li><p><b>Elige tu artículo</b><span>Escoge tus juegos en el catálogo y añádelos al carrito.</span></p></li>
+        <li><p><b>Pídelo por WhatsApp</b><span>Escribe tu ciudad, elige el medio de pago, mira el total y envía el pedido por WhatsApp.</span></p></li>
+        <li><p><b>Realiza el pago</b><span>Te confirmo el pedido por WhatsApp y ahí mismo te envío los datos o el link para pagar.</span></p></li>
+        <li><p><b>Recibe tu pedido</b><span>Preparo tu pedido y te lo envío a la dirección que indiques.</span></p></li>
+      </ol>
+    </div>
+    <div class="cc-sec"><h3>Medios de Pago</h3>
+      <p class="cc-aviso">🔒 <strong>Todos los pagos se hacen directamente conmigo por WhatsApp.</strong> La página no cobra en línea ni te pide datos de tarjeta.</p>
+      <div class="cc-tabla">
+        <div class="cc-fila"><b>Llave Bre-B o transferencia <em>Sin recargo</em></b><span>Pago inmediato desde tu banco.</span></div>
+        <div class="cc-fila"><b>Tarjeta de crédito <em>3,59% + $900</em></b><span>Te envío por WhatsApp un link de pago seguro.</span></div>
+        <div class="cc-fila"><b>Addi <em>+7,7%</em></b><span>Pago a cuotas. Necesitas tu cédula y correo.</span></div>
+        <div class="cc-fila"><b>Sistecrédito <em>+5%</em></b><span>Pago a cuotas. Necesitas tu cédula y correo.</span></div>
+      </div>
+    </div>
+    <div class="cc-sec"><h3>Entregas y Envíos</h3>
+      <div class="cc-tabla">
+        <div class="cc-fila"><b>Bogotá, Chía y Soacha <em>$10.000</em></b><span>Si pagas antes de las 3:00 p.&nbsp;m., te lo entrego el mismo día (lunes a sábado).</span></div>
+        <div class="cc-fila"><b>Resto de Colombia <em>$13.000 – $18.000</em></b><span>Envío por Envía o Interrapidísimo. Ese rango aplica para la Sabana de Bogotá y ciudades principales; el valor exacto para tu ciudad lo ves en <a onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>.</span></div>
+      </div>
+    </div>
+    <div class="cc-claves"><span>✓ Nuevos y Sellados</span><span>✓ Más de 5 Años de Experiencia</span><span>✓ Atención Personalizada</span></div>
+    <a class="cc-btn" onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>
+    <p class="cc-nota">¡Gracias por confiar en Pipe Games! Miles de clientes satisfechos en todo Colombia.</p>
   </div>
 </div>
 
