@@ -1618,6 +1618,20 @@ body:not(.pg-es-admin) .game-card.inactive,body:not(.pg-es-admin) .game-item.ina
 #pgFicha .fx-top .marca{display:flex;align-items:center;gap:8px;font:700 18px 'Rajdhani',sans-serif;letter-spacing:.06em;color:#e8e8f0}
 #pgFicha .fx-top .marca img{width:32px;height:32px;border-radius:50%}
 #pgFicha .fx{max-width:560px;margin:0 auto;padding:14px 16px 120px;display:flex;flex-direction:column;gap:14px}
+#pgFicha .pg-info p{margin:0 0 4px;font-size:15px;line-height:1.5;color:#d6d6e6}
+#pgFicha .pg-info ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;color:#d6d6e6}
+#pgFicha .pg-edad{display:inline-flex;align-items:center;gap:7px}
+#pgFicha .pg-edad b{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:5px;background:#e8e8f0;color:#0a0a0f;font:800 12px 'Barlow',sans-serif}
+#pgFicha .pg-info-ed{align-self:flex-start;margin-top:4px;background:#1a1a26;color:#e8e8f0;border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:8px 12px;font:600 13px 'Barlow',sans-serif;cursor:pointer}
+#pgFichaEdit{position:fixed;inset:0;z-index:3100;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+#pgFichaEdit .caja{background:#12121a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#pgFichaEdit h3{margin:0;font-family:'Rajdhani',sans-serif;font-size:22px}
+#pgFichaEdit label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a5a5bf;font-weight:600}
+#pgFichaEdit input,#pgFichaEdit textarea,#pgFichaEdit select{background:#0a0a0f;color:#e8e8f0;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:9px;font:16px 'Barlow',sans-serif}
+#pgFichaEdit textarea{min-height:70px;resize:vertical}
+#pgFichaEdit .btns{display:flex;gap:8px;justify-content:flex-end}
+#pgFichaEdit .btns button{border-radius:9px;padding:10px 14px;font:700 14px 'Barlow',sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e8e8f0}
+#pgFichaEdit .btns .ok{background:#e8e8f0;color:#0a0a0f}
 #pgFicha .ruta{font-size:12px;color:#a5a5bf}
 #pgFicha .foto{position:relative;display:flex;justify-content:center;padding:18px 0;border-radius:14px;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(58,123,213,.22) 0%,#12121a 75%);border:1px solid rgba(255,255,255,.07)}
 #pgFicha .foto img{height:300px;max-width:88%;width:auto;object-fit:contain;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.6);cursor:zoom-in}
@@ -6168,6 +6182,113 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
   // Enlace directo a un producto: pipegames.com.co/?juego=NOMBRE|CONSOLA
   const inicial = new URL(location.href).searchParams.get("juego");
   if (inicial) setTimeout(() => pgAbrirFicha(inicial, true), 400);
+})();
+</script>
+<script>
+/* ══ Fichas técnicas: descripción, género y edad (juegos); características y contenido de la caja (consolas). Datos en fichas.json ══ */
+(function () {
+  let datos = null, cargando = null;
+  const llave = t => String(t || "").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z0-9]/g, "");
+  const base = n => String(n || "").replace(/\s*\((C[ÓO]DIGO EN CAJA|OPEN ?BOX|EUR|JPN|CAJA ABIERTA)\)/gi, "").replace(/\s+OPEN ?BOX\b/gi, "").trim();
+  const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const EDAD = { "E": ["E", "Todas las edades"], "E10+": ["E10+", "Mayores de 10 años"], "T": ["T", "Mayores de 13 años"], "M": ["M", "Mayores de 17 años"] };
+  function cargar() {
+    if (datos) return Promise.resolve(datos);
+    if (!cargando) cargando = fetch("fichas.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (datos = { juegos: d.juegos || {}, consolas: d.consolas || {} }));
+    return cargando;
+  }
+  const esJuego = g => !(datasets.acc || []).includes(g);
+  function fichaDe(g) {
+    if (!datos || !g) return null;
+    if (esJuego(g)) return datos.juegos[llave(g.name)] || datos.juegos[llave(base(g.name))] || null;
+    return datos.consolas[llave(g.name)] || null;
+  }
+  function html(g, f) {
+    const admin = typeof isAdmin !== "undefined" && isAdmin;
+    const btn = admin ? `<button type="button" class="pg-info-ed" onclick="pgEditarFicha()">✏️ ${f ? "Editar" : "Agregar"} ficha técnica</button>` : "";
+    if (!f) return admin ? `<div class="caja pg-info">${btn}</div>` : "";
+    if (esJuego(g)) {
+      const e = EDAD[f.e];
+      return `<div class="caja pg-info"><h2>Sobre el Juego</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}
+        ${f.g ? `<div class="dato"><span>Género</span><span>${esc(f.g)}</span></div>` : ""}
+        ${e ? `<div class="dato"><span>Edad recomendada</span><span class="pg-edad"><b title="Clasificación ESRB">${e[0]}</b>${e[1]}</span></div>` : ""}${btn}</div>`;
+    }
+    return `<div class="caja pg-info"><h2>Características</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}
+        ${(f.c || []).map(([k, v]) => `<div class="dato"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}${(f.caja || []).length ? "" : btn}</div>
+      ${(f.caja || []).length ? `<div class="caja pg-info"><h2>Qué Incluye la Caja</h2><ul>${f.caja.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${btn}</div>` : ""}`;
+  }
+  let actual = null;
+  function pintar() {
+    const c = document.getElementById("pgFicha"); if (!c || !actual) return;
+    c.querySelectorAll(".pg-info").forEach(el => el.remove());
+    const cont = c.querySelector(".fx"); if (!cont) return;
+    const det = [...cont.querySelectorAll(".caja")].find(el => /Detalles/.test((el.querySelector("h2") || {}).textContent || ""));
+    const tmp = document.createElement("div"); tmp.innerHTML = html(actual, fichaDe(actual));
+    [...tmp.children].forEach(el => det ? cont.insertBefore(el, det) : cont.appendChild(el));
+  }
+  if (typeof window.pgAbrirFicha === "function") {
+    const _abrir = window.pgAbrirFicha;
+    window.pgAbrirFicha = function (pk) {
+      const out = _abrir.apply(this, arguments);
+      actual = typeof pgBuscarProd === "function" ? pgBuscarProd(pk) : null;
+      if (actual) { if (datos) pintar(); else cargar().then(pintar); }
+      return out;
+    };
+  }
+  // precarga cuando el navegador esté libre
+  (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => cargar());
+
+  // ── Editor (modo admin): guarda en fichas.json del repositorio con la clave de GitHub del panel ──
+  window.pgEditarFicha = function () {
+    const g = actual; if (!g) return;
+    const f = fichaDe(g) || {}, juego = esJuego(g);
+    let m = document.getElementById("pgFichaEdit"); if (m) m.remove();
+    m = document.createElement("div"); m.id = "pgFichaEdit";
+    m.innerHTML = `<div class="caja"><h3>Ficha técnica</h3><div style="font-size:13px;color:#b4b4cc">${esc(g.name)} · ${esc(g.platform)}</div>
+      <label>Descripción breve<textarea id="pfD" maxlength="260">${esc(f.d || "")}</textarea></label>
+      ${juego ? `<label>Género<input id="pfG" maxlength="40" value="${esc(f.g || "")}"></label>
+      <label>Edad recomendada (ESRB)<select id="pfE"><option value="">Sin dato</option>${Object.keys(EDAD).map(k => `<option value="${k}"${f.e === k ? " selected" : ""}>${k} · ${EDAD[k][1]}</option>`).join("")}</select></label>`
+      : `<label>Características (una por línea: Nombre: valor)<textarea id="pfC" style="min-height:120px">${esc((f.c || []).map(([k, v]) => k + ": " + v).join("\n"))}</textarea></label>
+      <label>Qué incluye la caja (una cosa por línea)<textarea id="pfCaja" style="min-height:110px">${esc((f.caja || []).join("\n"))}</textarea></label>`}
+      ${juego ? `<div style="font-size:12px;color:#a5a5bf">La ficha del juego se comparte entre consolas y ediciones con el mismo nombre.</div>` : ""}
+      <div class="msg" id="pfMsg" style="font-size:13px;color:#ff8a8a"></div>
+      <div class="btns"><button type="button" onclick="document.getElementById('pgFichaEdit').remove()">Cancelar</button><button type="button" class="ok" id="pfOk" onclick="pgGuardarFicha()">Guardar y Publicar</button></div></div>`;
+    m.addEventListener("click", e => { if (e.target === m) m.remove(); });
+    document.body.appendChild(m);
+  };
+  window.pgGuardarFicha = async function () {
+    const g = actual; if (!g) return;
+    const juego = esJuego(g), msg = document.getElementById("pfMsg"), ok = document.getElementById("pfOk");
+    const v = id => (document.getElementById(id) || {}).value || "";
+    let nueva;
+    if (juego) { nueva = { g: v("pfG").trim(), d: v("pfD").replace(/\s+/g, " ").trim() }; if (v("pfE")) nueva.e = v("pfE"); }
+    else nueva = { d: v("pfD").replace(/\s+/g, " ").trim(),
+      c: v("pfC").split("\n").map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : [l, ""]; }),
+      caja: v("pfCaja").split("\n").map(l => l.trim()).filter(Boolean) };
+    const vacia = !nueva.d && !(nueva.g) && !(nueva.c || []).length && !(nueva.caja || []).length;
+    const sec = juego ? "juegos" : "consolas";
+    const k = juego ? (datos.juegos[llave(g.name)] ? llave(g.name) : llave(base(g.name))) : llave(g.name);
+    if (typeof ghToken !== "function" || !ghToken()) { msg.textContent = "Primero conecta GitHub en el panel Admin (botón de publicar)."; return; }
+    ok.disabled = true; ok.textContent = "Publicando…"; msg.style.color = "#b4b4cc"; msg.textContent = "";
+    try {
+      for (let intento = 1; intento <= 2; intento++) {
+        const info = await ghApi("/contents/fichas.json?ref=" + GH_CFG.branch);
+        const bytes = Uint8Array.from(atob(info.content.replace(/\n/g, "")), ch => ch.charCodeAt(0));
+        const fresco = JSON.parse(new TextDecoder().decode(bytes));
+        fresco[sec] = fresco[sec] || {};
+        if (vacia) delete fresco[sec][k]; else fresco[sec][k] = nueva;
+        try {
+          await ghApi("/contents/fichas.json", { method: "PUT", body: { message: "Ficha técnica: " + g.name + " (" + g.platform + ")", content: ghBase64(ghBytes(JSON.stringify(fresco))), sha: info.sha, branch: GH_CFG.branch } });
+        } catch (e) { if (e.status === 409 && intento === 1) continue; throw e; }
+        datos = { juegos: fresco.juegos || {}, consolas: fresco.consolas || {} };
+        break;
+      }
+      document.getElementById("pgFichaEdit").remove();
+      pintar();
+    } catch (e) {
+      ok.disabled = false; ok.textContent = "Guardar y Publicar"; msg.style.color = "#ff8a8a"; msg.textContent = "No se pudo publicar: " + e.message;
+    }
+  };
 })();
 </script>
 <script>
