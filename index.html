@@ -1625,6 +1625,9 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .pg-pie a{color:#e8e8f0;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
 .pg-pie a:hover{text-decoration:underline}
 .pg-pie .nota{color:#a5a5bf;font-size:13px}
+.pg-domingo{display:flex;gap:8px;align-items:flex-start;text-align:left;background:rgba(58,123,213,.12);border:1px solid rgba(58,123,213,.45);border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13px;line-height:1.4;color:#dfe6f5}
+.pg-domingo b{color:#fff}.pg-domingo>span:first-child{font-size:16px;line-height:1.2}
+.pg-domingo.phm{margin:.8rem 0 0}
 .pg-redes{display:flex;gap:10px;margin:2px 0}
 .pg-pie .pg-redes a.red{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:transform .15s,filter .15s}
 .pg-pie .pg-redes a.red:hover{transform:translateY(-2px);filter:brightness(1.1);text-decoration:none}
@@ -6617,6 +6620,25 @@ function pgIrNovedades() {
         : `<div class="listo"><b>¡Casi listo, ${esc(nombre.split(" ")[0])}!</b> Te envié un correo a <b>${esc(correo)}</b>: ábrelo y toca <b>Confirmar mi suscripción</b>. Si no lo ves, revisa la carpeta de spam o promociones.</div>`;
     } catch (err) { btn.disabled = false; msg.textContent = err.message; }
   });
+})();
+</script>
+<script>
+/* Domingo (hora de Colombia): aviso de que no hay atención y que los mensajes y pedidos se reciben el lunes desde las 9:30 a. m. Para probar: ?domingo */
+(function () {
+  var dia = ""; try { dia = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short" }).format(new Date()); } catch (e) { dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()]; }
+  if (dia !== "Sun" && !/[?&]domingo/.test(location.search)) return;
+  window.PG_DOMINGO = true;
+  var txt = "Hoy es domingo y no hay atención. Tus mensajes y pedidos los recibo el <b>lunes a partir de las 9:30 a.&nbsp;m.</b>";
+  function nota(antesDe, extra) {
+    if (!antesDe) return;
+    var d = document.createElement("div"); d.className = "pg-domingo" + (extra ? " " + extra : "");
+    d.innerHTML = "<span>🕘</span><span>" + txt + "</span>";
+    antesDe.parentNode.insertBefore(d, antesDe);
+  }
+  nota(document.querySelector("#physicalModal .phm-pagos"), "phm");
+  nota(document.querySelector(".cart-footer .btn-vaciar"));
+  nota(document.querySelector(".name-modal-btns"));
+  var an = document.querySelector("#pgAnuncio > span"); if (an) an.textContent = "🕘 DOMINGO SIN ATENCIÓN · TE RESPONDO EL LUNES DESDE LAS 9:30 A. M.";
 })();
 </script>
 </body></html>
