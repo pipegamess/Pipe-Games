@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-13T04:55:31.845Z","productos":{
+{"actualizado":"2026-12-13T04:56:29.627Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -118,7 +118,7 @@
 "GRANTURISMO7|PS4":[{"sku":"0190","publicado":161990,"precio":290000,"oferta":161990,"estado":"active","stock":6}],
 "GRANTURISMO7|PS5":[{"sku":"0184","publicado":191990,"precio":330000,"oferta":191990,"estado":"active","stock":3}],
 "HALOCAMPAIGNEVOLVED|PS5":[{"sku":"0814","publicado":232990,"precio":299000,"oferta":232990,"estado":"active","stock":0}],
-"HELLONEIGHBOR2|PS4":[{"sku":"0164","publicado":140990,"precio":209000,"oferta":140990,"estado":"active","stock":-1}],
+"HELLONEIGHBOR2|PS4":[{"sku":"0164","publicado":140990,"precio":209000,"oferta":140990,"estado":"active","stock":0}],
 "HITMANWORLDOFASSASSINATION|PS5":[{"sku":"0224","publicado":169990,"precio":290000,"oferta":169990,"estado":"active","stock":4}],
 "HOGWARTSLEGACY|PS4":[{"sku":"0073","publicado":143990,"precio":305000,"oferta":143990,"estado":"active","stock":10}],
 "HOGWARTSLEGACY|PS5":[{"sku":"0176","publicado":155990,"precio":295000,"oferta":155990,"estado":"active","stock":5}],
@@ -161,7 +161,7 @@
 "MANEATER|PS5":[{"sku":"0666","publicado":154990,"precio":199000,"oferta":154990,"estado":"active","stock":3}],
 "MARIOANDLUIGIBROTHERSHIP|SWITCH":[{"sku":"0392","publicado":208990,"precio":299000,"oferta":208990,"estado":"active","stock":3}],
 "MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":8}],
-"MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":341990,"precio":450000,"oferta":341990,"estado":"active","stock":-1}],
+"MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":341990,"precio":450000,"oferta":341990,"estado":"active","stock":0}],
 "MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":3}],
 "MARVELSSPIDERMAN2|PS5":[{"sku":"0153","publicado":209990,"precio":369000,"oferta":209990,"estado":"active","stock":11}],
 "MARVELSWOLVERINE|PS5":[{"sku":"0984","publicado":269990,"precio":329990,"oferta":269990,"estado":"active","stock":3}],
