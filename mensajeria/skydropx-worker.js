@@ -317,7 +317,7 @@ export default {
     ctx.waitUntil(actualizarResenasGoogle(env).catch(e => alertaError(env, "Reseñas de Google", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
-    // Envíos nacionales de Skydropx (Envía, Interrapidísimo): despachados y entregados para el Excel (cada ~25 minutos)
+    // Envíos nacionales de Skydropx (Envía, Interrapidísimo): despachados y entregados para el Excel (1 vez al día, 4:00 p. m.)
     ctx.waitUntil(revisarSkydropx(env).catch(e => alertaError(env, "Envíos de Skydropx", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
     // (el horario propio de GitHub es poco confiable: a veces pasa más de una hora sin correr)
@@ -2680,7 +2680,8 @@ async function dispararSync(env) {
     body: JSON.stringify({ event_type: "pedido-nuevo" }) }).catch(() => {});
 }
 /* ---------- Envíos nacionales de Skydropx (Envía, Interrapidísimo) → Excel (13-dic-2026) ----------
-   Cada ~25 minutos se leen los envíos recientes de Skydropx y su estado de rastreo. Se guardan en privado/entregados
+   Una vez al día desde las 4:00 p. m. (hora Colombia; regla de Felipe) se leen los envíos recientes de Skydropx y su
+   estado de rastreo, en tandas de 6 cada 5 minutos hasta revisarlos todos. Se guardan en privado/entregados
    con el mismo formato de Mercado Libre y Falabella: canal "SK" = entregado, "SKS" = despachado (en camino).
    La macro del Excel (MarcarEntregados) los reconoce por nombre del cliente + fecha en las ventas con PLATAFORMA
    ENVIA o INTERRAPIDISIMO: PEND IMPRESION / PEND ENVIO → ENVIADO y ENVIADO → ENTREGADO.
@@ -2715,9 +2716,13 @@ async function revisarSkydropx(env, diag = false) {
   if (!env.SKYDROPX_CLIENT_ID || !env.SKYDROPX_CLIENT_SECRET || !env.FIREBASE_SA) return { omitido: "faltan credenciales" };
   const tk = await tokenServicio(env);
   const est = (await leerDocFS(env, tk, "privado/skx_envios")) || {};
-  if (!diag && Date.now() - (Number(est.t) || 0) < 25 * 60e3) return { omitido: "reciente" };
+  // una vez al día desde las 4:00 p. m. (hora Colombia)
+  const bog = new Date(Date.now() - 5 * 3600e3), hoy = bog.toISOString().slice(0, 10);
+  const inicio = Date.parse(hoy + "T16:00:00-05:00");
+  if (!diag && (Date.now() < inicio || est.dia === hoy)) return { omitido: "fuera de horario o ya revisado hoy" };
   let vistos = {}; try { vistos = JSON.parse(est.lista || "{}"); } catch {}
-  const guardar = () => escribirDocFS(env, tk, "privado/skx_envios", { t: Date.now(), lista: JSON.stringify(vistos) });
+  let terminado = false;
+  const guardar = () => escribirDocFS(env, tk, "privado/skx_envios", { t: Date.now(), dia: terminado && !diag ? hoy : String(est.dia || ""), lista: JSON.stringify(vistos) });
   const info = { revisados: [], nuevos: 0 };
   try {
     const base = (env.SKYDROPX_BASE || BASE_POR_DEFECTO).replace(/\/+$/, "");
@@ -2748,7 +2753,10 @@ async function revisarSkydropx(env, diag = false) {
     }
     // se revisan hasta 6 envíos no entregados por vez (los que llevan más tiempo sin revisar)
     for (const [id, v] of Object.entries(vistos)) if (Date.parse(v.f) < limite) delete vistos[id];
-    const pend = Object.entries(vistos).filter(([, v]) => v.st !== "E").sort((a, b) => (a[1].r || 0) - (b[1].r || 0)).slice(0, 6);
+    const faltan = Object.entries(vistos).filter(([, v]) => v.st !== "E" && (diag || (v.r || 0) < inicio)).sort((a, b) => (a[1].r || 0) - (b[1].r || 0));
+    const pend = faltan.slice(0, 6);
+    terminado = faltan.length <= 6;
+    info.faltanHoy = Math.max(0, faltan.length - 6);
     let muestra = null;
     for (const [id, v] of pend) {
       const j = await get("/shipments/" + id);
