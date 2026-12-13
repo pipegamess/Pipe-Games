@@ -6245,7 +6245,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
     let m = document.getElementById("pgFichaEdit"); if (m) m.remove();
     m = document.createElement("div"); m.id = "pgFichaEdit";
     m.innerHTML = `<div class="caja"><h3>Ficha técnica</h3><div style="font-size:13px;color:#b4b4cc">${esc(g.name)} · ${esc(g.platform)}</div>
-      <label>Descripción breve<textarea id="pfD" maxlength="260">${esc(f.d || "")}</textarea></label>
+      <label>Descripción<textarea id="pfD" maxlength="1200" style="min-height:150px">${esc(f.d || "")}</textarea></label>
       ${juego ? `<label>Género<input id="pfG" maxlength="40" value="${esc(f.g || "")}"></label>
       <label>Edad recomendada (ESRB)<select id="pfE"><option value="">Sin dato</option>${Object.keys(EDAD).map(k => `<option value="${k}"${f.e === k ? " selected" : ""}>${k} · ${EDAD[k][1]}</option>`).join("")}</select></label>`
       : `<label>Características (una por línea: Nombre: valor)<textarea id="pfC" style="min-height:120px">${esc((f.c || []).map(([k, v]) => k + ": " + v).join("\n"))}</textarea></label>
