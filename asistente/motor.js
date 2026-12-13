@@ -11,16 +11,18 @@ const MET = Object.fromEntries(METODOS.map(m => [m.id, m]));
 const TOPE_CUOTAS = 1000000;
 
 // ── Datos: catálogo con el stock en vivo (misma regla del catálogo y del panel) ──
-let PROD = [], cargado = 0;
+let PROD = [], cargado = 0, FICHAS = { juegos: {}, consolas: {} };
 async function cargar() {
   let lista = PRODUCTOS_BASE, st = null;
   try { lista = (await import(`../mensajeria/productos-catalogo.js?t=${Date.now()}`)).PRODUCTOS || lista; } catch {}
   try { const r = await fetch(`../stock.json?_=${Date.now()}`, { cache: "no-store" }); if (r.ok) st = await r.json(); } catch {}
+  try { const r = await fetch(`../fichas.json?_=${Math.floor(Date.now() / 600000)}`); if (r.ok) FICHAS = await r.json(); } catch {}
   const prod = st?.productos || {}, usar = Object.keys(prod).length >= 50;
   PROD = lista.map(p => {
     let disp = p.a;
     if (usar && p.k) { let c = Array.isArray(p.k) ? (v => v.length ? (v.some(x => x > 0) ? v.filter(x => x > 0).reduce((a, x) => a + x, 0) : (v.some(x => x < 0) ? -1 : 0)) : undefined)(p.k.map(x => prod[x]).filter(x => x !== undefined)) : prod[p.k]; if (c === undefined && p.e) c = 0; if (c !== undefined && c >= 0) disp = c > 0; }
-    return { ...p, disp, t: norm(p.n), tp: norm(p.p).replace(/\s/g, "") };
+    const f = fichaJuego(p);
+    return { ...p, disp, t: norm(p.n), tp: norm(p.p).replace(/\s/g, ""), g: f && f.g, edad: f && f.e, b: f && (f.b || f.d) };
   });
   cargado = Date.now();
   return PROD.filter(p => p.disp).length;
@@ -103,6 +105,72 @@ function buscarProductos(r) {
   return l.filter(x => x.s >= Math.max(max * 0.75, r.tokens.length >= 2 ? 2 : 1)).sort((a, b) => b.s - a.s || (b.p.disp - a.p.disp) || a.p.v - b.p.v).slice(0, 6).map(x => x.p);
 }
 
+
+// ── Fichas técnicas (fichas.json): género y edad de cada juego, para recomendar ──
+const llaveF = t => String(t || "").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z0-9]/g, "");
+const baseF = n => String(n || "").replace(/\s*\((C[ÓO]DIGO EN CAJA|OPEN ?BOX|EUR|JPN|CAJA ABIERTA)\)/gi, "").replace(/\s+OPEN ?BOX\b/gi, "").trim();
+function fichaJuego(p) {
+  if (/^\s*consola\b/i.test(p.n)) return null;
+  const J = FICHAS.juegos || {};
+  return J[llaveF(p.n)] || J[llaveF(baseF(p.n))] || null;
+}
+// Edad mínima de cada clasificación (ESRB o PEGI, la que trae la carátula)
+const EDAD_MIN = { "E": 0, "E10+": 10, "T": 13, "M": 17, "E-T": 13, "PEGI 3": 3, "PEGI 7": 7, "PEGI 12": 12, "PEGI 16": 16, "PEGI 18": 18 };
+const EDAD_TXT = { "E": "Todas las edades", "E10+": "+10 años", "T": "+13 años", "M": "+17 años", "E-T": "+13 años", "PEGI 3": "Todas las edades", "PEGI 7": "+7 años", "PEGI 12": "+12 años", "PEGI 16": "+16 años", "PEGI 18": "+18 años" };
+const GENEROS = [
+  [/carrera|kart|autos?|carros?|velocidad|rally|motos?/, /carrera|rally|simulador/],
+  [/futbol|fifa|\bfc\b|soccer/, /futbol/],
+  [/deport|basket|baloncesto|tenis|ufc|lucha libre|boxeo|nba|skate/, /futbol|deporte|baloncesto|lucha|pelea \(deportes\)/],
+  [/terror|miedo|horror|zombi/, /terror/],
+  [/pelea|lucha|combate|peleas/, /pelea/],
+  [/rpg|rol\b|role/, /rpg|rol/],
+  [/plataforma|mario|saltos/, /plataforma/],
+  [/fiesta|party|grupo|amigos|familia|familiar|en casa|cooperativ|multijugador|varios jugadores|de a dos/, /party|cooperativ|deporte|baile|carrera|plataforma|simulacion de vida/],
+  [/disparo|shooter|guerra|armas|fps/, /disparo/],
+  [/mundo abierto|explorar|aventura/, /aventura|mundo abierto/],
+  [/estrategia|pensar|tactic/, /estrategia/],
+  [/baile|bailar|musica/, /baile/],
+  [/construir|construccion|crear|minecraft|simulacion|granja|vida/, /construccion|simulacion/]
+];
+function pideRecomendacion(n) {
+  if (/\bjuegos\b|\bjuego de\b|\balgun juego\b/.test(n) && GENEROS.some(([rx]) => rx.test(n)) && !/\b(mario kart|fifa|fc \d|gta|zelda|pokemon|minecraft)\b/.test(n)) return true;
+  return /recomiend|recomenda|sugier|sugerenc|que me (aconsejas|sugieres)|que juego (me|le|les) (compro|regalo|recomiendas|sirve)|cual(es)? (juego|me) recomiend|regal|para (un|una|mi|mis) (nino|nina|hijo|hija|hijos|sobrin|niet|primo|hermano|novi)|\bninos?\b|\bninas?\b|infantil|para (la )?familia|familiar|juegos? para (jugar|ninos|toda)|de \d{1,2} (anos|anitos)|\d{1,2} anos|adolescente|algo (bueno|divertido)|que hay (bueno|nuevo)|lo mas (nuevo|vendido|popular)/.test(n);
+}
+function recomendar(r, cli) {
+  const n = r.n;
+  let edad = null;
+  const me = n.match(/(\d{1,2})\s*(anos|anitos|ano)\b/); if (me) edad = parseInt(me[1], 10);
+  else if (/adolescente|joven/.test(n)) edad = 13;
+  else if (/\b(nino|nina|ninos|ninas|hijo|hija|infantil|pequeno|pequena|chiquito|bebe)\b/.test(n)) edad = 8;
+  else if (/adulto|mayor de edad/.test(n)) edad = 18;
+  const generos = GENEROS.filter(([rx]) => rx.test(n)).map(([, g]) => g);
+  // Consolas compatibles: PS5 lee PS4; Switch 2 lee Switch 1; "Nintendo" sin número: ambas Switch
+  let plats = null, notaPlat = "";
+  if (r.plat === "ps4") plats = ["ps4"];
+  else if (r.plat === "ps5") { plats = ["ps5", "ps4"]; notaPlat = "La PS5 también lee los juegos físicos de PS4."; }
+  else if (r.plat === "switch2") { plats = ["switch2", "switch"]; notaPlat = "La Switch 2 también lee los juegos de Switch 1."; }
+  else if (r.plat === "switch") {
+    if (/\bnintendo\b/.test(n) && !/\bswitch\b|\bsw\b|\bns\b/.test(n)) { plats = ["switch", "switch2"]; notaPlat = "Ojo: los juegos de Switch 2 solo funcionan en la Switch 2; los de Switch 1 sirven en ambas."; }
+    else { plats = ["switch"]; notaPlat = "Solo juegos de Switch 1 (los de Switch 2 no funcionan en la Switch 1)."; }
+  }
+  let l = PROD.filter(p => p.disp && p.g && p.edad in EDAD_MIN);
+  if (plats) l = l.filter(p => plats.includes(p.tp));
+  if (edad != null) l = l.filter(p => EDAD_MIN[p.edad] <= edad);
+  if (generos.length) { const conG = l.filter(p => generos.some(g => g.test(norm(p.g)))); if (conG.length) l = conG; }
+  // Primero la consola pedida, luego lo más nuevo (precio más alto suele ser lanzamiento) sin repetir el mismo juego
+  const vistos = new Set();
+  l = l.sort((a, b) => (plats ? plats.indexOf(a.tp) - plats.indexOf(b.tp) : 0) || b.v - a.v)
+    .filter(p => { const k = llaveF(baseF(p.n)); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  // "Nintendo" sin número: alternar Switch 1 y Switch 2 para mostrar de las dos
+  if (plats && plats.length === 2 && r.plat === "switch") { const a1 = l.filter(p => p.tp === "switch"), a2 = l.filter(p => p.tp === "switch2"); l = []; for (let i = 0; l.length < 6 && (i < a1.length || i < a2.length); i++) { if (a2[i]) l.push(a2[i]); if (a1[i] && l.length < 6) l.push(a1[i]); } }
+  l = l.slice(0, 6);
+  const quien = edad != null ? (edad >= 18 ? " para adultos" : ` para ${edad === 8 && !me ? "niños" : edad + " años"}`) : "";
+  const donde = plats ? " en " + (r.plat === "switch" && plats.length === 2 ? "Nintendo Switch" : { ps4: "PS4", ps5: "PS5", switch: "Nintendo Switch", switch2: "Nintendo Switch 2" }[r.plat]) : "";
+  if (!l.length) return `<h3>Recomendaciones${esc(quien + donde)}</h3><p>En este momento no tengo juegos disponibles que cumplan todo eso. Escríbenos por <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a> y te ayudamos a escoger.</p>`;
+  return `<h3>Te recomiendo${esc(quien + donde)} 🎮</h3>` + l.map(p => `<div class="prod" role="button" tabindex="0" data-ver="${esc(p.n)}|${esc(p.p)}"><b>${esc(p.n)} · ${esc(p.p)}</b><span class="pr">${cop(p.v)}</span><span class="sub">${esc(p.g)} · ${esc(EDAD_TXT[p.edad] || p.edad)}${p.b ? " — " + esc(String(p.b).slice(0, 110)) : ""}</span></div>`).join("")
+    + `<p class="nota">${notaPlat ? esc(notaPlat) + " " : ""}La edad es la clasificación oficial (ESRB o PEGI) que trae la carátula.${!plats ? " Dime la consola (PS4, PS5, Switch o Switch 2) para afinar la búsqueda." : ""}${edad == null ? " También puedo filtrar por edad, por ejemplo: <i>para niños de 10 años</i>." : ""} Toca uno para verlo${cli ? " y pedirlo" : ""}.</p>`;
+}
+
 // ── Respuestas ──
 const fila = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
 function preciosPago(base) {
@@ -142,6 +210,7 @@ const WA = "https://wa.me/573118836995";
 function responder(q, opts = {}) {
   const cli = opts.modo === "cliente";
   const r = leer(q), partes = [];
+  if (pideRecomendacion(r.n) && !r.ciudad && !r.monto) return recomendar(r, cli);
   if (r.fisica) return `<h3>Somos una tienda 100% virtual 🎮</h3><p>Estamos ubicados en <b>Bogotá</b>, pero no tenemos tienda física ni punto de retiro.</p><p>Entregamos a domicilio en Bogotá, Chía y Soacha (mismo día si compras antes de las 3:00 p. m.) y hacemos envíos a todo el país por Envía e Interrapidísimo.</p>${cli ? `<p class="nota">Pregúntame el envío a tu ciudad, por ejemplo: <i>envío a Medellín</i>.</p>` : ""}`;
   if (cli) {
     r.mk = null; // los precios de otras plataformas son internos

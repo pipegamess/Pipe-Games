@@ -108,14 +108,14 @@ const css = `
 @media (max-width: 520px) { .pb-panel { right: 8px; left: 8px; width: auto; height: min(640px, calc(100vh - 120px)); } }
 `;
 
-const SUG = CLI ? ["¿Cómo puedo pagar?", "¿Manejan pago contra entrega?", "¿Hacen envíos a todo el país?", "¿Los juegos son físicos y nuevos?", "¿Tienen tienda física?", "Juegos de PS5", "Hablar con un asesor"]
+const SUG = CLI ? ["¿Cómo puedo pagar?", "¿Manejan pago contra entrega?", "¿Hacen envíos a todo el país?", "¿Los juegos son físicos y nuevos?", "¿Tienen tienda física?", "Juegos de PS5", "Juegos para niños de 10 años en Nintendo", "Hablar con un asesor"]
   : ["Descripción de Mario Kart 8 Deluxe", "Factura de Éxito", "mario kart switch envío Pasto con Addi", "Addi 180000", "mercado libre 110000", "¿Qué garantía tienen las consolas?"];
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const estilo = document.createElement("style"); estilo.textContent = css; document.head.append(estilo);
 const boton = document.createElement("button");
 boton.type = "button"; boton.className = "pb-boton"; boton.setAttribute("aria-label", "Abrir Pipe Bot"); boton.innerHTML = ROBOT;
-const globo = document.createElement("div"); globo.className = "pb-globo"; globo.textContent = CLI ? "¡Hola! Soy Pipe Bot 🤖 Estoy aquí para ayudarte con precios, disponibilidad, envíos y pagos." : "¡Hola! Soy Pipe Bot. ¿Qué buscas?";
+const globo = document.createElement("div"); globo.className = "pb-globo"; globo.textContent = CLI ? "¡Hola! Soy Pipe Bot 🤖 Estoy aquí para ayudarte con precios, disponibilidad, envíos, pagos y recomendaciones." : "¡Hola! Soy Pipe Bot. ¿Qué buscas?";
 const panel = document.createElement("section");
 panel.className = "pb-panel"; panel.hidden = true; panel.setAttribute("aria-label", "Pipe Bot");
 panel.innerHTML = `<div class="pb-cab"><div class="pb-mini">${ROBOT}</div><div class="pb-esp"><img src="${BASE}../inicio/titulos/pipebot.png" alt="Pipe Bot"><small id="pbEstado">Cargando catálogo…</small></div><button type="button" class="pb-cerrar" aria-label="Cerrar">×</button></div>
@@ -139,7 +139,7 @@ async function abrir() {
   try { sessionStorage.setItem("pb_visto", "1"); } catch {}
   if (!listo) {
     listo = true;
-    poner(CLI ? `<h3>¡Hola! Soy Pipe Bot 🎮</h3><p>El asistente virtual de Pipe Games. Pregúntame por un juego, su precio y disponibilidad, el envío a tu ciudad o cómo pagar a cuotas con Addi o Sistecrédito.</p><div class="pb-sug">${SUG.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`
+    poner(CLI ? `<h3>¡Hola! Soy Pipe Bot 🎮</h3><p>El asistente virtual de Pipe Games. Pregúntame por un juego, su precio y disponibilidad, el envío a tu ciudad, cómo pagar a cuotas con Addi o Sistecrédito, o pídeme recomendaciones (por edad, consola o tipo de juego).</p><div class="pb-sug">${SUG.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`
       : `<h3>¡Hola, Felipe! 🎮</h3><p>Pregúntame por un juego (precio, stock, garantía y cuotas), el envío a cualquier municipio, el total con Addi o Sistecrédito o cuánto publicar en Mercado Libre, Falabella o Éxito. También redacto <b>descripciones</b> para las plataformas e Instagram y hago la <b>factura de Éxito</b> con los datos del cliente.</p><div class="pb-sug">${SUG.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`, "bot");
     if (!CLI) acciones().catch(() => {});
     try { await cargar(); panel.querySelector("#pbEstado").textContent = CLI ? "Asistente virtual · catálogo al día" : `${disponibles()} productos disponibles · stock al día`; }

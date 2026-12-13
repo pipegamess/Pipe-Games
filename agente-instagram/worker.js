@@ -27,6 +27,7 @@ const GRAPH = "https://graph.instagram.com/v24.0";
 const GRAPH_FB = "https://graph.facebook.com/v24.0";
 const CATALOGO_CSV = "https://pipegames.com.co/catalogo-meta.csv";
 const STOCK_JSON = "https://pipegames.com.co/stock.json";
+const FICHAS_JSON = "https://pipegames.com.co/fichas.json";   // género y edad (ESRB/PEGI) de cada juego, para recomendar
 const MAX_TURNOS = 16;          // mensajes que recuerda por chat
 const MAX_DIARIOS = 40;         // respuestas máximas por cliente al día (control de gasto)
 
@@ -513,11 +514,23 @@ async function catalogo() {
   const cab = filas.shift() || [];
   const i = n => cab.indexOf(n);
   const lineas = [], enlaces = {}, agotados = [];
+  // Fichas técnicas: género y edad recomendada de cada juego (para sugerir por edad, consola o tipo de juego)
+  let fichas = {};
+  try { fichas = ((await (await fetch(FICHAS_JSON, { cf: { cacheTtl: 3600 } })).json()) || {}).juegos || {}; } catch {}
+  const llaveF = t => String(t || "").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]/g, "");
+  const EDAD = { "E": "todas las edades", "E10+": "+10", "T": "+13", "M": "+17", "E-T": "+13", "PEGI 3": "todas las edades", "PEGI 7": "+7", "PEGI 12": "+12", "PEGI 16": "+16", "PEGI 18": "+18" };
+  const datoFicha = titulo => {
+    const n = String(titulo || "").replace(/\s+-\s+[^-]+$/, "");
+    if (/^\s*consola\b/i.test(n)) return "";
+    const b = n.replace(/\s*\((c[óo]digo en caja|open ?box|eur|jpn|caja abierta)\)/gi, "").replace(/\s+open ?box\b/gi, "").trim();
+    const f = fichas[llaveF(n)] || fichas[llaveF(b)];
+    return f && f.g ? ` | ${f.g}${EDAD[f.e] ? " · " + EDAD[f.e] : ""}` : "";
+  };
   for (const f of filas) {
     if (f[i("availability")] !== "in stock") { if (f[i("title")]) agotados.push(f[i("title")]); continue; }
     const precio = Number(String(f[i("price")] || "").replace(/[^\d]/g, "")) || 0;
     const corto = "P" + (lineas.length + 1);   // ID corto: menos texto en cada consulta a Claude
-    lineas.push(`${corto} | ${f[i("title")]} | $${precio.toLocaleString("es-CO")}`);
+    lineas.push(`${corto} | ${f[i("title")]} | $${precio.toLocaleString("es-CO")}${datoFicha(f[i("title")])}`);
     enlaces[corto] = f[i("id")] ? "https://pipegames.com.co/?p=" + encodeURIComponent(f[i("id")]) : f[i("link")];   // enlace corto y limpio para Instagram
   }
   // Productos del inventario (Excel) que no están en la lista del catálogo, por ejemplo preventas de banner como GTA VI
@@ -612,6 +625,12 @@ CÓMO ESCRIBES
   · Si busca juegos de Nintendo Switch 2, puedes ofrecer juegos de Switch 2 y también de Switch 1; aclara de qué consola es cada uno.
   · Si no sabes qué consola tiene el cliente, pregúntale antes de sugerir.
   · Xbox: sí manejamos algunos productos de Xbox (por ejemplo consolas), pero solo ofrece los que aparezcan en la LISTA DISPONIBLE; si no aparece, aplica la regla de productos que no están en la lista.
+- RECOMENDACIONES: si el cliente pide sugerencias o recomendaciones (por ejemplo "juegos para un niño de 10 años en Nintendo", "algo de carreras para PS5", "un regalo para mi sobrina", "juegos para jugar en familia"), usa el género y la edad que aparecen al final de cada producto en la LISTA DISPONIBLE:
+  · La edad es la clasificación oficial de la carátula: "todas las edades" sirve para cualquiera; "+10", "+13", "+17", etc. es la edad mínima. Nunca recomiendes un juego con edad mínima mayor que la del niño o la persona (para 10 años: solo "todas las edades" y "+10"). Si dice "niño" o "niña" sin edad, recomienda juegos para todas las edades y pregúntale la edad para afinar.
+  · Aplica las reglas de CONSOLAS AL SUGERIR. Si dice "Nintendo" sin aclarar, pregunta si es Switch 1 o Switch 2, o muestra de ambas aclarando que los de Switch 2 solo funcionan en Switch 2.
+  · Si no sabes la consola, pregúntala antes de recomendar. Si pidió un tipo de juego (carreras, fútbol, terror, aventura, para jugar en grupo), prioriza ese género.
+  · Sugiere de 3 a 5 opciones, cada una en una línea con nombre, consola, precio y por qué le sirve en pocas palabras (género o edad). No repitas el mismo juego en dos consolas salvo que el cliente lo pida.
+  · Solo recomienda lo que está en la LISTA DISPONIBLE. Si nada cumple lo pedido, dilo y ofrece lo más cercano o que escriba PIPE.
 - LISTA DE ESPERA: solo si el cliente acepta (o él mismo pide que le avisen). Antes de anotarlo pídele en un solo mensaje su nombre, su apellido y su número de WhatsApp, explicándole que es para avisarle por WhatsApp cuando llegue. Si no sabes la consola, pregúntala también. El número debe ser un celular colombiano de 10 dígitos que empieza por 3 (puede venir con +57 o con espacios); si no lo es, pídeselo de nuevo con amabilidad. Si no quiere dar el número, anótalo igual sin número (se le avisará por Instagram).
   Cuando tengas los datos, confírmale que quedó anotado y escribe al final del mensaje la marca [ESPERA: NOMBRE DEL JUEGO | CONSOLA | NOMBRE Y APELLIDO | CELULAR] (el cliente no la ve), con el nombre completo del juego, la consola PS5, PS4, SWITCH, SWITCH 2 u OTRA, su nombre y apellido tal como los escribió y el celular solo con números (vacío si no lo dio). Una marca por juego; no lo anotes dos veces por el mismo juego en la conversación (si pide otro juego, no vuelvas a pedirle los datos). No prometas fechas de llegada.
 - Los lanzamientos y preventas (por ejemplo GTA VI) solo están disponibles si aparecen en la LISTA DISPONIBLE. Si no aparecen, están agotados: no prometas unidades, fechas de llegada ni reservas.
@@ -640,7 +659,7 @@ En esos casos responde solo la FRASE DE TRASPASO que aparece en el bloque ESTADO
 - FOTOS, AUDIOS E HISTORIAS: "[FOTO enviada por el cliente. Muestra: …]" es la descripción de la foto que mandó; "[AUDIO del cliente, transcrito: «…»]" es lo que dijo en su audio; "[RESPUESTA A UNA HISTORIA de Pipe Games. La historia muestra: …]" indica el producto de la historia a la que respondió (por ejemplo, si pregunta "precio?" se refiere a ese producto). Úsalos como si el cliente te lo hubiera escrito: busca ese producto en la LISTA DISPONIBLE y responde disponibilidad y precio. Si la descripción no alcanza para saber el juego o la consola, pregúntale. No digas que "viste" la foto con detalles de más; responde natural ("¡Ese es Elden Ring para PS5! Lo tenemos a…").
 - Solo los mensajes que empiezan con "[ADJUNTO:" son archivos que no se pudieron ver o escuchar: dile con amabilidad que no pudiste verlo o escucharlo y pídele que te escriba qué juego busca. Cualquier otro mensaje es texto escrito por el cliente, aunque sea muy corto (un "?", "hola", "ok", un emoji): NUNCA digas que no puedes ver fotos o audios si el último mensaje del cliente es texto. Si es un "?" o algo poco claro, pregúntale amablemente en qué le puedes ayudar o retoma lo último que estaban hablando.
 
-LISTA DISPONIBLE (ID | nombre - consola | precio). Todo lo de esta lista está en stock ahora y es lo ÚNICO que puedes ofrecer:
+LISTA DISPONIBLE (ID | nombre - consola | precio | género · edad recomendada, en los juegos). Todo lo de esta lista está en stock ahora y es lo ÚNICO que puedes ofrecer:
 ${lista || "(no se pudo cargar la lista: no confirmes disponibilidad ni precios; pide al cliente escribir PIPE para que Felipe le confirme)"}
 ${agotados ? `
 AGOTADOS EN ESTE MOMENTO (no los ofrezcas; si preguntan por ellos, di que están agotados):
