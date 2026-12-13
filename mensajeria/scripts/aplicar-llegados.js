@@ -62,11 +62,19 @@ const esOB = t => /OPEN\s*BOX/i.test(String(t || ""));
 // números romanos como números: GTA V ≠ GTA VI, Final Fantasy VII ≠ VIII
 const ROMANOS = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16 };
 const num = w => ROMANOS[w] !== undefined ? String(ROMANOS[w]) : w;
+// Firma numérica: números y palabras con dígitos (GT7, 2TB, FC26) deben coincidir
+const firma = ws => ws.filter(w => /\d/.test(w)).sort().join(",");
+const esConsola = t => /^\s*CONSOLA\b/i.test(String(t || ""));
 function parecido(nombre, plat) {
-  const a = palabras(nombre).map(num), numA = a.filter(w => /^\d+$/.test(w)).sort().join(",");
+  const a = palabras(nombre).map(num), numA = firma(a);
   for (const n of Object.keys(datos)) for (const g of datos[n]) {
     if (g.platform !== plat || esOB(g.name) !== esOB(nombre)) continue;   // un Open Box no es el mismo producto que el nuevo
-    const b = palabras(g.name).map(num), numB = b.filter(w => /^\d+$/.test(w)).sort().join(",");
+    const b = palabras(g.name).map(num), numB = firma(b);
+    // Consolas: cada combo (Fortnite, GT7, Astro Bot…) es un producto distinto → solo se igualan si tienen las mismas palabras
+    if (esConsola(nombre) || esConsola(g.name)) {
+      if (a.length === b.length && a.every(w => b.includes(w))) return g;
+      continue;
+    }
     if (numA !== numB || !a.length || !b.length) continue;     // FC 26 ≠ FC 27
     const enB = a.filter(w => b.includes(w)).length / a.length, enA = b.filter(w => a.includes(w)).length / b.length;
     if (enB >= 0.75 || enA >= 0.75) return g;
