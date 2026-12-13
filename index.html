@@ -6384,7 +6384,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
     if (esJuego(g)) {
       const e = EDAD[f.e];
       const eur = /\(EUR\)/i.test(g.name) ? `<p class="pg-eur-nota">🇪🇺 <b>Versión europea:</b> este juego es la edición de Europa. Cuando incluye idioma español, es español de España. Funciona en cualquier consola ${/SWITCH/i.test(g.platform) ? "Nintendo Switch" : "PlayStation"} de Colombia.</p>` : "";
-      return `<div class="caja pg-info"><h2>Sobre el Juego</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}${eur}
+      return `<div class="caja pg-info"><h2>Acerca del Juego</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}${eur}
         ${f.g ? `<div class="dato"><span>Género</span><span>${esc(f.g)}</span></div>` : ""}
         ${e ? `<div class="dato"><span>Edad recomendada</span><span class="pg-edad"><b title="Clasificación ${/^PEGI/.test(f.e) ? "PEGI" : "ESRB"}">${/^PEGI/.test(f.e) ? "PEGI " : ""}${e[0]}</b>${e[1]}</span></div>` : ""}${btn}</div>`;
     }
