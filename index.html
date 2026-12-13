@@ -1908,9 +1908,11 @@ input,select,textarea{font-size:16px!important}
 (function () {
   var m = document.getElementById("physicalModal"), mostrar = true;
   try {
-    if (new URLSearchParams(location.search).has("juego")) mostrar = false;
+    var qs = new URLSearchParams(location.search);
+    if (qs.has("juego")) mostrar = false;
     var t = Number(localStorage.getItem("pg_aviso_fisico") || 0);
     if (Date.now() - t < 7 * 24 * 3600 * 1000) mostrar = false;
+    if (qs.has("aviso")) mostrar = true;   // pipegames.com.co/?aviso lo muestra siempre (para revisarlo)
   } catch (e) {}
   if (!mostrar) m.classList.add("hidden");
 })();
@@ -1933,7 +1935,7 @@ input,select,textarea{font-size:16px!important}
 <section class="pg-reputacion" aria-label="Reputación">
   <b class="tit">Nuestra reputación</b>
   <div class="lista">
-    <a href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener">🏅 Mercado Líder Gold en Mercado Libre ↗</a>
+    <a href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener">🏅 MercadoLíder Platinum en Mercado Libre ↗</a>
     <a href="https://www.falabella.com.co/falabella-co/seller/PIPE%20GAMES%20MARKETPLACE%20SAS" target="_blank" rel="noopener">⭐ Recomendado por Falabella.com ↗</a>
     <span>🛍️ Vendedor de Grupo Éxito</span>
   </div>
@@ -2151,7 +2153,7 @@ input,select,textarea{font-size:16px!important}
    <div class="cuerpo">
     <p>Pipe Games nació a finales de 2020 en Bogotá como una tienda 100% virtual, impulsada por una pasión que me acompaña desde la infancia: los videojuegos. Lo que comenzó como un proyecto para generar ingresos adicionales se ha consolidado, gracias a la confianza de mis clientes, en una marca con 6 años de trayectoria.</p>
     <p>Hoy ofrezco videojuegos físicos originales, consolas y accesorios para PlayStation y Nintendo, además de tecnología seleccionada como iPad, MacBook y Alexa. Cada producto llega nuevo y sellado de fábrica, con entregas el mismo día en Bogotá, Chía y Soacha, y envíos a todo Colombia.</p>
-    <p>Esa trayectoria también me respalda en los principales marketplaces del país: soy Mercado Líder Gold en Mercado Libre y vendedor en Falabella y Éxito, y también te atiendo en mis redes sociales oficiales.</p>
+    <p>Esa trayectoria también me respalda en los principales marketplaces del país: soy MercadoLíder Platinum en Mercado Libre y vendedor en Falabella y Éxito, y también te atiendo en mis redes sociales oficiales.</p>
     <p>Creo en una experiencia de compra cercana, transparente y segura: la misma que espero como jugador.</p>
     <div class="pasos"><b>Así te atiendo</b>
      <div><i>1</i><span><b>Pipe Bot</b> te responde al instante con precios, disponibilidad y envíos.</span></div>
