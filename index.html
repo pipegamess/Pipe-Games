@@ -5841,7 +5841,7 @@ function pgBnSugerir(g, n) {
     if (/^Remake/i.test(d) || /\bremake\b/i.test(f.b || "")) tags.push("Remake");
     if (typeof esOpenBox === "function" && esOpenBox(g)) tags.push("Caja Abierta");
     if (num && num <= 100000) tags.push("Gran Precio");
-    if (f.e === "E" || f.e === "E10+") tags.push("Para Toda la Familia");
+    if (["E", "E10+", "PEGI 3", "PEGI 7"].includes(f.e)) tags.push("Para Toda la Familia");
     if (f.g) tags.push(pgBnTitulo(f.g));
     tags.push("Nuevo y Sellado");
     if (f.b) frases.push(f.b);
@@ -6229,7 +6229,8 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
   const llave = t => String(t || "").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z0-9]/g, "");
   const base = n => String(n || "").replace(/\s*\((C[ÓO]DIGO EN CAJA|OPEN ?BOX|EUR|JPN|CAJA ABIERTA)\)/gi, "").replace(/\s+OPEN ?BOX\b/gi, "").trim();
   const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const EDAD = { "E": ["E", "Todas las edades"], "E10+": ["E10+", "Mayores de 10 años"], "T": ["T", "Mayores de 13 años"], "M": ["M", "Mayores de 17 años"] };
+  const EDAD = { "E": ["E", "Todas las edades"], "E10+": ["E10+", "Mayores de 10 años"], "T": ["T", "Mayores de 13 años"], "M": ["M", "Mayores de 17 años"], "E-T": ["E-T", "Todas las edades a mayores de 13 (colección)"],
+    "PEGI 3": ["3", "Todas las edades"], "PEGI 7": ["7", "Mayores de 7 años"], "PEGI 12": ["12", "Mayores de 12 años"], "PEGI 16": ["16", "Mayores de 16 años"], "PEGI 18": ["18", "Mayores de 18 años"] };
   function cargar() {
     if (datos) return Promise.resolve(datos);
     if (!cargando) cargando = fetch("fichas.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (datos = { juegos: d.juegos || {}, consolas: d.consolas || {} }));
@@ -6251,7 +6252,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
       const e = EDAD[f.e];
       return `<div class="caja pg-info"><h2>Sobre el Juego</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}
         ${f.g ? `<div class="dato"><span>Género</span><span>${esc(f.g)}</span></div>` : ""}
-        ${e ? `<div class="dato"><span>Edad recomendada</span><span class="pg-edad"><b title="Clasificación ESRB">${e[0]}</b>${e[1]}</span></div>` : ""}${btn}</div>`;
+        ${e ? `<div class="dato"><span>Edad recomendada</span><span class="pg-edad"><b title="Clasificación ${/^PEGI/.test(f.e) ? "PEGI" : "ESRB"}">${/^PEGI/.test(f.e) ? "PEGI " : ""}${e[0]}</b>${e[1]}</span></div>` : ""}${btn}</div>`;
     }
     return `<div class="caja pg-info"><h2>Características</h2>${f.d ? `<p>${esc(f.d)}</p>` : ""}
         ${(f.c || []).map(([k, v]) => `<div class="dato"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}${(f.caja || []).length ? "" : btn}</div>
@@ -6287,7 +6288,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
     m.innerHTML = `<div class="caja"><h3>Ficha técnica</h3><div style="font-size:13px;color:#b4b4cc">${esc(g.name)} · ${esc(g.platform)}</div>
       <label>Descripción<textarea id="pfD" maxlength="1200" style="min-height:150px">${esc(f.d || "")}</textarea></label>
       ${juego ? `<label>Género<input id="pfG" maxlength="40" value="${esc(f.g || "")}"></label>
-      <label>Edad recomendada (ESRB)<select id="pfE"><option value="">Sin dato</option>${Object.keys(EDAD).map(k => `<option value="${k}"${f.e === k ? " selected" : ""}>${k} · ${EDAD[k][1]}</option>`).join("")}</select></label>`
+      <label>Edad recomendada (la que trae la carátula, abajo a la izquierda)<select id="pfE"><option value="">Sin dato</option>${Object.keys(EDAD).map(k => `<option value="${k}"${f.e === k ? " selected" : ""}>${k} · ${EDAD[k][1]}</option>`).join("")}</select></label>`
       : `<label>Características (una por línea: Nombre: valor)<textarea id="pfC" style="min-height:120px">${esc((f.c || []).map(([k, v]) => k + ": " + v).join("\n"))}</textarea></label>
       <label>Qué incluye la caja (una cosa por línea)<textarea id="pfCaja" style="min-height:110px">${esc((f.caja || []).join("\n"))}</textarea></label>`}
       ${juego ? `<div style="font-size:12px;color:#a5a5bf">La ficha del juego se comparte entre consolas y ediciones con el mismo nombre.</div>` : ""}
