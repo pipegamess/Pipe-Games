@@ -1553,6 +1553,20 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .pg-reputacion{margin:0 16px 20px;background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:728px}
 @media (min-width:760px){.pg-reputacion{margin-left:auto;margin-right:auto}}
 .pg-reputacion b.tit{font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.02em}
+.pg-rep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.pg-rep{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#1a1a26;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 10px;color:#e8e8f0;text-decoration:none}
+.pg-rep:hover{border-color:rgba(255,255,255,.25)}
+.pg-rep-plat{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a5a5bf}
+.pg-rep-medalla{display:inline-flex;align-items:center;gap:6px;font:700 17px 'Rajdhani',sans-serif;letter-spacing:.02em}
+.pg-rep.ml .pg-rep-medalla{color:#39d98a}.pg-rep.fa .pg-rep-medalla{color:#4fd18b}
+.pg-rep-medalla svg{width:20px;height:20px;flex:none}
+.pg-rep-sub{font-size:12.5px;color:#cfcfe0}
+.pg-rep-barra{display:flex;gap:3px;width:150px}.pg-rep-barra i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.12)}.pg-rep-barra i.on{background:#39d98a}
+.pg-rep-estrellas{color:#e8e8f0;font-size:18px;letter-spacing:2px;line-height:1}
+.pg-rep-datos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:12px;color:#d6d6e6}
+.pg-rep-datos span{display:inline-flex;align-items:center;gap:4px}
+.pg-rep-datos svg{width:13px;height:13px;color:#39d98a;flex:none}
+.pg-rep-exito{align-self:center;background:#1a1a26;border-radius:999px;padding:6px 12px;font-size:12px;color:#e8e8f0}
 .pg-reputacion .lista{display:flex;flex-wrap:wrap;gap:6px}
 .pg-reputacion .lista a,.pg-reputacion .lista span{background:#1a1a26;border-radius:999px;padding:6px 11px;font-size:12px;color:#e8e8f0;text-decoration:none}
 .pg-pie{background:#0d0d14;border-top:1px solid rgba(255,255,255,.08);padding:26px max(16px,env(safe-area-inset-left,0px)) 110px;font-size:14px}
@@ -1934,11 +1948,22 @@ input,select,textarea{font-size:16px!important}
 </section>
 <section class="pg-reputacion" aria-label="Reputación">
   <b class="tit">Nuestra reputación</b>
-  <div class="lista">
-    <a href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener">🏅 MercadoLíder Platinum en Mercado Libre ↗</a>
-    <a href="https://www.falabella.com.co/falabella-co/seller/PIPE%20GAMES%20MARKETPLACE%20SAS" target="_blank" rel="noopener">⭐ Recomendado por Falabella.com ↗</a>
-    <span>🛍️ Vendedor de Grupo Éxito</span>
+  <div class="pg-rep-grid">
+    <a class="pg-rep ml" href="https://www.mercadolibre.com.co/pagina/pipegames" target="_blank" rel="noopener">
+      <span class="pg-rep-plat">Mercado Libre ↗</span>
+      <span class="pg-rep-medalla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 3h7l-2 5h-3z" fill="currentColor"/><path d="m12 11 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg>MercadoLíder Platinum</span>
+      <span class="pg-rep-sub">¡Uno de los mejores del sitio!</span>
+      <span class="pg-rep-barra"><i></i><i></i><i></i><i></i><i class="on"></i></span>
+      <span class="pg-rep-datos"><span><b>+1.000</b> ventas</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Buena atención</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega a tiempo</span></span>
+    </a>
+    <a class="pg-rep fa" href="https://www.falabella.com.co/falabella-co/seller/PIPE%20GAMES%20MARKETPLACE%20SAS" target="_blank" rel="noopener">
+      <span class="pg-rep-plat">Falabella ↗</span>
+      <span class="pg-rep-medalla">¡Recomendado por falabella.com!</span>
+      <span class="pg-rep-estrellas" aria-label="5 estrellas">★★★★★</span>
+      <span class="pg-rep-datos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entregas a tiempo</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cumple con sus entregas</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Buen servicio</span></span>
+    </a>
   </div>
+  <span class="pg-rep-exito">🛍️ También vendo en Grupo Éxito</span>
 </section>
 
 <section class="opiniones" id="opiniones" hidden aria-labelledby="opinionesTit">
