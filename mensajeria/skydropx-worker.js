@@ -317,7 +317,7 @@ export default {
     ctx.waitUntil(actualizarResenasGoogle(env).catch(e => alertaError(env, "Reseñas de Google", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
     ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
-    // Envíos nacionales de Skydropx (Envía, Interrapidísimo): despachados y entregados para el Excel (1 vez al día, 4:00 p. m.)
+    // Envíos nacionales de Skydropx (Envía, Interrapidísimo): para el Excel a las 4:00 p. m. y para el Excel y el panel a las 9:30 p. m.
     ctx.waitUntil(revisarSkydropx(env).catch(e => alertaError(env, "Envíos de Skydropx", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
     // (el horario propio de GitHub es poco confiable: a veces pasa más de una hora sin correr)
@@ -2681,7 +2681,8 @@ async function dispararSync(env) {
 }
 /* ---------- Envíos nacionales de Skydropx (Envía, Interrapidísimo) → Excel (13-dic-2026) ----------
    Una vez al día desde las 4:00 p. m. (hora Colombia; regla de Felipe) se leen los envíos recientes de Skydropx y su
-   estado de rastreo, en tandas de 6 cada 5 minutos hasta revisarlos todos. Se guardan en privado/entregados
+   estado de rastreo, en tandas de 6 cada 5 minutos hasta revisarlos todos. Una segunda vez desde las 9:30 p. m. se
+   revisan otra vez y el estado queda también en el panel de despacho (Guías nacionales creadas: guiasSkydropx.<clave>.rastreo). Se guardan en privado/entregados
    con el mismo formato de Mercado Libre y Falabella: canal "SK" = entregado, "SKS" = despachado (en camino).
    La macro del Excel (MarcarEntregados) los reconoce por nombre del cliente + fecha en las ventas con PLATAFORMA
    ENVIA o INTERRAPIDISIMO: PEND IMPRESION / PEND ENVIO → ENVIADO y ENVIADO → ENTREGADO.
@@ -2712,17 +2713,43 @@ function destinatarioSkx(j) {
   const t = hallarSkx(j, "address_to");
   return String((t && t.name) || "");
 }
+// Escribe el estado de rastreo en las guías del panel de despacho (usuarios/<ADMIN_UID>.guiasSkydropx.<clave>.rastreo)
+async function rastreoAlPanel(env, tk, vistos) {
+  const doc = docFS(env, "usuarios/" + env.ADMIN_UID);
+  const r = await fetch(doc + "?mask.fieldPaths=guiasSkydropx", { headers: { Authorization: "Bearer " + tk } });
+  if (!r.ok) throw new Error("Firebase " + r.status + " (guías del panel)");
+  const guias = deFS(((await r.json()).fields || {}).guiasSkydropx) || {};
+  const texto = { E: "Entregada", S: "En camino", "": "Sin despachar" };
+  const campos = {}, rutas = [];
+  for (const [clave, g] of Object.entries(guias)) {
+    const v = g && g.envioId && vistos[String(g.envioId)];
+    if (!v || !/^[A-Za-z0-9_-]+$/.test(clave)) continue;
+    const nuevo = texto[v.st || ""];
+    if (g.rastreo === nuevo) continue;
+    campos[clave] = { mapValue: { fields: { rastreo: { stringValue: nuevo }, rastreoT: { integerValue: String(Date.now()) } } } };
+    rutas.push("guiasSkydropx.`" + clave + "`.rastreo", "guiasSkydropx.`" + clave + "`.rastreoT");
+  }
+  if (!rutas.length) return 0;
+  const q = rutas.map(x => "updateMask.fieldPaths=" + encodeURIComponent(x)).join("&");
+  const w = await fetch(doc + "?" + q, { method: "PATCH", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: { guiasSkydropx: { mapValue: { fields: campos } } } }) });
+  if (!w.ok) throw new Error("Firebase " + w.status + " al guardar el rastreo: " + (await w.text()).slice(0, 150));
+  return rutas.length / 2;
+}
 async function revisarSkydropx(env, diag = false) {
   if (!env.SKYDROPX_CLIENT_ID || !env.SKYDROPX_CLIENT_SECRET || !env.FIREBASE_SA) return { omitido: "faltan credenciales" };
   const tk = await tokenServicio(env);
   const est = (await leerDocFS(env, tk, "privado/skx_envios")) || {};
   // una vez al día desde las 4:00 p. m. (hora Colombia)
   const bog = new Date(Date.now() - 5 * 3600e3), hoy = bog.toISOString().slice(0, 10);
-  const inicio = Date.parse(hoy + "T16:00:00-05:00");
-  if (!diag && (Date.now() < inicio || est.dia === hoy)) return { omitido: "fuera de horario o ya revisado hoy" };
+  // 4:00 p. m. → Excel; 9:30 p. m. → Excel y panel de despacho
+  const panel = Date.now() >= Date.parse(hoy + "T21:30:00-05:00") && est.diaPanel !== hoy;
+  const inicio = Date.parse(hoy + (panel ? "T21:30:00-05:00" : "T16:00:00-05:00"));
+  if (!diag && !panel && (Date.now() < inicio || est.dia === hoy)) return { omitido: "fuera de horario o ya revisado hoy" };
   let vistos = {}; try { vistos = JSON.parse(est.lista || "{}"); } catch {}
   let terminado = false;
-  const guardar = () => escribirDocFS(env, tk, "privado/skx_envios", { t: Date.now(), dia: terminado && !diag ? hoy : String(est.dia || ""), lista: JSON.stringify(vistos) });
+  const guardar = () => escribirDocFS(env, tk, "privado/skx_envios", { t: Date.now(), dia: terminado && !diag ? hoy : String(est.dia || ""),
+    diaPanel: terminado && panel && !diag ? hoy : String(est.diaPanel || ""), lista: JSON.stringify(vistos) });
   const info = { revisados: [], nuevos: 0 };
   try {
     const base = (env.SKYDROPX_BASE || BASE_POR_DEFECTO).replace(/\/+$/, "");
@@ -2782,6 +2809,7 @@ async function revisarSkydropx(env, diag = false) {
     }
     if (cambios) await escribirDocFS(env, tk, "privado/entregados", { t: Date.now(), lista: JSON.stringify(le) });
     info.alExcel = cambios;
+    if (terminado && (panel || diag)) info.alPanel = await rastreoAlPanel(env, tk, vistos);
     if (diag && muestra) info.muestra = JSON.stringify(muestra, (k, val) => typeof val === "string" && k && !/status|state|estado|type|carrier|provider|service|kind|role|created_at|updated_at|occurred_at/i.test(k) ? "…" : val).slice(0, 4000);   // solo estados y tipos: el registro de GitHub es público
   } finally { await guardar(); }
   return info;

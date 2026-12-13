@@ -2394,8 +2394,8 @@ document.addEventListener("click", async e => {
 function pintarSkxLista() {
   $("#skxListaN").textContent = Object.keys(S.skxGuias || {}).length;
   const l = Object.entries(S.skxGuias || {}).map(([k, g]) => ({ k, ...g })).sort((a, b) => b.creado - a.creado).slice(0, 30);
-  $("#skxLista").innerHTML = l.length ? l.map(g => `<div class="item"><div class="arriba"><span><b>${esc(g.cliente)}</b> · ${esc(g.ciudad)}</span><span class="pill ${g.guia ? "entregada" : "novedad"}">${g.guia ? esc(g.transportadora) : "Sin número aún"}</span></div>
-      <div class="meta">${g.guia ? "Guía " + esc(g.guia) + " · " : ""}${C.cop(g.costo)} · ${C.fecha(g.creado)}</div>
+  $("#skxLista").innerHTML = l.length ? l.map(g => `<div class="item"><div class="arriba"><span><b>${esc(g.cliente)}</b> · ${esc(g.ciudad)}</span><span class="pill ${!g.guia ? "novedad" : g.rastreo === "Entregada" ? "entregada" : g.rastreo === "En camino" ? "en_camino" : "entregada"}">${g.guia ? esc(g.transportadora) + (g.rastreo ? " · " + esc(g.rastreo) : "") : "Sin número aún"}</span></div>
+      <div class="meta">${g.guia ? "Guía " + esc(g.guia) + " · " : ""}${C.cop(g.costo)} · ${C.fecha(g.creado)}${g.rastreo ? " · Rastreo revisado " + C.fecha(g.rastreoT) : ""}</div>
       <div class="btns">${g.etiqueta ? `<a class="btn chico" href="${esc(g.etiqueta)}" target="_blank" rel="noopener">Etiqueta (PDF)</a>` : ""}${g.guia ? `<button class="btn sec chico" type="button" data-skxwa="${g.k}">Enviar guía al cliente</button>` : ""}${g.envioId ? `<button class="btn sec chico" type="button" data-skxact="${g.k}">Actualizar</button>` : ""}<button class="btn peligro chico" type="button" data-skxborrar="guiasSkydropx|${esc(g.k)}">Eliminar</button></div></div>`).join("")
     : `<div class="vacio">Aquí quedan las guías que crees con Skydropx.</div>`;
 }
@@ -2545,7 +2545,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261210a";
+const VERSION_PANEL = "20261213a";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
