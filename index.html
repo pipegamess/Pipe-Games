@@ -5793,7 +5793,7 @@ const PG_BANNERS = [{"k":"ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","
 const PG_BN_AVISO = { tag: "🎄 Temporada Navideña", con: "Horarios de despacho", tit: "Nuevos Horarios de Corte",
   filas: [["🛵", "Bogotá, Chía y Soacha", "Paga antes de las <b>2:00 p.&nbsp;m.</b> y recibes el mismo día."], ["🚚", "Resto del país", "Paga antes de las <b>3:30 p.&nbsp;m.</b> y te despacho el mismo día."]],
   horas: ["2:00 PM", "3:30 PM"] };
-const PG_BN_DUR = 8000;
+const PG_BN_DUR = 8000, PG_BN_AVISO_DUR = 5000;
 let pgBnIdx = 0, pgBnTimer = null, pgBnPausa = false;
 function pgBnColor(p) { return /SWITCH/i.test(p) ? "#e60012" : /PS5/i.test(p) ? "#00b386" : /PS4/i.test(p) ? "#1f6fe0" : "#3a7bd5"; }
 function pgBnConsola(p) { return /SWITCH 2/i.test(p) ? "Nintendo Switch 2" : /SWITCH/i.test(p) ? "Nintendo Switch" : /PS5/i.test(p) ? "PlayStation 5" : /PS4/i.test(p) ? "PlayStation 4" : p; }
@@ -5814,7 +5814,7 @@ function pgBannersRender(forzar) {
     if (pgBnTipo(g) === "consola") t = t.replace(/^CONSOLA\s+/i, "").replace(/^NINTENDO\s+/i, "").replace(/PLAY\s*STATION\s*5/i, "PS5").replace(/\s+-\s+/g, " + ").replace(/\s*\+\s*\d+\s*MESES\s*(DE\s*)?ONLINE/i, "");
     return t; };
   const aviso = (x, i) => `
-    <div class="pg-bn es-aviso" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#d63031;--dur:${PG_BN_DUR}ms" data-accion="comprar">
+    <div class="pg-bn es-aviso" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#d63031;--dur:${PG_BN_AVISO_DUR}ms" data-dur="${PG_BN_AVISO_DUR}" data-accion="comprar">
       <div class="in"><div class="txt">
         <span class="tag">${esc(x.aviso.tag)}</span>
         <span class="con">${esc(x.aviso.con)}</span>
@@ -5872,9 +5872,12 @@ function pgBnIr(n, reiniciar) {
     el.classList.toggle("on", i === pgBnIdx); el.setAttribute("aria-hidden", i === pgBnIdx ? "false" : "true");
   });
   pts.forEach((b, i) => b.classList.toggle("on", i === pgBnIdx));
-  if (reiniciar) {
-    clearInterval(pgBnTimer);
-    if (sl.length > 1) pgBnTimer = setInterval(() => { if (!pgBnPausa && !document.hidden) pgBnIr(pgBnIdx + 1, false); }, PG_BN_DUR);
+  /* Cada banner dura lo suyo: los de productos PG_BN_DUR y el informativo PG_BN_AVISO_DUR */
+  clearTimeout(pgBnTimer);
+  if (sl.length > 1) {
+    const dur = Number(sl[pgBnIdx].dataset.dur) || PG_BN_DUR;
+    const paso = () => { if (pgBnPausa || document.hidden) { pgBnTimer = setTimeout(paso, 800); return; } pgBnIr(pgBnIdx + 1, false); };
+    pgBnTimer = setTimeout(paso, dur);
   }
 }
 /* Sugerencias automáticas de etiqueta y descripción para los banners (sin costo, sin IA externa) */
