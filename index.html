@@ -6628,7 +6628,7 @@ function pgIrNovedades() {
   var dia = ""; try { dia = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short" }).format(new Date()); } catch (e) { dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()]; }
   if (dia !== "Sun" && !/[?&]domingo/.test(location.search)) return;
   window.PG_DOMINGO = true;
-  var txt = "Hoy es domingo y no hay atención. Tus mensajes y pedidos los recibo el <b>lunes a partir de las 9:30 a.&nbsp;m.</b>";
+  var txt = "Hoy es domingo y no hay atención. Tus mensajes y pedidos se confirmarán el <b>lunes a partir de las 9:30 a.&nbsp;m.</b>";
   function nota(antesDe, extra) {
     if (!antesDe) return;
     var d = document.createElement("div"); d.className = "pg-domingo" + (extra ? " " + extra : "");
@@ -6638,7 +6638,7 @@ function pgIrNovedades() {
   nota(document.querySelector("#physicalModal .phm-pagos"), "phm");
   nota(document.querySelector(".cart-footer .btn-vaciar"));
   nota(document.querySelector(".name-modal-btns"));
-  var an = document.querySelector("#pgAnuncio > span"); if (an) an.textContent = "🕘 DOMINGO SIN ATENCIÓN · TE RESPONDO EL LUNES DESDE LAS 9:30 A. M.";
+  var an = document.querySelector("#pgAnuncio > span"); if (an) an.textContent = "🕘 DOMINGO SIN ATENCIÓN · TUS PEDIDOS SE CONFIRMARÁN EL LUNES DESDE LAS 9:30 A. M.";
 })();
 </script>
 </body></html>
