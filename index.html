@@ -1575,6 +1575,13 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .pg-confianza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 18px;max-width:760px;margin:0 auto}
 .pg-confianza div{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;overflow-wrap:break-word;min-width:0}
 .pg-confianza svg{width:24px;height:24px}
+.pg-temporada{margin:0 auto 14px;max-width:728px;background:linear-gradient(135deg,rgba(214,48,49,.16),rgba(62,207,142,.12));border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;display:grid;gap:8px;text-align:left}
+.pg-temp-tit{font:700 19px 'Rajdhani',sans-serif;letter-spacing:.02em;color:#e8e8f0}
+.pg-temp-sub{margin:0;font-size:13px;color:#b8b8cc}
+.pg-temp-filas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.pg-temp-fila{display:flex;gap:10px;align-items:flex-start;background:rgba(10,10,15,.55);border-radius:10px;padding:10px 12px;font-size:14px;color:#cfcfe0;line-height:1.4}
+.pg-temp-fila b{display:block;color:#e8e8f0;font-size:15px}.pg-temp-fila strong{color:#fff}
+.pg-temp-ico{font-size:22px;line-height:1}
 .pg-reputacion{margin:0 16px 20px;background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:728px}
 @media (min-width:760px){.pg-reputacion{margin-left:auto;margin-right:auto}}
 .pg-reputacion b.tit{font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.02em}
@@ -1951,8 +1958,8 @@ input,select,textarea{font-size:16px!important}
     </div>
     <div class="cc-sec"><h3>📦 Entregas y Envíos</h3>
       <div class="cc-tabla">
-        <div class="cc-fila"><b><span class="cc-t">🛵 Bogotá, Chía y Soacha</span> <em>$10.000</em></b><span>Si pagas antes de las 3:00 p.&nbsp;m., te lo entrego el mismo día (lunes a sábado).</span></div>
-        <div class="cc-fila"><b><span class="cc-t">🚚 Resto de Colombia</span> <em>$9.000 – $22.000</em></b><span>Envío por Envía o Interrapidísimo. El valor depende de tu ubicación y de la transportadora; el valor exacto para tu ciudad lo ves en <a onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>.</span></div>
+        <div class="cc-fila"><b><span class="cc-t">🛵 Bogotá, Chía y Soacha</span> <em>$10.000</em></b><span>Si pagas antes de las 2:00 p.&nbsp;m., te lo entrego el mismo día (lunes a sábado).</span></div>
+        <div class="cc-fila"><b><span class="cc-t">🚚 Resto de Colombia</span> <em>$9.000 – $22.000</em></b><span>Si pagas antes de las 3:30 p.&nbsp;m., lo despacho el mismo día por Envía o Interrapidísimo. El valor depende de tu ubicación y de la transportadora; el valor exacto para tu ciudad lo ves en <a onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>.</span></div>
       </div>
     </div>
     <div class="cc-claves"><span>✨ Nuevos y Sellados</span><span>🎮 Más de 5 Años de Experiencia</span><span>🎧 Atención Personalizada</span></div>
@@ -1987,6 +1994,14 @@ input,select,textarea{font-size:16px!important}
 })();
 </script>
 <header class="pg-hero">
+  <div class="pg-temporada" role="note" aria-label="Horarios de despacho por temporada navideña">
+    <div class="pg-temp-tit">🎄 Horarios de Despacho en Temporada Navideña</div>
+    <p class="pg-temp-sub">Por el aumento de pedidos en esta temporada, estos son los nuevos horarios de corte (lunes a sábado):</p>
+    <div class="pg-temp-filas">
+      <div class="pg-temp-fila"><span class="pg-temp-ico">🛵</span><span><b>Bogotá, Chía y Soacha</b>Paga antes de las <strong>2:00 p.&nbsp;m.</strong> y te lo entrego el mismo día.</span></div>
+      <div class="pg-temp-fila"><span class="pg-temp-ico">🚚</span><span><b>Resto del país</b>Paga antes de las <strong>3:30 p.&nbsp;m.</strong> y lo despacho el mismo día.</span></div>
+    </div>
+  </div>
   <div class="pg-banners" id="pgBanners" aria-roledescription="carrusel" aria-label="Destacados"></div>
   <div class="pg-portadas" id="pgPortadas"></div>
   <div class="pg-admin-fila"><button class="pg-admin-portada" type="button" onclick="pgAbrirBanners()">🎞 Banners</button><button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button><button class="pg-admin-portada" type="button" onclick="pgAbrirNav()">👁 Botones del menú</button><button class="pg-admin-portada" type="button" onclick="pgAbrirResenas()">⭐ Reseñas de Google</button></div>
@@ -2246,7 +2261,7 @@ input,select,textarea{font-size:16px!important}
   <div class="pg-faq" id="preguntas-frecuentes">
    <h2>Preguntas Frecuentes</h2>
    <details><summary>¿Los juegos son originales?</summary><p>Sí. Todos son físicos, originales, nuevos y sellados de fábrica. No vendemos juegos digitales.</p></details>
-   <details><summary>¿Cuánto se demora el envío?</summary><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 3:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
+   <details><summary>¿Cuánto se demora el envío?</summary><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 2:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país despachamos el mismo día las compras de antes de las 3:30 p.&nbsp;m.; el tiempo de llegada depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
    <details><summary>¿Cómo se hace el pago?</summary><p>La página no tiene pasarela de pagos. Por tu seguridad, cada cobro lo hace Pipe directamente por WhatsApp, Instagram o Facebook, cuando confirmas tu pedido.</p></details>
    <details><summary>¿Puedo pagar a cuotas?</summary><p>Sí, con Addi, Sistecrédito o tarjeta de crédito. También recibimos Llave Bre-B y transferencia. Cada medio tiene su propio recargo: míralo en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
    <details><summary>¿Tienen tienda física?</summary><p>Somos una Tienda Virtual en Bogotá: no tenemos local ni punto de recogida. Todas las compras se entregan a domicilio o por envío.</p></details>
@@ -5746,7 +5761,7 @@ function pgPintarResenas(d) {
 })();
 </script>
 
-<script type="module" src="asistente/widget.js?modo=cliente&v=20261213a"></script>
+<script type="module" src="asistente/widget.js?modo=cliente&v=20261213b"></script>
 
 <script>
 
@@ -6242,7 +6257,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
         <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${pgEsCodigo(g) ? "<span>CÓDIGO EN CAJA</span>" : fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}</div>
         <h1>${esc(pgNombre(g))}</h1>${pgEsCodigo(g) ? `<div class="disp" style="color:#8fb4ff"><span>🔑 Viene en caja física con un código para descargar el juego. Funciona en cuentas de ${/SWITCH/i.test(plat) ? "Nintendo" : "PlayStation"} de Colombia o Latinoamérica.</span></div>` : ""}
         ${activo ? `<div><div class="precio">${esc(g.price)}</div><div class="cuotas">Precio con transferencia o Llave Bre-B. Con tarjeta, Addi o Sistecrédito el total cambia: calcúlalo abajo.</div></div>
-        <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 3:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
+        <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 2:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
         ${hasGal ? `<button class="b1" type="button" onclick="pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)">Elegir color y añadir al carrito</button>`
                  : `<button class="b1" type="button" onclick="addToCart('${q(g.name)}','${q(plat)}','${q(g.price)}','${q(g.img || "")}',this)"><span class="cart-txt">Añadir al carrito</span></button>`}
         <div class="b2"><button type="button" onclick="pgCerrarFicha();openWA('${q(g.name)}','${q(g.price)}','${q(plat)}')">Comprar por WhatsApp</button><button type="button" onclick="pgCompartirFicha('${q(g.name + "|" + plat)}')">Compartir</button></div>`

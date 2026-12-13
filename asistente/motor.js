@@ -178,7 +178,7 @@ function preciosPago(base) {
 }
 function envioTexto(m, esGrande, cli) {
   const e = T.envioDeCiudad(T.envEtiqueta(m));
-  if (e.tipo === "local") return { valor: e.valor, html: `<p><b>${esc(e.ciudad)}</b>: domicilio <b>${cop(e.valor)}</b> con nuestro mensajero. Mismo día si compra antes de las 3:00 p. m.</p>` };
+  if (e.tipo === "local") return { valor: e.valor, html: `<p><b>${esc(e.ciudad)}</b>: domicilio <b>${cop(e.valor)}</b> con nuestro mensajero. Mismo día si compra antes de las 2:00 p. m.</p>` };
   if (esGrande && (e.tipo === "nacional" || e.tipo === "otro")) return { valor: null, html: cli ? `<p><b>${esc(e.ciudad)}</b>: para consolas, parlantes e iPads fuera de Bogotá, Chía y Soacha te confirmamos el valor del envío por <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : `<p><b>${esc(e.ciudad)}</b>: consolas, parlantes e iPads fuera de Bogotá se cotizan en Skydropx (tarifa + $2.000, redondeado a los mil de arriba).</p>` };
   if (e.tipo === "nacional") {
     const ops = (e.opciones || []).filter(o => o.v).sort((a, b) => a.v - b.v);
@@ -211,7 +211,7 @@ function responder(q, opts = {}) {
   const cli = opts.modo === "cliente";
   const r = leer(q), partes = [];
   if (pideRecomendacion(r.n) && !r.ciudad && !r.monto) return recomendar(r, cli);
-  if (r.fisica) return `<h3>Somos una tienda 100% virtual 🎮</h3><p>Estamos ubicados en <b>Bogotá</b>, pero no tenemos tienda física ni punto de retiro.</p><p>Entregamos a domicilio en Bogotá, Chía y Soacha (mismo día si compras antes de las 3:00 p. m.) y hacemos envíos a todo el país por Envía e Interrapidísimo.</p>${cli ? `<p class="nota">Pregúntame el envío a tu ciudad, por ejemplo: <i>envío a Medellín</i>.</p>` : ""}`;
+  if (r.fisica) return `<h3>Somos una tienda 100% virtual 🎮</h3><p>Estamos ubicados en <b>Bogotá</b>, pero no tenemos tienda física ni punto de retiro.</p><p>Entregamos a domicilio en Bogotá, Chía y Soacha (mismo día si compras antes de las 2:00 p. m.) y hacemos envíos a todo el país por Envía e Interrapidísimo.</p>${cli ? `<p class="nota">Pregúntame el envío a tu ciudad, por ejemplo: <i>envío a Medellín</i>.</p>` : ""}`;
   if (cli) {
     r.mk = null; // los precios de otras plataformas son internos
     // "juegos de ps5": en vez de una lista larga, la sección del catálogo de esa consola
@@ -228,7 +228,7 @@ function responder(q, opts = {}) {
   if (r.tema === "horario") partes.push(`<h3>Horario</h3><p>Lunes a sábado de 9:30 a. m. a 7:00 p. m. Domingos y festivos no hay atención.</p>`);
   if (r.tema === "pagos" && cli && /contra ?entrega|efectivo|al recibir|cuando (me )?(llegue|lo reciba|reciba)|(llegue|reciba|recibo) (el|mi )?(pedido|producto|juego)/.test(r.n)) partes.push(`<h3>No manejamos pago contra entrega</h3><p>Todos los pedidos se despachan <b>con pago previo</b>. Estos son los medios de pago:</p>`);
   if (r.tema === "pagos") partes.push(`<h3>Medios de pago</h3><table>${METODOS.map(m => fila(esc(m.t), esc(m.d))).join("")}</table>${cli ? `<p><b>No manejamos pago contra entrega:</b> todos los pedidos se despachan con pago previo. Con la llave Bre-B puedes pagar desde Nequi, Daviplata o cualquier banco.</p>` : ""}<p class="nota">Addi y Sistecrédito no aplican desde $1.000.000.</p>`);
-  if (r.tema === "tiempos") partes.push(`<h3>Tiempos de entrega</h3><p>Bogotá, Chía y Soacha: mismo día si compra antes de las 3:00 p. m. Otras ciudades: 1 a 3 días hábiles por Envía o Interrapidísimo.</p>`);
+  if (r.tema === "tiempos") partes.push(`<h3>Tiempos de entrega</h3><p>Bogotá, Chía y Soacha: mismo día si compra antes de las 2:00 p. m. Otras ciudades: despacho el mismo día si compra antes de las 3:30 p. m. y llega en 1 a 3 días hábiles por Envía o Interrapidísimo.</p>`);
   if (r.tema === "rastreo" && cli) partes.push(`<h3>Rastreo de tu pedido</h3><p>Consulta tu pedido con tu número de guía en <a href="https://pipegames.com.co/mensajeria/rastreo.html" target="_blank" rel="noopener">pipegames.com.co/mensajeria/rastreo.html</a>. Si tu envío es fuera de Bogotá, usa el número de guía de la transportadora que te enviamos.</p>`);
   else if (r.tema === "rastreo") partes.push(`<h3>Rastreo</h3><p>El cliente consulta su guía en <a href="https://pipegames.com.co/mensajeria/rastreo.html" target="_blank" rel="noopener">pipegames.com.co/mensajeria/rastreo.html</a>. Las guías nacionales se ven en Skydropx.</p>`);
   if (r.tema === "garantia") partes.push(`<h3>Juegos físicos, nuevos y originales</h3><p>Todos nuestros juegos son <b>físicos</b> (disco o cartucho), <b>nuevos, originales y sellados de fábrica</b>. No vendemos juegos digitales ni usados.</p><h3>Garantía</h3><table>${fila("Videojuegos", "1 mes por defectos de fábrica")}${fila("Consolas", "6 meses")}${fila("Accesorios (controles, cámara, base de carga…)", "3 meses")}${fila("iPad y MacBook", "1 año con la marca")}</table>`);
@@ -253,7 +253,7 @@ function responder(q, opts = {}) {
     env = envioTexto(r.ciudad.m, grande, cli);
     partes.push(`<h3>Envío</h3>${env.html}${r.ciudad.varios ? `<p class="nota">Hay varios municipios con ese nombre; tomé ${esc(T.envEtiqueta(r.ciudad.m))}. Escribe el departamento si es otro.</p>` : ""}`);
   } else if (r.envio && !r.tema && !prods.length) {
-    partes.push(cli ? `<h3>Sí, enviamos a todo el país 🚚</h3><p>Bogotá, Chía y Soacha: domicilio de ${cop(T.ENVIO_LOCAL_VALOR)}, el mismo día si compras antes de las 3:00 p. m.</p><p>Resto de Colombia: por Envía o Interrapidísimo, en 1 a 3 días hábiles. Ciudades principales desde $16.000.</p><p class="nota">Escríbeme tu ciudad o municipio (por ejemplo <i>envío a Pasto</i>) y te digo el valor exacto.</p>`
+    partes.push(cli ? `<h3>Sí, enviamos a todo el país 🚚</h3><p>Bogotá, Chía y Soacha: domicilio de ${cop(T.ENVIO_LOCAL_VALOR)}, el mismo día si compras antes de las 2:00 p. m.</p><p>Resto de Colombia: por Envía o Interrapidísimo, en 1 a 3 días hábiles. Ciudades principales desde $16.000.</p><p class="nota">Escríbeme tu ciudad o municipio (por ejemplo <i>envío a Pasto</i>) y te digo el valor exacto.</p>`
       : `<h3>Envío</h3><p>Dime la ciudad o el municipio. Bogotá, Chía y Soacha: ${cop(T.ENVIO_LOCAL_VALOR)}. Ciudades principales: $16.000 por Envía o $18.000 por Interrapidísimo.</p>`);
   }
 
@@ -305,7 +305,7 @@ function ciudadCliente(texto) {
 // Envío del pedido a esa ciudad (consolas, parlantes e iPads fuera de Bogotá, Chía y Soacha: por confirmar)
 function envioCliente(etiqueta, nombres) {
   const e = T.envioDeCiudad(etiqueta), grande = (nombres || []).some(n => /\b(consola|parlante|ipad)\b/i.test(n));
-  if (e.tipo === "local") return { valor: e.valor, texto: `Domicilio en ${e.ciudad}: ${cop(e.valor)} (mismo día si compras antes de las 3:00 p. m.)` };
+  if (e.tipo === "local") return { valor: e.valor, texto: `Domicilio en ${e.ciudad}: ${cop(e.valor)} (mismo día si compras antes de las 2:00 p. m.)` };
   if (e.tipo === "nacional" && !grande) { const o = (e.opciones || []).filter(x => x.v).sort((a, b) => a.v - b.v)[0]; return { valor: o.v, texto: `Envío a ${e.ciudad} por ${o.n}: ${cop(o.v)} (1 a 3 días hábiles)` }; }
   return { valor: 0, porConfirmar: true, texto: `Envío a ${e.ciudad}: te confirmamos el valor por WhatsApp` };
 }

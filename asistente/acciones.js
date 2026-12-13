@@ -202,7 +202,7 @@ export async function preguntarIA(q) {
 
 Datos del negocio:
 - Productos nuevos y sellados de fábrica; videojuegos físicos. Garantía: juegos 1 mes por defectos de fábrica; consolas 6 meses; accesorios 3 meses; iPad y MacBook 1 año con la marca.
-- Envíos: Bogotá, Chía y Soacha domicilio $10.000 (mismo día antes de las 3:00 p. m.); resto del país por Envía o Interrapidísimo, 1 a 3 días hábiles; consolas, parlantes e iPads fuera de Bogotá se cotizan en Skydropx (tarifa + $2.000, redondeado a los mil de arriba).
+- Envíos: Bogotá, Chía y Soacha domicilio $10.000 (mismo día antes de las 2:00 p. m.); resto del país por Envía o Interrapidísimo, despacho el mismo día antes de las 3:30 p. m. y 1 a 3 días hábiles; consolas, parlantes e iPads fuera de Bogotá se cotizan en Skydropx (tarifa + $2.000, redondeado a los mil de arriba).
 - Pagos: ${METODOS.map(m => m.t + " (" + m.d + ")").join("; ")}. Addi y Sistecrédito no aplican desde $1.000.000. No hay contra entrega.
 - Horario: lunes a sábado 9:30 a. m. a 7:00 p. m. WhatsApp 311 883 6995.
 - Herramientas: Panel de despacho, Calculadoras (Mercado Libre: (neto+9.600)/0,82; Falabella: (neto+8.800)/0,83; Éxito: neto/0,881), Publicaciones, Generador facturas Éxito.
