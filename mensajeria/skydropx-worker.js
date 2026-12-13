@@ -2742,7 +2742,12 @@ async function rutasSync(req, env, url, responder, ctx) {
           const le = JSON.parse((ent && ent.lista) || "{}");
           for (const [id, e] of Object.entries(le)) lin.push(["E", e.c, id.replace(/^S-/, ""), e.f, e.n].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
         } catch {}
-        return new Response(lin.concat(corr).join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        // VENTAS CANCELADAS (13-dic-2026): pedidos de Mercado Libre o Falabella que ya estaban anotados en el Excel y la
+        // plataforma canceló. Líneas C (6 campos): C, id, canal, fecha aaaa-mm-dd, envío, cliente → la macro RevisarCanceladas
+        // elimina la fila (si aún no se despachó) y devuelve la unidad a STOCK/LISTADO; luego avisa { cancelados: [...] }.
+        const canc = todos.filter(x => x.estado === "cancelled" && x.anotado && !x.cancRev).map(x => ["C", x.id, x.canal,
+          new Date(Date.parse(x.fecha) - 5 * 3600e3).toISOString().slice(0, 10), x.envio || "", x.cliente].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
+        return new Response(lin.concat(corr, canc).join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
       // para la sincronización: sin datos de clientes ni precios
       return responder({ ok: true, desde: p.desde, pedidos: todos.map(x => ({ id: x.id, canal: x.canal, fecha: x.fecha, estado: x.estado, anotado: !!x.anotado, llaves: x.llaves || [], items: x.items.map(i => ({ ref: i.ref, var: i.var, titulo: i.titulo, cant: i.cant })) })) });
@@ -2851,12 +2856,16 @@ async function rutasSync(req, env, url, responder, ctx) {
       const p = await leerPedidos(env, tk);
       let n = 0;
       for (const id of b.ids || []) if (p.lista[id] && !p.lista[id].anotado) { p.lista[id].anotado = Date.now(); n++; }
+      // ventas canceladas que la macro ya revisó (eliminó la fila o avisó): no se vuelven a mandar
+      let k = 0;
+      for (const id of b.cancelados || []) if (p.lista[id] && !p.lista[id].cancRev) { p.lista[id].cancRev = Date.now(); k++; }
+      if (k && !n && !(b.corregidos || []).length) { await guardarPedidos(env, tk, p); ctx.waitUntil(dispararSync(env)); return responder({ ok: true, cancelados: k }); }
       // precios ya corregidos en el Excel (o que Felipe cambió a mano): no se vuelven a mandar
       let c = 0;
       for (const id of b.corregidos || []) if (p.lista[id] && p.lista[id].corr) { delete p.lista[id].corr; delete p.lista[id].prev; c++; }
       if (c && !n) { await guardarPedidos(env, tk, p); return responder({ ok: true, corregidos: c }); }
-      if (n) { await guardarPedidos(env, tk, p); ctx.waitUntil(dispararSync(env)); }
-      return responder({ ok: true, marcados: n });
+      if (n || k) { await guardarPedidos(env, tk, p); ctx.waitUntil(dispararSync(env)); }
+      return responder({ ok: true, marcados: n, cancelados: k });
     }
     return responder({ ok: false, error: "Ruta no encontrada" }, 404);
   } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }

@@ -149,6 +149,14 @@ async function enviarPedidosFA() {
   const desde = new Date(Date.now() - 4 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
   const b = (await llamar("GetOrders", { CreatedAfter: desde, Limit: "100" })).SuccessResponse.Body || {};
   const os = lista(b.Orders && (b.Orders.Order || b.Orders)).map(x => (x && x.Order) || x);
+  // CANCELADAS (13-dic-2026): además, los pedidos que Falabella canceló en los últimos 3 días aunque se hayan creado
+  // antes (la consulta de arriba solo ve los creados en 4 días). El Worker solo los toma si ya los conocía.
+  try {
+    const cd = new Date(Date.now() - 3 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
+    const bc = (await llamar("GetOrders", { UpdatedAfter: cd, Status: "canceled", Limit: "100" })).SuccessResponse.Body || {};
+    const ya = new Set(os.map(o => String(o.OrderId)));
+    for (const o of lista(bc.Orders && (bc.Orders.Order || bc.Orders)).map(x => (x && x.Order) || x)) if (o && !ya.has(String(o.OrderId))) os.push(o);
+  } catch (e) { console.log("Canceladas de Falabella: " + String(e.message || e).slice(0, 150)); }
   if (!os.length) return "sin pedidos";
   const items = {};
   for (const o of os) {   // de a un pedido (GetOrderItems)
