@@ -1525,6 +1525,7 @@ header.pg-hero::before{display:none}
 @keyframes pgBnSube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pgBnBarra{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){.pg-bn,.pg-bn.on{transition:opacity .3s}.pg-bn.on .fondo,.pg-bn.on .cover,.pg-bn.on .txt>*{animation:none}}
+#pgPortadaModal .pg-bn-sug{align-self:flex-start;background:#1a1a26;color:#e8e8f0;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 11px;font:600 13px 'Barlow',sans-serif;cursor:pointer}
 #pgPortadaModal .bn-slot{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 #pgPortadaModal textarea{background:#0a0a0f;color:#e8e8f0;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px;font:16px 'Barlow',sans-serif;resize:vertical;min-height:54px}
 .pg-hero-sub{margin:0;color:#b4b4cc;font-size:15px;max-width:34em;line-height:1.45}
@@ -5724,16 +5725,103 @@ function pgBnIr(n, reiniciar) {
     if (sl.length > 1) pgBnTimer = setInterval(() => { if (!pgBnPausa && !document.hidden) pgBnIr(pgBnIdx + 1, false); }, PG_BN_DUR);
   }
 }
+/* Sugerencias automáticas de etiqueta y descripción para los banners (sin costo, sin IA externa) */
+const PG_BN_SAGAS = [
+  [/ZELDA/i, ["La aventura legendaria de Link te espera.", "Explora Hyrule en una de las sagas más queridas de Nintendo."]],
+  [/MARIO KART/i, ["Carreras locas para jugar en familia o con amigos.", "El rey de las carreras de Nintendo, ideal para jugar en grupo."]],
+  [/MARIO PARTY/i, ["Minijuegos y risas para jugar con toda la familia.", "La fiesta de Nintendo para jugar con amigos."]],
+  [/SMASH/i, ["Los personajes de Nintendo se enfrentan en peleas épicas.", "Peleas para jugar en grupo con tus personajes favoritos."]],
+  [/MARIO/i, ["Diversión clásica de Nintendo con Mario y sus amigos.", "Plataformas y aventura con el personaje más famoso de Nintendo."]],
+  [/POK[EÉ]MON/i, ["Atrapa, entrena y combate con tus Pokémon favoritos.", "Una nueva aventura para completar tu Pokédex."]],
+  [/KIRBY/i, ["Aventura colorida y divertida para todas las edades.", "Kirby vuelve con una aventura para toda la familia."]],
+  [/DONKEY KONG/i, ["Plataformas llenas de acción con Donkey Kong.", "Saltos, bananas y aventura con Donkey Kong."]],
+  [/METROID/i, ["Explora planetas alienígenas con Samus Aran.", "Acción y exploración de ciencia ficción de Nintendo."]],
+  [/SPLATOON/i, ["Batallas de tinta llenas de color y acción.", "Acción por equipos con mucho color y estilo."]],
+  [/XENOBLADE/i, ["Un RPG enorme con mundos gigantes por explorar.", "Aventura épica de rol en un mundo inmenso."]],
+  [/FC \d|FIFA/i, ["El fútbol más completo con ligas y clubes oficiales.", "Arma tu equipo y vive el fútbol con tus amigos."]],
+  [/EFOOTBALL|PES\b/i, ["Fútbol realista para jugar con tus amigos.", "Vive el fútbol con tus equipos favoritos."]],
+  [/NBA 2K/i, ["El baloncesto de la NBA con sus equipos y estrellas.", "Juega con las estrellas de la NBA."]],
+  [/MADDEN|COLLEGE FOOTBALL/i, ["El fútbol americano más completo.", "Vive la emoción del fútbol americano."]],
+  [/UFC/i, ["Combates de artes marciales mixtas con los peleadores oficiales.", "Sube al octágono con las estrellas de la UFC."]],
+  [/WWE/i, ["La lucha libre de la WWE con tus superestrellas favoritas.", "Vive el espectáculo de la WWE."]],
+  [/GRAN TURISMO|ASSETTO|F1 \d|NEED FOR SPEED|FORZA|CREW/i, ["Velocidad y carreras con autos increíbles.", "Ponte al volante y compite en las mejores pistas."]],
+  [/GRAND THEFT AUTO|GTA/i, ["Mundo abierto, acción y libertad total en Rockstar.", "Explora la ciudad a tu manera en un clásico de Rockstar."]],
+  [/RED DEAD/i, ["Una épica del viejo oeste en mundo abierto de Rockstar.", "Vive el salvaje oeste en una historia inolvidable."]],
+  [/CALL OF DUTY/i, ["Acción bélica intensa en campaña y multijugador.", "Disparos y acción al estilo Call of Duty."]],
+  [/BATTLEFIELD/i, ["Guerra a gran escala con acción multijugador.", "Batallas enormes llenas de acción."]],
+  [/RESIDENT EVIL/i, ["Terror y supervivencia de la saga más famosa de Capcom.", "Sobrevive al horror en un clásico de Capcom."]],
+  [/SILENT HILL/i, ["Terror psicológico de una saga de culto.", "Adéntrate en el misterio y el miedo de Silent Hill."]],
+  [/MONSTER HUNTER/i, ["Caza monstruos gigantes en el universo Monster Hunter.", "Aventura y monstruos enormes de Capcom."]],
+  [/SPIDER-?MAN/i, ["Balancéate por Nueva York con el Hombre Araña.", "Acción de superhéroes con Spider-Man."]],
+  [/GOD OF WAR/i, ["Acción épica con Kratos y los dioses.", "Una aventura brutal de la saga God of War."]],
+  [/ASSASSIN/i, ["Sigilo y aventura histórica de la saga Assassin's Creed.", "Viaja a otra época como un asesino legendario."]],
+  [/ELDEN RING|DARK SOULS|SEKIRO/i, ["Un reto de acción y rol para los más valientes.", "Explora un mundo oscuro lleno de jefes épicos."]],
+  [/FINAL FANTASY|DRAGON QUEST|OCTOPATH|PERSONA|METAPHOR|TALES OF/i, ["Un gran RPG con una historia para disfrutar horas.", "Aventura de rol japonés con una historia épica."]],
+  [/DRAGON BALL|NARUTO|ONE PIECE|BLEACH|DEMON SLAYER|JUJUTSU/i, ["Lleva la acción del anime a tu consola.", "Peleas espectaculares con tus personajes de anime favoritos."]],
+  [/MORTAL KOMBAT|STREET FIGHTER|TEKKEN|FIGHTING|FATAL FURY/i, ["Peleas intensas para retar a tus amigos.", "Combate uno contra uno lleno de acción."]],
+  [/LIKE A DRAGON|YAKUZA/i, ["Drama, humor y acción de la saga Like a Dragon.", "Aventura llena de personalidad de la saga Yakuza."]],
+  [/METAL GEAR/i, ["Sigilo y espionaje de una saga legendaria.", "Infiltración y acción con un clásico de Konami."]],
+  [/LEGO/i, ["Aventura divertida para jugar en familia.", "Humor y acción LEGO para todas las edades."]],
+  [/JUST DANCE/i, ["Baila tus canciones favoritas en familia.", "Fiesta y baile para todas las edades."]],
+  [/MINECRAFT/i, ["Construye y explora un mundo sin límites.", "Crea lo que imagines en el juego de bloques más famoso."]],
+  [/SONIC/i, ["Velocidad pura con Sonic y sus amigos.", "Acción a toda velocidad con Sonic."]],
+  [/HOGWARTS|HARRY POTTER/i, ["Vive tu propia aventura en el mundo mágico.", "Explora Hogwarts y aprende magia."]],
+  [/STAR WARS/i, ["Acción y aventura en la galaxia de Star Wars.", "Vive una aventura en una galaxia muy, muy lejana."]],
+  [/BATMAN|GOTHAM|SUICIDE SQUAD/i, ["Acción en el universo de DC.", "Ciudad Gótica te necesita."]],
+  [/CRASH|SPYRO/i, ["Plataformas clásicas llenas de diversión.", "Un clásico de plataformas para toda la familia."]],
+  [/MINI MOTO|MOTOGP|MXGP/i, ["Carreras de motos para los amantes de la velocidad.", "Velocidad en dos ruedas."]]
+];
+function pgBnFormato(g) {
+  if (typeof pgEsCodigo === "function" && pgEsCodigo(g)) return "Código en caja para cuenta de Colombia o Latinoamérica.";
+  const ob = typeof esOpenBox === "function" && esOpenBox(g);
+  const f = /SWITCH/i.test(g.platform) ? "En cartucho" : "En disco";
+  return ob ? f + ", caja abierta y revisado." : f + ", nuevo y sellado de fábrica.";
+}
+function pgBnSugerir(g, n) {
+  n = n || 0;
+  const k = g.name + "|" + g.platform, num = parseInt(String(g.price).replace(/\D/g, ""), 10) || 0;
+  const esAcc = (datasets.acc || []).includes(g), cant = window.pgCant && window.pgCant.get(g);
+  const tags = [];
+  if (PG_ETIQUETAS[k] === "pre") tags.push("Preventa");
+  if (PG_ETIQUETAS[k] === "top") tags.push("Más Vendido");
+  if (cant === 1) tags.push("Última Unidad");
+  if (g.estreno) tags.push("Estreno");
+  if (typeof esOpenBox === "function" && esOpenBox(g)) tags.push("Caja Abierta");
+  if (esAcc) tags.push("Para tu Consola");
+  if (!esAcc && num && num <= 100000) tags.push("Gran Precio");
+  if (/SWITCH 2/i.test(g.platform)) tags.push("Para Switch 2");
+  tags.push("Disponible Ya", "Recomendado");
+  const unicos = [...new Set(tags)];
+  const consola = pgBnConsola(g.platform);
+  let frases;
+  if (esAcc) frases = ["El complemento ideal para tu " + consola + ".", "Mejora tu experiencia en " + consola + ".", "Original y listo para usar en tu " + consola + "."];
+  else {
+    const saga = PG_BN_SAGAS.find(([rx]) => rx.test(g.name));
+    frases = saga ? saga[1].slice() : ["Una gran opción para tu " + consola + ".", "Llévalo hoy para tu " + consola + "."];
+    if (g.estreno) frases.push("Lo más nuevo para tu " + consola + ".");
+  }
+  const fin = esAcc ? (cant === 1 ? "¡Queda solo una unidad!" : "Entrega el mismo día en Bogotá.") : (cant === 1 ? "¡Queda solo una unidad!" : pgBnFormato(g));
+  return { tag: unicos[n % unicos.length], d: (frases[n % frases.length] + " " + fin).slice(0, 140) };
+}
+function pgBnAutoSugerir(i, otra) {
+  const g = pgBuscarProd(document.getElementById("pgBnK" + i).value.trim()); if (!g) return;
+  const el = document.getElementById("pgBnK" + i);
+  const n = otra ? (parseInt(el.dataset.sug || "0", 10) + 1) : 0; el.dataset.sug = n;
+  const sg = pgBnSugerir(g, n);
+  document.getElementById("pgBnT" + i).value = sg.tag;
+  document.getElementById("pgBnD" + i).value = sg.d;
+}
 function pgAbrirBanners() {
   let m = document.getElementById("pgPortadaModal"); if (m) m.remove();
   m = document.createElement("div"); m.id = "pgPortadaModal";
   const esc = t => String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   m.innerHTML = `<div class="caja" style="max-height:90vh;overflow-y:auto"><h3>Banners de la portada</h3>
-    <p class="msg" style="margin:0">Hasta 4 banners que cambian solos. El precio y la foto salen del producto. Deja el producto vacío para quitar un banner. Si el producto se agota, su banner se oculta solo.</p>
+    <p class="msg" style="margin:0">Hasta 4 banners que cambian solos. El precio y la foto salen del producto. Al elegir un producto te sugiero etiqueta y descripción; puedes editarlas o pedir otra con ✨. Deja el producto vacío para quitar un banner. Si el producto se agota, su banner se oculta solo.</p>
     ${[0,1,2,3].map(i => `<div class="bn-slot"><b style="font-size:13px">Banner ${i + 1}</b>
-      <label>Producto<input list="pgBnLista" id="pgBnK${i}" value="${esc(PG_BANNERS[i] && PG_BANNERS[i].k)}"></label>
+      <label>Producto<input list="pgBnLista" id="pgBnK${i}" value="${esc(PG_BANNERS[i] && PG_BANNERS[i].k)}" oninput="pgBnAutoSugerir(${i})"></label>
       <label>Etiqueta (p. ej. Estreno, Preventa, Gran Precio)<input id="pgBnT${i}" maxlength="22" value="${esc(PG_BANNERS[i] && PG_BANNERS[i].tag)}"></label>
-      <label>Descripción corta<textarea id="pgBnD${i}" maxlength="140">${esc(PG_BANNERS[i] && PG_BANNERS[i].d)}</textarea></label></div>`).join("")}
+      <label>Descripción corta<textarea id="pgBnD${i}" maxlength="140">${esc(PG_BANNERS[i] && PG_BANNERS[i].d)}</textarea></label>
+      <button type="button" class="pg-bn-sug" onclick="pgBnAutoSugerir(${i}, true)">✨ Sugerir Otra</button></div>`).join("")}
     <datalist id="pgBnLista">${pgTodos().filter(g => g.img && g.active).map(g => `<option value="${esc(g.name + "|" + g.platform)}">`).join("")}</datalist>
     <div class="msg" id="pgBnMsg"></div>
     <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarBanners()">Guardar</button></div></div>`;
