@@ -5769,13 +5769,14 @@ const PG_BN_SAGAS = [
   [/STAR WARS/i, ["Acción y aventura en la galaxia de Star Wars.", "Vive una aventura en una galaxia muy, muy lejana."]],
   [/BATMAN|GOTHAM|SUICIDE SQUAD/i, ["Acción en el universo de DC.", "Ciudad Gótica te necesita."]],
   [/CRASH|SPYRO/i, ["Plataformas clásicas llenas de diversión.", "Un clásico de plataformas para toda la familia."]],
+  [/^SAROS$/i, ["Acción frenética de Housemarque, los creadores de Returnal.", "Un exclusivo de acción intensa para PlayStation 5."]],
   [/MINI MOTO|MOTOGP|MXGP/i, ["Carreras de motos para los amantes de la velocidad.", "Velocidad en dos ruedas."]]
 ];
 function pgBnFormato(g) {
-  if (typeof pgEsCodigo === "function" && pgEsCodigo(g)) return "Código en caja para cuenta de Colombia o Latinoamérica.";
+  if (typeof pgEsCodigo === "function" && pgEsCodigo(g)) return "Código en caja, cuenta Colombia o Latam.";
   const ob = typeof esOpenBox === "function" && esOpenBox(g);
   const f = /SWITCH/i.test(g.platform) ? "En cartucho" : "En disco";
-  return ob ? f + ", caja abierta y revisado." : f + ", nuevo y sellado de fábrica.";
+  return ob ? f + ", caja abierta y revisado." : f + ", nuevo y sellado.";
 }
 function pgBnSugerir(g, n) {
   n = n || 0;
@@ -5800,7 +5801,7 @@ function pgBnSugerir(g, n) {
     frases = saga ? saga[1].slice() : ["Una gran opción para tu " + consola + ".", "Llévalo hoy para tu " + consola + "."];
     if (g.estreno) frases.push("Lo más nuevo para tu " + consola + ".");
   }
-  const fin = esAcc ? (cant === 1 ? "¡Queda solo una unidad!" : "Entrega el mismo día en Bogotá.") : (cant === 1 ? "¡Queda solo una unidad!" : pgBnFormato(g));
+  const fin = esAcc ? (cant === 1 ? "¡Queda solo una unidad!" : "Envíos a todo Colombia.") : (cant === 1 ? "¡Queda solo una unidad!" : pgBnFormato(g));
   return { tag: unicos[n % unicos.length], d: (frases[n % frases.length] + " " + fin).slice(0, 140) };
 }
 function pgBnAutoSugerir(i, otra) {
