@@ -1924,17 +1924,13 @@ input,select,textarea{font-size:16px!important}
   </div>
 </div>
 <script>
-/* Aviso de juegos físicos: máximo una vez cada 7 días y nunca al entrar por el link de un producto */
+/* Aviso de juegos físicos: aparece en cada visita, salvo al entrar por el link de un producto (va directo a la ficha) */
 (function () {
-  var m = document.getElementById("physicalModal"), mostrar = true;
+  var m = document.getElementById("physicalModal");
   try {
     var qs = new URLSearchParams(location.search);
-    if (qs.has("juego")) mostrar = false;
-    var t = Number(localStorage.getItem("pg_aviso_fisico") || 0);
-    if (Date.now() - t < 7 * 24 * 3600 * 1000) mostrar = false;
-    if (qs.has("aviso")) mostrar = true;   // pipegames.com.co/?aviso lo muestra siempre (para revisarlo)
+    if (qs.has("juego") && !qs.has("aviso")) m.classList.add("hidden");
   } catch (e) {}
-  if (!mostrar) m.classList.add("hidden");
 })();
 </script>
 <header class="pg-hero">
@@ -4225,7 +4221,6 @@ function confirmAddItem() {
   /* ── Aviso juegos físicos ── */
   function closePhysicalModal() {
     document.getElementById('physicalModal').classList.add('hidden');
-    try { localStorage.setItem('pg_aviso_fisico', String(Date.now())); } catch (e) {}
   }
 
   /* ── Proceso de compra modal ── */
