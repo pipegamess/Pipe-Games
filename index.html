@@ -1544,6 +1544,17 @@ header.pg-hero::before{display:none}
 .pg-bn .barra{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ac);z-index:2}
 .pg-bn.on .barra{animation:pgBnBarra var(--dur,5.5s) linear forwards}
 .pg-banners.pausa .pg-bn.on .barra{animation-play-state:paused}
+.pg-bn.es-aviso{background:radial-gradient(ellipse 70% 120% at 90% 50%,rgba(214,48,49,.35) 0%,transparent 70%),radial-gradient(ellipse 50% 80% at 0% 100%,rgba(62,207,142,.18) 0%,transparent 70%),linear-gradient(135deg,#16121a,#0d1412)}
+.pg-bn.es-aviso::after{display:none}
+.pg-bn.es-aviso h2{font-size:22px}
+.pg-bn.es-aviso .filas{display:grid;gap:6px;width:100%}
+.pg-bn.es-aviso .filas p{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:#cfcfe0}
+.pg-bn.es-aviso .filas .ico{font-size:17px;line-height:1.1}
+.pg-bn.es-aviso .filas .lug{display:block;color:#fff;font-size:13px}
+.pg-bn.es-aviso .filas b{color:#fff}
+.pg-bn.es-aviso .horas{display:none;flex-direction:column;gap:10px}
+.pg-bn.es-aviso .horas span{font:700 30px/1 'Rajdhani',sans-serif;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,15,.5);border-radius:12px;padding:10px 16px;text-align:center}
+@media (min-width:600px){.pg-bn.es-aviso h2{font-size:32px}.pg-bn.es-aviso .filas p{font-size:15px}.pg-bn.es-aviso .filas .lug{font-size:16px}.pg-bn.es-aviso .filas .ico{font-size:22px}.pg-bn.es-aviso .horas{display:flex}}
 .pg-bn-flecha{position:absolute;top:50%;z-index:3;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,15,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:none;place-items:center}
 .pg-bn-flecha.izq{left:8px}.pg-bn-flecha.der{right:8px}
 .pg-bn-puntos{display:flex;justify-content:center;gap:7px;margin-top:10px}
@@ -1575,13 +1586,6 @@ body.pg-es-admin .pg-nav .navbtn.pg-apagado{display:inline-flex!important;opacit
 .pg-confianza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 18px;max-width:760px;margin:0 auto}
 .pg-confianza div{background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;overflow-wrap:break-word;min-width:0}
 .pg-confianza svg{width:24px;height:24px}
-.pg-temporada{margin:0 auto 14px;max-width:728px;background:linear-gradient(135deg,rgba(214,48,49,.16),rgba(62,207,142,.12));border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;display:grid;gap:8px;text-align:left}
-.pg-temp-tit{font:700 19px 'Rajdhani',sans-serif;letter-spacing:.02em;color:#e8e8f0}
-.pg-temp-sub{margin:0;font-size:13px;color:#b8b8cc}
-.pg-temp-filas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
-.pg-temp-fila{display:flex;gap:10px;align-items:flex-start;background:rgba(10,10,15,.55);border-radius:10px;padding:10px 12px;font-size:14px;color:#cfcfe0;line-height:1.4}
-.pg-temp-fila b{display:block;color:#e8e8f0;font-size:15px}.pg-temp-fila strong{color:#fff}
-.pg-temp-ico{font-size:22px;line-height:1}
 .pg-reputacion{margin:0 16px 20px;background:#12121a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:728px}
 @media (min-width:760px){.pg-reputacion{margin-left:auto;margin-right:auto}}
 .pg-reputacion b.tit{font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.02em}
@@ -2000,14 +2004,6 @@ input,select,textarea{font-size:16px!important}
 })();
 </script>
 <header class="pg-hero">
-  <div class="pg-temporada" role="note" aria-label="Horarios de despacho por temporada navideña">
-    <div class="pg-temp-tit">🎄 Horarios de Despacho en Temporada Navideña</div>
-    <p class="pg-temp-sub">Por el aumento de pedidos en esta temporada, estos son los nuevos horarios de corte (lunes a sábado):</p>
-    <div class="pg-temp-filas">
-      <div class="pg-temp-fila"><span class="pg-temp-ico">🛵</span><span><b>Bogotá, Chía y Soacha</b>Paga antes de las <strong>2:00 p.&nbsp;m.</strong> y recibes el mismo día.</span></div>
-      <div class="pg-temp-fila"><span class="pg-temp-ico">🚚</span><span><b>Resto del país</b>Paga antes de las <strong>3:30 p.&nbsp;m.</strong> y te despacho el mismo día.</span></div>
-    </div>
-  </div>
   <div class="pg-banners" id="pgBanners" aria-roledescription="carrusel" aria-label="Destacados"></div>
   <div class="pg-portadas" id="pgPortadas"></div>
   <div class="pg-admin-fila"><button class="pg-admin-portada" type="button" onclick="pgAbrirBanners()">🎞 Banners</button><button class="pg-admin-portada" type="button" onclick="pgAbrirPortada()">🖼 Cambiar fotos de la portada</button><button class="pg-admin-portada" type="button" onclick="pgAbrirNav()">👁 Botones del menú</button><button class="pg-admin-portada" type="button" onclick="pgAbrirResenas()">⭐ Reseñas de Google</button></div>
@@ -5790,6 +5786,10 @@ function pgPintarResenas(d) {
 const PG_NAV = {"preventas":false,"opiniones":true};
 const PG_PORTADA = ["GRAND THEF AUTO VI (CÓDIGO EN CAJA) LATAM|PS5","ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","RED DEAD REDEMPTION 2|PS4"];
 const PG_BANNERS = [{"k":"ZELDA OCARINA OF TIME (EDICIÓN ESTÁNDAR)|SWITCH 2","tag":"Estreno","d":"La aventura legendaria de Link, ahora en Nintendo Switch 2. Edición física, nueva y sellada de fábrica."},{"k":"CONSOLA PLAY STATION 5 SLIM DISCO GT7 - ASTROBOT|PS5","tag":"Combo","d":"PS5 Slim con lector de discos + Gran Turismo 7 y Astro Bot. ¡Lista para jugar!"},{"k":"CONSOLA SWITCH 2 SPORTS RESORT + 3 MESES ONLINE|SWITCH 2","tag":"Recién Llegadas","d":"¡Llegó el bundle perfecto para mover a toda la familia! 🎾🏆 📦 Incluye la consola Nintendo Switch 2 y el juego Sports Resort."},{"k":"ASSASSIN'S CREED SHADOWS|PS5","tag":"Recomendado","d":"¡Vive el Japón feudal como nunca antes! ⚔️🏯 🗡️ Elige entre Naoe, una sigilosa shinobi, y Yasuke, un poderoso samurái."},{"k":"RESIDENT EVIL 4 REMAKE|PS4","tag":"Remake","d":"Leon rescata a la hija del presidente en una aldea española. El remake del clásico."},{"k":"MARVEL´S WOLVERINE|PS5","tag":"Exclusivo PS5","d":"Logan protagoniza la brutal nueva aventura de Insomniac Games. Exclusivo de PS5."},{"k":"KIRBY AIR RIDERS|SWITCH 2","tag":"Exclusivo Switch 2","d":"Carreras y batallas sobre las máquinas Air Ride, del creador de Super Smash Bros."},{"k":"GOD OF WAR 2018|PS4","tag":"Juego del Año","d":"Kratos y su hijo Atreus viajan por la mitología nórdica en una aventura épica."}];
+/* Banner informativo fijo (temporada): va de primero en el carrusel. Para quitarlo: const PG_BN_AVISO = null; */
+const PG_BN_AVISO = { tag: "🎄 Temporada Navideña", con: "Horarios de despacho", tit: "Nuevos Horarios de Corte",
+  filas: [["🛵", "Bogotá, Chía y Soacha", "Paga antes de las <b>2:00 p.&nbsp;m.</b> y recibes el mismo día."], ["🚚", "Resto del país", "Paga antes de las <b>3:30 p.&nbsp;m.</b> y te despacho el mismo día."]],
+  horas: ["2:00 PM", "3:30 PM"] };
 const PG_BN_DUR = 5500;
 let pgBnIdx = 0, pgBnTimer = null, pgBnPausa = false;
 function pgBnColor(p) { return /SWITCH/i.test(p) ? "#e60012" : /PS5/i.test(p) ? "#00b386" : /PS4/i.test(p) ? "#1f6fe0" : "#3a7bd5"; }
@@ -5797,10 +5797,11 @@ function pgBnConsola(p) { return /SWITCH 2/i.test(p) ? "Nintendo Switch 2" : /SW
 function pgBnPrecio(v) { const n = parseInt(String(v).replace(/\D/g, ""), 10); return isNaN(n) ? String(v) : "$" + n.toLocaleString("es-CO"); }
 function pgBannersRender(forzar) {
   const cont = document.getElementById("pgBanners"), port = document.getElementById("pgPortadas"); if (!cont) return;
-  const items = PG_BANNERS.map(b => ({ b, g: pgBuscarProd(b.k) })).filter(x => x.g && x.g.active && x.g.img);
+  const prods = PG_BANNERS.map(b => ({ b, g: pgBuscarProd(b.k) })).filter(x => x.g && x.g.active && x.g.img);
+  const items = (PG_BN_AVISO ? [{ aviso: PG_BN_AVISO, b: {}, g: {} }] : []).concat(prods);
   if (port) port.style.display = items.length ? "none" : "";
   cont.style.display = items.length ? "" : "none";
-  const firma = JSON.stringify(items.map(x => [x.b, x.g.price, x.g.img]));
+  const firma = JSON.stringify(items.map(x => x.aviso ? x.aviso : [x.b, x.g.price, x.g.img]));
   if (!forzar && cont.dataset.firma === firma) return;
   cont.dataset.firma = firma;
   clearInterval(pgBnTimer);
@@ -5809,7 +5810,17 @@ function pgBannersRender(forzar) {
   const nom = g => { let t = (typeof pgNombre === "function" ? pgNombre(g) : g.name).replace(/\s*\((?!EUR\))[^)]*\)\s*/g, " ").replace(/\s*:[^(]*/, " ").replace(/\s+/g, " ").trim();
     if (pgBnTipo(g) === "consola") t = t.replace(/^CONSOLA\s+/i, "").replace(/^NINTENDO\s+/i, "").replace(/PLAY\s*STATION\s*5/i, "PS5").replace(/\s+-\s+/g, " + ").replace(/\s*\+\s*\d+\s*MESES\s*(DE\s*)?ONLINE/i, "");
     return t; };
-  cont.innerHTML = `<div class="pg-bn-vista">${items.map((x, i) => `
+  const aviso = (x, i) => `
+    <div class="pg-bn es-aviso" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#d63031;--dur:${PG_BN_DUR}ms" data-accion="comprar">
+      <div class="in"><div class="txt">
+        <span class="tag">${esc(x.aviso.tag)}</span>
+        <span class="con">${esc(x.aviso.con)}</span>
+        <h2>${esc(x.aviso.tit)}</h2>
+        <div class="filas">${x.aviso.filas.map(f => `<p><span class="ico">${f[0]}</span><span><b class="lug">${esc(f[1])}</b>${f[2]}</span></p>`).join("")}</div>
+      </div><div class="horas">${x.aviso.horas.map(h => `<span>${esc(h)}</span>`).join("")}</div></div>
+      <div class="barra"></div>
+    </div>`;
+  cont.innerHTML = `<div class="pg-bn-vista">${items.map((x, i) => x.aviso ? aviso(x, i) : `
     <div class="pg-bn${pgBnTipo(x.g) === "consola" ? " es-consola" : ""}" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:${pgBnColor(x.g.platform)};--dur:${PG_BN_DUR}ms" data-k="${esc(x.b.k)}">
       <div class="fondo" style="background-image:url('${esc(x.g.img)}')"></div>
       <div class="in"><div class="txt">
@@ -5826,6 +5837,7 @@ function pgBannersRender(forzar) {
   pgBnIdx = Math.min(pgBnIdx, items.length - 1);
   cont.querySelectorAll(".pg-bn").forEach(el => el.addEventListener("click", e => {
     if (typeof isAdmin !== "undefined" && isAdmin) return;
+    if (el.dataset.accion === "comprar") { if (typeof openProcesoModal === "function") openProcesoModal(); return; }
     if (typeof pgAbrirFicha === "function") pgAbrirFicha(el.dataset.k);
   }));
   cont.querySelectorAll(".pg-bn-puntos button").forEach((b, i) => b.addEventListener("click", () => pgBnIr(i, true)));
