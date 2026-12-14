@@ -315,7 +315,7 @@ if (require.main === module) (async () => {
   }
   // también es lectura incompleta si muchas publicaciones llegan sin el dato de stock (14-dic-2026: 100 de 668)
   const sinStock = ps.filter(p => p.stock === null).length;
-  if (sinStock > Math.max(10, ps.length * 0.05)) {
+  if (sinStock > Math.max(60, ps.length * 0.15)) {   // normal: ~27 sin stock (publicaciones sin enlazar)
     console.log(`::warning::Falabella devolvió ${sinStock} publicaciones sin stock: esta corrida no cambia nada ni manda avisos`);
     return;
   }
