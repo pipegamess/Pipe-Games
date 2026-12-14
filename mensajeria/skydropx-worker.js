@@ -2520,6 +2520,20 @@ async function leerPedidos(env, tk) {
 }
 async function guardarPedidos(env, tk, p) {
   const limite = Date.now() - 20 * 864e5;
+  // 14-dic-2026: dos procesos pueden guardar casi al tiempo (sincronización de ML, de Falabella, la macro del Excel,
+  // la revisión programada). Antes de guardar se vuelve a leer lo último y se conserva lo que otro proceso ya dejó:
+  // la marca de anotado, las llaves del Excel y los pedidos nuevos. Así una corrida no borra lo que guardó otra
+  // (pasó con Ghost of Tsushima y Spider-Man Miles Morales: quedaron "sin anotar" y se restaban dos veces).
+  try {
+    const ult = await leerPedidos(env, tk);
+    for (const [k, v] of Object.entries(ult.lista || {})) {
+      const m = p.lista[k];
+      if (!m) { p.lista[k] = v; continue; }
+      if (v.anotado && !m.anotado) m.anotado = v.anotado;
+      if ((v.llaves || []).some(Boolean) && !(m.llaves || []).some(Boolean)) m.llaves = v.llaves;
+    }
+    if (!p.desde && ult.desde) p.desde = ult.desde;
+  } catch (e) { /* si la relectura falla, se guarda como antes */ }
   for (const [k, v] of Object.entries(p.lista)) if (Date.parse(v.fecha) < limite) delete p.lista[k];
   await escribirDocFS(env, tk, "privado/pedidos", { desde: p.desde || Date.now(), lista: JSON.stringify(p.lista) });
 }
