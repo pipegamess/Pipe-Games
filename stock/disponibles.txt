@@ -1,10 +1,10 @@
 Lista actualizada el 13 de diciembre de 2026.
-PRODUCTOS DISPONIBLES EN PIPE GAMES (224)
+PRODUCTOS DISPONIBLES EN PIPE GAMES (219)
 Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box.
 Cada línea dice el producto, su consola entre paréntesis y el precio de contado. Todo lo que está en esta lista está DISPONIBLE.
 REGLA: si un cliente pregunta por un producto y no lo encuentras aquí, NO digas que está agotado: responde que vas a confirmar la disponibilidad con Felipe. Catálogo con fotos: https://pipegames.com.co
 
-PS5 (90)
+PS5 (87)
 - 007 First Light (PS5): $235.000
 - Ace Combat 8 PS5 (PS5): $230.000
 - Ad Infinitum (PS5): $125.000
@@ -53,7 +53,6 @@ PS5 (90)
 - Like A Dragon: Pirate Yakuza in Hawaii (PS5): $155.000
 - Little Nightmares 3 (PS5): $130.000
 - Lost Soul Aside (PS5): $225.000
-- Mafia: The Old Country (PS5): $150.000
 - Maneater (PS5): $120.000
 - Marvel Tokon Fighting Souls (PS5): $195.000
 - Marvel's Spider-Man 2 (PS5): $165.000
@@ -83,7 +82,6 @@ PS5 (90)
 - Spider-Man: Miles Morales Ultimate Edition (PS5): $175.000
 - Starfield (PS5): $165.000
 - Stranger of Paradise: Final Fantasy Origin (PS5): $105.000
-- Tekken 8 (PS5): $110.000
 - The Blood of Dawnwalker (PS5): $250.000
 - The First Berserker: Khazan (PS5): $135.000
 - The Texas Chain Saw Massacre (PS5): $127.000
@@ -91,7 +89,6 @@ PS5 (90)
 - Tony Hawks Pro Skater 3+4 (PS5): $130.000
 - Tormented Souls II (PS5): $150.000
 - UFC 5 (PS5): $145.000
-- UFC 6 (PS5): $195.000
 - WRC 10 (PS5): $95.000
 - Wuchang: Fallen Feather (PS5): $180.000
 - Yakuza Kiwami 3 Dark Ties (PS5): $225.000
@@ -157,7 +154,7 @@ PS4 (59)
 - Uncharted The Lost Legacy (PS4): $90.000
 - Watch Dogs Legion (PS4): $50.000
 
-SWITCH 2 (25)
+SWITCH 2 (24)
 - Animal Crossing: New Horizons (Nintendo Switch 2): $235.000
 - Cámara SW2 (Nintendo Switch 2): $175.000
 - Consola Switch 2 Sports Resort + 3 Meses Online (Nintendo Switch 2): $2.150.000
@@ -166,7 +163,6 @@ SWITCH 2 (25)
 - Donkey Kong Bananza (Nintendo Switch 2): $225.000
 - Dragon Quest XI S Echoes of An Elusive Age Definitive Edition (Nintendo Switch 2): $145.000
 - Elden Ring Tarnished Edition (Nintendo Switch 2): $250.000
-- Estuche Viajero Switch 2 Negro (Nintendo Switch 2): $135.000
 - Final Fantasy VII Rebirth (Nintendo Switch 2): $185.000
 - Fire Emblem Fortune´s Wave (Nintendo Switch 2): $270.000
 - Granblue Fantasy Relink Endless Ragnarok (Nintendo Switch 2): $190.000
@@ -184,7 +180,7 @@ SWITCH 2 (25)
 - Yoshi and The Mysterious Bock (Nintendo Switch 2): $250.000
 - Zelda Ocarina of Time (Edición Estándar) (Nintendo Switch 2): $260.000
 
-SWITCH (45)
+SWITCH (44)
 - Animal Crossing: New Horizons (Nintendo Switch): $160.000
 - Assassin's Creed: The Ezio Collection (Nintendo Switch): $105.000
 - Captain Tsubasa II World of Fighters (Nintendo Switch): $195.000
@@ -193,7 +189,6 @@ SWITCH (45)
 - Crash Bandicoot N. Sane Trilogy (Nintendo Switch): $120.000
 - Digimon Story Time Stranger (Nintendo Switch): $199.000
 - Dragon Ball Sparking Zero (Nintendo Switch): $185.000
-- Hollow Knight (Nintendo Switch): $135.000
 - It Takes Two (Eur) (Nintendo Switch): $135.000
 - Just Dance 2024 (Código en Caja) (Nintendo Switch): $70.000
 - Just Dance 2026 Limited Edition (Código en Caja) (Nintendo Switch): $105.000
