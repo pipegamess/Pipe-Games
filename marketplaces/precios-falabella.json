@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-14T19:45:36.956Z","productos":{
+{"actualizado":"2026-12-14T19:50:06.497Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -134,7 +134,7 @@
 "ITTAKESTWOEUR|SWITCH":[{"sku":"0162","publicado":173990,"precio":265000,"oferta":173990,"estado":"active","stock":2}],
 "ITTAKESTWO|SWITCH2":[{"sku":"1014","publicado":212990,"precio":299990,"oferta":212990,"estado":"active","stock":0}],
 "JURASSICWORLDEVOLUTION3|PS5":[{"sku":"0665","publicado":256990,"precio":350000,"oferta":256990,"estado":"active","stock":2}],
-"JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":5}],
+"JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":4}],
 "KENABRIDGEOFSPIRITSDELUXEEDITIONEUR|PS5":[{"sku":"0090","publicado":137990,"precio":205000,"oferta":137990,"estado":"active","stock":3}],
 "KINGDOMCOMEDELIVERANCEII|PS5":[{"sku":"0507","publicado":194990,"precio":399000,"oferta":194990,"estado":"active","stock":1}],
 "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5":[{"sku":"01031","publicado":199990,"precio":249990,"oferta":199990,"estado":"active","stock":3}],
@@ -311,6 +311,6 @@
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
 "ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":2}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":3}],
-"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":21}],
+"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":17}],
 "ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":1}]
 }}
