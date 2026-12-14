@@ -9,3 +9,9 @@ jobs:
             echo "== $u"; curl -s -A "Googlebot" -o /tmp/f -D - "https://pipegames.com.co/$u?x=$RANDOM" | grep -iE "^HTTP|content-type"; head -c 300 /tmp/f | tr -d '\0' | head -5; echo
           done
           echo "== index"; curl -s https://pipegames.com.co/ | grep -o '<title>[^<]*\|og:image" content="[^"]*\|ld+json' | head
+          echo "== redirecciones"
+          for u in http://pipegames.com.co/ http://www.pipegames.com.co/ https://www.pipegames.com.co/ https://pipegames.com.co/index.html; do
+            echo "-- $u"; curl -s -o /dev/null -A "Googlebot" -w "%{http_code} -> %{redirect_url}\n" "$u"
+          done
+          echo "== canonical"; curl -s https://pipegames.com.co/ | grep -o '<link rel="canonical"[^>]*>'
+          echo "== canonical servido por http"; curl -s http://pipegames.com.co/ | grep -o '<link rel="canonical"[^>]*>' | head -1
