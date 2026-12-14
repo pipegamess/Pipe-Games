@@ -74,7 +74,7 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
     d = await r.json();
     if (!r.ok || !d.ok) throw new Error((d && d.error) || r.status);
   } catch (e) { return { pend: {}, pedidos: [], sinEnlace: [], error: "no se pudieron leer los pedidos: " + e.message }; }
-  const pend = {}, cambios = {}, sinEnlace = [];
+  const pend = {}, pendCanal = { ML: {}, FA: {} }, cambios = {}, sinEnlace = [];
   for (const p of d.pedidos || []) {
     const llaves = p.items.map((it, i) => {
       const k = p.canal === "ML" ? enlaceML(it.ref, it.var, it.titulo) : enlaceFA(it.ref, it.titulo);
@@ -84,14 +84,18 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
     if (p.anotado || p.estado === "cancelled") continue;
     if (d.desde && Date.parse(p.fecha) < Number(d.desde)) continue;   // venta anterior al inicio del sistema (ya está en el Excel)
     p.items.forEach((it, i) => {
-      if (llaves[i]) pend[llaves[i]] = (pend[llaves[i]] || 0) + (it.cant || 1);
+      if (llaves[i]) {
+        pend[llaves[i]] = (pend[llaves[i]] || 0) + (it.cant || 1);
+        const pc = pendCanal[p.canal] || (pendCanal[p.canal] = {});
+        pc[llaves[i]] = (pc[llaves[i]] || 0) + (it.cant || 1);
+      }
       else sinEnlace.push(`${p.id} · ${it.titulo}`);
     });
   }
   if (Object.keys(cambios).length) {
     await fetch(WORKER + "/sync/llaves", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify(cambios) }).catch(() => {});
   }
-  return { pend, pedidos: d.pedidos || [], sinEnlace };
+  return { pend, pendCanal, pedidos: d.pedidos || [], sinEnlace };
 }
 
 module.exports = { RAIZ, leer, actual, stock, ml, norm, platDe, enlazarML, pedidosSinAnotar };

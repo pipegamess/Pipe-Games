@@ -148,6 +148,11 @@ function enlazar(p) {
 // pedidos de Mercado Libre y Falabella que el Excel aún no anotó: se restan (stock real) para no vender dos veces la misma unidad
 let pendientes = { pend: {}, sinEnlace: [] };
 const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, (Number(v) || 0) - (pendientes.pend[k] || 0)); };
+// para publicar EN Falabella (14-dic-2026): sus propios pedidos sin anotar NO se restan, porque Falabella ya descontó
+// ese stock al recibir el pedido (restarlos dejaba cada artículo vendido con 1 unidad de menos y retenido)
+const objetivoFA = k => { const o = objetivo(k); if (o === null || k === "CERO") return o;
+  const fa = (pendientes.pendCanal && pendientes.pendCanal.FA && pendientes.pendCanal.FA[k]) || 0;
+  return Math.min(Math.max(0, Number(stock[k]) || 0), o + fa); };
 
 // Pedidos de Falabella de los últimos 4 días con lo que te queda (−2% impuesto, −15% comisión, −envío)
 // (4 días y no 2: si un pedido se pierde en el Worker —dos escrituras a la vez— se vuelve a enviar; el Excel no lo anota dos veces)
@@ -382,7 +387,7 @@ if (require.main === module) (async () => {
   };
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
-    const o = objetivo(f.k);
+    const o = objetivoFA(f.k);
     if (o === null) { sinExcel.push(f); continue; }
     const e = est[f.sku] = est[f.sku] || {};
     const xRaw = f.k === "CERO" ? 0 : Number(stock[f.k]);
