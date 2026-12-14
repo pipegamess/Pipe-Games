@@ -82,7 +82,15 @@ async function productos() {
   for (let off = 0; off < 20000; off += 500) {
     const j = await llamar("GetProducts", { Filter: "all", Limit: "500", Offset: String(off) });
     const body = (j.SuccessResponse && j.SuccessResponse.Body) || {};
-    const ps = lista(body.Products && (body.Products.Product || body.Products));
+    let ps = lista(body.Products && (body.Products.Product || body.Products));
+    // Falabella a veces devuelve una página vacía por error (14-dic-2026: se leyeron 0 o 500 de 668): se reintenta
+    for (let r = 1; r <= 3 && ps.length === 0; r++) {
+      console.log(`Página ${off / 500 + 1} de Falabella llegó vacía: reintento ${r}`);
+      await new Promise(res => setTimeout(res, 5000 * r));
+      const j2 = await llamar("GetProducts", { Filter: "all", Limit: "500", Offset: String(off) });
+      const b2 = (j2.SuccessResponse && j2.SuccessResponse.Body) || {};
+      ps = lista(b2.Products && (b2.Products.Product || b2.Products));
+    }
     todos.push(...ps);
     if (ps.length < 500) break;
   }
@@ -297,7 +305,18 @@ async function avisarAgotados() {
 
 if (require.main === module) (async () => {
   if (!USER || !KEY) throw new Error("Faltan los secretos FALABELLA_USER_ID y FALABELLA_API_KEY en GitHub");
-  const ps = await productos();
+  // lectura incompleta (Falabella devolvió menos publicaciones de las que hay): no se toca nada ni se avisa
+  const totalAntes = Number(leer("marketplaces/estado-falabella.json", {})._total) || 0;
+  let ps = await productos();
+  if (totalAntes && ps.length < totalAntes * 0.9) {
+    console.log(`Se leyeron ${ps.length} publicaciones de Falabella (antes ${totalAntes}): se vuelve a leer`);
+    await new Promise(res => setTimeout(res, 15000));
+    ps = await productos();
+  }
+  if (totalAntes && ps.length < totalAntes * 0.9) {
+    console.log(`::warning::Lectura incompleta de Falabella (${ps.length} de ~${totalAntes}): esta corrida no cambia nada ni manda avisos`);
+    return;
+  }
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
   if (process.env.DIAG_FILAS) for (const f of filas) console.log("FILA\t" + [f.sku, f.nombre, f.estado, f.stock, f.k || "", f.sugerido || "", f.precio].join("\t"));
   // pedidos recientes de Falabella → al Worker (Falabella no deja consultarlos desde Cloudflare)
@@ -329,6 +348,7 @@ if (require.main === module) (async () => {
   // Estado propio por SKU (no depende de qué push se procesó): f = stock que Falabella tiene por nosotros,
   // x = último stock del Excel visto, rev = subida por llegada (importación/devuelto) esperando revisión de precio.
   const est = leer("marketplaces/estado-falabella.json", {});
+  est._total = ps.length;
   let ventasRecientes = null;   // SKUs con pedidos en Falabella en los últimos 7 días (se consulta solo si hace falta)
   const huboVenta = async sku => {
     if (ventasRecientes === null) {
