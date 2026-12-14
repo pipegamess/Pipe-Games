@@ -313,6 +313,12 @@ if (require.main === module) (async () => {
     await new Promise(res => setTimeout(res, 15000));
     ps = await productos();
   }
+  // también es lectura incompleta si muchas publicaciones llegan sin el dato de stock (14-dic-2026: 100 de 668)
+  const sinStock = ps.filter(p => p.stock === null).length;
+  if (sinStock > Math.max(10, ps.length * 0.05)) {
+    console.log(`::warning::Falabella devolvió ${sinStock} publicaciones sin stock: esta corrida no cambia nada ni manda avisos`);
+    return;
+  }
   if (totalAntes && ps.length < totalAntes * 0.9) {
     console.log(`::warning::Lectura incompleta de Falabella (${ps.length} de ~${totalAntes}): esta corrida no cambia nada ni manda avisos`);
     return;
