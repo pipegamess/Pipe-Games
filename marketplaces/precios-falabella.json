@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-14T18:17:39.402Z","productos":{
+{"actualizado":"2026-12-14T18:21:44.983Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -78,7 +78,7 @@
 "DRAGONBALLZKAKAROT|PS5":[{"sku":"0167","publicado":134990,"precio":199000,"oferta":134990,"estado":"active","stock":0}],
 "DRAGONQUESTXISECHOESOFANELUSIVEAGEDEFINITIVEEDITION|SWITCH2":[{"sku":"1012","publicado":189990,"precio":249990,"oferta":189990,"estado":"active","stock":3}],
 "EASPORTSFC27|PS4":[{"sku":"01020","publicado":273990,"precio":339990,"oferta":273990,"estado":"active","stock":1}],
-"EASPORTSFC27|PS5":[{"sku":"0830","publicado":227990,"precio":399990,"oferta":227990,"estado":"active","stock":1}],
+"EASPORTSFC27|PS5":[{"sku":"0830","publicado":227990,"precio":399990,"oferta":227990,"estado":"active","stock":0}],
 "ECHODOT5TAGENERACINNEGRO|AMAZON":[{"sku":"0587","publicado":289990,"precio":299990,"oferta":289990,"estado":"active","stock":3}],
 "ELDENRINGNIGHTREIGN|PS5":[{"sku":"0530","publicado":149990,"precio":299000,"oferta":149990,"estado":"active","stock":3}],
 "ELDENRINGTARNISHEDEDITION|SWITCH2":[{"sku":"01012","publicado":316990,"precio":359990,"oferta":316990,"estado":"active","stock":7}],
@@ -266,7 +266,7 @@
 "SUPERMARIOBROSWONDER|SWITCH":[{"sku":"0172","publicado":215990,"precio":315000,"oferta":215990,"estado":"active","stock":9}],
 "SUPERMARIOGALAXYSUPERMARIOGALAXY2|SWITCH":[{"sku":"0642","publicado":250990,"precio":290000,"oferta":250990,"estado":"active","stock":10}],
 "SUPERMARIOMAKER2|SWITCH":[{"sku":"0119","publicado":221990,"precio":264000,"oferta":221990,"estado":"active","stock":0}],
-"SUPERMARIOODYSSEY|SWITCH":[{"sku":"0125","publicado":221990,"precio":273000,"oferta":221990,"estado":"active","stock":3}],
+"SUPERMARIOODYSSEY|SWITCH":[{"sku":"0125","publicado":221990,"precio":273000,"oferta":221990,"estado":"active","stock":2}],
 "SUPERMARIOPARTYJAMBOREE|SWITCH":[{"sku":"0386","publicado":215990,"precio":290000,"oferta":215990,"estado":"active","stock":11}],
 "SUPERSMASHBROSULTIMATE|SWITCH":[{"sku":"0126","publicado":215990,"precio":270000,"oferta":215990,"estado":"active","stock":8}],
 "TEKKEN8|PS5":[{"sku":"0256","publicado":149990,"precio":345000,"oferta":149990,"estado":"active","stock":0}],
@@ -295,7 +295,7 @@
 "TORMENTEDSOULS2|PS5":[{"sku":"0988","publicado":193990,"precio":250000,"oferta":193990,"estado":"active","stock":3}],
 "UFC5|PS5":[{"sku":"0313","publicado":188990,"precio":305990,"oferta":188990,"estado":"active","stock":2}],
 "UFC6|PS5":[{"sku":"0731","publicado":245990,"precio":399990,"oferta":245990,"estado":"active","stock":0}],
-"UNCHARTED4ATHIEFSEND|PS4":[{"sku":"0757","publicado":122990,"precio":190000,"oferta":122990,"estado":"active","stock":1}],
+"UNCHARTED4ATHIEFSEND|PS4":[{"sku":"0757","publicado":122990,"precio":190000,"oferta":122990,"estado":"active","stock":0}],
 "UNCHARTEDLEGACYOFTHIEVESCOLLECTION|PS5":[{"sku":"0577","publicado":149990,"precio":230000,"oferta":149990,"estado":"active","stock":0}],
 "UNCHARTEDTHELOSTLEGACY|PS4":[{"sku":"0803","publicado":122990,"precio":199000,"oferta":122990,"estado":"active","stock":2}],
 "WARHAMMER40000SPACEMARINE2|PS5":[{"sku":"0384","publicado":229990,"precio":380000,"oferta":229990,"estado":"active","stock":0}],
