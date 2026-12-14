@@ -465,6 +465,8 @@ if (require.main === module) (async () => {
           } catch (e) { envio += "\n(no se pudo leer el estado del feed: " + e.message + ")"; }
         }
       } catch (e) {
+        // "payload submitted already": Falabella ya está procesando ese mismo envío (de otra corrida) → no es error
+        if (/submitted already/i.test(e.message)) { envio += (envio ? "\n" : "") + "Falabella ya estaba procesando este mismo envío: " + e.message.slice(-60); continue; }
         if (!gi) throw e;
         errorPrecio = e.message;
         envio += "\nNo se pudieron enviar los precios de las llegadas: " + e.message;
