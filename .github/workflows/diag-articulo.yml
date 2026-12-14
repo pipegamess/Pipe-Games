@@ -1,0 +1,28 @@
+name: Diagnóstico de un artículo (pedidos ML y Falabella, sin datos de clientes)
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "Palabras que debe tener el título (todas), p. ej. MILES MORALES PS4"
+        required: true
+      dias:
+        required: false
+        default: "40"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          Q: ${{ inputs.q }}
+          DIAS: ${{ inputs.dias }}
+        run: node marketplaces/diag-articulo.js
