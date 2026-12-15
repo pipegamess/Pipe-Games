@@ -6,9 +6,11 @@ const { enviarEntregas, llamar, lista } = require("./falabella");
 const { ml } = require("./comun");
 const dia = iso => new Date(Date.parse(iso) - 5 * 3600e3).toISOString().slice(0, 10);
 const LIMITE = Date.now() - 5 * 864e5;
-// Flex (los entrega Felipe): vendido antes de las 3 p. m. se entrega ese mismo día; después, al día siguiente
+// Flex (los entrega Felipe): vendido antes de la hora de corte se entrega ese mismo día; después, al día siguiente
+// 14-dic-2026: por temporada el corte pasó de las 3 p. m. a las 2 p. m. (para volver a las 3 p. m., poner 15)
+const CORTE_FLEX = 14;
 const bog = t => new Date(t - 5 * 3600e3);
-const entregaFlex = iso => { const d = bog(Date.parse(iso)); if (d.getUTCHours() >= 15) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+const entregaFlex = iso => { const d = bog(Date.parse(iso)); if (d.getUTCHours() >= CORTE_FLEX) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const HOY = bog(Date.now()).toISOString().slice(0, 10);
 const LIMITE_FLEX = Date.now() + 864e5;
 (async () => {
