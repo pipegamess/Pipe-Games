@@ -115,15 +115,8 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   }
   const tk = await token();
   if (process.env.DIAG_EXITO !== "0") {
-    const todos = [];
-    for (let page = 0; page < 80; page++) {
-      const j = await llamar(`${PRODUCTOS}?culture=es-CO&limit=100&page=${page}&myProducts=false`, tk);
-      const l = (j.data && j.data.list) || []; todos.push(...l); if (!l.length || todos.length >= Number(j.data.total)) break;
-    }
-    const campos = {}; for (const p of todos) for (const [k, v] of Object.entries(p)) if (v !== null && v !== "" && v !== undefined) campos[k] = (campos[k] || 0) + 1;
-    console.log("DIAG catálogo completo:", todos.length, "productos · campos con dato:", JSON.stringify(campos));
-    const mios = todos.filter(p => porCodigo[sinCeros(p.ean)]);
-    console.log("DIAG del catálogo de Éxito con EAN de mi Excel:", mios.length, "· ejemplos:", JSON.stringify(mios.slice(0, 3)).slice(0, 900));
+    const j = await llamar(`${PRODUCTOS}?culture=es-CO&limit=100&page=0&myProducts=true`, tk);
+    for (const p of j.data.list || []) console.log("DIAG propio", p.ean, "|", p.name, "| stock", p.inventoryQuantity, "| precio", p.price, "/", p.salePrice, "| creado", p.createdDate, "| enlace", porCodigo[sinCeros(p.ean)] || "-");
   }
   const ps = await productos(tk);
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
