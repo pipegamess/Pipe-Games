@@ -1,0 +1,27 @@
+name: Vigilar entregas Mercado Flex
+# A mano: Actions → "Vigilar entregas Mercado Flex" → Run workflow. Avisa al celular cada Flex que se marque entregado.
+on:
+  workflow_dispatch:
+    inputs:
+      hasta:
+        description: "Hora límite (Bogotá, HH:MM)"
+        default: "23:59"
+concurrency:
+  group: vigilar-flex
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          HASTA: ${{ inputs.hasta }}
+        run: node marketplaces/vigilar-flex.js
