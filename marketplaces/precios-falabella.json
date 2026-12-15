@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-15T23:18:24.367Z","productos":{
+{"actualizado":"2026-12-15T23:19:22.267Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -37,7 +37,7 @@
 "CONSOLANINTENDOSWITCHOLEDBLANCA|SWITCH":[{"sku":"0838","publicado":1529990,"precio":1999990,"oferta":1529990,"estado":"active","stock":0}],
 "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":2}],
 "CONSOLAPLAYSTATION5SLIMDISCO|PS5":[{"sku":"0985","publicado":3079990,"precio":3499990,"oferta":3079990,"estado":"active","stock":0}],
-"CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":6}],
+"CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":5}],
 "CONTROLDUALSENSECOBALTBLUE|PS5":[{"sku":"0798","publicado":349990,"precio":399000,"oferta":349990,"estado":"active","stock":1}],
 "CONTROLDUALSENSEGALACTICPURPLE|PS5":[{"sku":"0800","publicado":316990,"precio":399000,"oferta":316990,"estado":"active","stock":3}],
 "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5":[{"sku":"0681","publicado":389990,"precio":490000,"oferta":389990,"estado":"active","stock":4}],
@@ -170,7 +170,7 @@
 "MARVELTOKONFIGHTINGSOULS|PS5":[{"sku":"01032","publicado":264990,"precio":314990,"oferta":264990,"estado":"active","stock":3}],
 "MEMORIAMICROSD256GBSANDISK|SWITCH":[{"sku":"0186","publicado":312990,"precio":399990,"oferta":312990,"estado":"active","stock":0}],
 "MEMORIAMICROSDEXPRESS512GBSANDISK|SWITCH2":[{"sku":"01021","publicado":819990,"precio":999990,"oferta":819990,"estado":"active","stock":1}],
-"MEMORIAMICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":12}],
+"MEMORIAMICROSDEXPRESSSAMSUNG256GB|SWITCH2":[{"sku":"01042","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":13}],
 "METALGEARSOLIDDELTASNAKE|PS5":[{"sku":"0572","publicado":249990,"precio":350000,"oferta":249990,"estado":"active","stock":1}],
 "METALGEARSOLIDMASTERCOLLECTIONVOL2|PS5":[{"sku":"0823","publicado":184990,"precio":270000,"oferta":184990,"estado":"active","stock":5}],
 "METAPHORREFANTAZIO|PS5":[{"sku":"0405","publicado":233990,"precio":385000,"oferta":233990,"estado":"active","stock":1}],
