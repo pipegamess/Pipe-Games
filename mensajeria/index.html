@@ -2014,12 +2014,15 @@ function variantesDestino(ciudad, depto, barrio, complemento = "") {
   const deptos = [...new Set([dp, depto, ...(ALIAS_DEPTO[dp.toLowerCase()] || []), dp.toUpperCase()])].filter(Boolean);
   const l = [];
   for (const d of deptos) for (const ci of ciudades) {
-    if (complemento) l.push({ area_level1: d, area_level2: ci, area_level3: String(complemento).replace(/\s+/g, " ").trim().slice(0, 100), state: d, city: ci });
+    // El complemento va en "Detalles de la dirección" (area_level3): si Skydropx no lo acepta completo, se prueba más corto
+    // y sin tildes ni signos antes de dejar ahí el barrio
+    if (complemento) { const cm = String(complemento).replace(/\s+/g, " ").trim(), cmL = quitarTildes(cm).replace(/[^A-Za-z0-9 #.,\-]/g, " ").replace(/\s+/g, " ").trim();
+      for (const t of [cm.slice(0, 100), cm.slice(0, 50).trim(), cm.slice(0, 35).trim(), cmL.slice(0, 50).trim(), cmL.slice(0, 30).trim()]) if (t) l.push({ area_level1: d, area_level2: ci, area_level3: t, state: d, city: ci }); }
     l.push({ area_level1: d, area_level2: ci, area_level3: quitarTildes(barrio || ci), state: d, city: ci });
     if (barrio) l.push({ area_level1: d, area_level2: ci, area_level3: ci, state: d, city: ci, sector: ci });
   }
   const vistos = new Set();
-  return l.filter(v => { const k = JSON.stringify(v); if (vistos.has(k)) return false; vistos.add(k); return true; }).slice(0, 24);
+  return l.filter(v => { const k = JSON.stringify(v); if (vistos.has(k)) return false; vistos.add(k); return true; }).slice(0, 40);
 }
 // Arma y envía la orden a Skydropx; devuelve el id de la orden o lanza el error de Skydropx
 async function postOrdenSkx(x, id) {
@@ -2030,7 +2033,7 @@ async function postOrdenSkx(x, id) {
   const transp = nombreTransp(x.transportadora);
   const nota = `Transportadora elegida por el cliente: ${transp || "sin elegir"}${x.envioCobrado ? ` · Envío cobrado al cliente: ${C.cop(x.envioCobrado)}` : ""}${x.complemento ? ` · Complemento: ${x.complemento}` : ""}`;
   const dir = (p) => ({
-    // "Detalles de la dirección" en Skydropx = further_information (complemento completo); la referencia corta queda con el barrio
+    // "Detalles de la dirección" en Skydropx = area_level3 + further_information (complemento completo); la "Referencia" (máx. 30) es el barrio
     address: p.dir, street1: p.dir, internal_number: "", reference: (p.referenciaExacta ? p.referenciaExacta.slice(0, 30) : p.detalles ? String(p.barrio || "").trim().slice(0, 30) : cortaRef(p.ref)) || "N/A", sector: p.barrio || p.ciudad,
     ...(p.detalles ? { further_information: p.detalles.slice(0, 100) } : {}),
     city: p.ciudad, state: p.depto, postal_code: p.cp || "", zip: p.cp || "", country: "CO", country_code: "co",
@@ -2044,7 +2047,7 @@ async function postOrdenSkx(x, id) {
     parcels: [{ weight: t.kg, length: t.l, width: t.a, height: t.h, quantity: 1, dimension_unit: "CM", mass_unit: "KG", package_type: S.skx?.tipoPaquete || "package", consignment_note: contenido, package_content: contenido, declared_value: t.v || 50000, declared_amount: t.v || 50000 }],
     products: [{ name: contenido, sku: "PG", price: String(t.v || 0), quantity: 1 }],
     shipper_address: dir({ exacto: true, referenciaExacta: rem.referencia, detalles: rem.detalles || "", nombre: rem.nombre || "Pipe Games", empresa: rem.empresa || rem.nombre || "Pipe Games", tel: rem.telefono, correo: rem.correo, dir: rem.direccion, ref: rem.barrio, barrio: rem.barrio, ciudad: rem.ciudad || "Bogotá", depto: rem.depto || "Cundinamarca", cp: rem.cp }),
-    recipient_address: dir({ nombre: titulo(x.nombre), tel: x.telefono, correo: x.correo, dir: x.direccion, ref: [x.complemento, x.barrio ? "Barrio " + x.barrio : ""].filter(Boolean).join(" · "), referenciaExacta: x.complemento ? cortaRef([x.complemento, x.barrio ? "Barrio " + x.barrio : ""].filter(Boolean).join(" · ")) : "", detalles: x.complemento || "", barrio: x.barrio, ciudad: m?.c || (x.municipio || "").split(" - ")[0], depto: m?.d || (x.municipio || "").split(" - ")[1] || "" })
+    recipient_address: dir({ nombre: titulo(x.nombre), tel: x.telefono, correo: x.correo, dir: x.direccion, ref: [x.complemento, x.barrio ? "Barrio " + x.barrio : ""].filter(Boolean).join(" · "), referenciaExacta: x.barrio ? String(x.barrio).replace(/\s+/g, " ").trim().slice(0, 30) : x.complemento ? cortaRef(x.complemento) : "", detalles: x.complemento || "", barrio: x.barrio, ciudad: m?.c || (x.municipio || "").split(" - ")[0], depto: m?.d || (x.municipio || "").split(" - ")[1] || "" })
   } };
   // Interrapidísimo exige el documento del destinatario ("el número de documento no puede ser cero ni vacío")
   const ced = String(x.cedula || "").replace(/\D/g, "");
@@ -2067,7 +2070,7 @@ async function postOrdenSkx(x, id) {
     const ciudadDest = m?.c || (x.municipio || "").split(" - ")[0], deptoDest = m?.d || (x.municipio || "").split(" - ")[1] || "";
     const formasDest = variantesDestino(ciudadDest, deptoDest, x.barrio, x.complemento);
     let iD = 0, iP = 0, r = null, err = null, sinSkx = false;
-    for (let intento = 0; intento < 20; intento++) {
+    for (let intento = 0; intento < 45; intento++) {
       cuerpo.order.shipping_preferences = prefs[Math.min(iP, prefs.length - 1)];
       Object.assign(cuerpo.order.recipient_address, formasDest[iD]);
       try { r = await skx("POST", "/orders", cuerpo); err = null; break; }
