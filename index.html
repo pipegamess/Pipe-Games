@@ -1771,6 +1771,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:16px!important}
 .pg-portadas{height:170px;min-height:0!important}
 #cartPanel{max-width:100vw}
+/* Con el carrito abierto, el Pipe Bot se esconde para no tapar el total ni los botones */
+body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abierto .pb-etiqueta,body.carrito-abierto .pb-panel{display:none!important}
 
 /* ══ REDISEÑO (parte 6): quiénes somos y preguntas frecuentes ══ */
 .pg-info{padding:26px max(16px,env(safe-area-inset-left,0px)) 10px}
@@ -3299,12 +3301,14 @@ function openCart() {
   renderCartItems();
   document.getElementById("cartPanel").classList.add("open");
   document.getElementById("cartOverlay").classList.add("open");
+  document.body.classList.add("carrito-abierto");
 }
 
 function closeCart() {
   document.body.style.overflow = '';
   document.getElementById("cartPanel").classList.remove("open");
   document.getElementById("cartOverlay").classList.remove("open");
+  document.body.classList.remove("carrito-abierto");
 }
 
 /* ══ ENVÍOS ══
