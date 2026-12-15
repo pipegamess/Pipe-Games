@@ -2057,7 +2057,13 @@ async function postOrdenSkx(x, id) {
   if (dirSkx && Object.keys(dirSkx).length) cuerpo.order.shipper_address = { ...cuerpo.order.shipper_address, ...dirSkx };
   // Lo escrito en "Detalles" y "Referencia" del remitente siempre manda (Interrapidísimo compara con la dirección verificada
   // y la dirección traída de Skydropx podía dejar "Bogotá" en Detalles)
-  if (rem.detalles) Object.assign(cuerpo.order.shipper_address, { area_level3: String(rem.detalles).slice(0, 100), further_information: String(rem.detalles).slice(0, 100) });
+  // Si "Detalles" quedó vacío en el panel, se toma torre/apto de la dirección traída de Skydropx; nunca se deja la ciudad
+  // ("Bogotá") en Detalles, porque Interrapidísimo no la reconoce como la sucursal registrada (Torre 2 Ap 503)
+  const esCiudad = t => !t || /^\s*(bogot[aá]|cundinamarca|distrito capital)\b/i.test(String(t));
+  const detRem = [rem.detalles, dirSkx?.further_information, dirSkx?.street2, dirSkx?.address2, dirSkx?.apartment_number, dirSkx?.interior_number, dirSkx?.internal_number, dirSkx?.details]
+    .map(t => String(t || "").trim()).find(t => !esCiudad(t)) || "";
+  if (detRem) Object.assign(cuerpo.order.shipper_address, { area_level3: detRem.slice(0, 100), further_information: detRem.slice(0, 100) });
+  else if (esCiudad(cuerpo.order.shipper_address.area_level3)) throw new Error("Falta “Detalles de la dirección” del remitente (Torre 2 Ap 503). Escríbelo en Skydropx → Conexión y datos del remitente y toca Guardar.");
   if (rem.referencia) cuerpo.order.shipper_address.reference = String(rem.referencia).slice(0, 30);
   // Transportadora elegida: en "shipping_preferences" y como etiqueta (la etiqueta sí se ve en Skydropx).
   // El formato exacto no está documentado: se prueba del más completo al más simple.
