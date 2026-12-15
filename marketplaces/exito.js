@@ -5,7 +5,7 @@
 // Uso (GitHub Actions):  MODO=prueba node marketplaces/exito.js   → solo informe, no cambia nada
 //                        MODO=real   node marketplaces/exito.js   → envía los cambios de stock
 //                        SOLO_EAN=770...  → (opcional) en modo real envía solo ese producto (primera prueba)
-// Secretos: EXITO_USERNAME, EXITO_PASSWORD, EXITO_API_KEY, EXITO_LOGIN_URL (los entrega Éxito; no son públicos)
+// Secretos: EXITO_USERNAME, EXITO_PASSWORD, EXITO_API_KEY (los entrega Éxito; no son públicos). EXITO_LOGIN_URL es opcional.
 //
 // Enlace con el Excel: 1) marketplaces/mapa-exito.json { "EAN": "LLAVE|CONSOLA" | "CERO" }  2) código de barras.
 // Reglas (iguales a Falabella): bajadas siempre; subidas solas si son una corrección del Excel;
@@ -18,7 +18,11 @@ const RAIZ = path.join(__dirname, "..");
 const PRODUCTOS = "https://rbrefxe0d8.execute-api.us-east-1.amazonaws.com/External-pdn/products";
 const OFERTAS = "https://af2jnwlpmg.execute-api.us-east-1.amazonaws.com/OfferExternal-pdn?culture=es-CO";
 const MODO = (process.env.MODO || "prueba").toLowerCase();
-const { EXITO_USERNAME: USUARIO, EXITO_PASSWORD: CLAVE, EXITO_API_KEY: APIKEY, EXITO_LOGIN_URL: LOGIN } = process.env;
+const { EXITO_USERNAME: USUARIO, EXITO_PASSWORD: CLAVE, EXITO_API_KEY: APIKEY } = process.env;
+// Servicio de token de producción según el instructivo de Éxito ("Generación Token API Seller"): POST con Email y Password + x-api-key.
+// EXITO_LOGIN_URL solo se usa si es una dirección de ese mismo tipo (execute-api …/AuthAPI).
+const LOGIN_PDN = "https://chtu7brjqk.execute-api.us-east-1.amazonaws.com/prod/AuthAPI";
+const LOGIN = /execute-api.*\/AuthAPI\/?$/i.test(process.env.EXITO_LOGIN_URL || "") ? process.env.EXITO_LOGIN_URL.trim() : LOGIN_PDN;
 const SOLO = String(process.env.SOLO_EAN || "").replace(/\D/g, "");
 
 const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
@@ -102,7 +106,7 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
 (async () => {
   const t = s => String(s).replace(/\|/g, "/");
   if (!USUARIO || !CLAVE || !APIKEY || !LOGIN) {
-    const md = "# Éxito · pendiente\n\nFaltan los secretos EXITO_USERNAME, EXITO_PASSWORD, EXITO_API_KEY y EXITO_LOGIN_URL en GitHub (los entrega Éxito). No se hizo nada.\n";
+    const md = "# Éxito · pendiente\n\nFaltan los secretos EXITO_USERNAME, EXITO_PASSWORD o EXITO_API_KEY en GitHub (los entrega Éxito). No se hizo nada.\n";
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
     console.log(md); return;
   }
