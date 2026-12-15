@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T00:57:06.679Z",
+ "actualizado": "2026-12-15T06:41:42.137Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -322,9 +322,10 @@
   "GRANBLUEFANTASYRELINKENDLESSRAGNAROKSW2|SWITCH2": "https://media.falabella.com/falabellaCO/160923814_01",
   "MALETAVIAJERAPLAYSTATION5|PS5": "https://media.falabella.com/falabellaCO/160924195_01",
   "MICROSDEXPRESSSAMSUNG256GB|SWITCH2": "https://media.falabella.com/falabellaCO/161015339_01",
+  "ZELDAOCARINAOFTIME|SWITCH2": "https://media.falabella.com/falabellaCO/161015432_01",
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01",
-  "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://storage.googleapis.com/provider-media-service-production/23a781e6-c8c9-4c10-afc6-0f7ef9b3437f",
-  "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://storage.googleapis.com/provider-media-service-production/aefba06e-95a0-4d1d-9a3e-9a1d90b59e87"
+  "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
+  "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01"
  },
  "todas": {
   "WATCHDOGSLEGION|PS4": [
@@ -2222,6 +2223,12 @@
    "https://media.falabella.com/falabellaCO/161015339_01",
    "https://media.falabella.com/falabellaCO/161015339_02"
   ],
+  "ZELDAOCARINAOFTIME|SWITCH2": [
+   "https://media.falabella.com/falabellaCO/161015432_01",
+   "https://media.falabella.com/falabellaCO/161015432_02",
+   "https://media.falabella.com/falabellaCO/161015432_03",
+   "https://media.falabella.com/falabellaCO/161015432_04"
+  ],
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": [
    "https://media.falabella.com/falabellaCO/161015507_01",
    "https://media.falabella.com/falabellaCO/161015507_02",
@@ -2231,25 +2238,25 @@
    "https://media.falabella.com/falabellaCO/161015507_06"
   ],
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": [
-   "https://storage.googleapis.com/provider-media-service-production/23a781e6-c8c9-4c10-afc6-0f7ef9b3437f",
-   "https://storage.googleapis.com/provider-media-service-production/c8cd322e-3f72-4ce1-9f91-4d67be426143",
-   "https://storage.googleapis.com/provider-media-service-production/e5751764-9280-4b6b-ba14-4fd22d540189",
-   "https://storage.googleapis.com/provider-media-service-production/3bd5d785-8f09-46e6-b083-10bcbf2a346a",
-   "https://storage.googleapis.com/provider-media-service-production/8838e076-5e62-4beb-b84e-70ccbf680f89",
-   "https://storage.googleapis.com/provider-media-service-production/bd558c78-9137-49fc-a268-b50f905290af",
-   "https://storage.googleapis.com/provider-media-service-production/40cdda47-0066-495f-8334-25e41b14c086",
-   "https://storage.googleapis.com/provider-media-service-production/c460002d-522a-49b7-9bd0-bc32f6e5fbf7"
+   "https://media.falabella.com/falabellaCO/161293439_01",
+   "https://media.falabella.com/falabellaCO/161293439_02",
+   "https://media.falabella.com/falabellaCO/161293439_03",
+   "https://media.falabella.com/falabellaCO/161293439_04",
+   "https://media.falabella.com/falabellaCO/161293439_05",
+   "https://media.falabella.com/falabellaCO/161293439_06",
+   "https://media.falabella.com/falabellaCO/161293439_07",
+   "https://media.falabella.com/falabellaCO/161293439_08"
   ],
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": [
-   "https://storage.googleapis.com/provider-media-service-production/aefba06e-95a0-4d1d-9a3e-9a1d90b59e87",
-   "https://storage.googleapis.com/provider-media-service-production/3bd9abc3-1bf7-4ad7-940b-5f75c7b11002",
-   "https://storage.googleapis.com/provider-media-service-production/94fa9678-e00e-46e9-b333-5efffc5cdcc0",
-   "https://storage.googleapis.com/provider-media-service-production/75dd2478-d454-47b7-b2ca-8630ec0a96ef",
-   "https://storage.googleapis.com/provider-media-service-production/218df75b-e69f-4570-bf89-b7daeac86369",
-   "https://storage.googleapis.com/provider-media-service-production/cb2da374-80f3-447a-9f87-ebfa620144e8",
-   "https://storage.googleapis.com/provider-media-service-production/ed2bc40e-bd82-4e12-a599-a0767b53fe48",
-   "https://storage.googleapis.com/provider-media-service-production/0910de5a-8f1c-4349-8616-93412c69eedc",
-   "https://storage.googleapis.com/provider-media-service-production/3857e549-cc9b-4847-9781-239af766b939"
+   "https://media.falabella.com/falabellaCO/161293594_01",
+   "https://media.falabella.com/falabellaCO/161293594_02",
+   "https://media.falabella.com/falabellaCO/161293594_03",
+   "https://media.falabella.com/falabellaCO/161293594_04",
+   "https://media.falabella.com/falabellaCO/161293594_05",
+   "https://media.falabella.com/falabellaCO/161293594_06",
+   "https://media.falabella.com/falabellaCO/161293594_07",
+   "https://media.falabella.com/falabellaCO/161293594_08",
+   "https://media.falabella.com/falabellaCO/161293594_09"
   ]
  }
 }
