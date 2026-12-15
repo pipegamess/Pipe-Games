@@ -46,10 +46,12 @@ const llegadosAntes = llaves(previo.llegados), llegadosAhora = llaves(actual.lle
 
 // --- acceso: token de Cognito (la dirección y el formato los da Éxito en instrucciones privadas) ---
 async function token() {
-  const intentos = [{ Email: USUARIO, Password: CLAVE }, { username: USUARIO, password: CLAVE }];
+  const u = String(USUARIO || "").trim(), c = String(CLAVE || "").trim();
+  console.log(`Usuario: ${u.length} caracteres${u.includes("@") ? ", es un correo" : ", NO parece un correo"}; clave: ${c.length} caracteres; api key: ${String(APIKEY || "").trim().length} caracteres`);
+  const intentos = [{ Email: u, Password: c }, { username: u, password: c }];
   let ultimo = "";
   for (const cuerpo of intentos) {
-    const r = await fetch(LOGIN, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": APIKEY }, body: JSON.stringify(cuerpo) });
+    const r = await fetch(LOGIN, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": String(APIKEY || "").trim() }, body: JSON.stringify(cuerpo) });
     const t = await r.text();
     let j; try { j = JSON.parse(t); } catch { j = {}; }
     const buscar = o => { if (!o || typeof o !== "object") return null;
@@ -57,7 +59,7 @@ async function token() {
       for (const v of Object.values(o)) { const x = buscar(v); if (x) return x; } return null; };
     const tk = buscar(j);
     if (r.ok && tk) return tk;
-    ultimo = `HTTP ${r.status}: ${t.slice(0, 300)}`;
+    ultimo += `[${Object.keys(cuerpo)[0]}] HTTP ${r.status}: ${t.slice(0, 200)} `;
   }
   throw new Error("No se pudo iniciar sesión en Éxito (" + ultimo + ")");
 }
