@@ -2062,7 +2062,8 @@ async function postOrdenSkx(x, id) {
   const esCiudad = t => !t || /^\s*(bogot[aá]|cundinamarca|distrito capital)\b/i.test(String(t));
   const detRem = [rem.detalles, dirSkx?.further_information, dirSkx?.street2, dirSkx?.address2, dirSkx?.apartment_number, dirSkx?.interior_number, dirSkx?.internal_number, dirSkx?.details]
     .map(t => String(t || "").trim()).find(t => !esCiudad(t)) || "";
-  if (detRem) Object.assign(cuerpo.order.shipper_address, { area_level3: detRem.slice(0, 100), further_information: detRem.slice(0, 100) });
+  // Skydropx guarda torre/apto del remitente en "apartment_number" (en la orden llegaba vacío y area_level3 lo cambia por la ciudad)
+  if (detRem) Object.assign(cuerpo.order.shipper_address, { area_level3: detRem.slice(0, 100), further_information: detRem.slice(0, 100), apartment_number: detRem.slice(0, 50) });
   else if (esCiudad(cuerpo.order.shipper_address.area_level3)) throw new Error("Falta “Detalles de la dirección” del remitente (Torre 2 Ap 503). Escríbelo en Skydropx → Conexión y datos del remitente y toca Guardar.");
   if (rem.referencia) cuerpo.order.shipper_address.reference = String(rem.referencia).slice(0, 30);
   // Transportadora elegida: en "shipping_preferences" y como etiqueta (la etiqueta sí se ve en Skydropx).
@@ -2084,6 +2085,7 @@ async function postOrdenSkx(x, id) {
         err = e; const msg = String(e.message || "");
         if (!/422/.test(msg)) break;
         if (/tags/i.test(msg) && cuerpo.order.tags) { delete cuerpo.order.tags; continue; }
+        if (/apartment/i.test(msg) && "apartment_number" in cuerpo.order.shipper_address) { delete cuerpo.order.shipper_address.apartment_number; continue; }
         // Si algún campo traído de Skydropx no se acepta en la orden, se vuelve al remitente del formulario
         if (/shipper/i.test(msg) && dirSkx && !sinSkx) { sinSkx = true; cuerpo.order.shipper_address = Object.fromEntries(Object.entries(cuerpo.order.shipper_address).filter(([k]) => !(k in dirSkx) || ["street1", "address", "name", "phone", "email", "company", "reference", "area_level1", "area_level2", "area_level3", "postal_code", "city", "state"].includes(k))); continue; }
         // Si Skydropx exige empresa en el destinatario (persona natural): "Particular"
