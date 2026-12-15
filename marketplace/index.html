@@ -142,7 +142,7 @@ const esOB = p => /OPEN\s*BOX/i.test(p.n);
 const esJuego = p => !!NOMBRE_CONSOLA[p.p];
 const descripcion = p => `${titulo(p).replace(/ - (Nuevo|Open Box)$/, "")}, ${esOB(p) ? "Open Box (caja abierta, en perfecto estado)" : "nuevo y sellado"}.${esJuego(p) ? " Juego físico original." : ""}
 
-🚚 Entrega el mismo día en Bogotá, Chía y Soacha (pedidos antes de las 3:00 p. m.) y envíos a todo el país.
+🚚 Entrega el mismo día en Bogotá, Chía y Soacha (pedidos antes de las 2:00 p. m.) y envíos a todo el país.
 
 ${CIERRE_BASE()}`;
 const categoria = p => esJuego(p) ? "Videojuegos" : "Electrónica / Videojuegos";
