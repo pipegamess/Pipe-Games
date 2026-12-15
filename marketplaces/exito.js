@@ -78,6 +78,7 @@ async function productos(tk) {
   const todos = [];
   for (let page = 1; page <= 200; page++) {
     const j = await llamar(`${PRODUCTOS}?culture=es-CO&limit=100&page=${page}&myProducts=true`, tk);
+    if (page === 1) { const d = j.data ?? j.Data; console.log("Respuesta productos (pág. 1): claves", Object.keys(j || {}).join(","), "· data:", Array.isArray(d) ? "lista de " + d.length : Object.keys(d || {}).join(","), "·", JSON.stringify(j).slice(0, 700)); }
     const lista = (j.data && j.data.list) || [];
     todos.push(...lista);
     const total = Number(j.data && j.data.total) || 0;
