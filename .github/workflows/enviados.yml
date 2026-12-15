@@ -1,6 +1,11 @@
 name: Revisión diaria de ventas enviadas (8 p. m.)
 on:
   workflow_dispatch:
+  schedule:
+    # 14-dic-2026: además de la revisión de la noche (la pide el Worker), a la 1 p. m. y a las 5 p. m. de Bogotá
+    # para que el Excel pase a ENVIADO lo despachado en el día (sin aviso al celular)
+    - cron: "4 18 * * 1-6"
+    - cron: "4 22 * * 1-6"
 permissions:
   contents: read
 jobs:
@@ -17,4 +22,5 @@ jobs:
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          SIN_AVISO: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: node marketplaces/enviados.js

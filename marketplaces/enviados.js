@@ -26,7 +26,9 @@ const LIMITE_FLEX = Date.now() + 864e5;
         if (o.status !== "paid" || t.includes("delivered") || Date.parse(o.date_created) > LIMITE_FLEX || !(o.shipping && o.shipping.id)) continue;
         let st = "?", tipo = "", quien = "";
         try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; quien = (sh.receiver_address && sh.receiver_address.receiver_name) || ""; } catch {}
-        if (/^shipped/.test(st)) enviados["ML-" + o.id] = { c: "ML", f: dia(o.date_created), n: quien + " | PRODUCTO " + (o.order_items || []).map(x => x.item && x.item.title).join(" + ").toUpperCase().slice(0, 100) };
+        // 14-dic-2026: también cuenta como despachado lo que ya dejó en la agencia o recogió la transportadora
+        // (ML lo muestra "ready_to_ship/dropped_off" o "picked_up" hasta que la transportadora lo escanea en ruta)
+        if (/^shipped|^ready_to_ship\/(dropped_off|picked_up|in_hub|in_packing_list|in_warehouse)/.test(st)) enviados["ML-" + o.id] = { c: "ML", f: dia(o.date_created), n: quien + " | PRODUCTO " + (o.order_items || []).map(x => x.item && x.item.title).join(" + ").toUpperCase().slice(0, 100) };
         if (/^(delivered|cancelled)/.test(st)) continue;
         const linea = `• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`;
         if (tipo === "self_service") { if (entregaFlex(o.date_created) <= HOY) flex.push(linea + (entregaFlex(o.date_created) < HOY ? " ⚠️ atrasado" : "")); continue; }   // Mercado Flex: lo entrega Felipe
@@ -55,7 +57,7 @@ const LIMITE_FLEX = Date.now() + 864e5;
     console.log("Despachados sin entregar enviados al Worker: " + Object.keys(enviados).length + (j.ok ? "" : " (error)"));
   } catch (e) { console.log("No se pudieron enviar los despachados: " + e.message); }
   console.log(`Revisión: entregados nuevos ML ${r.ml ?? "?"} FA ${r.fa ?? "?"} · Flex sin entregar ${flex.length} · ML en camino >5 días ${malML.length} · Falabella ${malFA.length}`);
-  if (!process.env.NTFY_TEMA) return;
+  if (!process.env.NTFY_TEMA || process.env.SIN_AVISO) return;   // corridas del día: solo actualizan el Excel, sin aviso al celular
   const msg = (flex.length ? `🛵 MERCADO FLEX — los entregas tú y siguen SIN ENTREGAR (${flex.length}):\n${flex.slice(0, 15).join("\n")}\n\n` : "🛵 Mercado Flex: todos entregados ✅\n\n") + `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
     `MERCADO LIBRE — enviados hace más de 5 días sin entregar (${malML.length}):\n${malML.slice(0, 15).join("\n") || "ninguno"}\n\n` +
     `FALABELLA — enviados/novedad hace más de 5 días (${malFA.length}):\n${malFA.slice(0, 15).join("\n") || "ninguno"}`;
