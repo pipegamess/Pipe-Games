@@ -114,6 +114,10 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     console.log(md); return;
   }
   const tk = await token();
+  if (process.env.DIAG_EXITO !== "0") for (const q of ["limit=100&page=0&myProducts=true", "limit=100&page=1", "limit=100&page=0", "limit=10&page=1&myProducts=false", "page=1", "limit=50&offset=0&myProducts=true", "pageSize=100&pageNumber=1&myProducts=true"]) {
+    try { const j = await llamar(`${PRODUCTOS}?culture=es-CO&${q}`, tk); const d = j.data || {}; console.log("DIAG", q, "→ total", d.total, "· lista", (d.list || []).length, (d.list || []).slice(0, 2).map(p => p.ean + " " + p.name).join(" | ")); }
+    catch (e) { console.log("DIAG", q, "→", e.message.slice(0, 200)); }
+  }
   const ps = await productos(tk);
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
