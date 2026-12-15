@@ -1,9 +1,9 @@
-{"actualizado":"2026-12-15T17:51:32.209Z","productos":{
+{"actualizado":"2026-12-15T17:56:51.777Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
-"ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2":[{"sku":"0700","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":0}],
-"ANIMALCROSSINGNEWHORIZONS|SWITCH":[{"sku":"0136","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
+"ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2":[{"sku":"0700","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":-1}],
+"ANIMALCROSSINGNEWHORIZONS|SWITCH":[{"sku":"0136","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":1}],
 "ARMOREDCOREVI|PS4":[{"sku":"0180","publicado":188990,"precio":300000,"oferta":188990,"estado":"active","stock":0}],
 "ASSASSINSCREEDBLACKFLAGRESYNCED|PS5":[{"sku":"0735","publicado":259990,"precio":359000,"oferta":259990,"estado":"active","stock":0}],
 "ASSASSINSCREEDMIRAGE|PS4":[{"sku":"0754","publicado":113990,"precio":199000,"oferta":113990,"estado":"active","stock":3}],
@@ -35,7 +35,7 @@
 "CONSOLANINTENDOSWITCH2ESTANDAR|SWITCH2":[{"sku":"0912","publicado":2289990,"precio":2999990,"oferta":2289990,"estado":"active","stock":0}],
 "CONSOLANINTENDOSWITCH2MARIO3MESESONLINE|SWITCH2":[{"sku":"0901","publicado":2529990,"precio":2999990,"oferta":2529990,"estado":"active","stock":0}],
 "CONSOLANINTENDOSWITCHOLEDBLANCA|SWITCH":[{"sku":"0838","publicado":1529990,"precio":1999990,"oferta":1529990,"estado":"active","stock":0}],
-"CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":3}],
+"CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":2}],
 "CONSOLAPLAYSTATION5SLIMDISCO|PS5":[{"sku":"0985","publicado":3079990,"precio":3499990,"oferta":3079990,"estado":"active","stock":0}],
 "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":6}],
 "CONTROLDUALSENSECOBALTBLUE|PS5":[{"sku":"0798","publicado":349990,"precio":399000,"oferta":349990,"estado":"active","stock":1}],
