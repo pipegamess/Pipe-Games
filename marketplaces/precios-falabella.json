@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-16T18:27:51.860Z","productos":{
+{"actualizado":"2026-12-16T18:31:37.763Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -72,7 +72,7 @@
 "DONKEYKONGCOUNTRYTROPICALFREEZE|SWITCH":[{"sku":"0763","publicado":208990,"precio":290000,"oferta":208990,"estado":"active","stock":0}],
 "DOOMETERNAL|PS4":[{"sku":"0804","publicado":137990,"precio":199000,"oferta":137990,"estado":"active","stock":3}],
 "DRAGONBALLSPARKINGZERO|PS5":[{"sku":"0391","publicado":232990,"precio":399990,"oferta":232990,"estado":"active","stock":3}],
-"DRAGONBALLSPARKINGZERO|SWITCH":[{"sku":"0809","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":2}],
+"DRAGONBALLSPARKINGZERO|SWITCH":[{"sku":"0809","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":3}],
 "DRAGONBALLZKAKAROTDAIMAEDITION|PS5":[{"sku":"0576","publicado":204990,"precio":299000,"oferta":204990,"estado":"active","stock":0}],
 "DRAGONBALLZKAKAROT|PS4":[{"sku":"0789","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
 "DRAGONBALLZKAKAROT|PS5":[{"sku":"0167","publicado":134990,"precio":199000,"oferta":134990,"estado":"active","stock":0}],
@@ -175,7 +175,7 @@
 "METALGEARSOLIDDELTASNAKE|PS5":[{"sku":"0572","publicado":249990,"precio":350000,"oferta":249990,"estado":"active","stock":1}],
 "METALGEARSOLIDMASTERCOLLECTIONVOL2|PS5":[{"sku":"0823","publicado":184990,"precio":270000,"oferta":184990,"estado":"active","stock":5}],
 "METAPHORREFANTAZIO|PS5":[{"sku":"0405","publicado":233990,"precio":385000,"oferta":233990,"estado":"active","stock":1}],
-"METROIDPRIME4BEYOND|SWITCH":[{"sku":"0635","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":2}],
+"METROIDPRIME4BEYOND|SWITCH":[{"sku":"0635","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":3}],
 "METROIDPRIME4BEYOND|SWITCH2":[{"sku":"0638","publicado":259990,"precio":399000,"oferta":259990,"estado":"active","stock":3}],
 "METROIDPRIMEREMASTERED|SWITCH":[{"sku":"0627","publicado":197990,"precio":299000,"oferta":197990,"estado":"active","stock":0}],
 "MINECRAFTLEGENDSDELUXEEDITIONEUR|PS4":[{"sku":"0537","publicado":169990,"precio":235990,"oferta":169990,"estado":"active","stock":0}],
@@ -208,7 +208,7 @@
 "OVERCOOKEDALLYOUCANEAT|PS4":[{"sku":"0538","publicado":139990,"precio":215000,"oferta":139990,"estado":"active","stock":1}],
 "OVERCOOKEDALLYOUCANEAT|PS5":[{"sku":"0670","publicado":129990,"precio":199000,"oferta":129990,"estado":"active","stock":0}],
 "OVERCOOKEDALLYOUCANEAT|SWITCH":[{"sku":"0554","publicado":167990,"precio":205000,"oferta":167990,"estado":"active","stock":4}],
-"OVERCOOKEDANDOVERCOOKED2|SWITCH":[{"sku":"0553","publicado":155990,"precio":205000,"oferta":155990,"estado":"active","stock":1}],
+"OVERCOOKEDANDOVERCOOKED2|SWITCH":[{"sku":"0553","publicado":155990,"precio":205000,"oferta":155990,"estado":"active","stock":2}],
 "PAPERMARIOTHETHOUSANDYEARDOOR|SWITCH":[{"sku":"0343","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":2}],
 "PARLANTEMARSHALLACTONIIICOLORCREMA|MARSHALL":[{"sku":"0900","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":0}],
 "PARLANTEMARSHALLACTONIIICOLORNEGRO|MARSHALL":[{"sku":"1009","publicado":929990,"precio":1469990,"oferta":929990,"estado":"active","stock":0}],
@@ -280,7 +280,7 @@
 "THELASTOFUSPART2EUR|PS4":[{"sku":"0019","publicado":184990,"precio":280000,"oferta":184990,"estado":"active","stock":0}],
 "THELASTOFUSPART2EUR|PS5":[{"sku":"0234","publicado":189990,"precio":290000,"oferta":189990,"estado":"active","stock":0}],
 "THELASTOFUSPARTI|PS5":[{"sku":"0100","publicado":181990,"precio":280000,"oferta":181990,"estado":"active","stock":0}],
-"THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":1}],
+"THELASTOFUSREMASTEREDPLAYSTATIONHITS|PS4":[{"sku":"0526","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":2}],
 "THELEGENDOFZELDAECHOESOFWISDOM|SWITCH":[{"sku":"0381","publicado":224990,"precio":280000,"oferta":224990,"estado":"active","stock":0}],
 "THEQUARRY|PS4":[{"sku":"0492","publicado":154990,"precio":199990,"oferta":154990,"estado":"active","stock":1}],
 "THETEXASCHAINSAWMASSACRE|PS5":[{"sku":"0209","publicado":139990,"precio":224000,"oferta":139990,"estado":"active","stock":2}],
@@ -312,6 +312,6 @@
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
 "ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":0}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":2}],
-"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":9}],
+"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":10}],
 "ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}]
 }}
