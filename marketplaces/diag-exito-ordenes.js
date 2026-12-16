@@ -19,7 +19,7 @@ const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const 
     const t = await x.text(); let j; try { j = JSON.parse(t); } catch { j = {}; }
     console.log(`\n== ${q} → HTTP ${x.status} · claves ${Object.keys(j).join(",")}`);
     if (!x.ok) { console.log(t.slice(0, 400)); continue; }
-    const d = j.data ?? j.Data ?? j; const l = Array.isArray(d) ? d : (d.list || d.orders || d.Orders || d.items || []);
+    const d = j; const l = Array.isArray(j.viewModel) ? j.viewModel : []; console.log("count", j.count, "· paginationToken", j.paginationToken ? "sí" : "no");
     console.log("data:", Array.isArray(d) ? "lista" : Object.keys(d || {}).join(","), "· pedidos:", l.length, "· total:", d.total ?? d.Total ?? "?");
     if (l[0]) console.log("campos de un pedido:", Object.keys(l[0]).join(","), "· campos de un producto:", Object.keys((l[0].products || [])[0] || {}).join(","));
     for (const o of l.slice(0, 60)) for (const p of o.products || [])
