@@ -104,8 +104,8 @@ const ETIQUETAS = mEtq ? JSON.parse(mEtq[1]) : {};
         link: `${SITIO}/?juego=${encodeURIComponent(x.name + "|" + plat)}` });
       filas.push({
         id, title: `${nombre} - ${plat}`.slice(0, 150),
-        description: `${nombre} para ${plat}. ${/OPEN\s*BOX/i.test(x.name) ? "Open Box: caja abierta, producto original revisado." : cat === "Videojuegos" ? "Juego físico nuevo y sellado de fábrica." : "Producto nuevo y sellado de fábrica."} Envíos a toda Colombia; domicilio en Bogotá, Chía y Soacha.`,
-        availability: activo ? "in stock" : "out of stock", condition: /OPEN\s*BOX/i.test(x.name) ? "used" : "new", price: `${v} COP`,
+        description: `${nombre} para ${plat}. ${/REACONDICIONAD|REFURBISH/i.test(x.name) ? "Reacondicionado: producto original usado, revisado y probado." : /OPEN\s*BOX/i.test(x.name) ? "Open Box: caja abierta, producto original revisado." : cat === "Videojuegos" ? "Juego físico nuevo y sellado de fábrica." : "Producto nuevo y sellado de fábrica."} Envíos a toda Colombia; domicilio en Bogotá, Chía y Soacha.`,
+        availability: activo ? "in stock" : "out of stock", condition: /REACONDICIONAD|REFURBISH/i.test(x.name) ? "refurbished" : /OPEN\s*BOX/i.test(x.name) ? "used" : "new", price: `${v} COP`,
         link: `${SITIO}/?pedido=${encodeURIComponent(JSON.stringify([{ n: x.name, p: plat, q: 1 }]))}`,
         image_link: img, brand: marca(plat), product_type: `${cat} > ${plat}`
       });
@@ -174,7 +174,7 @@ function paginaStock(filas) {
 </head><body>
 <h1>Pipe Games - Stock y precios actualizados</h1>
 <p>Lista oficial de disponibilidad de Pipe Games, tienda virtual de videojuegos en Bogotá, Colombia. Se actualiza automáticamente con el inventario. Actualizado: __FECHA__ (hora Colombia).</p>
-<p>Reglas: los precios están en pesos colombianos (COP). Los juegos son físicos, nuevos y sellados, salvo que el nombre diga otra cosa (por ejemplo Open Box). Un producto que aparece como "agotado" NO está disponible y no se debe ofrecer; si no aparece en esta lista, tampoco está disponible. Antes de cerrar una compra, la disponibilidad la confirma Felipe. Catálogo con fotos y pedidos: https://pipegames.com.co</p>
+<p>Reglas: los precios están en pesos colombianos (COP). Los juegos son físicos, nuevos y sellados, salvo que el nombre diga otra cosa (por ejemplo Open Box o Reacondicionado). Un producto que aparece como "agotado" NO está disponible y no se debe ofrecer; si no aparece en esta lista, tampoco está disponible. Antes de cerrar una compra, la disponibilidad la confirma Felipe. Catálogo con fotos y pedidos: https://pipegames.com.co</p>
 <p>Total disponibles: ${total} de ${filas.length} productos.</p>
 ${cuerpo}</body></html>
 `;
@@ -194,7 +194,7 @@ ${cuerpo}</body></html>
     g.toUpperCase() + " (" + gruposTxt[g].length + ")\n" + gruposTxt[g].sort((a, b) => a.title.localeCompare(b.title, "es"))
       .map(f => "- " + f.title.replace(/ - [^-]+$/, "") + (/otros/i.test(g) ? "" : " (" + ({ "SWITCH 2": "Nintendo Switch 2", SWITCH: "Nintendo Switch" }[g.toUpperCase()] || g) + ")") + ": $" + Number(f.price.replace(/\D/g, "")).toLocaleString("es-CO")).join("\n"));
   const cuerpoTxt = "PRODUCTOS DISPONIBLES EN PIPE GAMES (" + disp.length + ")\n" +
-    "Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box.\n" +
+    "Tienda virtual de videojuegos en Bogotá, Colombia. Precios en pesos colombianos (COP). Juegos físicos, nuevos y sellados, salvo que el nombre diga Open Box o Reacondicionado.\n" +
     "Cada línea dice el producto, su consola entre paréntesis y el precio de contado. Todo lo que está en esta lista está DISPONIBLE.\n" +
     "REGLA: si un cliente pregunta por un producto y no lo encuentras aquí, NO digas que está agotado: responde que vas a confirmar la disponibilidad con Felipe. Catálogo con fotos: https://pipegames.com.co\n\n" +
     bloques.join("\n\n") + "\n";

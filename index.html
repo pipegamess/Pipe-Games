@@ -1096,6 +1096,14 @@
   .ob-nota { display:block; margin-top:2px; font-size:0.72rem; color:#ffb35c; font-weight:500; }
   .game-item.openbox { border-left:3px solid #ff8a00; background:linear-gradient(90deg, rgba(255,138,0,0.10), transparent 60%); }
   .game-card.openbox { outline:2px solid #ff8a00; outline-offset:-2px; }
+  /* Reacondicionado: usado, revisado y probado (verde, distinto del Open Box) */
+  .rc-tag { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:4px; background:#22b8a0; color:#03211c;
+    font-size:0.68rem; font-weight:800; letter-spacing:0.06em; vertical-align:middle; white-space:nowrap; }
+  .rc-nota { display:block; margin-top:2px; font-size:0.72rem; color:#6fe3cf; font-weight:500; }
+  .game-item.reacond { border-left:3px solid #22b8a0; background:linear-gradient(90deg, rgba(34,184,160,0.10), transparent 60%); }
+  .game-card.reacond { outline:2px solid #22b8a0; outline-offset:-2px; }
+  .rc-cinta { position:absolute; top:8px; left:8px; z-index:3; padding:3px 8px; border-radius:4px; background:#22b8a0; color:#03211c;
+    font-size:0.7rem; font-weight:800; letter-spacing:0.06em; box-shadow:0 2px 6px rgba(0,0,0,0.35); }
   .ob-cinta { position:absolute; top:8px; left:8px; z-index:3; padding:3px 8px; border-radius:4px; background:#ff8a00; color:#1a1000;
     font-size:0.7rem; font-weight:800; letter-spacing:0.06em; box-shadow:0 2px 6px rgba(0,0,0,0.35); }
   .gallery-badge {
@@ -2544,6 +2552,8 @@ let priceMax = 999999999;
 
 const esOpenBox = g => /OPEN\s*BOX/i.test(g && g.name || "");
 const OB_NOTA = "Caja abierta · producto original revisado";
+const esReacond = g => /REACONDICIONAD|REFURBISH/i.test(g && g.name || "");
+const RC_NOTA = "Reacondicionado · original usado, revisado y probado";
 function render(tab, query) {
   const isEstrenos = tab === "estrenos";
   let data, originMap;
@@ -2619,10 +2629,10 @@ function render(tab, query) {
         : "";
       const cardNameHtml = isAdmin
         ? `<div class="card-name editable" onclick="editName(this,'${itemTab}',${realIdx})">${g.name}</div>`
-        : `<div class="card-name">${pgNombre(g)}${esOpenBox(g) ? `<span class="ob-nota">${OB_NOTA}</span>` : ""}</div>${pgNotaCodigo(g)}`;
+        : `<div class="card-name">${pgNombre(g)}${esOpenBox(g) ? `<span class="ob-nota">${OB_NOTA}</span>` : ""}${esReacond(g) ? `<span class="rc-nota">${RC_NOTA}</span>` : ""}</div>${pgNotaCodigo(g)}`;
       const ob = esOpenBox(g);
-      return `<div class="game-card${inactiveClass}${ob ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
-        ${galBadge}${pgEtiquetaHtml(g)}${ob ? `<span class="ob-cinta" title="${OB_NOTA}">📦 OPEN BOX</span>` : ""}
+      return `<div class="game-card${inactiveClass}${ob ? " openbox" : ""}${esReacond(g) ? " reacond" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
+        ${galBadge}${pgEtiquetaHtml(g)}${ob ? `<span class="ob-cinta" title="${OB_NOTA}">📦 OPEN BOX</span>` : ""}${esReacond(g) ? `<span class="rc-cinta" title="${RC_NOTA}">♻️ REACONDICIONADO</span>` : ""}
         ${coverHtml}
         <div class="card-body">
           ${cardNameHtml}
@@ -2663,7 +2673,7 @@ function render(tab, query) {
       : `<span class="game-price">${g.price}</span>`;
     const nameHtml = isAdmin
       ? `<span class="game-name editable" onclick="editName(this,'${itemTab}',${realIdx})">${g.name}</span>`
-      : `<span class="game-name">${pgEtiquetaHtml(g, true)}${pgNombre(g)}${pgNotaCodigo(g)}${esOpenBox(g) ? `<span class="ob-tag">📦 OPEN BOX</span><span class="ob-nota">${OB_NOTA}</span>` : ""}${galLine}</span>`;
+      : `<span class="game-name">${pgEtiquetaHtml(g, true)}${pgNombre(g)}${pgNotaCodigo(g)}${esOpenBox(g) ? `<span class="ob-tag">📦 OPEN BOX</span><span class="ob-nota">${OB_NOTA}</span>` : ""}${esReacond(g) ? `<span class="rc-tag">♻️ REACONDICIONADO</span><span class="rc-nota">${RC_NOTA}</span>` : ""}${galLine}</span>`;
     const platHtml = isAdmin
       ? `<span class="game-platform editable ${platClass(g.platform)}" onclick="editPlatform(this,'${itemTab}',${realIdx})">${g.platform}</span>`
       : `<span class="game-platform ${platClass(g.platform)}">${g.platform}</span>`;
@@ -2687,7 +2697,7 @@ function render(tab, query) {
         </button>
         <button class="cart-btn-list" onclick="addToCart('${g.name.replace(/'/g,"\\'")}','${g.platform}','${g.price.replace(/'/g,"\\'")}','${(g.img||'').replace(/'/g,"\\'")}',this)" title="Añadir al carrito"><span class="cart-emoji">🛒</span><span class="cart-txt">Añadir al carrito</span></button>`
       : "";
-    return `<div class="game-item${inactiveClass}${esOpenBox(g) ? " openbox" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
+    return `<div class="game-item${inactiveClass}${esOpenBox(g) ? " openbox" : ""}${esReacond(g) ? " reacond" : ""}"${galAttr} data-pk="${encodeURIComponent(g.name + "|" + g.platform)}">
       <div class="${dotClass(itemTab, g.platform, g.active)}"></div>
       ${thumbHtml}
       ${nameHtml}
@@ -5933,6 +5943,7 @@ function pgBnFormato(g) {
   if (typeof pgEsCodigo === "function" && pgEsCodigo(g)) return "Código en caja, cuenta Colombia o Latam.";
   const ob = typeof esOpenBox === "function" && esOpenBox(g);
   const f = /SWITCH/i.test(g.platform) ? "En cartucho" : "En disco";
+  if (typeof esReacond === "function" && esReacond(g)) return f + ", reacondicionado: original usado, revisado y probado.";
   return ob ? f + ", caja abierta y revisado." : f + ", nuevo y sellado.";
 }
 function pgBnTipo(g) {
@@ -5978,6 +5989,7 @@ function pgBnSugerir(g, n) {
     if (ex) tags.push(/SWITCH/i.test(ex[1]) ? "Exclusivo Switch 2" : "Exclusivo PS5");
     if (/^Remake/i.test(d) || /\bremake\b/i.test(f.b || "")) tags.push("Remake");
     if (typeof esOpenBox === "function" && esOpenBox(g)) tags.push("Caja Abierta");
+    if (typeof esReacond === "function" && esReacond(g)) tags.push("Reacondicionado");
     if (num && num <= 100000) tags.push("Gran Precio");
     if (["E", "E10+", "PEGI 3", "PEGI 7"].includes(f.e)) tags.push("Para Toda la Familia");
     if (f.g) tags.push(pgBnTitulo(f.g));
@@ -6285,7 +6297,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
       <div class="fx">
         <div class="ruta">Catálogo › ${esc(ruta)}</div>
         <div class="foto">${g.img ? `<img src="${esc(g.img)}" alt="${esc(g.name + " para " + plat)}" onclick="${hasGal ? `pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)` : `openImgViewer(this.src)`}">` : `<div style="font-size:48px;padding:80px 0">🎮</div>`}</div>
-        <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${pgEsCodigo(g) ? "<span>CÓDIGO EN CAJA</span>" : fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}</div>
+        <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${pgEsCodigo(g) ? "<span>CÓDIGO EN CAJA</span>" : fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}${esReacond(g) ? "<span>REACONDICIONADO</span>" : ""}</div>
         <h1>${esc(pgNombre(g))}</h1>${pgEsCodigo(g) ? `<div class="disp" style="color:#8fb4ff"><span>🔑 Viene en caja física con un código para descargar el juego. Funciona en cuentas de ${/SWITCH/i.test(plat) ? "Nintendo" : "PlayStation"} de Colombia o Latinoamérica.</span></div>` : ""}
         ${activo ? `<div><div class="precio">${esc(g.price)}</div><div class="cuotas">Precio con transferencia o Llave Bre-B. Con tarjeta, Addi o Sistecrédito el total cambia: calcúlalo abajo.</div></div>
         <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 2:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
@@ -6301,7 +6313,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
         <div class="caja"><h2>Detalles</h2>
           <div class="dato"><span>Consola</span><span>${esc(consolaTxt)}</span></div>
           ${fmt ? `<div class="dato"><span>Formato</span><span>${fmt}</span></div>` : ""}
-          <div class="dato"><span>Estado</span><span>${ob ? "Caja abierta · original revisado" : "Nuevo y sellado de fábrica"}</span></div>
+          <div class="dato"><span>Estado</span><span>${esReacond(g) ? "Reacondicionado · original usado, revisado y probado" : ob ? "Caja abierta · original revisado" : "Nuevo y sellado de fábrica"}</span></div>
           ${pgEsCodigo(g) ? `<div class="dato"><span>Cuenta</span><span>Colombia o Latinoamérica</span></div>` : ""}
           <div class="dato"><span>Garantía</span><a href="garantias.html" target="_blank" rel="noopener">30 días · ver condiciones</a></div>
         </div>
