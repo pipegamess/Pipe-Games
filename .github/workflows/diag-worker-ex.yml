@@ -1,0 +1,10 @@
+name: Diag - pedidos Exito en Worker
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node marketplaces/diag-worker-ex.js
+        env: { ML_WORKER_CLAVE: "${{ secrets.ML_WORKER_CLAVE }}" }
