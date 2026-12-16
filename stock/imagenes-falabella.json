@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T06:41:42.137Z",
+ "actualizado": "2026-12-16T04:21:06.133Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -324,6 +324,7 @@
   "MEMORIAMICROSDEXPRESSSAMSUNG256GB|SWITCH2": "https://media.falabella.com/falabellaCO/161015339_01",
   "ZELDAOCARINAOFTIME|SWITCH2": "https://media.falabella.com/falabellaCO/161015432_01",
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01",
+  "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/161042207_01",
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01"
  },
@@ -2236,6 +2237,9 @@
    "https://media.falabella.com/falabellaCO/161015507_04",
    "https://media.falabella.com/falabellaCO/161015507_05",
    "https://media.falabella.com/falabellaCO/161015507_06"
+  ],
+  "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": [
+   "https://media.falabella.com/falabellaCO/161042207_01"
   ],
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": [
    "https://media.falabella.com/falabellaCO/161293439_01",
