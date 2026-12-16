@@ -201,7 +201,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
           <label class="formato" for="fmtImp">Formato de impresión <select id="fmtImp"><option value="etiqueta">Etiqueta 10 × 15 cm</option><option value="carta">Hoja carta</option></select></label></div>
         <div class="item solo-maestro" id="formCli">
           <b>Formulario para que el cliente llene sus datos</b>
-          <span class="nota">Envíale este link por WhatsApp. El cliente escribe nombre, celular, ciudad, dirección, complemento y barrio. En <b>Bogotá, Chía y Soacha</b> marca su casa en el mapa y se crea sola una guía <b>Directo · Sin cobro</b> (mientras este panel esté abierto en algún equipo). En <b>otras ciudades</b> elige Envía o Interrapidísimo y la orden se envía sola a <b>Skydropx → Órdenes</b>, sin crear guía, para que la prepares allá. Todo te llega a la campana.</span>
+          <span class="nota">Envíale este link por WhatsApp. El cliente escribe nombre, celular, ciudad, dirección, complemento y barrio. En <b>Bogotá, Chía y Soacha</b> marca su casa en el mapa y se crea sola una guía <b>Directo · Sin cobro</b> (mientras este panel esté abierto en algún equipo). En <b>otras ciudades</b> va por Interrapidísimo (Envía en pausa) y la orden se envía sola a <b>Skydropx → Órdenes</b>, sin crear guía, para que la prepares allá. Todo te llega a la campana.</span>
           <div class="btns"><button class="btn chico" type="button" id="fcGen">Copiar mensaje con el link</button><a class="btn sec chico" id="fcVer" target="_blank" rel="noopener">Ver formulario</a></div>
           <details style="margin-top:6px"><summary style="cursor:pointer"><b>Link para producto grande</b> <span class="nota">· consola, parlante, iPad, MacBook…</span></summary>
             <div class="lista" style="margin-top:8px">
@@ -440,7 +440,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
 <script type="module">
 import { firebaseConfig, ADMIN_UID, URL_APK, FIREBASE_VERSION, TOMTOM_KEY, SKYDROPX_URL } from "./config.js?v=20261119g";
 import * as C from "./comun.js?v=20261125a";
-import * as T from "./tarifas-envio.js?v=20261119g";
+import * as T from "./tarifas-envio.js?v=20261216a";
 import { PRODUCTOS } from "./productos-catalogo.js?v=20261119g";
 const V = FIREBASE_VERSION;
 const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -2068,7 +2068,8 @@ async function postOrdenSkx(x, id) {
   if (rem.referencia) cuerpo.order.shipper_address.reference = String(rem.referencia).slice(0, 30);
   // Transportadora elegida: en "shipping_preferences" y como etiqueta (la etiqueta sí se ve en Skydropx).
   // El formato exacto no está documentado: se prueba del más completo al más simple.
-  const prov = { envia: "envia", inter: "interrapidisimo" }[x.transportadora] || "";
+  // Sin transportadora elegida (p. ej. envío fijado por la tienda) va por Interrapidísimo (Envía en pausa desde 16-dic-2026)
+  const prov = { envia: "envia", inter: "interrapidisimo" }[x.transportadora || "inter"] || "";
   // Skydropx acepta objetos ahí pero los descarta (queda vacío): va como lista de nombres de transportadora.
   const prefs = prov ? [[prov], []] : [[]];
   if (transp) cuerpo.order.tags = [transp, ...(x.tipoProducto?.n ? [x.tipoProducto.n] : [])];
@@ -2190,7 +2191,7 @@ $("#skxCotizar").onclick = async () => {
   if (!d.rem.direccion || !/^\d{10}$/.test(d.rem.telefono || "")) { $("#skxAjustes").open = true; toast("Completa y guarda los datos del remitente (dirección y celular)"); return; }
   b.disabled = true; b.textContent = "Cotizando…"; $("#skxTarifas").innerHTML = `<div class="vacio">Consultando tarifas en Skydropx…</div>`; $("#skxRes").innerHTML = "";
   try {
-    const cPref = carrierDe(skxPref);
+    const cPref = CARRIERS_SKX.includes(carrierDe(skxPref)) ? carrierDe(skxPref) : "";
     let r = await cotizarSkydropx(d, cPref ? [cPref] : CARRIERS_SKX);
     if (cPref && !r.rates.length) r = await cotizarSkydropx(d, CARRIERS_SKX); // la elegida no dio precio: las dos
     const { id, rates, todas } = r;
@@ -2209,7 +2210,8 @@ $("#skxCotizar").onclick = async () => {
 // Cotiza en Skydropx (origen = remitente guardado; destino = municipio d.m) y devuelve las tarifas con precio
 // Transportadoras que manejamos (código de Skydropx). Skydropx indicó usar "requested_carriers" en la cotización
 // para que traiga la tarifa de la transportadora que eligió el cliente, y crear la guía con ese rate_id.
-const CARRIERS_SKX = ["envia", "interrapidisimo"];
+// 16-dic-2026: Envía en pausa. Para volver a usarla: ["envia", "interrapidisimo"]
+const CARRIERS_SKX = ["interrapidisimo"];
 const carrierDe = t => { const n = T.envNorm(t || "").replace(/[^a-z]/g, ""); return n.startsWith("inter") ? "interrapidisimo" : n.startsWith("envia") ? "envia" : ""; };
 async function cotizarSkydropx(d, carriers = CARRIERS_SKX) {
   {

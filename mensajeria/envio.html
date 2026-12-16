@@ -72,7 +72,7 @@
 <script type="module">
 import { firebaseConfig, FIREBASE_VERSION, TOMTOM_KEY } from "./config.js?v=20261119g";
 import * as C from "./comun.js?v=20261125a";
-import * as T from "./tarifas-envio.js?v=20261119g";
+import * as T from "./tarifas-envio.js?v=20261216a";
 const V = FIREBASE_VERSION;
 const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
 const { getFirestore, doc, getDoc, setDoc } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
@@ -152,8 +152,9 @@ function pintarCiudad() {
   const ops = T.ENVIO_TRANSP.map(t => ({ id: t.id, n: t.n, v: envioFijo ? envioFijo : env.tipo === "nacional" ? env.opciones.find(o => o.id === t.id)?.v : undefined }));
   const disponibles = ops.filter(o => o.v !== null);
   if (!disponibles.some(o => o.id === transp)) transp = "";
+  if (!transp && disponibles.length === 1) transp = disponibles[0].id; // una sola transportadora activa: queda elegida
   box.hidden = false;
-  box.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">¿Con qué transportadora te lo enviamos?</b>
+  box.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">${ops.length === 1 ? "Te lo enviamos por " + esc(ops[0].n) : "¿Con qué transportadora te lo enviamos?"}</b>
     <div class="opciones">${ops.map(o => o.v === null
       ? `<div class="op" style="opacity:.5;cursor:default"><span class="rad"></span><span class="info"><b>${esc(o.n)}</b><small>No llega a ${esc(env.ciudad.split(" - ")[0])}</small></span></div>`
       : `<button type="button" class="op${o.id === transp ? " on" : ""}" data-tr="${o.id}"><span class="rad"></span><span class="info"><b>${esc(o.n)}</b><small>Envío a ${esc(env.ciudad)}</small></span><span class="v">${o.v ? C.cop(o.v) : "<small>Valor por confirmar</small>"}</span></button>`).join("")}</div>

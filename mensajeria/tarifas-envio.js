@@ -19,7 +19,8 @@ const ENVIO_TARIFAS = [
   // Municipios cercanos a Bogotá (Sabana): $13.000 con ambas transportadoras
   ['Cota','Cundinamarca',13000,13000], ['Funza','Cundinamarca',13000,13000], ['Mosquera','Cundinamarca',13000,13000], ['Madrid','Cundinamarca',13000,13000], ['Facatativá','Cundinamarca',13000,13000], ['Bojacá','Cundinamarca',13000,13000], ['El Rosal','Cundinamarca',13000,13000], ['Subachoque','Cundinamarca',13000,13000], ['Tenjo','Cundinamarca',13000,13000], ['Tabio','Cundinamarca',13000,13000], ['Cajicá','Cundinamarca',13000,13000], ['Zipaquirá','Cundinamarca',13000,13000], ['Cogua','Cundinamarca',13000,13000], ['Nemocón','Cundinamarca',13000,13000], ['Gachancipá','Cundinamarca',13000,13000], ['Tocancipá','Cundinamarca',13000,13000], ['Sopó','Cundinamarca',13000,13000], ['La Calera','Cundinamarca',13000,13000], ['Guasca','Cundinamarca',13000,13000], ['Sibaté','Cundinamarca',13000,13000]
 ];
-const ENVIO_TRANSP = [{ id:'envia', n:'Envía' }, { id:'inter', n:'Interrapidísimo' }];
+// 16-dic-2026: Envía en pausa; solo se ofrece Interrapidísimo. Para volver a ofrecer Envía, agregar al inicio { id:'envia', n:'Envía' }.
+const ENVIO_TRANSP = [{ id:'inter', n:'Interrapidísimo' }];
 let envioTransp = {}; // transportadora elegida por municipio: { 'Medellín|Antioquia': 'inter' }
 
 function envNorm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -56,20 +57,22 @@ function envioDeCiudad(txt) {
   if (!r || r.multi) return { local:false, tipo:'invalido', ciudad:raw, valor:0, escrito:false, titulo:'', multi:r && r.multi };
   const x = r.x, et = envEtiqueta(x);
   if (x.tar && x.tar.local) return { local:true, tipo:'local', ciudad:et, valor:ENVIO_LOCAL_VALOR, escrito:true, titulo:'Domicilio en ' + x.c };
-  // Todo envío nacional se cotiza en vivo en Skydropx (Envía e Interrapidísimo, redondeado a los mil de arriba).
+  // Todo envío nacional se cotiza en vivo en Skydropx (transportadoras de ENVIO_TRANSP, redondeado a los mil de arriba).
   // Mientras llega la cotización (o si falla) se muestra la tarifa de la tabla; al llegar, se actualiza sola (evento "envio-cotizado").
   if (x.tar && !x.tar.cotizado) envCotizar(x);
   if (x.tar) {
     const ops = envOpciones(x.tar).filter(o => o.v);
     let sel = ops.find(o => o.id === envioTransp[x.key]);
     if (!sel) sel = ops.slice().sort((a, b) => a.v - b.v)[0];
-    return { local:true, tipo:'nacional', ciudad:et, valor:sel.v, escrito:true, transp:sel.id,
+    if (sel) return { local:true, tipo:'nacional', ciudad:et, valor:sel.v, escrito:true, transp:sel.id,
              titulo:'Envío a ' + et + ' por ' + sel.n, opciones:envOpciones(x.tar), clave:x.key };
+    // Ninguna transportadora activa llega a ese municipio: se confirma por WhatsApp
+    return { local:false, tipo:'otro', ciudad:et, valor:0, escrito:true, titulo:'Envío a ' + et };
   }
   envCotizar(x);
   return { local:false, tipo:'otro', ciudad:et, valor:0, escrito:true, titulo:'Envío a ' + et, cotizando: envCotEstado[x.key] === 'pend' };
 }
-/* Municipios sin tarifa fija: se cotiza en Skydropx con Envía e Interrapidísimo y se cobra la tarifa
+/* Municipios sin tarifa fija: se cotiza en Skydropx (transportadoras de ENVIO_TRANSP) y se cobra la tarifa
    redondeada a los mil de arriba. Cuando llega el valor, el municipio queda como uno con tarifa y se avisa con el evento "envio-cotizado". */
 const ENVIO_COTIZADOR = 'https://skydropx-pipegames.pipe-games22.workers.dev/cotizar';
 const envCotEstado = {};
@@ -82,7 +85,7 @@ function envCotizar(x) {
   fetch(ENVIO_COTIZADOR, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ ciudad:x.c, depto:x.d }) })
     .then(r => r.json()).then(j => {
       const t = (j && j.tarifas) || {}, envia = envPrecioCotizado(t.envia), inter = envPrecioCotizado(t.inter);
-      if (!envia && !inter) throw new Error(j && j.error || 'sin tarifas');
+      if (!ENVIO_TRANSP.some(o => ({ envia, inter })[o.id])) throw new Error(j && j.error || 'sin tarifas');
       x.fija = x.fija || x.tar; x.tar = { envia, inter, local:false, cotizado:true }; envCotEstado[x.key] = 'ok';
     })
     .catch(() => { envCotEstado[x.key] = { fallo: Date.now() }; })
