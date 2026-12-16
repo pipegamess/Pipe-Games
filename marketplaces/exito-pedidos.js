@@ -14,6 +14,8 @@ const WORKER = "https://skydropx-pipegames.pipe-games22.workers.dev";
 // Inicio de la anotación automática de Éxito: las ventas anteriores ya las anotó Felipe a mano.
 const DESDE = Date.parse("2026-12-15T15:00:00Z");
 const IVA = 0.19;
+// Órdenes de Éxito que quedaron sin enlazar y Felipe anotó a mano (It Takes Two, 15-dic-2026)
+const YA_ANOTADAS = new Set(["1683744555164"]);
 const U = String(process.env.EXITO_USERNAME || "").trim(), C = String(process.env.EXITO_PASSWORD || "").trim(), K = String(process.env.EXITO_API_KEY || "").trim();
 const CLAVE = process.env.ML_WORKER_CLAVE || "";
 const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
@@ -63,7 +65,8 @@ const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
     const total = Number(o.costTotalOrder) || prods.reduce((a, p) => a + (Number(p.costProduct) || 0), 0);
     const comision = Number(o.costTotalCommission) || prods.reduce((a, p) => a + (Number(p.commission) || 0), 0);
     const ivaCom = Math.round(comision * IVA), neto = Math.round(total - comision - ivaCom);
-    const enl = prods.map(p => llave(p.ean, p.nameProduct));
+    // Ventas que Felipe ya anotó a mano antes de que quedaran enlazadas: no se envían con llave (si no, se anotarían dos veces)
+    const enl = YA_ANOTADAS.has(num) ? prods.map(() => ({ k: "", porque: "ya anotada a mano" })) : prods.map(p => llave(p.ean, p.nameProduct));
     const cancelado = Number(o.idStatusOrder) === 80 || /cancel/i.test(o.statusOrder || "");
     pedidos.push({ id: "EX-" + num, fecha: new Date(Date.parse(o.dateOrder)).toISOString(), estado: cancelado ? "cancelled" : String(o.statusOrder || o.idStatusOrder),
       items: prods.map(p => ({ ref: p.ean, titulo: p.nameProduct, cant: Number(p.quantity) || 1, unit: (Number(p.costProduct) || 0) / (Number(p.quantity) || 1) })),
