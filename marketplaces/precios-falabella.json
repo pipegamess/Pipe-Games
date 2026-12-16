@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-16T19:51:38.826Z","productos":{
+{"actualizado":"2026-12-16T19:56:42.436Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -37,7 +37,7 @@
 "CONSOLANINTENDOSWITCHOLEDBLANCA|SWITCH":[{"sku":"0838","publicado":1529990,"precio":1999990,"oferta":1529990,"estado":"active","stock":0}],
 "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":2}],
 "CONSOLAPLAYSTATION5SLIMDISCO|PS5":[{"sku":"0985","publicado":3079990,"precio":3499990,"oferta":3079990,"estado":"active","stock":0}],
-"CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":5}],
+"CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":4}],
 "CONTROLDUALSENSECOBALTBLUE|PS5":[{"sku":"0798","publicado":349990,"precio":399000,"oferta":349990,"estado":"active","stock":1}],
 "CONTROLDUALSENSEGALACTICPURPLE|PS5":[{"sku":"0800","publicado":316990,"precio":399000,"oferta":316990,"estado":"active","stock":3}],
 "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5":[{"sku":"0681","publicado":389990,"precio":490000,"oferta":389990,"estado":"active","stock":4}],
@@ -71,7 +71,7 @@
 "DONKEYKONGCOUNTRYRETURNSHD|SWITCH":[{"sku":"0490","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
 "DONKEYKONGCOUNTRYTROPICALFREEZE|SWITCH":[{"sku":"0763","publicado":208990,"precio":290000,"oferta":208990,"estado":"active","stock":0}],
 "DOOMETERNAL|PS4":[{"sku":"0804","publicado":137990,"precio":199000,"oferta":137990,"estado":"active","stock":3}],
-"DRAGONBALLSPARKINGZERO|PS5":[{"sku":"0391","publicado":232990,"precio":399990,"oferta":232990,"estado":"active","stock":2}],
+"DRAGONBALLSPARKINGZERO|PS5":[{"sku":"0391","publicado":232990,"precio":399990,"oferta":232990,"estado":"active","stock":1}],
 "DRAGONBALLSPARKINGZERO|SWITCH":[{"sku":"0809","publicado":239990,"precio":299000,"oferta":239990,"estado":"active","stock":3}],
 "DRAGONBALLZKAKAROTDAIMAEDITION|PS5":[{"sku":"0576","publicado":204990,"precio":299000,"oferta":204990,"estado":"active","stock":0}],
 "DRAGONBALLZKAKAROT|PS4":[{"sku":"0789","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
@@ -185,7 +185,7 @@
 "MINECRAFT|SWITCH2":[{"sku":"01014","publicado":159990,"precio":209990,"oferta":159990,"estado":"active","stock":0}],
 "MONSTERHUNTERSTORIES3TWISTEDREFLECTION|PS5":[{"sku":"0732","publicado":287990,"precio":399000,"oferta":287990,"estado":"active","stock":2}],
 "MORTALKOMBAT11ULTIMATE|PS4":[{"sku":"0020","publicado":129990,"precio":215000,"oferta":129990,"estado":"active","stock":2}],
-"MORTALKOMBAT11ULTIMATE|PS5":[{"sku":"0088","publicado":125990,"precio":205000,"oferta":125990,"estado":"active","stock":8}],
+"MORTALKOMBAT11ULTIMATE|PS5":[{"sku":"0088","publicado":125990,"precio":205000,"oferta":125990,"estado":"active","stock":7}],
 "MORTALKOMBAT11|PS4":[{"sku":"0417","publicado":99990,"precio":180000,"oferta":99990,"estado":"active","stock":0}],
 "MORTALKOMBAT1|PS5":[{"sku":"0178","publicado":179990,"precio":290990,"oferta":179990,"estado":"active","stock":1}],
 "MORTALKOMBAT1|SWITCH":[{"sku":"0488","publicado":169990,"precio":280000,"oferta":169990,"estado":"active","stock":0}],
