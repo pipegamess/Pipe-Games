@@ -21,8 +21,12 @@ const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const 
     if (!x.ok) { console.log(t.slice(0, 400)); continue; }
     const d = j; const l = Array.isArray(j.viewModel) ? j.viewModel : []; console.log("count", j.count, "· paginationToken", j.paginationToken ? "sí" : "no");
     console.log("data:", Array.isArray(d) ? "lista" : Object.keys(d || {}).join(","), "· pedidos:", l.length, "· total:", d.total ?? d.Total ?? "?");
+    if (l[0]) { const o0 = l[0], p0 = (o0.products || [])[0] || {}; const priv = /client|identification|address|phone|email|cell|city|depart|name$/i;
+      console.log("PRODUCTO campos:", JSON.stringify(Object.fromEntries(Object.entries(p0).filter(([k]) => !priv.test(k) || k === "nameProduct"))).slice(0, 900));
+      console.log("PEDIDO campos:", Object.keys(o0).join(","));
+      for (const o of l.slice(0, 12)) console.log("MONTOS", o.orderNumber, "total", o.costTotalOrder, "envio", o.costTotalShipping, "comision", o.costTotalCommission, "tipo", o.typeDespatchOrder, "items", (o.products || []).map(p => [p.ean, p.quantity, p.price, p.unitPrice, p.costProduct, p.priceProduct, p.commission, p.costCommission].join("/")).join(" ; ")); }
     if (l[0]) console.log("campos de un pedido:", Object.keys(l[0]).join(","), "· campos de un producto:", Object.keys((l[0].products || [])[0] || {}).join(","));
-    for (const o of l.slice(0, 60)) for (const p of o.products || [])
+    if (false) for (const p of o.products || [])
       console.log(o.orderNumber, "|", o.dateOrder, "|", o.idStatusOrder, o.statusOrder, "|", o.channel, "|", p.ean, "x", p.quantity, "|", p.idStatusProduct, p.statusProduct, "|", String(p.nameProduct || "").slice(0, 60), "| Excel:", porCodigo[sinCeros(p.ean)] || "-", "| total", o.costTotalOrder);
   }
 })().catch(e => { console.error("ERROR:", e.message); process.exit(1); });
