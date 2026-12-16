@@ -4,6 +4,8 @@ name: Exito - pedidos a Mercado Libre, Falabella y Excel
 on:
   schedule:
     - cron: "*/5 * * * *"
+  repository_dispatch:
+    types: [revisar-falabella, pedido-nuevo]   # el Worker lo dispara cada 5 min (el reloj de GitHub no corre en este repo)
   workflow_dispatch:
 
 concurrency:
