@@ -1,0 +1,19 @@
+name: Diagnóstico Éxito (nombres de ofertas, solo lectura)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
+          EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
+          EXITO_API_KEY: ${{ secrets.EXITO_API_KEY }}
+        run: node marketplaces/diag-exito-nombres.js
