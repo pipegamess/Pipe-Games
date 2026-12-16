@@ -1,0 +1,21 @@
+name: Diagnóstico reacondicionados Falabella y Éxito (solo lectura)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
+          EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
+          EXITO_API_KEY: ${{ secrets.EXITO_API_KEY }}
+        run: node marketplaces/diag-reacondicionado.js
