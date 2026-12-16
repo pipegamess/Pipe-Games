@@ -301,6 +301,9 @@ async function avisarAgotados() {
   fs.writeFileSync(fp, JSON.stringify(pend, null, 1) + "\n");
   if (!antes) { console.log("Agotados: primera revisión, solo se guarda el estado."); return; }
   console.log("Agotados ahora: " + (agotados.length || "ninguno"));
+  // AVISO "AGOTADO: PAUSAR EN ÉXITO" DESACTIVADO (15-dic-2026, pedido de Felipe): Éxito ya se sincroniza solo por API
+  // (exito.yml deja en 0 los agotados), así que no hace falta pausarlo a mano. Se conserva el registro de agotados.
+  return;
   if (!agotados.length || !process.env.NTFY_TEMA) return;
   const texto = agotados.map(k => "• " + (nombres[k] || k) + ((pendientes.pend[k] || 0) > 0 ? " — vendido en Mercado Libre/Falabella" : "")).join("\n") + "\n\nPausarlo en Éxito.";
   await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
