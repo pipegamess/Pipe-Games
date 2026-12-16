@@ -19,13 +19,14 @@ const CLAVE = process.env.ML_WORKER_CLAVE || "";
 const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
 const codigos = leer("marketplaces/codigos.json", {}), mapa = leer("marketplaces/mapa-exito.json", {});
 const stock = (leer("stock.json", {}).productos) || {};
+const vigentes = new Set(((leer("stock.json", {}).listado) || []).map(x => x[0]));   // nombres actuales (hoja LISTADO)
 const sinCeros = c => String(c || "").replace(/\D/g, "").replace(/^0+/, "");
 const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
 function llave(ean, titulo) {
   const m = mapa[ean] || mapa[sinCeros(ean)];
   if (m && m !== "CERO") return { k: m, como: "mapa" };
   const c = porCodigo[sinCeros(ean)];
-  if (c && c in stock) return { k: c, como: "código" };
+  if (c && vigentes.has(c)) return { k: c, como: "código" };
   const e = enlazarML(titulo);
   if (e.k) return { k: e.k, como: "nombre" };
   return { k: "", porque: e.porque, sugerido: e.sugerido };

@@ -34,6 +34,7 @@ const SOLO = String(process.env.SOLO_EAN || "").replace(/\D/g, "");
 const leer = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), "utf8")); } catch { return d; } };
 const actual = leer("stock.json", {});
 const stock = actual.productos || {};
+const vigentes = new Set((actual.listado || []).map(x => x[0]));   // nombres actuales (hoja LISTADO)
 const codigos = leer("marketplaces/codigos.json", {});
 const mapa = leer("marketplaces/mapa-exito.json", {});
 const preciosArchivo = leer("marketplaces/precios-exito.json", { ofertas: [] }).ofertas || [];
@@ -109,6 +110,7 @@ function enlazar(p) {
   if (m) return { k: m, como: "mapa" };
   const c = porCodigo[sinCeros(p.ean)];
   if (c && /CONSOLA/.test(norm(p.nombre)) !== /^CONSOLA/.test(c)) return { k: null, sugerido: c, dudoso: true };
+  if (c && !vigentes.has(c)) return { k: null, sugerido: c, porque: "el código de barras apunta a un nombre que ya no está en LISTADO" };
   if (c) return { k: c, como: "código" };
   return { k: null };
 }
