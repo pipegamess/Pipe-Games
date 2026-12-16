@@ -1,6 +1,6 @@
 name: Exito - sincronizar stock
 
-# Por ahora el automático corre en PRUEBA (solo informe). Cuando se valide, cambiar 'prueba' por 'real' en MODO.
+# Automático en modo REAL desde el 15-dic-2026 (Felipe lo aprobó tras la prueba con Hollow Knight PS4).
 # Manual: Actions → "Exito - sincronizar stock" → Run workflow.
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
           node-version: 20
       - name: Sincronizar stock con Exito
         env:
-          MODO: ${{ inputs.modo || 'prueba' }}
+          MODO: ${{ inputs.modo || 'real' }}
           SOLO_EAN: ${{ inputs.solo_ean }}
           EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
           EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
