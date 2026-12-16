@@ -1,0 +1,22 @@
+name: Diagnóstico pedidos por artículo (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      llaves:
+        description: "Llaves del Excel separadas por coma"
+        required: true
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          LLAVES: ${{ inputs.llaves }}
+        run: node marketplaces/diag-bajadas.js
