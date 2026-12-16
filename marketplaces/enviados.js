@@ -59,8 +59,10 @@ const LIMITE_FLEX = Date.now() + 864e5;
     console.log("Despachados sin entregar enviados al Worker: " + Object.keys(enviados).length + (j.ok ? "" : " (error)"));
   } catch (e) { console.log("No se pudieron enviar los despachados: " + e.message); }
   console.log(`Revisión: entregados nuevos ML ${r.ml ?? "?"} FA ${r.fa ?? "?"} · Flex sin entregar ${flex.length} · ML en camino >5 días ${malML.length} · Falabella ${malFA.length}`);
+  // 15-dic-2026: la revisión de la noche deja la cantidad de Flex pendientes para que el flujo arranque la vigilancia (aviso uno a uno)
+  if (process.env.GITHUB_OUTPUT) require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `flex=${flex.length}\n`);
   if (!process.env.NTFY_TEMA || process.env.SIN_AVISO) return;   // corridas del día: solo actualizan el Excel, sin aviso al celular
-  const msg = (flex.length ? `🛵 MERCADO FLEX — los entregas tú y siguen SIN ENTREGAR (${flex.length}):\n${flex.slice(0, 15).join("\n")}\n\n` : "🛵 Mercado Flex: todos entregados ✅\n\n") + `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
+  const msg = (flex.length ? `🛵 MERCADO FLEX — los entregas tú y siguen SIN ENTREGAR (${flex.length}):\n${flex.slice(0, 15).join("\n")}\n👀 Te aviso una por una apenas Mercado Libre las marque entregadas (hasta las 11:59 p. m.).\n\n` : "🛵 Mercado Flex: todos entregados ✅\n\n") + `Entregados nuevos cargados: ML ${r.ml ?? 0} · Falabella ${r.fa ?? 0} (el Excel los pasa a ENTREGADO al abrirlo).\n\n` +
     `MERCADO LIBRE — enviados hace más de 5 días sin entregar (${malML.length}):\n${malML.slice(0, 15).join("\n") || "ninguno"}\n\n` +
     `FALABELLA — enviados/novedad hace más de 5 días (${malFA.length}):\n${malFA.slice(0, 15).join("\n") || "ninguno"}`;
   await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },

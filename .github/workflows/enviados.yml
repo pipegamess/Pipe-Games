@@ -8,6 +8,7 @@ on:
     - cron: "4 22 * * 1-6"
 permissions:
   contents: read
+  actions: write
 jobs:
   revisar:
     runs-on: ubuntu-latest
@@ -17,10 +18,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - env:
+      - id: revision
+        env:
           FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           SIN_AVISO: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: node marketplaces/enviados.js
+      # 15-dic-2026 (Felipe): si en la revisión de la noche quedan Flex sin entregar, se arranca la vigilancia
+      # (revisa cada 2 minutos hasta las 11:59 p. m. y avisa al celular cada entrega, una por una)
+      - name: Vigilar los Flex pendientes
+        if: ${{ github.event_name != 'schedule' && steps.revision.outputs.flex != '' && steps.revision.outputs.flex != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vigilar-flex.yml -R ${{ github.repository }} -f hasta=23:59
