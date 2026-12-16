@@ -1,3863 +1,4412 @@
 {
 "actualizado": "2026-12-15 19:45",
-"nota": "Precios de las ofertas de Éxito (leídos del Seller Center). p = precio, d = precio con descuento. Si cambias un precio en Éxito, hay que actualizar este archivo.",
+"nota": "Precios de las ofertas de Éxito leídos del Seller Center (15-dic-2026). p = precio, d = precio con descuento, stock = stock al leerlos. La sincronización reenvía ESTOS precios al cambiar el stock: si cambias un precio en Éxito, hay que actualizar este archivo.",
 "ofertas": [
 {
-"ean": "887256112554",
+"ean": "0887256112554",
 "p": 199000,
 "d": 119990,
 "stock": 0,
-"sku": "0528"
+"sku": "0528",
+"nombre": "Assassins Creed Valhalla Ps5 Fisico"
 },
 {
-"ean": "722674127028",
+"ean": "0722674127028",
 "p": 300000,
 "d": 167990,
 "stock": 0,
-"sku": "0180"
+"sku": "0180",
+"nombre": "Armored Core Vi Fires Of Rubicon Ps4 Fisico"
 },
 {
-"ean": "887256117016",
+"ean": "0887256117016",
 "p": 149990,
 "d": 119990,
 "stock": 2,
-"sku": "01047"
+"sku": "01047",
+"nombre": "Videojuego Just Dance 2026 Limited Edition Nintendo Switch Codigo En Caja"
 },
 {
-"ean": "45496596675",
+"ean": "0045496596675",
 "p": 485000,
 "d": 369990,
 "stock": 9,
-"sku": "0142"
+"sku": "0142",
+"nombre": "Ring Fit Adventure Nintendo Switch Fisico"
 },
 {
-"ean": "711719501305",
+"ean": "0711719501305",
 "p": 109990,
 "d": 85990,
 "stock": 0,
-"sku": "0524"
+"sku": "0524",
+"nombre": "Videojuego God Of War 3 Remasterizado Playstation 4"
 },
 {
-"ean": "711719047315",
+"ean": "0711719047315",
 "p": 190000,
 "d": 129990,
 "stock": 0,
-"sku": "0757"
+"sku": "0757",
+"nombre": "Videojuego Uncharted 4 A Thiefs End Playstation 4"
 },
 {
-"ean": "722674550949",
+"ean": "0722674550949",
 "p": 359990,
 "d": 316990,
 "stock": 5,
-"sku": "1012"
+"sku": "1012",
+"nombre": "Videojuego Elden Ring Tarnished Edition Game Key Card Nintendo Switch 2"
 },
 {
-"ean": "45496597092",
+"ean": "0045496597092",
 "p": 259990,
 "d": 204990,
 "stock": 2,
-"sku": "0137"
+"sku": "0137",
+"nombre": "Videojuego The Legend Zelda Tears Of Kingdom Nintendo Switch Hacpaxn7a"
 },
 {
-"ean": "873124003925",
+"ean": "0873124003925",
 "p": 299000,
 "d": 209990,
 "stock": 1,
-"sku": "0118"
+"sku": "0118",
+"nombre": "New Super Mario Bros U Deluxe Standard Edition Nintendo Switch Físico"
 },
 {
-"ean": "10086633276",
+"ean": "0010086633276",
 "p": 350000,
 "d": 286990,
 "stock": 2,
-"sku": "0751"
+"sku": "0751",
+"nombre": "Videojuego Yakuza Kiwami 3 & Dark Ties Para Ps5"
 },
 {
-"ean": "810136672695",
+"ean": "0810136672695",
 "p": 189990,
 "d": 147990,
 "stock": 3,
-"sku": "0533"
+"sku": "0533",
+"nombre": "Minecraft Estandar Ps5 Fisico"
 },
 {
-"ean": "722674130486",
+"ean": "0722674130486",
 "p": 330000,
 "d": 210990,
 "stock": 1,
-"sku": "0516"
+"sku": "0516",
+"nombre": "Bleach Rebirth Of Souls Ps5 Fisico"
 },
 {
-"ean": "10086633207",
+"ean": "0010086633207",
 "p": 330000,
 "d": 174990,
 "stock": 2,
-"sku": "0484"
+"sku": "0484",
+"nombre": "Like A Dragon Pirate Yakuza In Hawaii Ps5 Fisico"
 },
 {
-"ean": "83717271130",
+"ean": "0083717271130",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0489"
+"sku": "0489",
+"nombre": "Yugi Oh Early Days Collection Nintendo Switch Fisico"
 },
 {
-"ean": "662248924403",
+"ean": "0662248924403",
 "p": 200000,
 "d": 174990,
 "stock": 0,
-"sku": "0036"
+"sku": "0036",
+"nombre": "Nier Replicant Ps4 Fisico"
 },
 {
-"ean": "14633738339",
+"ean": "0014633738339",
 "p": 169000,
 "d": 109990,
 "stock": 0,
-"sku": "0043"
+"sku": "0043",
+"nombre": "Star Wars Jedi Fallen Order Ps4 Fisico"
 },
 {
-"ean": "14633738544",
+"ean": "0014633738544",
 "p": 199000,
 "d": 123990,
 "stock": 0,
-"sku": "0290"
+"sku": "0290",
+"nombre": "Ea Sports Ufc 4 Ps4 Fisico"
 },
 {
-"ean": "711719547976",
+"ean": "0711719547976",
 "p": 199000,
 "d": 148990,
 "stock": 0,
-"sku": "0210"
+"sku": "0210",
+"nombre": "Horizon Forbidden West Launch Edition Ps4 Fisico"
 },
 {
-"ean": "850012348177",
+"ean": "0850012348177",
 "p": 209000,
 "d": 140990,
 "stock": 0,
-"sku": "0164"
+"sku": "0164",
+"nombre": "Hello Neighbor 2 Ps4 Fisico"
 },
 {
-"ean": "662248926629",
+"ean": "0662248926629",
 "p": 190000,
 "d": 129990,
 "stock": 1,
-"sku": "0396"
+"sku": "0396",
+"nombre": "Star Ocean The Divine Force Ps4 Fisico"
 },
 {
-"ean": "810136671889",
+"ean": "0810136671889",
 "p": 225990,
 "d": 149990,
 "stock": 0,
-"sku": "0402"
+"sku": "0402",
+"nombre": "Tomb Raider I Iii Remasterizado Ps4 Fisico"
 },
 {
-"ean": "710425672484",
+"ean": "0710425672484",
 "p": 199000,
 "d": 125990,
 "stock": 0,
-"sku": "0387"
+"sku": "0387",
+"nombre": "Nba 2K25 Ps5 Fisico"
 },
 {
-"ean": "810136673067",
+"ean": "0810136673067",
 "p": 250000,
 "d": 179990,
 "stock": 5,
-"sku": "0756"
+"sku": "0756",
+"nombre": "The First Berserker Khazan Playstation 5 Ps5"
 },
 {
-"ean": "45496904838",
+"ean": "0045496904838",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0343"
+"sku": "0343",
+"nombre": "Paper Mario: The Thousand Year Door Nintendo Switch Oled Model Nintendo Switch Nintendo Switch"
 },
 {
 "ean": "5051893243123",
 "p": 250000,
 "d": 169990,
 "stock": 1,
-"sku": "0488"
+"sku": "0488",
+"nombre": "Mortal Kombat 1 Nintendo Switch Fisico"
 },
 {
-"ean": "45496883041",
+"ean": "0045496883041",
 "p": 299990,
 "d": 232990,
 "stock": 8,
-"sku": "0154"
+"sku": "0154",
+"nombre": "Consola Portátil Nintendo Game & Watch Super Mario Bros."
 },
 {
-"ean": "859529007522",
+"ean": "0859529007522",
 "p": 199990,
 "d": 154990,
 "stock": 2,
-"sku": "0049"
+"sku": "0049",
+"nombre": "Videojuego Snowrunner Ps4 Fisico Nuevo"
 },
 {
-"ean": "45496597856",
+"ean": "0045496597856",
 "p": 299000,
 "d": 239990,
 "stock": 0,
-"sku": "0208"
+"sku": "0208",
+"nombre": "Videojuego Pokémon Shining Pearl Nintendo Switch"
 },
 {
-"ean": "45496424435",
+"ean": "0045496424435",
 "p": 249990,
 "d": 198990,
 "stock": 3,
-"sku": "0295"
+"sku": "0295",
+"nombre": "The Legend Of Zelda Links Of Awakening Nintendo Switch Fisico"
 },
 {
-"ean": "196388607815",
+"ean": "0196388607815",
 "p": 229990,
 "d": 181990,
 "stock": 6,
-"sku": "0634"
+"sku": "0634",
+"nombre": "Call Of Duty Black Ops 7 Playstation 5 Fisico"
 },
 {
-"ean": "45496598167",
+"ean": "0045496598167",
 "p": 249990,
 "d": 192990,
 "stock": 0,
-"sku": "0235"
+"sku": "0235",
+"nombre": "Videojuego Splatoon 3 Nintendo Switch"
 },
 {
 "ean": "2210003580883",
 "p": 299000,
 "d": 239990,
 "stock": 0,
-"sku": "0578"
+"sku": "0578",
+"nombre": "Videojuego Kirby Star Allies Nintendo Switch"
 },
 {
-"ean": "884095225049",
+"ean": "0884095225049",
 "p": 399000,
 "d": 309990,
 "stock": 2,
-"sku": "0729"
+"sku": "0729",
+"nombre": "Videojuego 007 Ps5 First Light"
 },
 {
-"ean": "710425671449",
+"ean": "0710425671449",
 "p": 129990,
 "d": 96990,
 "stock": 1,
-"sku": "0061"
+"sku": "0061",
+"nombre": "Ps4 Red Dead Redemption Latam Playstation Sin Ref"
 },
 {
 "ean": "5030917269806",
 "p": 250000,
 "d": 139990,
 "stock": 0,
-"sku": "0372"
+"sku": "0372",
+"nombre": "Ctr Crash Team Racing Nitro Fueled Switch Fisico"
 },
 {
-"ean": "45496886820",
+"ean": "0045496886820",
 "p": 2999990,
 "d": 2375990,
 "stock": 6,
-"sku": "01048"
+"sku": "01048",
+"nombre": "Nintendo Switch 2 Nintendo Switch Sports Resort Bundle"
 },
 {
-"ean": "812303019876",
+"ean": "0812303019876",
 "p": 330000,
 "d": 169990,
 "stock": 0,
-"sku": "0121"
+"sku": "0121",
+"nombre": "Lies Of P Ps5 Fisico Nuevo"
 },
 {
-"ean": "883929681617",
+"ean": "0883929681617",
 "p": 190000,
 "d": 129900,
 "stock": 0,
-"sku": "0043"
+"sku": "0043",
+"nombre": "Lego Star Wars The Skywalker Saga Ps4 Fisico"
 },
 {
-"ean": "814290018832",
+"ean": "0814290018832",
 "p": 350000,
 "d": 253990,
 "stock": 0,
-"sku": "0187"
+"sku": "0187",
+"nombre": "Robocop Rogue City Ps5 Fisico"
 },
 {
-"ean": "45496422981",
+"ean": "0045496422981",
 "p": 290000,
 "d": 237990,
 "stock": 0,
-"sku": "0124"
+"sku": "0124",
+"nombre": "Videojuego Super Mario Party Nintendo Switch"
 },
 {
-"ean": "711719021636",
+"ean": "0711719021636",
 "p": 480000,
 "d": 399990,
 "stock": 0,
-"sku": "0679"
+"sku": "0679",
+"nombre": "Control Ps5 Dualsense Hyperpop Rhytm Azul"
 },
 {
-"ean": "812303013416",
+"ean": "0812303013416",
 "p": 179990,
 "d": 136990,
 "stock": 4,
-"sku": "0553"
+"sku": "0553",
+"nombre": "Overcooked + Overcooked 2 Nintendo Switch Fisico"
 },
 {
-"ean": "711719364306",
+"ean": "0711719364306",
 "p": 199000,
 "d": 132990,
 "stock": 0,
-"sku": "0604"
+"sku": "0604",
+"nombre": "Ghost Of Tsushima Ps4 Fisico"
 },
 {
 "ean": "2210003011240",
 "p": 245000,
 "d": 189990,
 "stock": 4,
-"sku": "0111"
+"sku": "0111",
+"nombre": "Videojuego God Of War Ragnarök Playstation 5"
 },
 {
-"ean": "45496312763",
+"ean": "0045496312763",
 "p": 350000,
 "d": 279990,
 "stock": 1,
-"sku": "0551"
+"sku": "0551",
+"nombre": "Videojuego Donkey Kong Bananza Nintendo Switch 2 Fisico"
 },
 {
-"ean": "13388440245",
+"ean": "0013388440245",
 "p": 399990,
 "d": 316990,
 "stock": 0,
-"sku": "0836"
+"sku": "0836",
+"nombre": "Videojuego Onimusha Way Of The Sword Switch 2 Steelbook Edition Fisico"
 },
 {
-"ean": "812872010144",
+"ean": "0812872010144",
 "p": 350000,
 "d": 229990,
 "stock": 1,
-"sku": "0575"
+"sku": "0575",
+"nombre": "Wuchang Fallen Feathers Day One Edition Ps5 Fisico"
 },
 {
-"ean": "883929668960",
+"ean": "0883929668960",
 "p": 180000,
 "d": 99990,
 "stock": 0,
-"sku": "0417"
+"sku": "0417",
+"nombre": "Mortal Kombat 11 Estandar Ps4 Fisico"
 },
 {
-"ean": "711719572695",
+"ean": "0711719572695",
 "p": 390000,
 "d": 349990,
 "stock": 0,
-"sku": "0330"
+"sku": "0330",
+"nombre": "Control Ps5 Dualsense Volcanic Red Latam Dualsense Volcanic Red Latam 711719572695"
 },
 {
-"ean": "619659184650",
+"ean": "0619659184650",
 "p": 335000,
 "d": 289990,
 "stock": 0,
-"sku": "0139"
+"sku": "0139",
+"nombre": "Memoria Sandisk Microsd Nintendo Switch 512Gb Original"
 },
 {
-"ean": "883929727698",
+"ean": "0883929727698",
 "p": 139990,
 "d": 107990,
 "stock": 10,
-"sku": "0088"
+"sku": "0088",
+"nombre": "Mortal Kombat 11 Ultimate Ps5 Fisico"
 },
 {
-"ean": "711719553458",
+"ean": "0711719553458",
 "p": 299000,
 "d": 199990,
 "stock": 0,
-"sku": "0729"
+"sku": "0729",
+"nombre": "Horizon Forbidden West Complete Edition Playstation 5"
 },
 {
 "ean": "7427254509845",
 "p": 350000,
 "d": 283990,
 "stock": 0,
-"sku": "0512"
+"sku": "0512",
+"nombre": "Ninja Gaiden 2 Black Playstation 5"
 },
 {
-"ean": "195950086461",
+"ean": "0195950086461",
 "p": 2569000,
 "d": 2029990,
 "stock": 0,
-"sku": "0689"
+"sku": "0689",
+"nombre": "Apple Ipad De 11 pulgadas Con Chip A16 (128 Gb, Solo Wi Fi, Azul) Generacion 2025"
 },
 {
 "ean": "5055060905852",
 "p": 119990,
 "d": 90990,
 "stock": 3,
-"sku": "0433"
+"sku": "0433",
+"nombre": "Resident Evil 3 Ps5 Fisico"
 },
 {
 "ean": "4902370554342",
 "p": 350000,
 "d": 284990,
 "stock": 1,
-"sku": "0806"
+"sku": "0806",
+"nombre": "Videojuego Star Fox Switch 2 Fisico"
 },
 {
-"ean": "45496905859",
+"ean": "0045496905859",
 "p": 4500000,
 "d": 350990,
 "stock": 0,
-"sku": "0579"
+"sku": "0579",
+"nombre": "Videojuegos Juego Nintendo Switch NXSPA7HLB"
 },
 {
-"ean": "711719587910",
+"ean": "0711719587910",
 "p": 900000,
 "d": 743990,
 "stock": 0,
-"sku": "0333"
+"sku": "0333",
+"nombre": "Audífono Diadema Pulse Elite Wireless Headset Playstation Ps5 (Pc/Mac/Mobile) Midnight Black"
 },
 {
-"ean": "195950852745",
+"ean": "0195950852745",
 "p": 3300000,
 "d": 2879990,
 "stock": 0,
-"sku": "0816"
+"sku": "0816",
+"nombre": "Macbook Neo 2026 13 Pulgadas Color Indigo 8Gb Memoria Ram 256Gb Almacenamiento Ssd"
 },
 {
-"ean": "814290019891",
+"ean": "0814290019891",
 "p": 330000,
 "d": 279990,
 "stock": 4,
-"sku": "0552"
+"sku": "0552",
+"nombre": "Clair Obscure Expedition 33 Ps5 Fisico"
 },
 {
-"ean": "195950851212",
+"ean": "0195950851212",
 "p": 3990990,
 "d": 3389990,
 "stock": 0,
-"sku": "0819"
+"sku": "0819",
+"nombre": "Portátil APPLE MacBook Neo Plata Apple A18 Pro  RAM 8 GB 512 GB SSD MHFC4E/A"
 },
 {
-"ean": "45496596439",
+"ean": "0045496596439",
 "p": 299000,
 "d": 197990,
 "stock": 1,
-"sku": "0136"
+"sku": "0136",
+"nombre": "Animal Crossing New Horizons Nintendo Switch Fisico"
 },
 {
 "ean": "4902370554267",
 "p": 299990,
 "d": 234990,
 "stock": 0,
-"sku": "0997"
+"sku": "0997",
+"nombre": "Videojuego Xenoblade Chronicles X Definitive Edition Nintendo Switch 2 Fisico"
 },
 {
-"ean": "45496905651",
+"ean": "0045496905651",
 "p": 289990,
 "d": 225990,
 "stock": 9,
-"sku": "0642"
+"sku": "0642",
+"nombre": "Juego Super Mario Galaxy Y Galaxy 2 Nintendo Switch Hacpbpdpa"
 },
 {
-"ean": "711719571759",
+"ean": "0711719571759",
 "p": 239990,
 "d": 187990,
 "stock": 10,
-"sku": "0153"
+"sku": "0153",
+"nombre": "Videojuego Spider Man 2 Estandar Ps5 Fisico Euro"
 },
 {
 "ean": "4902370542943",
 "p": 1200000,
 "d": 964900,
 "stock": 0,
-"sku": "0214"
+"sku": "0214",
+"nombre": "Consola Nintendo Switch Lite Turquesa Nueva"
 },
 {
-"ean": "45496905576",
+"ean": "0045496905576",
 "p": 399000,
 "d": 290990,
 "stock": 0,
-"sku": "0551"
+"sku": "0551",
+"nombre": "Videojuegos Juego Nintendo Switch Beepaaaca"
 },
 {
-"ean": "711719595960",
+"ean": "0711719595960",
 "p": 4300000,
 "d": 3709990,
 "stock": 0,
-"sku": "0580"
+"sku": "0580",
+"nombre": "Consola Ps5 30º Aniversario 1 Tb Gris"
 },
 {
-"ean": "13388580170",
+"ean": "0013388580170",
 "p": 255000,
 "d": 155990,
 "stock": 0,
-"sku": "0383"
+"sku": "0383",
+"nombre": "Resident Evil Village Gold Edition Ps5 Físico"
 },
 {
-"ean": "14633385533",
+"ean": "0014633385533",
 "p": 299000,
 "d": 259990,
 "stock": 0,
-"sku": "0629"
+"sku": "0629",
+"nombre": "Video Juegos Juego Fisico Nintendo Switch Sin Ref"
 },
 {
-"ean": "183654000531",
+"ean": "0183654000531",
 "p": 550000,
 "d": 479990,
 "stock": 0,
-"sku": "0723"
+"sku": "0723",
+"nombre": "Adaptador Cronus Zen Para Xbox, Playstation, Nintendo Y Pc"
 },
 {
 "ean": "4521329368009",
 "p": 650000,
 "d": 545990,
 "stock": 0,
-"sku": "0447"
+"sku": "0447",
+"nombre": "Pokemon Go Plus + Nuevo"
 },
 {
 "ean": "4548736087507",
 "p": 3379800,
 "d": 1625990,
 "stock": 0,
-"sku": "0424"
+"sku": "0424",
+"nombre": "Consola Play Station 4 Slim 1Tb Cuh 2218"
 },
 {
 "ean": "7709273836271",
 "p": 76000,
 "d": 35990,
 "stock": 0,
-"sku": "0250"
+"sku": "0250",
+"nombre": "Estuche Rigido Nintendo Switch Oled Color Rojo"
 },
 {
 "ean": "5026555438759",
 "p": 299000,
 "d": 249990,
 "stock": 0,
-"sku": "0511"
+"sku": "0511",
+"nombre": "Wwe 2K25 Ps5 Fisico"
 },
 {
 "ean": "6920418016179",
 "p": 185990,
 "d": 90990,
 "stock": 0,
-"sku": "0422"
+"sku": "0422",
+"nombre": "Kit Carga Y Juega Xbox Series S X Bateria Recargable + Cable Usb C"
 },
 {
-"ean": "45496598280",
+"ean": "0045496598280",
 "p": 299000,
 "d": 244990,
 "stock": 0,
-"sku": "0205"
+"sku": "0205",
+"nombre": "Xenoblade Chronicles 3 Juego Nintendo Switch"
 },
 {
-"ean": "819976025272",
+"ean": "0819976025272",
 "p": 215000,
 "d": 184990,
 "stock": 0,
-"sku": "0151"
+"sku": "0151",
+"nombre": "Terminator Resistance Enhanced Ps5 Fisico Nuevo"
 },
 {
-"ean": "814290019358",
+"ean": "0814290019358",
 "p": 245000,
 "d": 192990,
 "stock": 0,
-"sku": "0342"
+"sku": "0342",
+"nombre": "Train Sim World 4 + Lgv Mediterranée Ps5 Fisico"
 },
 {
-"ean": "45496424824",
+"ean": "0045496424824",
 "p": 263000,
 "d": 210990,
 "stock": 0,
-"sku": "0117"
+"sku": "0117",
+"nombre": "Pokemon Escudo Shield Nintendo Switch Fisico"
 },
 {
-"ean": "45496598990",
+"ean": "0045496598990",
 "p": 290000,
 "d": 209990,
 "stock": 0,
-"sku": "0436"
+"sku": "0436",
+"nombre": "Bayonetta Nintendo Switch Fisico Nuevo"
 },
 {
-"ean": "45496597559",
+"ean": "0045496597559",
 "p": 330000,
 "d": 229990,
 "stock": 0,
-"sku": "0435"
+"sku": "0435",
+"nombre": "The Legend Of Zelda Skyward Sword Hd Nintendo Switch Fisico"
 },
 {
 "ean": "3391892033328",
 "p": 195000,
 "d": 125990,
 "stock": 0,
-"sku": "0430"
+"sku": "0430",
+"nombre": "Little Nightmares 2 Enhanced Edition Ps5 Fisico"
 },
 {
-"ean": "711719599241",
+"ean": "0711719599241",
 "p": 299990,
 "d": 239990,
 "stock": 1,
-"sku": "0574"
+"sku": "0574",
+"nombre": "Lost Soul Aside Playstation 5"
 },
 {
-"ean": "722674127288",
+"ean": "0722674127288",
 "p": 142000,
 "d": 119990,
 "stock": 0,
-"sku": "0008"
+"sku": "0008",
+"nombre": "The Dark Pictures Anthology House Of Ashes Ps4 Fisico"
 },
 {
-"ean": "196388432110",
+"ean": "0196388432110",
 "p": 365000,
 "d": 288990,
 "stock": 0,
-"sku": "0431"
+"sku": "0431",
+"nombre": "Call Of Duty Black Ops 6 Ps5 Fisico"
 },
 {
 "ean": "5030948124303",
 "p": 315000,
 "d": 185990,
 "stock": 0,
-"sku": "0108"
+"sku": "0108",
+"nombre": "Star Wars Jedi Survivor Ps5 Fisico"
 },
 {
-"ean": "196388607648",
+"ean": "0196388607648",
 "p": 299000,
 "d": 214990,
 "stock": 0,
-"sku": "0702"
+"sku": "0702",
+"nombre": "Call Of Duty Black Ops 7 Playstation 4"
 },
 {
 "ean": "3391891989886",
 "p": 170000,
 "d": 140990,
 "stock": 0,
-"sku": "0156"
+"sku": "0156",
+"nombre": "The Witcher 3 Wild Hunt Game Of The Year Edition Ps4 Fisico"
 },
 {
-"ean": "811949035172",
+"ean": "0811949035172",
 "p": 219000,
 "d": 139990,
 "stock": 0,
-"sku": "0087"
+"sku": "0087",
+"nombre": "Videojuego Stray Ps5 Fisico"
 },
 {
-"ean": "14633382006",
+"ean": "0014633382006",
 "p": 219000,
 "d": 178000,
 "stock": 0,
-"sku": "0052"
+"sku": "0052",
+"nombre": "F1 22 Ps4 Fisico"
 },
 {
-"ean": "850007037147",
+"ean": "0850007037147",
 "p": 111000,
 "d": 92990,
 "stock": 0,
-"sku": "0004"
+"sku": "0004",
+"nombre": "Daymare 1998 Ps4 Fisico"
 },
 {
-"ean": "816819018446",
+"ean": "0816819018446",
 "p": 199000,
 "d": 154990,
 "stock": 3,
-"sku": "0666"
+"sku": "0666",
+"nombre": "Videojuego Maneater Ps5 Fisico"
 },
 {
-"ean": "810086924431",
+"ean": "0810086924431",
 "p": 250000,
 "d": 199990,
 "stock": 3,
-"sku": "0839"
+"sku": "0839",
+"nombre": "Videojuego Kingdom Come Deliverance Royal Edition Ps5 Fisico"
 },
 {
-"ean": "83717201793",
+"ean": "0083717201793",
 "p": 199000,
 "d": 110990,
 "stock": 0,
-"sku": "0674"
+"sku": "0674",
+"nombre": "Videojuego Silent Hill Homecoming Ps3 Fisico"
 },
 {
-"ean": "13388440092",
+"ean": "0013388440092",
 "p": 549990,
 "d": 466990,
 "stock": 0,
-"sku": "0709"
+"sku": "0709",
+"nombre": "Videojuego Resident Evil Generation Pack Nintendo Switch 2 Fisico"
 },
 {
-"ean": "884095231378",
+"ean": "0884095231378",
 "p": 299990,
 "d": 232990,
 "stock": 2,
-"sku": "0834"
+"sku": "0834",
+"nombre": "Videojuego Beast Of Reincarnation Ps5 Fisico"
 },
 {
-"ean": "722674550345",
+"ean": "0722674550345",
 "p": 399990,
 "d": 319990,
 "stock": 2,
-"sku": "0987"
+"sku": "0987",
+"nombre": "Videojuego The Blood Of Dawnwalker Ps5 Fisico"
 },
 {
 "ean": "5056208812902",
 "p": 250990,
 "d": 176990,
 "stock": 0,
-"sku": "0222"
+"sku": "0222",
+"nombre": "Jurassic World Evolution 2 Playstation 5"
 },
 {
-"ean": "810086921614",
+"ean": "0810086921614",
 "p": 235000,
 "d": 170990,
 "stock": 0,
-"sku": "0105"
+"sku": "0105",
+"nombre": "Dead Island 2 Standard Edition Ps5 Fisico"
 },
 {
-"ean": "13388933044",
+"ean": "0013388933044",
 "p": 399000,
 "d": 284990,
 "stock": 0,
-"sku": "0716"
+"sku": "0716",
+"nombre": "Videojuego Resident Evil Requiem Nintendo Switch 2 Físico"
 },
 {
-"ean": "850055007635",
+"ean": "0850055007635",
 "p": 299000,
 "d": 164990,
 "stock": 3,
-"sku": "0480"
+"sku": "0480",
+"nombre": "Hollow Knight Ps4 Fisico"
 },
 {
-"ean": "45496429027",
+"ean": "0045496429027",
 "p": 225000,
 "d": 154990,
 "stock": 0,
-"sku": "0442"
+"sku": "0442",
+"nombre": "Videojuego Grand Thef Auto The Trilogy The Definitive Edition Switch Fisico"
 },
 {
 "ean": "2210003565835",
 "p": 199000,
 "d": 109990,
 "stock": 3,
-"sku": "0207"
+"sku": "0207",
+"nombre": "Videojuego Resident Evil 2 Playstation 4"
 },
 {
-"ean": "45496594022",
+"ean": "0045496594022",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0128"
+"sku": "0128",
+"nombre": "Videojuego Super Mario 3D World + Bowser's Fury Nintendo Switch"
 },
 {
-"ean": "711719587972",
+"ean": "0711719587972",
 "p": 1200000,
 "d": 869990,
 "stock": 0,
-"sku": "0691"
+"sku": "0691",
+"nombre": "Auriculares Inalámbricos Sony Pulse Explore Color Negro Nuevos"
 },
 {
-"ean": "45496906078",
+"ean": "0045496906078",
 "p": 299990,
 "d": 209990,
 "stock": 0,
-"sku": "0736"
+"sku": "0736",
+"nombre": "Videojuego Tomodachi Life Living The Dream Switch Fisico"
 },
 {
-"ean": "196388567690",
+"ean": "0196388567690",
 "p": 299000,
 "d": 179990,
 "stock": 1,
-"sku": "0545"
+"sku": "0545",
+"nombre": "Tony Hawks Pro Skater 3 + 4 Ps5 Fisico"
 },
 {
-"ean": "45496904944",
+"ean": "0045496904944",
 "p": 280000,
 "d": 199990,
 "stock": 0,
-"sku": "0381"
+"sku": "0381",
+"nombre": "The Legend Of Zelda Echoes Of Wisdom Nintendo Switch Fisico"
 },
 {
-"ean": "722674130592",
+"ean": "0722674130592",
 "p": 350000,
 "d": 294990,
 "stock": 2,
-"sku": "0991"
+"sku": "0991",
+"nombre": "Videojuego Ace Combat 8 Wings Of Theve Ps5 Fisico"
 },
 {
 "ean": "5055277052783",
 "p": 390000,
 "d": 149990,
 "stock": 1,
-"sku": "0264"
+"sku": "0264",
+"nombre": "Like A Dragon Infinite Wealth Ps4 Fisico"
 },
 {
-"ean": "810086924677",
+"ean": "0810086924677",
 "p": 299990,
 "d": 209990,
 "stock": 3,
-"sku": "0835"
+"sku": "0835",
+"nombre": "Videojuego Granblue Fantasy Relink Endless Ragnarok Ps5 Fisico"
 },
 {
 "ean": "2210003566917",
 "p": 199000,
 "d": 123990,
 "stock": 0,
-"sku": "0290"
+"sku": "0290",
+"nombre": "Videojuego Ufc 4 Playstation 4"
 },
 {
-"ean": "10086633238",
+"ean": "0010086633238",
 "p": 285990,
 "d": 199990,
 "stock": 2,
-"sku": "0671"
+"sku": "0671",
+"nombre": "Videojuego Sonic Racing Crossworlds Ps5 Fisico"
 },
 {
-"ean": "45496428273",
+"ean": "0045496428273",
 "p": 290000,
 "d": 219990,
 "stock": 0,
-"sku": "0127"
+"sku": "0127",
+"nombre": "Videojuego Pokemon Legends Arceus Nintendo Switch"
 },
 {
-"ean": "45496885816",
+"ean": "0045496885816",
 "p": 2699990,
 "d": 2279990,
 "stock": 0,
-"sku": "0912"
+"sku": "0912",
+"nombre": "Consola Nintendo Switch 2 Color Azul Y Rojo Neón"
 },
 {
-"ean": "45496598075",
+"ean": "0045496598075",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0443"
+"sku": "0443",
+"nombre": "Videojuego Nintendo Switch Sports Nintendo Switch"
 },
 {
 "ean": "3391892003635",
 "p": 258000,
 "d": 219990,
 "stock": 0,
-"sku": "0060"
+"sku": "0060",
+"nombre": "Dark Souls Trilogy Ps4 Fisico"
 },
 {
 "ean": "5030917291005",
 "p": 225000,
 "d": 149990,
 "stock": 3,
-"sku": "0429"
+"sku": "0429",
+"nombre": "Crash Bandicoot 4 Its About Time Ps4 Fisico"
 },
 {
-"ean": "45496479831",
+"ean": "0045496479831",
 "p": 299000,
 "d": 224990,
 "stock": 0,
-"sku": "0172"
+"sku": "0172",
+"nombre": "Super Mario Bros Wonder Nintendo Switch"
 },
 {
 "ean": "4902370552515",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0414"
+"sku": "0414",
+"nombre": "Donkey Kong Country Returns Hd Nintendo Switch Físico"
 },
 {
 "ean": "2210003012155",
 "p": 149990,
 "d": 119990,
 "stock": 3,
-"sku": "0090"
+"sku": "0090",
+"nombre": "Videojuego Kena: Bridge Of Spirits Playstation 5"
 },
 {
-"ean": "810086922239",
+"ean": "0810086922239",
 "p": 199000,
 "d": 129990,
 "stock": 0,
-"sku": "0095"
+"sku": "0095",
+"nombre": "Videojuego Hot Wheels Unleashed 2: Turbocharged Ps5"
 },
 {
-"ean": "711719506119",
+"ean": "0711719506119",
 "p": 119990,
 "d": 90990,
 "stock": 6,
-"sku": "0525"
+"sku": "0525",
+"nombre": "God Of War Ps4 Fisico"
 },
 {
-"ean": "662248927152",
+"ean": "0662248927152",
 "p": 199000,
 "d": 139990,
 "stock": 2,
-"sku": "0445"
+"sku": "0445",
+"nombre": "Videojuego Final Fantasy Xvi Ps5 Físico"
 },
 {
-"ean": "710425579035",
+"ean": "0710425579035",
 "p": 205000,
 "d": 154990,
 "stock": 1,
-"sku": "0053"
+"sku": "0053",
+"nombre": "The Quarry Ps4 Fisico Nuevo"
 },
 {
-"ean": "711719522911",
+"ean": "0711719522911",
 "p": 190000,
 "d": 99990,
 "stock": 3,
-"sku": "0526"
+"sku": "0526",
+"nombre": "Videojuego The Last Of Us Remastered Playstation Hits Ps4 Fisico"
 },
 {
-"ean": "681131422284",
+"ean": "0681131422284",
 "p": 199990,
 "d": 149990,
 "stock": 0,
-"sku": "0595"
+"sku": "0595",
+"nombre": "Tv Box Onn 4K Streaming, 2 Gb Ram, Google Tv, Con Control De Voz"
 },
 {
-"ean": "811994024114",
+"ean": "0811994024114",
 "p": 250000,
 "d": 179990,
 "stock": 1,
-"sku": "0407"
+"sku": "0407",
+"nombre": "Disney Epic Mickey Rebrushed Ps5 Fisico"
 },
 {
-"ean": "13388580262",
+"ean": "0013388580262",
 "p": 149000,
 "d": 99890,
 "stock": 0,
-"sku": "0703"
+"sku": "0703",
+"nombre": "Resident Evil 7 Biohazard Gold Edition Playstation 5 Ps5"
 },
 {
-"ean": "14633382587",
+"ean": "0014633382587",
 "p": 199990,
 "d": 153990,
 "stock": 0,
-"sku": "0162"
+"sku": "0162",
+"nombre": "It Takes Two Nintendo Switch"
 },
 {
-"ean": "45496321529",
+"ean": "0045496321529",
 "p": 3200000,
 "d": 2517990,
 "stock": 0,
-"sku": "0584"
+"sku": "0584",
+"nombre": "Consola Nintendo Switch 2 + Juego Mario Kart World Bundle"
 },
 {
-"ean": "45496886707",
+"ean": "0045496886707",
 "p": 2599990,
 "d": 2539990,
 "stock": 0,
-"sku": "0901"
+"sku": "0901",
+"nombre": "Consola Nintendo Switch 2 Juego Mario Kart World Bundle"
 },
 {
-"ean": "45496904982",
+"ean": "0045496904982",
 "p": 299990,
 "d": 208990,
 "stock": 3,
-"sku": "0392"
+"sku": "0392",
+"nombre": "Mario Luigi Brothership Nintendo Switch Fisico"
 },
 {
-"ean": "190371707193",
+"ean": "0190371707193",
 "p": 249990,
 "d": 198990,
 "stock": 2,
-"sku": "0125"
+"sku": "0125",
+"nombre": "Super Mario Odyssey Standard Edition Nintendo Switch Físico"
 },
 {
-"ean": "83717203605",
+"ean": "0083717203605",
 "p": 350000,
 "d": 249990,
 "stock": 1,
-"sku": "0572"
+"sku": "0572",
+"nombre": "Metal Gear Solid Delta Snake Eater Ps5 Fisico"
 },
 {
-"ean": "83717203650",
+"ean": "0083717203650",
 "p": 399000,
 "d": 288990,
 "stock": 0,
-"sku": "0591"
+"sku": "0591",
+"nombre": "Silent Hill F Playstation 5"
 },
 {
-"ean": "711719597957",
+"ean": "0711719597957",
 "p": 399000,
 "d": 199990,
 "stock": 2,
-"sku": "0541"
+"sku": "0541",
+"nombre": "Death Stranding 2 On The Beach Ps5"
 },
 {
-"ean": "810136670196",
+"ean": "0810136670196",
 "p": 214000,
 "d": 170990,
 "stock": 0,
-"sku": "0198"
+"sku": "0198",
+"nombre": "The Texas Chain Saw Massacre Ps4 Fisico"
 },
 {
-"ean": "195949688522",
+"ean": "0195949688522",
 "p": 799000,
 "d": 549890,
 "stock": 0,
-"sku": "0619"
+"sku": "0619",
+"nombre": "Auriculares Apple Airpods 4Ta Generacion A3050 Original"
 },
 {
-"ean": "887256110376",
+"ean": "0887256110376",
 "p": 109990,
 "d": 85990,
 "stock": 2,
-"sku": "0269"
+"sku": "0269",
+"nombre": "Far Cry 6 Ps4 Fisico"
 },
 {
-"ean": "14633750195",
+"ean": "0014633750195",
 "p": 279990,
 "d": 221990,
 "stock": 0,
-"sku": "0731"
+"sku": "0731",
+"nombre": "Videojuego Ea Sports Ufc 6 Ps5 Fisico"
 },
 {
-"ean": "663293113514",
+"ean": "0663293113514",
 "p": 230000,
 "d": 179990,
 "stock": 0,
-"sku": "0628"
+"sku": "0628",
+"nombre": "Estuche Viajero De Lujo Nintendo Switch 2 Negro Nuevo"
 },
 {
-"ean": "45496905774",
+"ean": "0045496905774",
 "p": 390000,
 "d": 356990,
 "stock": 0,
-"sku": "0550"
+"sku": "0550",
+"nombre": "Videojuegos Juego Nintendo Switch NXSPAAAAH"
 },
 {
-"ean": "711719553403",
+"ean": "0711719553403",
 "p": 299000,
 "d": 181990,
 "stock": 0,
-"sku": "0100"
+"sku": "0100",
+"nombre": "Videojuego The Last Of Us Part 1 Playstation 5 Fisico"
 },
 {
-"ean": "13388934041",
+"ean": "0013388934041",
 "p": 199000,
 "d": 139990,
 "stock": 0,
-"sku": "0102"
+"sku": "0102",
+"nombre": "Street Fighter 6 Standard Edition Capcom Ps5 Físico"
 },
 {
-"ean": "887256115319",
+"ean": "0887256115319",
 "p": 255000,
 "d": 159990,
 "stock": 0,
-"sku": "0192"
+"sku": "0192",
+"nombre": "Videojuego The Crew Motorfest Ps5 Fisico"
 },
 {
-"ean": "47875104884",
+"ean": "0047875104884",
 "p": 150000,
 "d": 79990,
 "stock": 1,
 "nombre": "Crash Team Rumble Edición Deluxe Ps4 Fisico"
 },
 {
-"ean": "711719546672",
+"ean": "0711719546672",
 "p": 169990,
 "d": 130990,
 "stock": 2,
-"sku": "0069"
+"sku": "0069",
+"nombre": "God Of War Ragnarok Ps4 Fisico Nuevo"
 },
 {
-"ean": "711719554141",
+"ean": "0711719554141",
 "p": 450000,
 "d": 335990,
 "stock": 0,
-"sku": "0297"
+"sku": "0297",
+"nombre": "Control Inalámbrico Dualsense Gris Camuflado Sony Ps5 Nuevo"
 },
 {
-"ean": "195950086928",
+"ean": "0195950086928",
 "p": 2069990,
 "d": 2029990,
 "stock": 0,
-"sku": "0815"
+"sku": "0815",
+"nombre": "Ipad 11 Gen A16 128 Wifi 2025 Pink"
 },
 {
-"ean": "810161630417",
+"ean": "0810161630417",
 "p": 299000,
 "d": 190990,
 "stock": 3,
-"sku": "0623"
+"sku": "0623",
+"nombre": "Cronos The New Dawn Ps5 Fisico"
 },
 {
-"ean": "45496592998",
+"ean": "0045496592998",
 "p": 249990,
 "d": 192990,
 "stock": 5,
-"sku": "0126"
+"sku": "0126",
+"nombre": "Videojuego Super Smash Bros. Ultimate Nintendo Switch"
 },
 {
-"ean": "45496590420",
+"ean": "0045496590420",
 "p": 259990,
 "d": 204990,
 "stock": 0,
-"sku": "0134"
+"sku": "0134",
+"nombre": "Videojuego The Legend Of Zelda Breath Of The Wild Nintendo Switch"
 },
 {
-"ean": "711719538363",
+"ean": "0711719538363",
 "p": 179990,
 "d": 141990,
 "stock": 4,
-"sku": "0190"
+"sku": "0190",
+"nombre": "Gran Turismo 7 Ps4 Fisico"
 },
 {
-"ean": "45496598228",
+"ean": "0045496598228",
 "p": 219990,
 "d": 175990,
 "stock": 0,
-"sku": "0163"
+"sku": "0163",
+"nombre": "Metroid Prime Remastered Nintendo Switch Fisico"
 },
 {
 "ean": "4902370551952",
 "p": 299000,
 "d": 219990,
 "stock": 2,
-"sku": "0343"
+"sku": "0343",
+"nombre": "Paper Mario The Thousand Year Door Switch Fisico"
 },
 {
-"ean": "45496885861",
+"ean": "0045496885861",
 "p": 575000,
 "d": 439990,
 "stock": 0,
-"sku": "0566"
+"sku": "0566",
+"nombre": "Controles Nintendo Switch Pro Controller De Nintendo 2 Beeafsska Negro"
 },
 {
-"ean": "711719591115",
+"ean": "0711719591115",
 "p": 299990,
 "d": 249990,
 "stock": 0,
-"sku": "0482"
+"sku": "0482",
+"nombre": "Videojuego Astro Bot Ps5 Fisico"
 },
 {
 "ean": "4902370552232",
 "p": 1000000,
 "d": 990000,
 "stock": 0,
-"sku": "0415"
+"sku": "0415",
+"nombre": "Consola Switch Lite Hyrule Edition Nueva"
 },
 {
 "ean": "2210003567488",
 "p": 199000,
 "d": 167990,
 "stock": 0,
-"sku": "0035"
+"sku": "0035",
+"nombre": "Videojuego It Takes Two Playstation 4"
 },
 {
-"ean": "45496596569",
+"ean": "0045496596569",
 "p": 299000,
 "d": 238500,
 "stock": 0,
-"sku": "0441"
+"sku": "0441",
+"nombre": "Videojuego Astral Chain Nintendo Switch"
 },
 {
-"ean": "14633385380",
+"ean": "0014633385380",
 "p": 299000,
 "d": 197990,
 "stock": 0,
-"sku": "0621"
+"sku": "0621",
+"nombre": "Ea Sports Fc 26 Ps4 Fisico"
 },
 {
 "ean": "5051892254922",
 "p": 299000,
 "d": 248990,
 "stock": 0,
-"sku": "0534"
+"sku": "0534",
+"nombre": "Hogwarts Legacy Nintendo Switch 2"
 },
 {
-"ean": "191641870715",
+"ean": "0191641870715",
 "p": 245000,
 "d": 145990,
 "stock": 0,
-"sku": "0094"
+"sku": "0094",
+"nombre": "Blasphemous Ii Ps5 Fisico"
 },
 {
-"ean": "45496478445",
+"ean": "0045496478445",
 "p": 299000,
 "d": 219990,
 "stock": 0,
-"sku": "0173"
+"sku": "0173",
+"nombre": "Videojuego Bayonetta 3 Nintendo Switch"
 },
 {
 "ean": "5906961191472",
 "p": 335000,
 "d": 253990,
 "stock": 0,
-"sku": "0106"
+"sku": "0106",
+"nombre": "Lords Of The Fallen Ps5 Fisico"
 },
 {
-"ean": "45496592134",
+"ean": "0045496592134",
 "p": 350000,
 "d": 229990,
 "stock": 2,
-"sku": "0656"
+"sku": "0656",
+"nombre": "Videojuego Octopath Traveler Nintendo Switch"
 },
 {
-"ean": "812303016820",
+"ean": "0812303016820",
 "p": 250000,
 "d": 179990,
 "stock": 0,
-"sku": "0051"
+"sku": "0051",
+"nombre": "Jurassic World Evolution 2 Ps4 Físico"
 },
 {
-"ean": "810086922970",
+"ean": "0810086922970",
 "p": 350000,
 "d": 194990,
 "stock": 1,
-"sku": "0507"
+"sku": "0507",
+"nombre": "Kingdom Come Deliverance Ii Ps5 Fisico"
 },
 {
-"ean": "14633385151",
+"ean": "0014633385151",
 "p": 290000,
 "d": 235990,
 "stock": 0,
-"sku": "0510"
+"sku": "0510",
+"nombre": "Split Fiction Ps5 Fisico"
 },
 {
-"ean": "40198003605",
+"ean": "0040198003605",
 "p": 369000,
 "d": 279990,
 "stock": 2,
-"sku": "0647"
+"sku": "0647",
+"nombre": "Videojuego Nioh 3 Steelbook Launch Edition Ps5 Fisico"
 },
 {
-"ean": "887256028824",
+"ean": "0887256028824",
 "p": 155000,
 "d": 106990,
 "stock": 0,
-"sku": "0662"
+"sku": "0662",
+"nombre": "Videojuego Far Cry 5 Ps4 Fisico"
 },
 {
-"ean": "14633750508",
+"ean": "0014633750508",
 "p": 250000,
 "d": 189990,
 "stock": 0,
-"sku": "0602"
+"sku": "0602",
+"nombre": "Videojuego Fc 26 Nintendo Switch Fisico"
 },
 {
 "ean": "4902370554137",
 "p": 399000,
 "d": 299990,
 "stock": 0,
-"sku": "0690"
+"sku": "0690",
+"nombre": "Videojuego Super Mario Wonder + Meetup In Bellabel Park Nintendo Switch 2"
 },
 {
-"ean": "887256013905",
+"ean": "0887256013905",
 "p": 150000,
 "d": 99990,
 "stock": 1,
-"sku": "0673"
+"sku": "0673",
+"nombre": "Videojuego Tom Clancy´S The Division Ps4 Fisico"
 },
 {
-"ean": "814290017231",
+"ean": "0814290017231",
 "p": 199000,
 "d": 129990,
 "stock": 2,
-"sku": "0721"
+"sku": "0721",
+"nombre": "Videojuego Wrc 10 Ps5 Fisico Nuevo"
 },
 {
-"ean": "710425574894",
+"ean": "0710425574894",
 "p": 149990,
 "d": 69990,
 "stock": 11,
-"sku": "0766"
+"sku": "0766",
+"nombre": "Videojuego Borderlands Game Of The Year Edition Ps4 Fisico"
 },
 {
-"ean": "13388580088",
+"ean": "0013388580088",
 "p": 299000,
 "d": 269990,
 "stock": 0,
-"sku": "0801"
+"sku": "0801",
+"nombre": "Videojuego Pragmata Standard Edition Ps5 Fisico"
 },
 {
 "ean": "5030917236662",
 "p": 199000,
 "d": 159990,
 "stock": 0,
-"sku": "0505"
+"sku": "0505",
+"nombre": "Crash Bandicoot N Sane Trilogy Ps4 Fisico"
 },
 {
-"ean": "711719843146",
+"ean": "0711719843146",
 "p": 235000,
 "d": 145990,
 "stock": 0,
-"sku": "0034"
+"sku": "0034",
+"nombre": "Bloodborne Game Of The Year Edition Ps4 Fisico"
 },
 {
-"ean": "710425672309",
+"ean": "0710425672309",
 "p": 275000,
 "d": 228990,
 "stock": 0,
-"sku": "0344"
+"sku": "0344",
+"nombre": "Top Spin 2K25 Ps4 Fisico"
 },
 {
-"ean": "811949034731",
+"ean": "0811949034731",
 "p": 230000,
 "d": 148990,
 "stock": 1,
-"sku": "0057"
+"sku": "0057",
+"nombre": "The Callisto Protocol Ps4 Fisico"
 },
 {
-"ean": "13388937158",
+"ean": "0013388937158",
 "p": 199000,
 "d": 132990,
 "stock": 0,
-"sku": "0066"
+"sku": "0066",
+"nombre": "Street Fighter 6 Ps4 Fisico"
 },
 {
-"ean": "711719501367",
+"ean": "0711719501367",
 "p": 150000,
 "d": 99990,
 "stock": 0,
-"sku": "0540"
+"sku": "0540",
+"nombre": "Videojuego Uncharted The Nathan Drake Collection Playstation 4"
 },
 {
-"ean": "40198003414",
+"ean": "0040198003414",
 "p": 250000,
 "d": 179990,
 "stock": 0,
-"sku": "0099"
+"sku": "0099",
+"nombre": "Wo Long Fallen Dynasty Ps5 Fisico"
 },
 {
-"ean": "663293113637",
+"ean": "0663293113637",
 "p": 299000,
 "d": 225990,
 "stock": 0,
-"sku": "0725"
+"sku": "0725",
+"nombre": "Maleta Viajera Para Nintendo Switch 2 Negro"
 },
 {
-"ean": "13388937134",
+"ean": "0013388937134",
 "p": 320000,
 "d": 139990,
 "stock": 0,
-"sku": "0098"
+"sku": "0098",
+"nombre": "Resident Evil 4 Remake Ps5 Fisico"
 },
 {
-"ean": "722674840781",
+"ean": "0722674840781",
 "p": 299990,
 "d": 249990,
 "stock": 1,
-"sku": "0824"
+"sku": "0824",
+"nombre": "Videojuego Captain Tsubasa Ii World Fighters Switch Fisico"
 },
 {
 "ean": "5026555430906",
 "p": 185000,
 "d": 129990,
 "stock": 3,
-"sku": "0045"
+"sku": "0045",
+"nombre": "Grand Thef Auto Trilogy The Definitive Edition Ps4 Fisico"
 },
 {
-"ean": "887256035945",
+"ean": "0887256035945",
 "p": 120000,
 "d": 104990,
 "stock": 1,
-"sku": "0397"
+"sku": "0397",
+"nombre": "Videojuego Assassins Creed Odyssey Ps4 Fisico"
 },
 {
-"ean": "45496593971",
+"ean": "0045496593971",
 "p": 282000,
 "d": 219990,
 "stock": 0,
-"sku": "0418"
+"sku": "0418",
+"nombre": "Pokemon Let´S Go Eevee Nintendo Switch Fisico"
 },
 {
-"ean": "850024479562",
+"ean": "0850024479562",
 "p": 225000,
 "d": 179990,
 "stock": 2,
-"sku": "0092"
+"sku": "0092",
+"nombre": "Videojuego Sifu Ps5 Fisico Nuevo"
 },
 {
 "ean": "5026555439688",
 "p": 299990,
 "d": 253990,
 "stock": 0,
-"sku": "01022"
+"sku": "01022",
+"nombre": "Videojuego Nba 2K27 Ps5 Fisico Nuevo"
 },
 {
-"ean": "711719541165",
+"ean": "0711719541165",
 "p": 220000,
 "d": 154990,
 "stock": 2,
-"sku": "0785"
+"sku": "0785",
+"nombre": "Videojuego Returnal Playstation 5"
 },
 {
-"ean": "730865220687",
+"ean": "0730865220687",
 "p": 265000,
 "d": 193990,
 "stock": 0,
-"sku": "0287"
+"sku": "0287",
+"nombre": "Persona 3 Reload Ps4 Fisico"
 },
 {
-"ean": "730865220694",
+"ean": "0730865220694",
 "p": 330000,
 "d": 179990,
 "stock": 0,
-"sku": "0274"
+"sku": "0274",
+"nombre": "Persona 3 Reload Ps5 Fisico"
 },
 {
-"ean": "711719072249",
+"ean": "0711719072249",
 "p": 3999990,
 "d": 3289990,
 "stock": 0,
-"sku": "0975"
+"sku": "0975",
+"nombre": "Consola Play Station 5 Edición Digital Marvels Wolverine Battle Yellow 825 Gb"
 },
 {
-"ean": "663293113460",
+"ean": "0663293113460",
 "p": 159990,
 "d": 139990,
 "stock": 0,
-"sku": "0633"
+"sku": "0633",
+"nombre": "Estuche Para Nintendo Switch Black Case"
 },
 {
-"ean": "883929670482",
+"ean": "0883929670482",
 "p": 199000,
 "d": 129990,
 "stock": 0,
-"sku": "0536"
+"sku": "0536",
+"nombre": "Videojuego Lego Marvel Collection Playstation 4"
 },
 {
-"ean": "722674550031",
+"ean": "0722674550031",
 "p": 439000,
 "d": 325900,
 "stock": 0,
-"sku": "0411"
+"sku": "0411",
+"nombre": "Elden Ring Shadow Of The Erdtree Ps5 Fisico"
 },
 {
-"ean": "811949038661",
+"ean": "0811949038661",
 "p": 299000,
 "d": 169990,
 "stock": 0,
-"sku": "0419"
+"sku": "0419",
+"nombre": "Videojuego Stray Nintendo Switch Fisico"
 },
 {
-"ean": "722674121798",
+"ean": "0722674121798",
 "p": 199990,
 "d": 116990,
 "stock": 0,
-"sku": "0385"
+"sku": "0385",
+"nombre": "Videojuego Naruto X Boruto Ultimate Ninja Storm Connections Ps4 Fisico"
 },
 {
-"ean": "810136673302",
+"ean": "0810136673302",
 "p": 250000,
 "d": 189990,
 "stock": 0,
-"sku": "0619"
+"sku": "0619",
+"nombre": "Legacy Of Kain Soul Reaver 1&2 Remastered Ps4 Ps5 Fisico"
 },
 {
-"ean": "722674550086",
+"ean": "0722674550086",
 "p": 250000,
 "d": 112990,
 "stock": 0,
-"sku": "0630"
+"sku": "0630",
+"nombre": "Pac Man World 2 Re Pac Playstation 5"
 },
 {
-"ean": "14633385793",
+"ean": "0014633385793",
 "p": 299990,
 "d": 212990,
 "stock": 0,
-"sku": "01014"
+"sku": "01014",
+"nombre": "Videojuego It Takes Two Nintendo Switch 2 Game Key Card"
 },
 {
-"ean": "711719715993",
+"ean": "0711719715993",
 "p": 250000,
 "d": 149990,
 "stock": 0,
-"sku": "0196"
+"sku": "0196",
+"nombre": "Ghost Of Tsushima Directors Cut Ps4 Fisico"
 },
 {
-"ean": "45496594022",
+"ean": "0045496594022",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0128"
+"sku": "0128",
+"nombre": "Videojuego Super Mario 3D World + Bowser's Fury Nintendo Switch"
 },
 {
-"ean": "722674550659",
+"ean": "0722674550659",
 "p": 299000,
 "d": 195990,
 "stock": 0,
-"sku": "0576"
+"sku": "0576",
+"nombre": "Dragon Ball Z Kakarot Daima Edition Ps5 Fisico"
 },
 {
-"ean": "711719504757",
+"ean": "0711719504757",
 "p": 199000,
 "d": 139990,
 "stock": 0,
-"sku": "0768"
+"sku": "0768",
+"nombre": "Videojuego Days Gone Playstation 4"
 },
 {
 "ean": "4902370551587",
 "p": 249990,
 "d": 192990,
 "stock": 9,
-"sku": "0172"
+"sku": "0172",
+"nombre": "Super Mario Bros Wonder Nintendo Switch Fisico"
 },
 {
-"ean": "722674130202",
+"ean": "0722674130202",
 "p": 369000,
 "d": 184990,
 "stock": 4,
-"sku": "0120"
+"sku": "0120",
+"nombre": "Elden Ring Ps5 Fisico"
 },
 {
 "ean": "5026555423045",
 "p": 225000,
 "d": 109990,
 "stock": 0,
-"sku": "0023"
+"sku": "0023",
+"nombre": "Red Dead Redemption 2 Ps4 Fisico"
 },
 {
-"ean": "887256022693",
+"ean": "0887256022693",
 "p": 99990,
 "d": 79990,
 "stock": 6,
-"sku": "0527"
+"sku": "0527",
+"nombre": "Tom Clancys Ghost Recon Wildlands Ps4 Fisico"
 },
 {
-"ean": "711719598077",
+"ean": "0711719598077",
 "p": 299990,
 "d": 232990,
 "stock": 10,
-"sku": "0607"
+"sku": "0607",
+"nombre": "Videojuego Ghost Of Yotei Ps5 Fisico"
 },
 {
-"ean": "887256037499",
+"ean": "0887256037499",
 "p": 199000,
 "d": 105990,
 "stock": 3,
-"sku": "0522"
+"sku": "0522",
+"nombre": "Videojuego Assassins Creed Rogue Remastered Playstation 4"
 },
 {
 "ean": "4902370554434",
 "p": 299990,
 "d": 244990,
 "stock": 0,
-"sku": "0998"
+"sku": "0998",
+"nombre": "Videojuego Xenoblade Chronicles 2 Nintendo Switch 2 Fisico"
 },
 {
 "ean": "5055277054572",
 "p": 285000,
 "d": 174990,
 "stock": 0,
-"sku": "0410"
+"sku": "0410",
+"nombre": "Sonic X Shadow Generations Ps5 Fisico"
 },
 {
 "ean": "4902370548495",
 "p": 2000000,
 "d": 1529990,
 "stock": 0,
-"sku": "0146"
+"sku": "0146",
+"nombre": "Consola Nintendo Switch Modelo Oled (Blanco) Nueva"
 },
 {
-"ean": "662248928487",
+"ean": "0662248928487",
 "p": 299990,
 "d": 209990,
 "stock": 2,
-"sku": "0829"
+"sku": "0829",
+"nombre": "Videojuego Final Fantasy Vii Rebirth Switch 2"
 },
 {
-"ean": "45496882662",
+"ean": "0045496882662",
 "p": 1250000,
 "d": 969900,
 "stock": 0,
-"sku": "0556"
+"sku": "0556",
+"nombre": "Consola Nintendo Switch Lite 32Gb Coral"
 },
 {
-"ean": "40198003629",
+"ean": "0040198003629",
 "p": 299000,
 "d": 230990,
 "stock": 2,
-"sku": "0687"
+"sku": "0687",
+"nombre": "Videojuego Fatal Frame 2 Ps5 Estandar Fisico"
 },
 {
-"ean": "45496598969",
+"ean": "0045496598969",
 "p": 282000,
 "d": 219990,
 "stock": 0,
-"sku": "0213"
+"sku": "0213",
+"nombre": "Videojuego Pokémon Violet Nintendo Switch"
 },
 {
-"ean": "711719541950",
+"ean": "0711719541950",
 "p": 215000,
 "d": 169990,
 "stock": 5,
-"sku": "0171"
+"sku": "0171",
+"nombre": "Cargador De Control Playstation Ps5 Blanco Y Negro"
 },
 {
-"ean": "711719444091",
+"ean": "0711719444091",
 "p": 1500000,
 "d": 997990,
 "stock": 0,
-"sku": "0219"
+"sku": "0219",
+"nombre": "Control Playstation Ps5 Sony Dualsense Edge Zcp1 + Estuche"
 },
 {
-"ean": "711719022046",
+"ean": "0711719022046",
 "p": 2990990,
 "d": 2619990,
 "stock": 0,
-"sku": "0650"
+"sku": "0650",
+"nombre": "Consola Playstation 5 Slim Digital 825Gb Fortnite"
 },
 {
-"ean": "711719538325",
+"ean": "0711719538325",
 "p": 199000,
 "d": 144990,
 "stock": 0,
-"sku": "0223"
+"sku": "0223",
+"nombre": "Marvel's Spider Man: Miles Morales Ps4 Playstation"
 },
 {
-"ean": "711719541172",
+"ean": "0711719541172",
 "p": 250000,
 "d": 163990,
 "stock": 0,
-"sku": "0718"
+"sku": "0718",
+"nombre": "Videojuego Horizon Zero Dawn Remastered Ps5 Fisico"
 },
 {
-"ean": "887276656984",
+"ean": "0887276656984",
 "p": 750000,
 "d": 640990,
 "stock": 0,
-"sku": "0143"
+"sku": "0143",
+"nombre": "Disco Ssd M.2 Samsung 990 Pro 1 Tb Con Disipador Pcle 4.0"
 },
 {
-"ean": "13388560943",
+"ean": "0013388560943",
 "p": 270000,
 "d": 107990,
 "stock": 6,
-"sku": "0065"
+"sku": "0065",
+"nombre": "Resident Evil 4 Remake Ps4 Fisico"
 },
 {
 "ean": "4902370544077",
 "p": 435000,
 "d": 336990,
 "stock": 0,
-"sku": "0141"
+"sku": "0141",
+"nombre": "Control Joycon Nintendo Switch Morado Neón Naranja Neón Original Nuevo"
 },
 {
-"ean": "810086924103",
+"ean": "0810086924103",
 "p": 399000,
 "d": 269990,
 "stock": 1,
-"sku": "0672"
+"sku": "0672",
+"nombre": "Videojuego Crimson Desert Estandar Ps5 Fisico"
 },
 {
-"ean": "628586031289",
+"ean": "0628586031289",
 "p": 299000,
 "d": 192990,
 "stock": 1,
-"sku": "0135"
+"sku": "0135",
+"nombre": "Kirby And The Forgotten Land Standard Edition Nintendo Switch Físico"
 },
 {
 "ean": "5056635601704",
 "p": 199000,
 "d": 153990,
 "stock": 0,
-"sku": "0537"
+"sku": "0537",
+"nombre": "Minecraft Legends Deluxe Edition Ps4 Fisico"
 },
 {
-"ean": "710425673627",
+"ean": "0710425673627",
 "p": 350000,
 "d": 170990,
 "stock": 0,
-"sku": "0612"
+"sku": "0612",
+"nombre": "Videojuego Nba 2K26 Ps5 Fisico"
 },
 {
 "ean": "3307216220916",
 "p": 149990,
 "d": 119990,
 "stock": 2,
-"sku": "0183"
+"sku": "0183",
+"nombre": "Assassins Creed Ezio Collection Nintendo Switch Fisico"
 },
 {
-"ean": "711719537090",
+"ean": "0711719537090",
 "p": 179990,
 "d": 136990,
 "stock": 1,
-"sku": "0426"
+"sku": "0426",
+"nombre": "Minecraft Starter Collection Ps4 Fisico Nuevo"
 },
 {
-"ean": "194735209132",
+"ean": "0194735209132",
 "p": 299000,
 "d": 249990,
 "stock": 0,
-"sku": "0580"
+"sku": "0580",
+"nombre": "Set De Coches Hot Wheels Edición Fast And Furious X 10 Pzs"
 },
 {
-"ean": "13388410132",
+"ean": "0013388410132",
 "p": 299000,
 "d": 209990,
 "stock": 0,
-"sku": "0659"
+"sku": "0659",
+"nombre": "Videojuego Resident Evil Triple Pack Nintendo Switch Fisico"
 },
 {
-"ean": "195950852271",
+"ean": "0195950852271",
 "p": 3300000,
 "d": 2879990,
 "stock": 0,
-"sku": "0817"
+"sku": "0817",
+"nombre": "Macbook Neo A18 Pro 6 Core Cpu 5 Core Gpu 512Gb Ssd 8Gb 13 Pulgadas (2408X1506) Touch Id Mac Os Citrus Mhfe4ll/A"
 },
 {
-"ean": "711719595700",
+"ean": "0711719595700",
 "p": 4900000,
 "d": 4259990,
 "stock": 0,
-"sku": "0817"
+"sku": "0817",
+"nombre": "Consola Ps5 PRO 2 TB Blanco"
 },
 {
-"ean": "711719541127",
+"ean": "0711719541127",
 "p": 219990,
 "d": 170990,
 "stock": 3,
-"sku": "0184"
+"sku": "0184",
+"nombre": "Gran Turismo 7 Ps5 Fisico"
 },
 {
-"ean": "850042968543",
+"ean": "0850042968543",
 "p": 279990,
 "d": 221990,
 "stock": 3,
-"sku": "0420"
+"sku": "0420",
+"nombre": "Black Myth Wukong Ps5 Fisico"
 },
 {
-"ean": "711719546573",
+"ean": "0711719546573",
 "p": 399000,
 "d": 329990,
 "stock": 0,
-"sku": "0298"
+"sku": "0298",
+"nombre": "Control Playstation 5 Dualsense Wireless Negro"
 },
 {
-"ean": "711719587569",
+"ean": "0711719587569",
 "p": 690000,
 "d": 349990,
 "stock": 0,
-"sku": "0427"
+"sku": "0427",
+"nombre": "Control Inalámbrico Dualsense Chroma Teal Sony Ps5 Nuevo"
 },
 {
-"ean": "711719567424",
+"ean": "0711719567424",
 "p": 350000,
 "d": 239990,
 "stock": 0,
-"sku": "0574"
+"sku": "0574",
+"nombre": "Video Juegos Juego Fisico Ps5 SIN REF"
 },
 {
-"ean": "14633197099",
+"ean": "0014633197099",
 "p": 390000,
 "d": 299990,
 "stock": 0,
-"sku": "0609"
+"sku": "0609",
+"nombre": "Videojuego Battlefield 6 Ps5 Fisico"
 },
 {
-"ean": "196388599844",
+"ean": "0196388599844",
 "p": 399000,
 "d": 298990,
 "stock": 0,
-"sku": "0625"
+"sku": "0625",
+"nombre": "Ninja Gaiden 4 Ps5 Fisico"
 },
 {
-"ean": "812303015175",
+"ean": "0812303015175",
 "p": 199000,
 "d": 129990,
 "stock": 0,
-"sku": "0670"
+"sku": "0670",
+"nombre": "Videojuego Overcooked All You Can Eat Ps5 Fisico"
 },
 {
-"ean": "711719736202",
+"ean": "0711719736202",
 "p": 299000,
 "d": 224990,
 "stock": 0,
-"sku": "0483"
+"sku": "0483",
+"nombre": "Videjuego Stellar Blade Playstation 5"
 },
 {
-"ean": "711719546641",
+"ean": "0711719546641",
 "p": 230000,
 "d": 149990,
 "stock": 0,
-"sku": "0577"
+"sku": "0577",
+"nombre": "Uncharted Legacy Of Thieves Collection Ps5 Fisico"
 },
 {
-"ean": "10086632972",
+"ean": "0010086632972",
 "p": 310000,
 "d": 215990,
 "stock": 1,
-"sku": "0072"
+"sku": "0072",
+"nombre": "Like A Dragon Ishin Ps4 Fisico"
 },
 {
-"ean": "195950850741",
+"ean": "0195950850741",
 "p": 3300000,
 "d": 2879990,
 "stock": 0,
-"sku": "0818"
+"sku": "0818",
+"nombre": "Portatil APPLE Macbook Neo A18 PRO 8+256GB SSD 13 pulgadas MacOS Plata"
 },
 {
 "ean": "3391892031782",
 "p": 330000,
 "d": 229990,
 "stock": 4,
-"sku": "0302"
+"sku": "0302",
+"nombre": "Dragon Ball Sparking Zero Play Station 5 Fisico"
 },
 {
-"ean": "883929803606",
+"ean": "0883929803606",
 "p": 159990,
 "d": 124990,
 "stock": 8,
-"sku": "0073"
+"sku": "0073",
+"nombre": "Hogwarts Legacy Ps4 Fisico"
 },
 {
-"ean": "887256115227",
+"ean": "0887256115227",
 "p": 199000,
 "d": 141990,
 "stock": 2,
 "nombre": "The Crew Motorfest Playstation 4"
 },
 {
-"ean": "45496905163",
+"ean": "0045496905163",
 "p": 249990,
 "d": 192990,
 "stock": 9,
-"sku": "0386"
+"sku": "0386",
+"nombre": "Super Mario Party Jamboree Nintendo Switch Fisico"
 },
 {
-"ean": "45496428655",
+"ean": "0045496428655",
 "p": 249990,
 "d": 192990,
 "stock": 2,
-"sku": "0129"
+"sku": "0129",
+"nombre": "Mario Party Superstars Nintendo Switch Fisico"
 },
 {
-"ean": "196388613632",
+"ean": "0196388613632",
 "p": 299000,
 "d": 209990,
 "stock": 3,
-"sku": "0720"
+"sku": "0720",
+"nombre": "Starfield Standard Edition Para Ps5"
 },
 {
-"ean": "883929843343",
+"ean": "0883929843343",
 "p": 399000,
 "d": 289990,
 "stock": 0,
-"sku": "0714"
+"sku": "0714",
+"nombre": "Videojuego Lego Batman: Legacy Of The Dark Knight Edición Estándar"
 },
 {
-"ean": "710425674747",
+"ean": "0710425674747",
 "p": 149990,
 "d": 119990,
 "stock": 3,
-"sku": "0724"
+"sku": "0724",
+"nombre": "Red Dead Redemption Para Ps5"
 },
 {
 "ean": "4902370547672",
 "p": 1250000,
 "d": 925900,
 "stock": 0,
-"sku": "0145"
+"sku": "0145",
+"nombre": "Consola Nintendo Switch Lite Azul Nueva"
 },
 {
 "ean": "4902370542929",
 "p": 1250000,
 "d": 899900,
 "stock": 0,
-"sku": "0185"
+"sku": "0185",
+"nombre": "Consola Nintendo Switch Lite Gris"
 },
 {
 "ean": "6922621501930",
 "p": 165000,
 "d": 114500,
 "stock": 0,
-"sku": "0334"
+"sku": "0334",
+"nombre": "Adaptador Usb Inalámbrico 8Bitdo Para Nintendo Pc Steamdeck"
 },
 {
-"ean": "14633748154",
+"ean": "0014633748154",
 "p": 299000,
 "d": 199950,
 "stock": 0,
-"sku": "0400"
+"sku": "0400",
+"nombre": "Ea Sports Fc 25 Nintendo Switch Físico"
 },
 {
-"ean": "45496591595",
+"ean": "0045496591595",
 "p": 395000,
 "d": 289990,
 "stock": 0,
-"sku": "0444"
+"sku": "0444",
+"nombre": "Xenoblade Chronicles 2 Nintendo Switch Fisico"
 },
 {
-"ean": "887256115968",
+"ean": "0887256115968",
 "p": 290000,
 "d": 159990,
 "stock": 0,
-"sku": "0404"
+"sku": "0404",
+"nombre": "Star Wars Outlaws Limited Edition Ps5 Fisico"
 },
 {
 "ean": "5056635601896",
 "p": 285000,
 "d": 199990,
 "stock": 0,
-"sku": "0426"
+"sku": "0426",
+"nombre": "Minecraft Legends Deluxe Edition Ps5 Fisico"
 },
 {
 "ean": "5055060905227",
 "p": 350000,
 "d": 299000,
 "stock": 0,
-"sku": "0509"
+"sku": "0509",
+"nombre": "Monster Hunter Wilds Ps5 Steelbook Edition Fisico"
 },
 {
 "ean": "5030917294297",
 "p": 250000,
 "d": 159990,
 "stock": 2,
-"sku": "0515"
+"sku": "0515",
+"nombre": "Tony Hawks Pro Skater 1 + 2 Ps5 Fisico"
 },
 {
-"ean": "812303017605",
+"ean": "0812303017605",
 "p": 229000,
 "d": 169990,
 "stock": 0,
-"sku": "0215"
+"sku": "0215",
+"nombre": "Madison Possessed Edition Ps5 Fisico"
 },
 {
 "ean": "4902370551563",
 "p": 225000,
 "d": 169990,
 "stock": 0,
-"sku": "0228"
+"sku": "0228",
+"nombre": "Detective Pikachu Returns Nintendo Switch Fisico"
 },
 {
-"ean": "887256113858",
+"ean": "0887256113858",
 "p": 185000,
 "d": 129990,
 "stock": 0,
-"sku": "0320"
+"sku": "0320",
+"nombre": "Just Dance 2023 Nintendo Switch (Voucher Para Redimir)"
 },
 {
-"ean": "710425672019",
+"ean": "0710425672019",
 "p": 330000,
 "d": 155990,
 "stock": 0,
-"sku": "0321"
+"sku": "0321",
+"nombre": "Wwe 2K24 Ps5 Fisico"
 },
 {
-"ean": "14633377316",
+"ean": "0014633377316",
 "p": 199000,
 "d": 129990,
 "stock": 0,
-"sku": "0152"
+"sku": "0152",
+"nombre": "Need For Speed Unbound Ps5 Fisico"
 },
 {
-"ean": "710425671999",
+"ean": "0710425671999",
 "p": 330000,
 "d": 165990,
 "stock": 0,
-"sku": "0289"
+"sku": "0289",
+"nombre": "Wwe 2K24 Ps4 Fisico Nuevo"
 },
 {
 "ean": "5056208805843",
 "p": 199000,
 "d": 132990,
 "stock": 0,
-"sku": "0539"
+"sku": "0539",
+"nombre": "Overcooked! + Overcooked! 2 Playstation 4"
 },
 {
-"ean": "811949031631",
+"ean": "0811949031631",
 "p": 195000,
 "d": 97990,
 "stock": 3,
-"sku": "0010"
+"sku": "0010",
+"nombre": "The Walking Dead The Telltale Definitive Series Ps4 Fisico"
 },
 {
-"ean": "13388560950",
+"ean": "0013388560950",
 "p": 255000,
 "d": 145990,
 "stock": 0,
-"sku": "0428"
+"sku": "0428",
+"nombre": "Resident Evil Village Gold Edition Ps4 Fisico"
 },
 {
-"ean": "13388560806",
+"ean": "0013388560806",
 "p": 166000,
 "d": 123990,
 "stock": 0,
-"sku": "0150"
+"sku": "0150",
+"nombre": "Resident Evil 6 Ps4 Fisico"
 },
 {
-"ean": "819335021792",
+"ean": "0819335021792",
 "p": 205000,
 "d": 166990,
 "stock": 0,
-"sku": "0301"
+"sku": "0301",
+"nombre": "Dead Cells Return To Castlevania Ps4 Fisico"
 },
 {
-"ean": "811949035608",
+"ean": "0811949035608",
 "p": 245000,
 "d": 125990,
 "stock": 0,
-"sku": "0160"
+"sku": "0160",
+"nombre": "Stray Ps4 Fisico"
 },
 {
 "ean": "3391892001655",
 "p": 153000,
 "d": 134990,
 "stock": 0,
-"sku": "0014"
+"sku": "0014",
+"nombre": "Little Nightmares Complete Edition Ps4 Fisico"
 },
 {
-"ean": "13388560400",
+"ean": "0013388560400",
 "p": 199000,
 "d": 119990,
 "stock": 0,
-"sku": "0664"
+"sku": "0664",
+"nombre": "Videojuego Resident Evil Biohazard Gold Edition Ps4 Fisico"
 },
 {
-"ean": "45496513245",
+"ean": "0045496513245",
 "p": 299990,
 "d": 239990,
 "stock": 4,
-"sku": "0635"
+"sku": "0635",
+"nombre": "Videojuego Metroid Prime 4 Beyond Nintendo Switch Fisico"
 },
 {
-"ean": "13388934133",
+"ean": "0013388934133",
 "p": 350000,
 "d": 287990,
 "stock": 2,
-"sku": "0732"
+"sku": "0732",
+"nombre": "Videojuego Monster Hunter Stories 3 Twisted Reflection Ps5 Fisico"
 },
 {
-"ean": "814737022231",
+"ean": "0814737022231",
 "p": 250000,
 "d": 193990,
 "stock": 3,
-"sku": "0988"
+"sku": "0988",
+"nombre": "Videojuego Tormented Souls 2 Ps5 Fisico"
 },
 {
-"ean": "45496597801",
+"ean": "0045496597801",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0115"
+"sku": "0115",
+"nombre": "Peliculas De Videojuegos Peliculas De Videojuegos Hacpax7qa"
 },
 {
-"ean": "45496905699",
+"ean": "0045496905699",
 "p": 399000,
 "d": 339990,
 "stock": 0,
-"sku": "0637"
+"sku": "0637",
+"nombre": "Videojuego De Acción Con Vehículos Nintendo Switch Beepaaaba"
 },
 {
-"ean": "662248925875",
+"ean": "0662248925875",
 "p": 202000,
 "d": 134990,
 "stock": 1,
-"sku": "0047"
+"sku": "0047",
+"nombre": "Stranger Of Paradise Final Fantasy Origin Ps4 Fisico"
 },
 {
-"ean": "45496906030",
+"ean": "0045496906030",
 "p": 399000,
 "d": 299990,
 "stock": 0,
-"sku": "0651"
+"sku": "0651",
+"nombre": "Juego De Video Mario Tennis Ferver Nintendo Switch Beepaaaea"
 },
 {
-"ean": "710425570476",
+"ean": "0710425570476",
 "p": 239990,
 "d": 169990,
 "stock": 0,
-"sku": "0994"
+"sku": "0994",
+"nombre": "Videojuego Red Dead Redemption 2 Ps4 Mapa Y Steelbook Edition Caja Abierta"
 },
 {
-"ean": "722674121392",
+"ean": "0722674121392",
 "p": 199000,
 "d": 129990,
 "stock": 1,
-"sku": "0608"
+"sku": "0608",
+"nombre": "Videojuego Dark Souls Remastered Ps4 Fisico"
 },
 {
-"ean": "887256019525",
+"ean": "0887256019525",
 "p": 190000,
 "d": 105990,
 "stock": 0,
-"sku": "0520"
+"sku": "0520",
+"nombre": "Videojuego Assassins Creed Chronicles Ps4"
 },
 {
-"ean": "13388580156",
+"ean": "0013388580156",
 "p": 450000,
 "d": 254990,
 "stock": 0,
-"sku": "0701"
+"sku": "0701",
+"nombre": "Videojuego Resident Evil Requiem Ps5 Fisico"
 },
 {
 "ean": "3307216080459",
 "p": 199000,
 "d": 93990,
 "stock": 3,
-"sku": "0003"
+"sku": "0003",
+"nombre": "Tom Clancys The Division 2 Ps4 Fisico"
 },
 {
-"ean": "454965129342",
+"ean": "0454965129342",
 "p": 350000,
 "d": 229990,
 "stock": 3,
-"sku": "0502"
+"sku": "0502",
+"nombre": "Xenoblade Chronicles X Definitive Edition Nintendo Switch Fisico"
 },
 {
-"ean": "810136673807",
+"ean": "0810136673807",
 "p": 225990,
 "d": 119990,
 "stock": 0,
-"sku": "0620"
+"sku": "0620",
+"nombre": "Tomb Raider Iv Vi Remasterizado Ps5 Fisico"
 },
 {
-"ean": "810136674989",
+"ean": "0810136674989",
 "p": 249990,
 "d": 199990,
 "stock": 0,
-"sku": "0828"
+"sku": "0828",
+"nombre": "Videojuego Mouse P.I. For Hire Switch 2"
 },
 {
-"ean": "810136675009",
+"ean": "0810136675009",
 "p": 220000,
 "d": 162990,
 "stock": 0,
-"sku": "0989"
+"sku": "0989",
+"nombre": "Videojuego Mouse P.I. For Hire Ps5 Fisico"
 },
 {
-"ean": "14633749502",
+"ean": "0014633749502",
 "p": 300008,
 "d": 199990,
 "stock": 0,
-"sku": "0531"
+"sku": "0531",
+"nombre": "Juego Fisico Ps5 Ps5 F1 2025 Latam"
 },
 {
-"ean": "662248928470",
+"ean": "0662248928470",
 "p": 229990,
 "d": 189990,
 "stock": 3,
-"sku": "01012"
+"sku": "01012",
+"nombre": "Videojuego Dragon Quest Xi S Echoes Of An Elusive Age Definitive Edition Switch 2"
 },
 {
-"ean": "83717203681",
+"ean": "0083717203681",
 "p": 279990,
 "d": 229990,
 "stock": 6,
-"sku": "01020"
+"sku": "01020",
+"nombre": "Videojuego Silent Hill Townfall Ps5 Fisico"
 },
 {
-"ean": "883929705689",
+"ean": "0883929705689",
 "p": 150000,
 "d": 83990,
 "stock": 2,
-"sku": "0775"
+"sku": "0775",
+"nombre": "Videojuego Injustice 2 Play Station Hits Ps4 Fisico"
 },
 {
-"ean": "662248926025",
+"ean": "0662248926025",
 "p": 180000,
 "d": 119990,
 "stock": 1,
-"sku": "0226"
+"sku": "0226",
+"nombre": "Forspoken Ps5 Fisico Nuevo"
 },
 {
-"ean": "711719548034",
+"ean": "0711719548034",
 "p": 250000,
 "d": 195990,
 "stock": 0,
-"sku": "0101"
+"sku": "0101",
+"nombre": "Horizon Forbidden West Ps5 Fisico"
 },
 {
-"ean": "722674130158",
+"ean": "0722674130158",
 "p": 300000,
 "d": 225990,
 "stock": 0,
-"sku": "0177"
+"sku": "0177",
+"nombre": "Armored Core Vi Ps5 Fisico"
 },
 {
-"ean": "810136674125",
+"ean": "0810136674125",
 "p": 390990,
 "d": 325990,
 "stock": 0,
-"sku": "0669"
+"sku": "0669",
+"nombre": "Videojuego Mortal Kombat Legacy Kollection Deluxe Edition Ps5 Fisico"
 },
 {
-"ean": "192995432536",
+"ean": "0192995432536",
 "p": 199000,
 "d": 134990,
 "stock": 0,
-"sku": "0695"
+"sku": "0695",
+"nombre": "Figura Bowser Jr. Super Mario Bros Galaxy Movie Nintendo"
 },
 {
 "ean": "5056208821423",
 "p": 280000,
 "d": 199990,
 "stock": 0,
-"sku": "0288"
+"sku": "0288",
+"nombre": "Lies Of P Playstation 4"
 },
 {
 "ean": "5030946125166",
 "p": 310000,
 "d": 243990,
 "stock": 0,
-"sku": "0179"
+"sku": "0179",
+"nombre": "Videojuego F1 23 Ps5 Fisico"
 },
 {
-"ean": "14633381078",
+"ean": "0014633381078",
 "p": 230000,
 "d": 186990,
 "stock": 0,
-"sku": "0306"
+"sku": "0306",
+"nombre": "Dead Space Ps5 Fisico"
 },
 {
 "ean": "4902370535730",
 "p": 399000,
 "d": 324990,
 "stock": 0,
-"sku": "0275"
+"sku": "0275",
+"nombre": "Control Pro Inalámbrico Nintendo Switch Original"
 },
 {
 "ean": "3307216265085",
 "p": 325000,
 "d": 178990,
 "stock": 1,
-"sku": "0257"
+"sku": "0257",
+"nombre": "Prince Of Persia The Lost Crown Ps5 Fisico"
 },
 {
-"ean": "196388866144",
+"ean": "0196388866144",
 "p": 329990,
 "d": 279990,
 "stock": 0,
-"sku": "01018"
+"sku": "01018",
+"nombre": "Videojuego Call Of Duty Modern Warfare 4 Ps5"
 },
 {
-"ean": "887256300692",
+"ean": "0887256300692",
 "p": 139000,
 "d": 79990,
 "stock": 0,
-"sku": "0268"
+"sku": "0268",
+"nombre": "Far Cry 4 Ps4 Fisico"
 },
 {
-"ean": "887256110147",
+"ean": "0887256110147",
 "p": 199000,
 "d": 105990,
 "stock": 0,
-"sku": "0046"
+"sku": "0046",
+"nombre": "Videojuego Creed Valhalla"
 },
 {
 "ean": "4902370548501",
 "p": 2671980,
 "d": 1335990,
 "stock": 0,
-"sku": "0147"
+"sku": "0147",
+"nombre": "Consola Nintendo Switch Oled Neon"
 },
 {
-"ean": "711719025313",
+"ean": "0711719025313",
 "p": 490000,
 "d": 369990,
 "stock": 4,
-"sku": "0681"
+"sku": "0681",
+"nombre": "Control Ps5 Dualsense Edición Limitada Maraton Blanco"
 },
 {
-"ean": "710425673832",
+"ean": "0710425673832",
 "p": 359990,
 "d": 299990,
 "stock": 0,
-"sku": "0711"
+"sku": "0711",
+"nombre": "Videojuego Wwe 2K26 Ps5 Fisico Nuevo"
 },
 {
-"ean": "83717203599",
+"ean": "0083717203599",
 "p": 399000,
 "d": 164990,
 "stock": 0,
-"sku": "0406"
+"sku": "0406",
+"nombre": "Silent Hill 2 Remake Ps5 Fisico"
 },
 {
 "ean": "3512899968011",
 "p": 380000,
 "d": 220900,
 "stock": 0,
-"sku": "0384"
+"sku": "0384",
+"nombre": "Warhammer 40.000 Space Marine 2 Ps5 Fisico"
 },
 {
-"ean": "45496599140",
+"ean": "0045496599140",
 "p": 299000,
 "d": 228900,
 "stock": 0,
-"sku": "0204"
+"sku": "0204",
+"nombre": "Kirbys Return To Dream Land Deluxe Nintendo"
 },
 {
-"ean": "662248926391",
+"ean": "0662248926391",
 "p": 270000,
 "d": 189990,
 "stock": 0,
-"sku": "0189"
+"sku": "0189",
+"nombre": "Nier Automata The End Of The Yorha Edition Nintendo Switch"
 },
 {
-"ean": "45496592660",
+"ean": "0045496592660",
 "p": 290000,
 "d": 208990,
 "stock": 0,
-"sku": "0413"
+"sku": "0413",
+"nombre": "Donkey Kong Country Tropical Freeze Nintendo Switch Físico"
 },
 {
-"ean": "45496593919",
+"ean": "0045496593919",
 "p": 299000,
 "d": 219990,
 "stock": 0,
-"sku": "0132"
+"sku": "0132",
+"nombre": "Videojuego Yoshis Crafted World Nintendo Switch"
 },
 {
-"ean": "722674550604",
+"ean": "0722674550604",
 "p": 289990,
 "d": 225990,
 "stock": 2,
-"sku": "0753"
+"sku": "0753",
+"nombre": "Videojuego Digimon Story Time Stranger Nintendo Switch Fisico"
 },
 {
 "ean": "3391892037975",
 "p": 269990,
 "d": 209990,
 "stock": 4,
-"sku": "0655"
+"sku": "0655",
+"nombre": "Dragon Ball: Sparking! Zero Nintendo Switch"
 },
 {
-"ean": "722674130295",
+"ean": "0722674130295",
 "p": 299000,
 "d": 169990,
 "stock": 1,
-"sku": "0610"
+"sku": "0610",
+"nombre": "Videojuego Little Nightmares 3 Ps5 Fisico"
 },
 {
-"ean": "711719526261",
+"ean": "0711719526261",
 "p": 109990,
 "d": 85990,
 "stock": 3,
-"sku": "0639"
+"sku": "0639",
+"nombre": "Bloodborne Ps4 Playstation Hits"
 },
 {
-"ean": "722674122566",
+"ean": "0722674122566",
 "p": 119990,
 "d": 90990,
 "stock": 3,
-"sku": "0025"
+"sku": "0025",
+"nombre": "Videojuego Dragon Ball Z Kakarot Playstation 4"
 },
 {
 "ean": "3307216257691",
 "p": 129990,
 "d": 96990,
 "stock": 3,
-"sku": "0068"
+"sku": "0068",
+"nombre": "Assassin's Creed Mirage Playstation 4"
 },
 {
-"ean": "454963130982",
+"ean": "0454963130982",
 "p": 299000,
 "d": 209990,
 "stock": 0,
-"sku": "0605"
+"sku": "0605",
+"nombre": "Pokemon Legends Za Nintendo Switch"
 },
 {
-"ean": "662248922225",
+"ean": "0662248922225",
 "p": 129990,
 "d": 102990,
 "stock": 2,
-"sku": "0028"
+"sku": "0028",
+"nombre": "Videojuego Nier Automata Game Of The Yorha Edition Ps4"
 },
 {
 "ean": "7340055385091",
 "p": 1349990,
 "d": 929990,
 "stock": 0,
-"sku": "0900"
+"sku": "0900",
+"nombre": "Parlante Marshall Acton Iii Bluetooth Color Crema Nuevo"
 },
 {
-"ean": "13388933051",
+"ean": "0013388933051",
 "p": 350000,
 "d": 279990,
 "stock": 0,
-"sku": "0833"
+"sku": "0833",
+"nombre": "Videojuego Onimusha Way Of The Sword Switch 2 Fisico"
 },
 {
 "ean": "5026555431880",
 "p": 129990,
 "d": 102990,
 "stock": 9,
-"sku": "0206"
+"sku": "0206",
+"nombre": "Grand Theft Auto V Ps5"
 },
 {
-"ean": "722674122467",
+"ean": "0722674122467",
 "p": 149990,
 "d": 119990,
 "stock": 0,
-"sku": "0064"
+"sku": "0064",
+"nombre": "Elden Ring Ps4 Fisico"
 },
 {
-"ean": "196388560554",
+"ean": "0196388560554",
 "p": 450000,
 "d": 315990,
 "stock": 0,
-"sku": "0542"
+"sku": "0542",
+"nombre": "Indiana Jones And The Great Circle Edición Estándar Para Playstation 5"
 },
 {
-"ean": "45496885850",
+"ean": "0045496885850",
 "p": 2999900,
 "d": 2249990,
 "stock": 0,
-"sku": "0560"
+"sku": "0560",
+"nombre": "Consola Nintendo Switch 2 256 Gb Negro Joycon 2"
 },
 {
-"ean": "45496452681",
+"ean": "0045496452681",
 "p": 1250000,
 "d": 945990,
 "stock": 0,
-"sku": "0557"
+"sku": "0557",
+"nombre": "Consola Nintendo Switch Lite Color Amarillo"
 },
 {
-"ean": "840080503653",
+"ean": "0840080503653",
 "p": 299000,
 "d": 284990,
 "stock": 3,
-"sku": "0587"
+"sku": "0587",
+"nombre": "Amazon Echo Dot 5 Gen Con Alexa Asisente Inteligente Negro"
 },
 {
 "ean": "2210003011547",
 "p": 249990,
 "d": 198990,
 "stock": 0,
-"sku": "0119"
+"sku": "0119",
+"nombre": "Videojuego Super Mario Maker 2 Nintendo Switch"
 },
 {
-"ean": "887256115722",
+"ean": "0887256115722",
 "p": 99990,
 "d": 79990,
 "stock": 1,
-"sku": "0188"
+"sku": "0188",
+"nombre": "Videojuego Just Dance 2024 Nintendo Switch Voucher Para Redimir"
 },
 {
-"ean": "45496593940",
+"ean": "0045496593940",
 "p": 249990,
 "d": 192990,
 "stock": 1,
-"sku": "0503"
+"sku": "0503",
+"nombre": "Videojuego Pokémon Lets Go Pikachu Nintendo Switch"
 },
 {
-"ean": "722674127578",
+"ean": "0722674127578",
 "p": 135000,
 "d": 87990,
 "stock": 0,
-"sku": "0031"
+"sku": "0031",
+"nombre": "Dragon Ball The Breakers Ps4 Fisico"
 },
 {
-"ean": "889842651348",
+"ean": "0889842651348",
 "p": 2899990,
 "d": 2169990,
 "stock": 0,
-"sku": "0818"
+"sku": "0818",
+"nombre": "Consola Xbox Series S  512 GB Blanco Control Inalambrico"
 },
 {
-"ean": "711719021612",
+"ean": "0711719021612",
 "p": 419990,
 "d": 328990,
 "stock": 1,
-"sku": "0680"
+"sku": "0680",
+"nombre": "Control Ps5 Dualsense Hyperpop Techno Rojo"
 },
 {
-"ean": "45496905934",
+"ean": "0045496905934",
 "p": 399000,
 "d": 299990,
 "stock": 1,
-"sku": "0624"
+"sku": "0624",
+"nombre": "Hyrule Warriors Age Of Imprisonment Nintendo Switch 2"
 },
 {
 "ean": "7340055385060",
 "p": 1329990,
 "d": 929990,
 "stock": 0,
-"sku": "01019"
+"sku": "01019",
+"nombre": "Parlante Marshall Acton Iii Bluetooth Negro"
 },
 {
-"ean": "45496905460",
+"ean": "0045496905460",
 "p": 389990,
 "d": 312990,
 "stock": 0,
-"sku": "0543"
+"sku": "0543",
+"nombre": "Mario Kart World Nintendo Switch 2 Fisico"
 },
 {
-"ean": "883929810901",
+"ean": "0883929810901",
 "p": 300000,
 "d": 179990,
 "stock": 1,
-"sku": "0178"
+"sku": "0178",
+"nombre": "Videojuego Mortal Kombat 1 Ps5 Fisico Nuevo"
 },
 {
-"ean": "47875880825",
+"ean": "0047875880825",
 "p": 199000,
 "d": 143990,
 "stock": 3,
-"sku": "0505"
+"sku": "0505",
+"nombre": "Videojuego Crash Bandicoot N. Sane Trilogy Ps4"
 },
 {
-"ean": "887256117177",
+"ean": "0887256117177",
 "p": 305990,
 "d": 259990,
 "stock": 0,
-"sku": "0735"
+"sku": "0735",
+"nombre": "Videojuego Assassins Creed Black Flag Resynced Ps5 Fisico"
 },
 {
-"ean": "710425570322",
+"ean": "0710425570322",
 "p": 119990,
 "d": 90990,
 "stock": 0,
-"sku": "0017"
+"sku": "0017",
+"nombre": "Grand Thef Auto V Premium Edition Ps4 Fisico"
 },
 {
-"ean": "811949035448",
+"ean": "0811949035448",
 "p": 169990,
 "d": 130990,
 "stock": 0,
-"sku": "0123"
+"sku": "0123",
+"nombre": "Videojuego Cuphead Nintendo Switch"
 },
 {
-"ean": "810136671230",
+"ean": "0810136671230",
 "p": 299000,
 "d": 249990,
 "stock": 0,
-"sku": "0409"
+"sku": "0409",
+"nombre": "Cyberpunk 2077 Ultimate Edition Ps5 Fisico"
 },
 {
-"ean": "662248925929",
+"ean": "0662248925929",
 "p": 149990,
 "d": 119990,
 "stock": 1,
-"sku": "0338"
+"sku": "0338",
+"nombre": "Stranger Of Paradise Final Fantasy Origin Ps5 Fisico"
 },
 {
-"ean": "14633742473",
+"ean": "0014633742473",
 "p": 199000,
 "d": 139990,
 "stock": 0,
-"sku": "0158"
+"sku": "0158",
+"nombre": "Star Wars Jedi Fallen Order Ps5 Fisico"
 },
 {
-"ean": "722674130882",
+"ean": "0722674130882",
 "p": 167990,
 "d": 110990,
 "stock": 0,
-"sku": "0304"
+"sku": "0304",
+"nombre": "Dragon Ball Xenoverse 2 Ps5 Fisico"
 },
 {
-"ean": "810136670202",
+"ean": "0810136670202",
 "p": 224000,
 "d": 161990,
 "stock": 2,
-"sku": "0209"
+"sku": "0209",
+"nombre": "The Texas Chain Saw Massacre Ps5 Fisico"
 },
 {
 "ean": "2210003730653",
 "p": 290000,
 "d": 229990,
 "stock": 0,
-"sku": "0517"
+"sku": "0517",
+"nombre": "Pokemon Sword Espada Videojuego"
 },
 {
 "ean": "5051892243513",
 "p": 279000,
 "d": 199990,
 "stock": 0,
-"sku": "0271"
+"sku": "0271",
+"nombre": "Batman Arkham Trilogy Nintendo Switch Fisico"
 },
 {
-"ean": "45496421501",
+"ean": "0045496421501",
 "p": 299000,
 "d": 214890,
 "stock": 0,
-"sku": "0173"
+"sku": "0173",
+"nombre": "Videojuego Bayonetta 3 Nintendo Switch"
 },
 {
-"ean": "711719548829",
+"ean": "0711719548829",
 "p": 299000,
 "d": 196990,
 "stock": 7,
-"sku": "0640"
+"sku": "0640",
+"nombre": "Ghost Of Tsushima Director's Cut Playstation 5"
 },
 {
-"ean": "850055007642",
+"ean": "0850055007642",
 "p": 199990,
 "d": 153990,
 "stock": 0,
-"sku": "0654"
+"sku": "0654",
+"nombre": "Videojuego Hollow Knight Nintendo Switch"
 },
 {
-"ean": "45496594336",
+"ean": "0045496594336",
 "p": 249990,
 "d": 194990,
 "stock": 0,
-"sku": "0738"
+"sku": "0738",
+"nombre": "Videojuego Pikmin 3 Deluxe Nintendo Switch"
 },
 {
-"ean": "14633384161",
+"ean": "0014633384161",
 "p": 250000,
 "d": 178990,
 "stock": 1,
-"sku": "0313"
+"sku": "0313",
+"nombre": "Videojuegos Ufc 5 Playstation 5 Fisico"
 },
 {
-"ean": "711719570295",
+"ean": "0711719570295",
 "p": 250000,
 "d": 169990,
 "stock": 0,
-"sku": "0234"
+"sku": "0234",
+"nombre": "The Last Of Us Part 2 Remastered Ps5 Fisico Euro"
 },
 {
 "ean": "5021290100657",
 "p": 345000,
 "d": 283990,
 "stock": 0,
-"sku": "0636"
+"sku": "0636",
+"nombre": "Dragon Quest I Ii Hd 2D Remake Nintendo Switch Fisico"
 },
 {
-"ean": "454969066996",
+"ean": "0454969066996",
 "p": 399990,
 "d": 306990,
 "stock": 0,
-"sku": "0980"
+"sku": "0980",
+"nombre": "Videojuego Fire Emblem Fortunes Weave Fisico Nintendo Switch 2"
 },
 {
-"ean": "711719541110",
+"ean": "0711719541110",
 "p": 249990,
 "d": 198990,
 "stock": 4,
-"sku": "0688"
+"sku": "0688",
+"nombre": "Videojuego Marvel´S Spider Man Miles Morales Ultimate Edition Ps5 Fisico"
 },
 {
-"ean": "810136673364",
+"ean": "0810136673364",
 "p": 399000,
 "d": 283990,
 "stock": 5,
-"sku": "0561"
+"sku": "0561",
+"nombre": "Cyberpunk 2077 Ultimate Edition Nintendo Switch 2"
 },
 {
 "ean": "4902370554106",
 "p": 399000,
 "d": 289990,
 "stock": 4,
-"sku": "0704"
+"sku": "0704",
+"nombre": "Videojuego Pokémon Pokopia Nintendo Switch 2 Fisico"
 },
 {
 "ean": "5030917236761",
 "p": 215990,
 "d": 159990,
 "stock": 0,
-"sku": "769"
+"sku": "769",
+"nombre": "Crash Bandicoot N. Sane Trilogy Nintendo Switch"
 },
 {
-"ean": "45496883270",
+"ean": "0045496883270",
 "p": 299990,
 "d": 232990,
 "stock": 7,
-"sku": "0995"
+"sku": "0995",
+"nombre": "Consola Portátil Game And Watch The Legend Of Zelda"
 },
 {
-"ean": "198957108983",
+"ean": "0198957108983",
 "p": 359990,
 "d": 289990,
 "stock": 0,
-"sku": "0565"
+"sku": "0565",
+"nombre": "Micro Sd Nintendo Switch Tarjeta Microsd Express 256Gb Nsw Beeasd01b Negro"
 },
 {
-"ean": "69055842973",
+"ean": "0069055842973",
 "p": 250000,
 "d": 179990,
 "stock": 0,
-"sku": "0568"
+"sku": "0568",
+"nombre": "Cepillo de dientes eléctrico ORALB pro series 1 (1  und)"
 },
 {
-"ean": "195166315638",
+"ean": "0195166315638",
 "p": 199000,
 "d": 164990,
 "stock": 0,
-"sku": "0696"
+"sku": "0696",
+"nombre": "Juego De Mesa Monopoly Edición Super Mario Galaxy"
 },
 {
-"ean": "45496886639",
+"ean": "0045496886639",
 "p": 2900000,
 "d": 2529990,
 "stock": 0,
-"sku": "0726"
+"sku": "0726",
+"nombre": "Nintendo Switch 2 Consola Híbrida 7.9 Pulgadas , 4K En Tv, 256Gb."
 },
 {
-"ean": "887256106492",
+"ean": "0887256106492",
 "p": 83000,
 "d": 70990,
 "stock": 0,
-"sku": "0267"
+"sku": "0267",
+"nombre": "Immortals Fenix Rising Ps4 Fisico"
 },
 {
 "ean": "5051892238601",
 "p": 275000,
 "d": 220990,
 "stock": 0,
-"sku": "0168"
+"sku": "0168",
+"nombre": "Hogwarts Legacy Nintendo Switch Fisico"
 },
 {
-"ean": "810136672886",
+"ean": "0810136672886",
 "p": 350000,
 "d": 235990,
 "stock": 0,
-"sku": "0481"
+"sku": "0481",
+"nombre": "Sniper Elite Resistance Ps5 Fisico"
 },
 {
-"ean": "887256114015",
+"ean": "0887256114015",
 "p": 199000,
 "d": 169990,
 "stock": 0,
-"sku": "0216"
+"sku": "0216",
+"nombre": "Avatar Frontiers Of Pandora Ps5 Fisico"
 },
 {
 "ean": "4595056409014",
 "p": 299000,
 "d": 225990,
 "stock": 0,
-"sku": "0508"
+"sku": "0508",
+"nombre": "Lollipop Chainsaw Repop Ps5 Fisico"
 },
 {
-"ean": "45496599638",
+"ean": "0045496599638",
 "p": 275000,
 "d": 215990,
 "stock": 0,
-"sku": "0131"
+"sku": "0131",
+"nombre": "Super Mario Rpg Nintendo Switch Fisico"
 },
 {
-"ean": "662248923314",
+"ean": "0662248923314",
 "p": 229000,
 "d": 189990,
 "stock": 0,
-"sku": "0056"
+"sku": "0056",
+"nombre": "Dying Light 2 Stay Human Ps4 Fisico Nuevo"
 },
 {
 "ean": "5021290095144",
 "p": 230000,
 "d": 169990,
 "stock": 0,
-"sku": "0302"
+"sku": "0302",
+"nombre": "Crisis Core Final Fantasy Vii Reunion Ps5 Fisico"
 },
 {
-"ean": "810086924806",
+"ean": "0810086924806",
 "p": 299990,
 "d": 237990,
 "stock": 2,
-"sku": "0830"
+"sku": "0830",
+"nombre": "Videojuego Resonance A Plague Tale Legacy Ps5 Fisico"
 },
 {
-"ean": "850070166256",
+"ean": "0850070166256",
 "p": 250000,
 "d": 197990,
 "stock": 0,
-"sku": "0611"
+"sku": "0611",
+"nombre": "Videojuego Ninja Gaiden Ragebound Ps5 Fisico"
 },
 {
-"ean": "662248928197",
+"ean": "0662248928197",
 "p": 299000,
 "d": 230990,
 "stock": 0,
-"sku": "0603"
+"sku": "0603",
+"nombre": "Final Fantasy Tactics Ps5 Fisico"
 },
 {
-"ean": "14633384888",
+"ean": "0014633384888",
 "p": 379900,
 "d": 219990,
 "stock": 0,
-"sku": "0395"
+"sku": "0395",
+"nombre": "Ea Sports Fc 25 Ps4 Fisico"
 },
 {
-"ean": "47875103962",
+"ean": "0047875103962",
 "p": 317000,
 "d": 254990,
 "stock": 0,
-"sku": "0107"
+"sku": "0107",
+"nombre": "Diablo Iv Standard Edition Ps5 Físico"
 },
 {
-"ean": "730865220335",
+"ean": "0730865220335",
 "p": 224000,
 "d": 193899,
 "stock": 0,
-"sku": "0114"
+"sku": "0114",
+"nombre": "Persona 5 Strikers Nintendo Switch Fisico"
 },
 {
-"ean": "710425670633",
+"ean": "0710425670633",
 "p": 265000,
 "d": 155990,
 "stock": 0,
-"sku": "0174"
+"sku": "0174",
+"nombre": "Wwe 2K23 Ps5 Fisico"
 },
 {
-"ean": "884095218775",
+"ean": "0884095218775",
 "p": 299000,
 "d": 214990,
 "stock": 0,
-"sku": "0487"
+"sku": "0487",
+"nombre": "Lego Horizon Adventures Nintendo Switch Fisico"
 },
 {
-"ean": "45496885311",
+"ean": "0045496885311",
 "p": 399000,
 "d": 259990,
 "stock": 3,
-"sku": "0638"
+"sku": "0638",
+"nombre": "Metroid Prime 4: Beyond Nintendo Switch 2"
 },
 {
-"ean": "887256039004",
+"ean": "0887256039004",
 "p": 159990,
 "d": 79990,
 "stock": 0,
-"sku": "0741"
+"sku": "0741",
+"nombre": "Far Cry New Dawn Playstation 4"
 },
 {
-"ean": "887256039387",
+"ean": "0887256039387",
 "p": 199000,
 "d": 105990,
 "stock": 0,
-"sku": "0521"
+"sku": "0521",
+"nombre": "Videojuego Assassins Creed 3 Remasterizado Ps4 Fisico"
 },
 {
-"ean": "13388560776",
+"ean": "0013388560776",
 "p": 209000,
 "d": 119990,
 "stock": 0,
-"sku": "0048"
+"sku": "0048",
+"nombre": "Resident Evil Village Estandar Ps4 Fisico"
 },
 {
-"ean": "819335020894",
+"ean": "0819335020894",
 "p": 170000,
 "d": 115990,
 "stock": 0,
-"sku": "0081"
+"sku": "0081",
+"nombre": "Alex Kidd In Miracle World Dx Ps5 Fisico"
 },
 {
 "ean": "5055060904961",
 "p": 199000,
 "d": 149990,
 "stock": 0,
-"sku": "0667"
+"sku": "0667",
+"nombre": "Videojuego Monster Hunter Wilds Ps5 Fisico"
 },
 {
-"ean": "662248921556",
+"ean": "0662248921556",
 "p": 150000,
 "d": 87990,
 "stock": 0,
-"sku": "0689"
+"sku": "0689",
+"nombre": "Videojuego Just Cause 4 Day One Edition Ps4 Fisico"
 },
 {
 "ean": "2210003569024",
 "p": 199000,
 "d": 150990,
 "stock": 0,
-"sku": "0523"
+"sku": "0523",
+"nombre": "Videojuego Call Of Duty Modern Warfare Remastered Ps4 Fisico"
 },
 {
-"ean": "710425578687",
+"ean": "0710425578687",
 "p": 199000,
 "d": 108990,
 "stock": 0,
-"sku": "0206"
+"sku": "0206",
+"nombre": "Juego Cuando Un Joven Estafador Callejero Sin Ref"
 },
 {
-"ean": "810086922222",
+"ean": "0810086922222",
 "p": 199000,
 "d": 119990,
 "stock": 0,
-"sku": "0059"
+"sku": "0059",
+"nombre": "Hot Wheels Unleashed 2 Turbocharged Ps4 Fisico"
 },
 {
 "ean": "2210002999716",
 "p": 199000,
 "d": 129990,
 "stock": 0,
-"sku": "0013"
+"sku": "0013",
+"nombre": "Sonic Forces Ps4 Fisico"
 },
 {
-"ean": "711719529958",
+"ean": "0711719529958",
 "p": 250000,
 "d": 146990,
 "stock": 0,
-"sku": "0044"
+"sku": "0044",
+"nombre": "Videojuego Spider Man Game Of The Year Edition Ps4 Fisico"
 },
 {
 "ean": "5026555428316",
 "p": 230000,
 "d": 160990,
 "stock": 1,
-"sku": "0033"
+"sku": "0033",
+"nombre": "Mafia Trilogy Ps4 Fisico"
 },
 {
 "ean": "IZ20001403785",
 "p": 299000,
 "d": 229990,
 "stock": 0,
-"sku": "0814"
+"sku": "0814",
+"nombre": "Videojuego Halo Campaign Evolved Ps5 Fisico"
 },
 {
-"ean": "887256116781",
+"ean": "0887256116781",
 "p": 150000,
 "d": 84990,
 "stock": 0,
-"sku": "0738"
+"sku": "0738",
+"nombre": "Videojuego Just Dance 2025 Limited Edition Voucher Para Redimir Ps5"
 },
 {
-"ean": "711719519102",
+"ean": "0711719519102",
 "p": 250000,
 "d": 183990,
 "stock": 0,
-"sku": "0019"
+"sku": "0019",
+"nombre": "The Last Of Us Part 2 Ps4 Fisico"
 },
 {
-"ean": "819976029997",
+"ean": "0819976029997",
 "p": 250000,
 "d": 175990,
 "stock": 0,
-"sku": "0504"
+"sku": "0504",
+"nombre": "Contra Anniversary Collection Ps4 Fisico"
 },
 {
-"ean": "662248928326",
+"ean": "0662248928326",
 "p": 355000,
 "d": 239990,
 "stock": 0,
-"sku": "0646"
+"sku": "0646",
+"nombre": "Videojuego Final Fantasy Vii Remake & Rebirth Twin Pack Ps5 Fisico"
 },
 {
-"ean": "711719506027",
+"ean": "0711719506027",
 "p": 150000,
 "d": 105990,
 "stock": 2,
-"sku": "0265"
+"sku": "0265",
+"nombre": "Videojuego Death Stranding Playstation 4"
 },
 {
-"ean": "883929843565",
+"ean": "0883929843565",
 "p": 339990,
 "d": 279990,
 "stock": 0,
-"sku": "01018"
+"sku": "01018",
+"nombre": "Videojuego Lego Batman: Legacy Of The Dark Knight Standard Edition Para Nintendo Switch"
 },
 {
-"ean": "710425577031",
+"ean": "0710425577031",
 "p": 150000,
 "d": 104990,
 "stock": 0,
-"sku": "0713"
+"sku": "0713",
+"nombre": "Mafia Definitive Edition Ps4"
 },
 {
-"ean": "45496885946",
+"ean": "0045496885946",
 "p": 399990,
 "d": 199990,
 "stock": 3,
-"sku": "0722"
+"sku": "0722",
+"nombre": "Camara Nintendo Switch Cámara Para Nintendo 2 Beeacnska Negro"
 },
 {
-"ean": "887256028398",
+"ean": "0887256028398",
 "p": 150000,
 "d": 99990,
 "stock": 0,
-"sku": "0992"
+"sku": "0992",
+"nombre": "Videojuego Assassins Creed Origins Ps4"
 },
 {
-"ean": "45496510794",
+"ean": "0045496510794",
 "p": 255000,
 "d": 209990,
 "stock": 0,
-"sku": "0212"
+"sku": "0212",
+"nombre": "Pokemon Scarlet Nintendo Switch Fisico"
 },
 {
-"ean": "887256090630",
+"ean": "0887256090630",
 "p": 150000,
 "d": 72990,
 "stock": 1,
-"sku": "0002"
+"sku": "0002",
+"nombre": "Watch Dogs Legion Ps4 Fisico"
 },
 {
-"ean": "83717203674",
+"ean": "0083717203674",
 "p": 250000,
 "d": 188990,
 "stock": 5,
-"sku": "0832"
+"sku": "0832",
+"nombre": "Juego Metal Gear Solid Master Ps5 N/A"
 },
 {
-"ean": "810136673951",
+"ean": "0810136673951",
 "p": 350000,
 "d": 256990,
 "stock": 2,
-"sku": "0665"
+"sku": "0665",
+"nombre": "Videojuego Jurassic World Evolution 3 Ps5 Fisico"
 },
 {
 "ean": "5055060905722",
 "p": 199000,
 "d": 109990,
 "stock": 1,
-"sku": "0432"
+"sku": "0432",
+"nombre": "Resident Evil 2 Ps5 Fisico"
 },
 {
-"ean": "812303015311",
+"ean": "0812303015311",
 "p": 199000,
 "d": 139990,
 "stock": 1,
-"sku": "0538"
+"sku": "0538",
+"nombre": "Overcooked All You Can Eat Ps4 Fisico"
 },
 {
-"ean": "196388570720",
+"ean": "0196388570720",
 "p": 149990,
 "d": 119990,
 "stock": 3,
-"sku": "0563"
+"sku": "0563",
+"nombre": "Doom Eternal Ps4 Fisico"
 },
 {
 "ean": "5051892238090",
 "p": 179990,
 "d": 136990,
 "stock": 6,
-"sku": "0176"
+"sku": "0176",
+"nombre": "Hogwarts Legacy Ps5 Fisico"
 },
 {
 "ean": "5051892226141",
 "p": 250000,
 "d": 139990,
 "stock": 5,
-"sku": "0479"
+"sku": "0479",
+"nombre": "Batman Arkham Collection Ps4 Fisico"
 },
 {
 "ean": "5030917269752",
 "p": 199000,
 "d": 159990,
 "stock": 0,
-"sku": "0030"
+"sku": "0030",
+"nombre": "Ctr Crash Team Racing Nitro Fueled Ps4 Fisico"
 },
 {
-"ean": "887256110116",
+"ean": "0887256110116",
 "p": 129990,
 "d": 102990,
 "stock": 2,
-"sku": "0046"
+"sku": "0046",
+"nombre": "Videojuego Assassins Creed Valhalla Playstation 4 Fisico"
 },
 {
-"ean": "45496596958",
+"ean": "0045496596958",
 "p": 299990,
 "d": 234990,
 "stock": 0,
-"sku": "0648"
+"sku": "0648",
+"nombre": "Videojuego Xenoblade Chronicles Definitive Edition Nintendo Switch Fisico"
 },
 {
 "ean": "IZ20001450997",
 "p": 999990,
 "d": 899990,
 "stock": 0,
-"sku": "01025"
+"sku": "01025",
+"nombre": "Disco Ssd Ps5 Fanxiang S880r 1Tb Pcie 4.0 Nvme Con Disipador De Calor"
 },
 {
-"ean": "860000154147",
+"ean": "0860000154147",
 "p": 179990,
 "d": 136990,
 "stock": 2,
-"sku": "0518"
+"sku": "0518",
+"nombre": "Cooking Mama Cookstar Nintendo Switch Fisico"
 },
 {
 "ean": "4710782158504",
 "p": 350000,
 "d": 249990,
 "stock": 4,
-"sku": "0717"
+"sku": "0717",
+"nombre": "Videojuego Fatal Frame Maiden Of Black Water Ps4 Fisico"
 },
 {
 "ean": "4902370551624",
 "p": 249990,
 "d": 192990,
 "stock": 2,
-"sku": "0229"
+"sku": "0229",
+"nombre": "Videojuego Pikmin 1 + 2 Nintendo Switch Fisico"
 },
 {
 "ean": "5030917236730",
 "p": 179990,
 "d": 136990,
 "stock": 0,
-"sku": "0440"
+"sku": "0440",
+"nombre": "Crash Bandicoot N Sane Trilogy Nintendo Switch Fisico"
 },
 {
-"ean": "45496597955",
+"ean": "0045496597955",
 "p": 249990,
 "d": 192990,
 "stock": 0,
-"sku": "0135"
+"sku": "0135",
+"nombre": "Videojuego Kirby And The Forgotten Land Nintendo Switch"
 },
 {
-"ean": "14633385267",
+"ean": "0014633385267",
 "p": 350000,
 "d": 197990,
 "stock": 0,
-"sku": "0602"
+"sku": "0602",
+"nombre": "Video Juegos Juego Fisico Nintendo Switch Sin Ref"
 },
 {
-"ean": "617885016035",
+"ean": "0617885016035",
 "p": 399000,
 "d": 349990,
 "stock": 0,
-"sku": "0660"
+"sku": "0660",
+"nombre": "Joycon Rojo Azul Original"
 },
 {
-"ean": "840080527079",
+"ean": "0840080527079",
 "p": 299000,
 "d": 249990,
 "stock": 0,
-"sku": "0588"
+"sku": "0588",
+"nombre": "Amazon Altavoz Inteligente Echo Dot De 5Ta Generación (Azul)"
 },
 {
-"ean": "883929243440",
+"ean": "0883929243440",
 "p": 199000,
 "d": 109990,
 "stock": 2,
-"sku": "0733"
+"sku": "0733",
+"nombre": "Videojuego Lego Batman 2 Dc Super Heroes Ps3 Fisico"
 },
 {
-"ean": "810136671872",
+"ean": "0810136671872",
 "p": 225000,
 "d": 175990,
 "stock": 0,
-"sku": "0403"
+"sku": "0403",
+"nombre": "Tomb Raider I Iii Remasterizado Ps5 Fisico"
 },
 {
-"ean": "196388561179",
+"ean": "0196388561179",
 "p": 399000,
 "d": 334990,
 "stock": 0,
-"sku": "0532"
+"sku": "0532",
+"nombre": "Doom The Dark Ages Ps5 Fisico"
 },
 {
-"ean": "710425672989",
+"ean": "0710425672989",
 "p": 299000,
 "d": 225990,
 "stock": 0,
-"sku": "0558"
+"sku": "0558",
+"nombre": "Wwe 2K25 Ps4 Fisico"
 },
 {
-"ean": "662248928098",
+"ean": "0662248928098",
 "p": 299000,
 "d": 239990,
 "stock": 1,
-"sku": "0663"
+"sku": "0663",
+"nombre": "Videojuego Final Fantasy I Vi Collection Edicion Aniversario Ps4 Fisico"
 },
 {
-"ean": "710425578007",
+"ean": "0710425578007",
 "p": 219000,
 "d": 148990,
 "stock": 1,
-"sku": "0055"
+"sku": "0055",
+"nombre": "Tiny Tina´S Wonderlands Ps4 Fisico"
 },
 {
-"ean": "10086632989",
+"ean": "0010086632989",
 "p": 275000,
 "d": 199990,
 "stock": 1,
-"sku": "0233"
+"sku": "0233",
+"nombre": "Like A Dragon: Islike A Dragon Ishin Ps5 Fisico! Ps4 Sega"
 },
 {
-"ean": "730865220830",
+"ean": "0730865220830",
 "p": 385000,
 "d": 210990,
 "stock": 1,
-"sku": "0405"
+"sku": "0405",
+"nombre": "Metaphor Refantazio Ps5 Fisico"
 },
 {
-"ean": "815820025221",
+"ean": "0815820025221",
 "p": 2200000,
 "d": 1789990,
 "stock": 0,
-"sku": "0589"
+"sku": "0589",
+"nombre": "Oculus Meta Quest 3S 128Gb"
 },
 {
-"ean": "810086924684",
+"ean": "0810086924684",
 "p": 299990,
 "d": 239990,
 "stock": 2,
-"sku": "0826"
+"sku": "0826",
+"nombre": "Granblue Fantasy Relink Endless Ragnarok Para Nintendo Switch 2"
 },
 {
-"ean": "14633385984",
+"ean": "0014633385984",
 "p": 339990,
 "d": 273990,
 "stock": 1,
-"sku": "01020"
+"sku": "01020",
+"nombre": "Videojuego Ea Sports Fc 27 Ps4 Fisico"
 },
 {
-"ean": "815820025832",
+"ean": "0815820025832",
 "p": 2400000,
 "d": 1759990,
 "stock": 0,
-"sku": "0652"
+"sku": "0652",
+"nombre": "Lentes Realidad Virtual Meta Oculus Quest 3S 256Gb Blanco"
 },
 {
-"ean": "195950853216",
+"ean": "0195950853216",
 "p": 3990000,
 "d": 3389990,
 "stock": 0,
-"sku": "0818"
+"sku": "0818",
+"nombre": "Macbook Neo 2026 13 Pulgadas Color Indigo 8Gb Memoria Ram 512Gb Almacenamiento Ssd"
 },
 {
-"ean": "45496905989",
+"ean": "0045496905989",
 "p": 399000,
 "d": 295990,
 "stock": 0,
-"sku": "0606"
+"sku": "0606",
+"nombre": "Pokemon Legends: Z A Nintendo Switch 2"
 },
 {
-"ean": "887256116286",
+"ean": "0887256116286",
 "p": 149990,
 "d": 119990,
 "stock": 8,
-"sku": "0506"
+"sku": "0506",
+"nombre": "Assassin S Creed Shadows Playstation 5"
 },
 {
-"ean": "45496906023",
+"ean": "0045496906023",
 "p": 399000,
 "d": 299990,
 "stock": 0,
-"sku": "0653"
+"sku": "0653",
+"nombre": "Juego De Video Animal Crossing New Horizons Nintendo Switch Nxspacbad"
 },
 {
 "ean": "4902370551938",
 "p": 249990,
 "d": 192990,
 "stock": 2,
-"sku": "0316"
+"sku": "0316",
+"nombre": "Luigis Mansion 2 Hd Nintendo Switch Fisico"
 },
 {
 "ean": "5030917294228",
 "p": 179990,
 "d": 136990,
 "stock": 3,
-"sku": "0485"
+"sku": "0485",
+"nombre": "Crash Bandicoot 4 It's About Time Nintendo Switch"
 },
 {
-"ean": "711719023937",
+"ean": "0711719023937",
 "p": 4299990,
 "d": 3849990,
 "stock": 2,
-"sku": "3"
+"sku": "3",
+"nombre": "Consola De Video Juego Ps5 Estandar 1 TB Blanco Cont inalám, Cupón de juego GT7 y ASTRO BOT"
 },
 {
-"ean": "711719021629",
+"ean": "0711719021629",
 "p": 419990,
 "d": 328990,
 "stock": 3,
-"sku": "0676"
+"sku": "0676",
+"nombre": "Control Inalámbrico Dualsense Remix Green Sony Ps5 Nuevo"
 },
 {
 "ean": "4948872415934",
 "p": 3499999,
 "d": 3043890,
 "stock": 0,
-"sku": "0282"
+"sku": "0282",
+"nombre": "Consola Playstation 5 Slim De Disco 1Tb"
 },
 {
-"ean": "814290017552",
+"ean": "0814290017552",
 "p": 190000,
 "d": 119990,
 "stock": 0,
-"sku": "0026"
+"sku": "0026",
+"nombre": "Kena Bridge Of Spirits Deluxe Edition Ps4 Fisico"
 },
 {
-"ean": "195950086232",
+"ean": "0195950086232",
 "p": 2569000,
 "d": 2029990,
 "stock": 0,
-"sku": "0652"
+"sku": "0652",
+"nombre": "Ipad 11 Gen A16 128 Gb 2025 Blanco Silver"
 },
 {
-"ean": "887256117115",
+"ean": "0887256117115",
 "p": 250000,
 "d": 179990,
 "stock": 0,
-"sku": "0648"
+"sku": "0648",
+"nombre": "Videojuego Avatar Frontiers Of Pandora Edición From The Ashes Para"
 },
 {
-"ean": "45496596408",
+"ean": "0045496596408",
 "p": 249990,
 "d": 192990,
 "stock": 2,
-"sku": "0130"
+"sku": "0130",
+"nombre": "Videojuego Luigis Mansion 3 Nintendo Switch"
 },
 {
-"ean": "45496420277",
+"ean": "0045496420277",
 "p": 249990,
 "d": 192990,
 "stock": 5,
-"sku": "0133"
+"sku": "0133",
+"nombre": "Mario Kart 8 Deluxe Nintendo Switch Fisico"
 },
 {
-"ean": "45496597825",
+"ean": "0045496597825",
 "p": 299000,
 "d": 229990,
 "stock": 1,
-"sku": "0115"
+"sku": "0115",
+"nombre": "Videojuego Pokémon Brilliant Diamond Nintendo Switch"
 },
 {
-"ean": "673419425377",
+"ean": "0673419425377",
 "p": 1499990,
 "d": 839990,
 "stock": 0,
-"sku": "0710"
+"sku": "0710",
+"nombre": "LEGO Trofeo Oficial Copa Mundial Fifa Juguete para Armar"
 },
 {
 "ean": "2210003578071",
 "p": 199000,
 "d": 106990,
 "stock": 0,
-"sku": "0622"
+"sku": "0622",
+"nombre": "Need For Speed Heat Ps4 Juego Playstation 4"
 },
 {
-"ean": "887256015978",
+"ean": "0887256015978",
 "p": 150000,
 "d": 95990,
 "stock": 0,
-"sku": "0773"
+"sku": "0773",
+"nombre": "Videojuego Farcry Primal Ps4 Fisico"
 },
 {
-"ean": "711719022879",
+"ean": "0711719022879",
 "p": 399000,
 "d": 299990,
 "stock": 1,
-"sku": "0719"
+"sku": "0719",
+"nombre": "Videjuego Saros Ps5 Fisico"
 },
 {
 "ean": "4902370554175",
 "p": 399000,
 "d": 309990,
 "stock": 3,
-"sku": "0727"
+"sku": "0727",
+"nombre": "Videojuego Yoshi And The Mysterious Book Nintendo Switch 2 Fisico"
 },
 {
-"ean": "722674130875",
+"ean": "0722674130875",
 "p": 199000,
 "d": 134990,
 "stock": 0,
-"sku": "0167"
+"sku": "0167",
+"nombre": "Dragon Ball Z Kakarot Ps5 Fisico"
 },
 {
 "ean": "7226741306390",
 "p": 250000,
 "d": 175990,
 "stock": 3,
-"sku": "0530"
+"sku": "0530",
+"nombre": "Elden Ring Ps5 Nightreign Fisico"
 },
 {
 "ean": "3307216024644",
 "p": 109990,
 "d": 85990,
 "stock": 2,
-"sku": "0027"
+"sku": "0027",
+"nombre": "The Crew 2 Ps4 Fisico"
 },
 {
 "ean": "5035228125421",
 "p": 250000,
 "d": 159990,
 "stock": 0,
-"sku": "0629"
+"sku": "0629",
+"nombre": "Videojuego Fc 26 Nintendo Switch 2"
 },
 {
-"ean": "619659219505",
+"ean": "0619659219505",
 "p": 999990,
 "d": 819990,
 "stock": 1,
-"sku": "01021"
+"sku": "01021",
+"nombre": "Memoria Microsd Express Card 512Gb Sandisk Switch 2"
 },
 {
-"ean": "883929735464",
+"ean": "0883929735464",
 "p": 190000,
 "d": 129990,
 "stock": 4,
-"sku": "0020"
+"sku": "0020",
+"nombre": "Videojuego Mortal Kombat 11 Ultimate Playstation 4"
 },
 {
 "ean": "4902370551150",
 "p": 299000,
 "d": 226990,
 "stock": 0,
-"sku": "0230"
+"sku": "0230",
+"nombre": "Pikmin 4 Nintendo Switch Fisico"
 },
 {
-"ean": "722674121750",
+"ean": "0722674121750",
 "p": 195000,
 "d": 114990,
 "stock": 1,
-"sku": "0041"
+"sku": "0041",
+"nombre": "Videojuego Little Nightmares 2 Ps4 Fisico"
 },
 {
 "ean": "5026555071055",
 "p": 179990,
 "d": 141990,
 "stock": 3,
-"sku": "01045"
+"sku": "01045",
+"nombre": "Red Dead Redemption Nintendo Switch Fisico"
 },
 {
-"ean": "711719028307",
+"ean": "0711719028307",
 "p": 329990,
 "d": 269990,
 "stock": 4,
-"sku": "0900"
+"sku": "0900",
+"nombre": "Videojuego Marvel Wolverine Ps5 N/A"
 },
 {
-"ean": "722674130707",
+"ean": "0722674130707",
 "p": 350000,
 "d": 269990,
 "stock": 0,
-"sku": "0822"
+"sku": "0822",
+"nombre": "Videojuego Captain Tsubasa Ii World Fighters Ps5 Fisico"
 },
 {
-"ean": "45496906511",
+"ean": "0045496906511",
 "p": 359990,
 "d": 289990,
 "stock": 0,
-"sku": "0759"
+"sku": "0759",
+"nombre": "Videojuego Xenoblade Chronicles Definitive Edition Switch 2 Fisico"
 },
 {
-"ean": "196388879847",
+"ean": "0196388879847",
 "p": 359990,
 "d": 309990,
 "stock": 0,
-"sku": "01019"
+"sku": "01019",
+"nombre": "Videojuego Call Of Duty Modern Warfare 4 Switch 2 Código En Caja Nuevo"
 },
 {
-"ean": "711719967507",
+"ean": "0711719967507",
 "p": 199000,
 "d": 122990,
 "stock": 2,
-"sku": "0803"
+"sku": "0803",
+"nombre": "Juego Ps4 Uncharted The Lost Legacy Playstation Hits"
 },
 {
-"ean": "711719541134",
+"ean": "0711719541134",
 "p": 199990,
 "d": 158990,
 "stock": 2,
-"sku": "0782"
+"sku": "0782",
+"nombre": "Videojuego Demons Souls Ps5 Fisico"
 },
 {
 "ean": "5055060952764",
 "p": 119990,
 "d": 90990,
 "stock": 2,
-"sku": "0082"
+"sku": "0082",
+"nombre": "Resident Evil Village Estandar Ps5 Fisico"
 },
 {
-"ean": "722674551045",
+"ean": "0722674551045",
 "p": 350000,
 "d": 274990,
 "stock": 2,
-"sku": "0788"
+"sku": "0788",
+"nombre": "Videojuego Digimon Story Time Stranger Nintendo Switch 2 Fisico"
 },
 {
-"ean": "45496314309",
+"ean": "0045496314309",
 "p": 299990,
 "d": 238990,
 "stock": 4,
-"sku": "0999"
+"sku": "0999",
+"nombre": "Videojuego Splatoon Raiders Switch 2 Fisico"
 },
 {
-"ean": "45496961268",
+"ean": "0045496961268",
 "p": 399000,
 "d": 304990,
 "stock": 5,
-"sku": "0637"
+"sku": "0637",
+"nombre": "Videojuego Kirby Air Riders Nintendo Switch 2 Fisico"
 },
 {
 "ean": "2210000340800",
 "p": 150000,
 "d": 107990,
 "stock": 3,
-"sku": "0169"
+"sku": "0169",
+"nombre": "Batman Arkham Knight Ps4 Fisico"
 },
 {
-"ean": "722674130172",
+"ean": "0722674130172",
 "p": 190000,
 "d": 129990,
 "stock": 0,
-"sku": "0182"
+"sku": "0182",
+"nombre": "Naruto X Boruto Ultimate Ninja Storm Connections Ps5 Fisico"
 },
 {
-"ean": "711719572701",
+"ean": "0711719572701",
 "p": 390000,
 "d": 335990,
 "stock": 0,
-"sku": "0421"
+"sku": "0421",
+"nombre": "Control Inalámbrico Ps5 Dualsense Sterling Silver (Plata Esterlina) Nuevo"
 },
 {
-"ean": "662248927619",
+"ean": "0662248927619",
 "p": 299000,
 "d": 245990,
 "stock": 0,
-"sku": "0262"
+"sku": "0262",
+"nombre": "Videojuego Final Fantasy Vii Rebirth Ps5 Fisico"
 },
 {
 "ean": "5060968300340",
 "p": 240000,
 "d": 169990,
 "stock": 0,
-"sku": "0272"
+"sku": "0272",
+"nombre": "Avatar The Last Airbender Quest For Balance Ps5 Fisico"
 },
 {
-"ean": "811949035479",
+"ean": "0811949035479",
 "p": 149990,
 "d": 119990,
 "stock": 3,
-"sku": "0029"
+"sku": "0029",
+"nombre": "Cuphead Playstation 4"
 },
 {
-"ean": "710425673344",
+"ean": "0710425673344",
 "p": 330000,
 "d": 194990,
 "stock": 0,
-"sku": "0567"
+"sku": "0567",
+"nombre": "Mafia The Old Country Ps5 Fisico"
 },
 {
-"ean": "45496599751",
+"ean": "0045496599751",
 "p": 249990,
 "d": 192990,
 "stock": 2,
-"sku": "0658"
+"sku": "0658",
+"nombre": "Princess Peach: ¡Showtime! Nintendo Switch"
 },
 {
 "ean": "3391892028669",
 "p": 250000,
 "d": 146990,
 "stock": 0,
-"sku": "0256"
+"sku": "0256",
+"nombre": "Tekken 8 Playstation 5 Ps5 Latam"
 },
 {
-"ean": "711719574330",
+"ean": "0711719574330",
 "p": 389990,
 "d": 304990,
 "stock": 3,
-"sku": "0278"
+"sku": "0278",
+"nombre": "Control Inalámbrico Dualsense Galactic Purple Ps5 Original"
 },
 {
-"ean": "400064140979",
+"ean": "0400064140979",
 "p": 450000,
 "d": 340990,
 "stock": 0,
-"sku": "0549"
+"sku": "0549",
+"nombre": "The Legend Of Zelda Tears Of The Kingdom Nintendo Switch 2 Fisico"
 },
 {
-"ean": "812303015427",
+"ean": "0812303015427",
 "p": 189990,
 "d": 147990,
 "stock": 4,
-"sku": "0554"
+"sku": "0554",
+"nombre": "Overcooked All You Can Eat Nintendo Switch Fisico"
 },
 {
-"ean": "14633385908",
+"ean": "0014633385908",
 "p": 259990,
 "d": 204990,
 "stock": 0,
-"sku": "0830"
+"sku": "0830",
+"nombre": "Juego Ea Sports Fc 27 Ps5 N/A"
 },
 {
 "ean": "5026555438865",
 "p": 390000,
 "d": 189990,
 "stock": 2,
-"sku": "0631"
+"sku": "0631",
+"nombre": "Borderlands 4 Playstation 5"
 },
 {
-"ean": "41604405839",
+"ean": "0041604405839",
 "p": 250000,
 "d": 169990,
 "stock": 0,
-"sku": "0569"
+"sku": "0569",
+"nombre": "Termo Stanley Iceflow Flip Straw Tumbler 30 Oz Color Ciruela"
 },
 {
-"ean": "192995432505",
+"ean": "0192995432505",
 "p": 199000,
 "d": 139990,
 "stock": 0,
-"sku": "0693"
+"sku": "0693",
+"nombre": "Figura Super Mario Bros Galaxy Movie Nintendo"
 },
 {
 "ean": "4210201445746",
 "p": 299000,
 "d": 199900,
 "stock": 0,
-"sku": "0583"
+"sku": "0583",
+"nombre": "Cepillo de dientes eléctrico ORALB pro series 2 (1  und)"
 },
 {
 "ean": "8719706023757",
 "p": 975000,
 "d": 899990,
 "stock": 0,
-"sku": "0144"
+"sku": "0144",
+"nombre": "Tarjeta De Expansion Seagate Xbox Series 1Tb"
 },
 {
 "ean": "IZ20001167347",
 "p": 76000,
 "d": 35990,
 "stock": 0,
-"sku": "0251"
+"sku": "0251",
+"nombre": "Estuche Rigido Nintendo Switch Oled Color Azul"
 },
 {
-"ean": "45496590444",
+"ean": "0045496590444",
 "p": 330000,
 "d": 214890,
 "stock": 0,
-"sku": "0439"
+"sku": "0439",
+"nombre": "Videojuego 1 2 Switch Nintendo Fisico"
 },
 {
 "ean": "3512899957817",
 "p": 199000,
 "d": 169990,
 "stock": 3,
-"sku": "0294"
+"sku": "0294",
+"nombre": "Videojuego Snowrunner Ps5 Fisico"
 },
 {
-"ean": "13388580347",
+"ean": "0013388580347",
 "p": 399990,
 "d": 309990,
 "stock": 0,
-"sku": "0821"
+"sku": "0821",
+"nombre": "Videojuego Onimusha Way Of The Sword Steelbook Edition Ps5 Fisico"
 },
 {
-"ean": "13388934164",
+"ean": "0013388934164",
 "p": 350000,
 "d": 279990,
 "stock": 0,
-"sku": "0820"
+"sku": "0820",
+"nombre": "Videojuego Onimusha Way Of The Sword Ps5 Fisico"
 },
 {
-"ean": "196388816514",
+"ean": "0196388816514",
 "p": 399000,
 "d": 339990,
 "stock": 0,
-"sku": "0715"
+"sku": "0715",
+"nombre": "Videojuego Indiana Jones And The Great Circle Nintendo Switch 2 Físico"
 },
 {
-"ean": "83717202233",
+"ean": "0083717202233",
 "p": 199000,
 "d": 110990,
 "stock": 0,
-"sku": "0675"
+"sku": "0675",
+"nombre": "Videojuego Silent Hill Hd Collection Ps3 Fisico"
 },
 {
 "ean": "5021290101432",
 "p": 350000,
 "d": 249990,
 "stock": 2,
-"sku": "0657"
+"sku": "0657",
+"nombre": "Octopath Traveler 0 Nintendo Switch"
 },
 {
-"ean": "14633382037",
+"ean": "0014633382037",
 "p": 199000,
 "d": 119990,
 "stock": 3,
-"sku": "0529"
+"sku": "0529",
+"nombre": "Ea Sports College Football Ps5 Fisico"
 },
 {
-"ean": "810086920198",
+"ean": "0810086920198",
 "p": 250000,
 "d": 129990,
 "stock": 0,
-"sku": "0563"
+"sku": "0563",
+"nombre": "The King Of Fighters Xv Playstation 5"
 },
 {
-"ean": "810136672114",
+"ean": "0810136672114",
 "p": 350000,
 "d": 228990,
 "stock": 0,
-"sku": "0393"
+"sku": "0393",
+"nombre": "Alan Wake 2 Deluxe Edition Ps5 Fisico"
 },
 {
 "ean": "5030949125170",
 "p": 250000,
 "d": 185990,
 "stock": 0,
-"sku": "0446"
+"sku": "0446",
+"nombre": "Star Wars Jedi Survivor Ps4 Fisico"
 },
 {
-"ean": "722674127196",
+"ean": "0722674127196",
 "p": 185990,
 "d": 134990,
 "stock": 3,
-"sku": "0305"
+"sku": "0305",
+"nombre": "Videojuego Subnautica Below Zero Ps4 Fisico"
 },
 {
-"ean": "810086922390",
+"ean": "0810086922390",
 "p": 205000,
 "d": 145990,
 "stock": 0,
-"sku": "0091"
+"sku": "0091",
+"nombre": "Payday 3 Ps5 Fisico"
 },
 {
-"ean": "884095178192",
+"ean": "0884095178192",
 "p": 175000,
 "d": 140990,
 "stock": 0,
-"sku": "0015"
+"sku": "0015",
+"nombre": "Ark: Survival Ark Survival Evolved Ps4 Fisico"
 },
 {
-"ean": "722674122627",
+"ean": "0722674122627",
 "p": 130000,
 "d": 95990,
 "stock": 0,
-"sku": "0416"
+"sku": "0416",
+"nombre": "Captain Tsubasa Rise Of New Champions Ps4 Fisico"
 },
 {
-"ean": "14633382051",
+"ean": "0014633382051",
 "p": 320000,
 "d": 247990,
 "stock": 0,
-"sku": "0054"
+"sku": "0054",
+"nombre": "F1 23 Ps4 Fisico"
 },
 {
 "ean": "2210002953558",
 "p": 199000,
 "d": 105990,
 "stock": 0,
-"sku": "0520"
+"sku": "0520",
+"nombre": "Videojuego Assassins Creed Chronicles Playstation 4"
 },
 {
 "ean": "8885011018402",
 "p": 330000,
 "d": 237990,
 "stock": 0,
-"sku": "0438"
+"sku": "0438",
+"nombre": "Dragon Quest Iii Hd 2D Remake Nintendo Switch Fisico"
 },
 {
-"ean": "45496591861",
+"ean": "0045496591861",
 "p": 290000,
 "d": 250990,
 "stock": 0,
-"sku": "0437"
+"sku": "0437",
+"nombre": "Videojuego Bayonetta 2 Nintendo Switch"
 },
 {
-"ean": "45496428464",
+"ean": "0045496428464",
 "p": 299000,
 "d": 294990,
 "stock": 0,
-"sku": "0225"
+"sku": "0225",
+"nombre": "Metroid Dread Nintendo Switch Fisico"
 },
 {
 "ean": "4020628586065",
 "p": 340000,
 "d": 219990,
 "stock": 0,
-"sku": "0434"
+"sku": "0434",
+"nombre": "Undisputed Ps5 Fisico"
 },
 {
-"ean": "711719409793",
+"ean": "0711719409793",
 "p": 199990,
 "d": 178990,
 "stock": 0,
-"sku": "0111"
+"sku": "0111",
+"nombre": "God Of War Ragnarok Ps5 Fisico Euro"
 },
 {
 "ean": "5030940125322",
 "p": 399000,
 "d": 187990,
 "stock": 0,
-"sku": "0600"
+"sku": "0600",
+"nombre": "Ea Sports Fc 26 Ps5 Fisico"
 },
 {
-"ean": "45496421892",
+"ean": "0045496421892",
 "p": 299000,
 "d": 205990,
 "stock": 0,
-"sku": "0546"
+"sku": "0546",
+"nombre": "Videojuego Dark Souls Remastered Nintendo Switch"
 },
 {
-"ean": "814290019099",
+"ean": "0814290019099",
 "p": 210000,
 "d": 155990,
 "stock": 1,
-"sku": "0292"
+"sku": "0292",
+"nombre": "Ad Infinitum Edición Estándar Ps5 Fisico"
 },
 {
 "ean": "5021290096806",
 "p": 290000,
 "d": 155990,
 "stock": 0,
-"sku": "0103"
+"sku": "0103",
+"nombre": "Final Fantasy Xvi Ps5 Fisico"
 },
 {
-"ean": "710425672347",
+"ean": "0710425672347",
 "p": 390000,
 "d": 290990,
 "stock": 0,
-"sku": "0326"
+"sku": "0326",
+"nombre": "Top Spin 2K25 Deluxe Edition Ps5 Fisico"
 },
 {
-"ean": "10086633108",
+"ean": "0010086633108",
 "p": 309000,
 "d": 199900,
 "stock": 0,
-"sku": "0263"
+"sku": "0263",
+"nombre": "Like A Dragon Infinite Wealth Ps5 Fisico"
 },
 {
-"ean": "45496883638",
+"ean": "0045496883638",
 "p": 435000,
 "d": 349990,
 "stock": 0,
-"sku": "0661"
+"sku": "0661",
+"nombre": "Control Hacajawaf"
 },
 {
-"ean": "722674120852",
+"ean": "0722674120852",
 "p": 199000,
 "d": 127990,
 "stock": 0,
-"sku": "0038"
+"sku": "0038",
+"nombre": "Video juego SINREF"
 },
 {
-"ean": "45496590130",
+"ean": "0045496590130",
 "p": 435000,
 "d": 349990,
 "stock": 0,
-"sku": "0660"
+"sku": "0660",
+"nombre": "Control Nintendo Switch Pro Controller Switch Negro"
 },
 {
-"ean": "13388560523",
+"ean": "0013388560523",
 "p": 199000,
 "d": 101990,
 "stock": 0,
-"sku": "0207"
+"sku": "0207",
+"nombre": "Ps4 Resident Evil 2 Latam Playstation Sin Ref"
 },
 {
-"ean": "711719599609",
+"ean": "0711719599609",
 "p": 599000,
 "d": 449990,
 "stock": 0,
-"sku": "0692"
+"sku": "0692",
+"nombre": "Control Ps5 Dualsense Ghost Of Yotei Sin Ref Blanco Dorado"
 },
 {
-"ean": "711719028048",
+"ean": "0711719028048",
 "p": 299990,
 "d": 264990,
 "stock": 3,
-"sku": "0831"
+"sku": "0831",
+"nombre": "Videojuego Marvel Tokon Fighting Souls Ps5 N/A"
 },
 {
-"ean": "711719072027",
+"ean": "0711719072027",
 "p": 499990,
 "d": 439990,
 "stock": 0,
-"sku": "0980"
+"sku": "0980",
+"nombre": "Control Ps5 Dualsense Marvels Inalámbricos Wolverine Battle Le Amarillo Negro"
 },
 {
-"ean": "883929689613",
+"ean": "0883929689613",
 "p": 250000,
 "d": 194990,
 "stock": 0,
-"sku": "0016"
+"sku": "0016",
+"nombre": "Cyberpunk 2077 + Stickers + Mapa + Postales Ps4 Fisico"
 },
 {
-"ean": "810136674095",
+"ean": "0810136674095",
 "p": 290000,
 "d": 240990,
 "stock": 2,
-"sku": "0668"
+"sku": "0668",
+"nombre": "Videojuego Mortal Kombat Legacy Kollection Standard Ps5 Fisico"
 },
 {
-"ean": "196388605545",
+"ean": "0196388605545",
 "p": 290000,
 "d": 199990,
 "stock": 0,
-"sku": "0573"
+"sku": "0573",
+"nombre": "Gears Of War Reloaded Ps5 Fisico"
 },
 {
-"ean": "711719593201",
+"ean": "0711719593201",
 "p": 3299000,
 "d": 2979990,
 "stock": 0,
-"sku": "0399"
+"sku": "0399",
+"nombre": "Consola Play Station 5 Slim 1Tb Lector De Disco Bundle Fortnite"
 },
 {
-"ean": "887256116798",
+"ean": "0887256116798",
 "p": 199000,
 "d": 124990,
 "stock": 0,
-"sku": "0408"
+"sku": "0408",
+"nombre": "Videojuego Just Dance 2025 Limited Edition (Voucher Para Redimir) Nintendo"
 },
 {
-"ean": "13388560646",
+"ean": "0013388560646",
 "p": 199990,
 "d": 119990,
 "stock": 0,
-"sku": "0024"
+"sku": "0024",
+"nombre": "Ps4 Resident Evil 3 Latam Playstation Sin Ref"
 }
 ]
 }

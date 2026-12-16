@@ -1,6 +1,12 @@
 // Sincroniza el STOCK del Excel (stock.json) con el Marketplace Éxito (Seller Center, API developers.exito.com).
 // Solo cambia la cantidad; Éxito exige mandar el precio en cada envío, así que se reenvía EL MISMO precio
-// (y precio con descuento) que ya tiene la oferta en Éxito.
+// (y precio con descuento) que tiene la oferta en Éxito.
+// OFERTAS (15-dic-2026): la API de Éxito no deja consultar las ofertas puestas sobre productos de otros vendedores.
+//   Sus precios salen de marketplaces/precios-exito.json (leído del Seller Center); los 25 productos propios se leen
+//   en vivo por la API. El último stock enviado a cada oferta queda en marketplaces/estado-exito.json.
+//   Se resta lo vendido en cualquier plataforma que el Excel aún no anotó (pedidos del Worker, como ML y Falabella).
+//   Si un producto del Excel tiene varias ofertas en Éxito, se ajusta la que tiene unidades (o la primera) y las demás
+//   quedan en 0 (regla de Felipe: la oferta en 0 se deja quieta).
 //
 // Uso (GitHub Actions):  MODO=prueba node marketplaces/exito.js   → solo informe, no cambia nada
 //                        MODO=real   node marketplaces/exito.js   → envía los cambios de stock
@@ -30,6 +36,8 @@ const actual = leer("stock.json", {});
 const stock = actual.productos || {};
 const codigos = leer("marketplaces/codigos.json", {});
 const mapa = leer("marketplaces/mapa-exito.json", {});
+const preciosArchivo = leer("marketplaces/precios-exito.json", { ofertas: [] }).ofertas || [];
+const estado = leer("marketplaces/estado-exito.json", {});
 const aprobados = leer("marketplaces/aprobados-exito.json", {});
 const HOY = new Date().toISOString().slice(0, 10);
 const aprobada = (ean, n) => { const a = aprobados[ean]; return !!a && n <= Number(a.stock) && (!a.vence || a.vence >= HOY); };
@@ -95,7 +103,7 @@ const porCodigo = {};
 for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
 const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
 function enlazar(p) {
-  const m = mapa[p.ean] || mapa[sinCeros(p.ean)];
+  const m = mapa[p.ean] || mapa[sinCeros(p.ean)] || mapa[String(sinCeros(p.ean)).padStart(13, "0")];
   if (m === "CERO") return { k: "CERO", como: "no lo tengo" };
   if (m) return { k: m, como: "mapa" };
   const c = porCodigo[sinCeros(p.ean)];
@@ -103,7 +111,8 @@ function enlazar(p) {
   if (c) return { k: c, como: "código" };
   return { k: null };
 }
-const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, Number(v) || 0); };
+let pend = {};
+const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v === undefined ? null : Math.max(0, (Number(v) || 0) - (pend[k] || 0)); };
 
 (async () => {
   const t = s => String(s).replace(/\|/g, "/");
@@ -113,12 +122,35 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     console.log(md); return;
   }
   const tk = await token();
-  const ps = await productos(tk);
-  const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  const propios = await productos(tk);
+  // pedidos sin anotar en el Excel (Mercado Libre, Falabella y Éxito): se restan, como en las otras plataformas
+  let avisoPend = "";
+  try {
+    const { pedidosSinAnotar } = require("./comun");
+    const r = await pedidosSinAnotar({ enlaceML: () => null, enlaceFA: () => null });
+    pend = r.pend || {}; if (r.error) avisoPend = r.error;
+  } catch (e) { avisoPend = e.message; }
+  // todas las ofertas: las del archivo de precios + las propias (en vivo: stock y precio reales)
+  const porEan = {};
+  for (const o of preciosArchivo) porEan[sinCeros(o.ean)] = { ean: o.ean, nombre: o.nombre || "", precio: Number(o.p) || 0, descuento: Number(o.d) || 0,
+    stock: estado[o.ean] !== undefined ? Number(estado[o.ean]) : Number(o.stock), enVivo: false };
+  for (const p of propios) porEan[sinCeros(p.ean)] = { ...p, precio: p.precio || (porEan[sinCeros(p.ean)] || {}).precio || 0,
+    descuento: p.descuento || (porEan[sinCeros(p.ean)] || {}).descuento || 0, enVivo: p.stock !== null };
+  const ps = Object.values(porEan);
+  let filas = ps.map(p => ({ ...p, ...enlazar(p) }));
+  // varias ofertas del mismo producto del Excel: solo una lleva el stock (la que tiene unidades); las demás, a 0
+  const grupos = {};
+  for (const f of filas) if (f.k && f.k !== "CERO") (grupos[f.k] = grupos[f.k] || []).push(f);
+  for (const g of Object.values(grupos)) if (g.length > 1) {
+    g.sort((a, b) => (b.stock || 0) - (a.stock || 0) || (b.enVivo - a.enVivo));
+    for (const f of g.slice(1)) { f.secundaria = true; if (!(f.stock > 0)) { f.k = null; f.quieta = true; } }
+  }
+  const quietas = filas.filter(f => f.quieta).length;
+  filas = filas.filter(f => !f.quieta);
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
-    const o = objetivo(f.k);
+    const o = f.secundaria ? 0 : objetivo(f.k);
     if (o === null) { sinExcel.push(f); continue; }
     if (f.stock === o) { iguales.push(f); continue; }
     if (o < (f.stock || 0) || aprobada(f.ean, o)) { cambios.push({ ...f, nuevo: o }); continue; }
@@ -144,9 +176,12 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
       envio += `Enviados ${Math.min(100, enviar.length - i)} cambios. Respuesta de Éxito: ${JSON.stringify(j).slice(0, 600)}\n`;
     }
     envio += "Éxito procesa por lotes: puede tardar hasta 4 horas en verse en la tienda.";
+    for (const c of enviar) estado[c.ean] = c.nuevo;
+    fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-exito.json"), JSON.stringify(estado, null, 1) + "\n");
   }
   let md = `# Éxito · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}${SOLO ? " · solo EAN " + SOLO : ""}\n\n`;
-  md += `Productos en Éxito: **${ps.length}** · enlazados con el Excel: **${cambios.length + iguales.length + sinExcel.length + retenidos.length}** · sin enlazar: **${sinEnlace.length}**\n\n`;
+  md += `Ofertas en Éxito: **${ps.length}** (${propios.length} productos propios en vivo; el resto con los precios de precios-exito.json) · enlazadas con el Excel: **${cambios.length + iguales.length + sinExcel.length + retenidos.length}** · sin enlazar: **${sinEnlace.length}** · ofertas repetidas en 0 que se dejan quietas: ${quietas}\n\n`;
+  md += `Pedidos sin anotar en el Excel que se restan: ${Object.entries(pend).map(([k, n]) => `${t(k)} −${n}`).join(", ") || "ninguno"}${avisoPend ? " (⚠️ " + avisoPend + ")" : ""}\n\n`;
   if (envio) md += envio.replace(/\n/g, "\n\n") + "\n\n";
   md += `## Stock que ${MODO === "real" ? "se cambió" : "cambiaría"} (${enviar.length})\n\n| EAN | Producto | Excel | Stock Éxito | Stock nuevo | Precio que se reenvía | Precio descuento |\n|---|---|---|---|---|---|---|\n`;
   md += enviar.map(c => `| ${c.ean} | ${t(c.nombre)} | ${t(c.k)} (${c.como}) | ${c.stock ?? "?"} | **${c.nuevo}** | ${c.precio} | ${c.descuento > 0 && c.descuento < c.precio ? c.descuento : "—"} |`).join("\n") + "\n\n";
