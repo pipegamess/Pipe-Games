@@ -76,9 +76,8 @@ const precio = v => { const s = String(v ?? "").trim(); return s.includes(",") ?
 
 async function productos(tk) {
   const todos = [];
-  for (let page = 1; page <= 200; page++) {
+  for (let page = 0; page < 200; page++) {   // Éxito numera las páginas desde 0
     const j = await llamar(`${PRODUCTOS}?culture=es-CO&limit=100&page=${page}&myProducts=true`, tk);
-    if (page === 1) { const d = j.data ?? j.Data; console.log("Respuesta productos (pág. 1): claves", Object.keys(j || {}).join(","), "· data:", Array.isArray(d) ? "lista de " + d.length : Object.keys(d || {}).join(","), "·", JSON.stringify(j).slice(0, 700)); }
     const lista = (j.data && j.data.list) || [];
     todos.push(...lista);
     const total = Number(j.data && j.data.total) || 0;
@@ -114,10 +113,6 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     console.log(md); return;
   }
   const tk = await token();
-  if (process.env.DIAG_EXITO !== "0") {
-    const j = await llamar(`${PRODUCTOS}?culture=es-CO&limit=100&page=0&myProducts=true`, tk);
-    for (const p of j.data.list || []) console.log("DIAG propio", p.ean, "|", p.name, "| stock", p.inventoryQuantity, "| precio", p.price, "/", p.salePrice, "| creado", p.createdDate, "| enlace", porCodigo[sinCeros(p.ean)] || "-");
-  }
   const ps = await productos(tk);
   const filas = ps.map(p => ({ ...p, ...enlazar(p) }));
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
