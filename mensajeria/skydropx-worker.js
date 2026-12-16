@@ -2498,8 +2498,8 @@ async function proxyML(req, env, responder) {
   } catch (e) { return responder({ ok: false, error: String(e.message || e) }, 500); }
 }
 
-/* ---------- Pedidos de Mercado Libre y Falabella ----------
-   Firebase privado/pedidos = { desde (ms), lista: JSON { "ML-<id>" | "FA-<id>": pedido } } (últimos 20 días).
+/* ---------- Pedidos de Mercado Libre, Falabella y Éxito ----------
+   Firebase privado/pedidos = { desde (ms), lista: JSON { "ML-<id>" | "FA-<id>" | "EX-<orden>": pedido } } (últimos 20 días).
    pedido = { id, canal: "ML"|"FA", fecha, estado, items: [{ ref, var, titulo, cant, unit }], cliente, plataforma,
               neto, detalle, llaves: [llave del Excel por ítem] (las pone la sincronización), anotado: 0|fecha }
    - La sincronización de stock (GitHub) lee /sync/pedidos?para=sync (sin datos de clientes) y descuenta en las dos
@@ -2937,6 +2937,37 @@ async function rutasSync(req, env, url, responder, ctx) {
         if (!v && ped.estado !== "cancelled") { nuevos++; await avisarVentaUnaVez(env, ped.id, "🟢 Venta en Falabella", `${ped.items.map(i => i.titulo).join(", ")} · ${ped.plataforma}`); }
         else cambios++;
         if (v && ped.estado === "cancelled" && v.anotado) await notificar(env, "⚠️ Venta de Falabella cancelada", `${ped.items.map(i => i.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
+      }
+      if (nuevos || cambios) await guardarPedidos(env, tk, p);
+      if (nuevos) ctx.waitUntil(dispararSync(env));
+      return responder({ ok: true, nuevos, cambios, desde: p.desde });
+    }
+    if (req.method === "POST" && url.pathname === "/sync/pedidos-ex") {
+      // PEDIDOS DE ÉXITO (15-dic-2026): la sincronización de Éxito (GitHub, API de órdenes) envía los pedidos recientes.
+      // Quedan como canal "EX": la sincronización los descuenta en Mercado Libre y Falabella mientras el Excel no los
+      // anote, y la macro los anota sola (PLATAFORMA ÉXITO COORDINADORA, neto = total − comisión − IVA de la comisión).
+      // Las llaves del Excel las calcula GitHub (código de barras o nombre y consola).
+      const b = await req.json().catch(() => ({}));
+      const p = await leerPedidos(env, tk);
+      if (!p.desde) p.desde = Date.now();
+      let nuevos = 0, cambios = 0;
+      for (const x of (b.pedidos || []).slice(0, 200)) {
+        if (!x || !/^EX-\d+$/.test(String(x.id)) || Date.parse(x.fecha) < p.desde) continue;
+        const ped = { id: String(x.id), canal: "EX", fecha: String(x.fecha), estado: String(x.estado || "pending").slice(0, 60),
+          items: (x.items || []).slice(0, 20).map(i => ({ ref: String(i.ref || "").slice(0, 40), var: "", titulo: String(i.titulo || "").slice(0, 200), cant: Number(i.cant) || 1, unit: Number(i.unit) || 0 })),
+          cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: "ÉXITO COORDINADORA", neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300),
+          envio: /^\d{6,20}$/.test(String(x.guia || "")) ? String(x.guia) : "" };
+        const ll = Array.isArray(x.llaves) ? x.llaves.map(v => String(v || "").slice(0, 90)) : [];
+        const v = p.lista[ped.id];
+        if (v && v.estado === ped.estado && (v.envio || !ped.envio) && JSON.stringify(v.llaves || []) === JSON.stringify(ll.length ? ll : v.llaves || [])) continue;
+        p.lista[ped.id] = { ...ped, llaves: ll.length ? ll : (v ? v.llaves : []), anotado: v ? v.anotado : 0 };
+        if (!v && ped.estado !== "cancelled") {
+          nuevos++;
+          const sin = ped.items.filter((it, i) => !(p.lista[ped.id].llaves || [])[i]).map(it => it.titulo);
+          await avisarVentaUnaVez(env, ped.id, "🟢 Venta en Éxito", `${ped.items.map(i => i.titulo).join(", ")}` + (sin.length ? ` · ⚠️ sin enlazar con el Excel: anótala a mano (${sin.join(", ")})` : ""));
+        }
+        else cambios++;
+        if (v && ped.estado === "cancelled" && v.estado !== "cancelled" && v.anotado) await notificar(env, "⚠️ Venta de Éxito cancelada", `${ped.items.map(i => i.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
       }
       if (nuevos || cambios) await guardarPedidos(env, tk, p);
       if (nuevos) ctx.waitUntil(dispararSync(env));

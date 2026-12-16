@@ -1,0 +1,31 @@
+name: Exito - pedidos a Mercado Libre, Falabella y Excel
+
+# Cada 5 minutos (Éxito no tiene notificador de órdenes): lee las órdenes de Éxito y las envía al Worker.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: exito-pedidos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pedidos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pedidos de Exito
+        env:
+          EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
+          EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
+          EXITO_API_KEY: ${{ secrets.EXITO_API_KEY }}
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+        run: node marketplaces/exito-pedidos.js

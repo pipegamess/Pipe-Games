@@ -77,7 +77,7 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
   const pend = {}, pendCanal = { ML: {}, FA: {} }, cambios = {}, sinEnlace = [];
   for (const p of d.pedidos || []) {
     const llaves = p.items.map((it, i) => {
-      const k = p.canal === "ML" ? enlaceML(it.ref, it.var, it.titulo) : enlaceFA(it.ref, it.titulo);
+      const k = p.canal === "ML" ? enlaceML(it.ref, it.var, it.titulo) : p.canal === "FA" ? enlaceFA(it.ref, it.titulo) : null;   // Éxito (EX): llaves ya calculadas por exito-pedidos.js
       return k || p.llaves[i] || "";
     });
     if (JSON.stringify(llaves) !== JSON.stringify(p.llaves)) cambios[p.id] = llaves;
