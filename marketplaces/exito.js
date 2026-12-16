@@ -13,7 +13,7 @@
 //                        SOLO_EAN=770...  → (opcional) en modo real envía solo ese producto (primera prueba)
 // Secretos: EXITO_USERNAME, EXITO_PASSWORD, EXITO_API_KEY (los entrega Éxito; no son públicos). EXITO_LOGIN_URL es opcional.
 //
-// Enlace con el Excel: 1) marketplaces/mapa-exito.json { "EAN": "LLAVE|CONSOLA" | "CERO" }  2) código de barras.
+// Enlace con el Excel: 1) marketplaces/mapa-exito.json { "EAN": "LLAVE|CONSOLA" | "CERO" | "NO" (no se toca) }  2) código de barras.
 // Reglas (iguales a Falabella): bajadas siempre; subidas solas si son una corrección del Excel;
 // lo que llega de importación/devuelto espera revisión (marketplaces/aprobados-exito.json).
 const fs = require("fs");
@@ -104,6 +104,7 @@ for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sin
 const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
 function enlazar(p) {
   const m = mapa[p.ean] || mapa[sinCeros(p.ean)] || mapa[String(sinCeros(p.ean)).padStart(13, "0")];
+  if (m === "NO") return { k: null, porque: "marcado NO en mapa-exito.json (no se toca)" };
   if (m === "CERO") return { k: "CERO", como: "no lo tengo" };
   if (m) return { k: m, como: "mapa" };
   const c = porCodigo[sinCeros(p.ean)];
