@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-16T20:01:42.893Z","productos":{
+{"actualizado":"2026-12-16T20:06:37.799Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -24,7 +24,7 @@
 "BLOODBORNEESTNDAR|PS4":[{"sku":"0639","publicado":100990,"precio":199000,"oferta":100990,"estado":"active","stock":3}],
 "BORDERLANDS4|PS5":[{"sku":"0631","publicado":186990,"precio":390990,"oferta":186990,"estado":"active","stock":2}],
 "BORDERLANDSGAMEOFTHEYEAREDITION|PS4":[{"sku":"0766","publicado":79990,"precio":149990,"oferta":79990,"estado":"active","stock":11}],
-"CALLOFDUTYBLACKOPS7|PS5":[{"sku":"0634","publicado":203990,"precio":399000,"oferta":203990,"estado":"active","stock":3}],
+"CALLOFDUTYBLACKOPS7|PS5":[{"sku":"0634","publicado":203990,"precio":399000,"oferta":203990,"estado":"active","stock":2}],
 "CALLOFDUTYMODERNWARFARE4CODEINBOX|SWITCH2":[{"sku":"01010","publicado":309990,"precio":359990,"oferta":309990,"estado":"active","stock":0}],
 "CALLOFDUTYMODERNWARFARE4|PS5":[{"sku":"01008","publicado":279990,"precio":329990,"oferta":279990,"estado":"active","stock":0}],
 "CAMARASW2|SWITCH2":[{"sku":"0722","publicado":299990,"precio":399990,"oferta":299990,"estado":"active","stock":3}],
@@ -62,7 +62,7 @@
 "DARKSOULSTRILOGY|PS4":[{"sku":"0060","publicado":219990,"precio":299000,"oferta":219990,"estado":"active","stock":0}],
 "DAYSGONE|PS4":[{"sku":"0768","publicado":139990,"precio":199000,"oferta":139990,"estado":"active","stock":0}],
 "DEATHSTRANDING2ONTHEBEACH|PS5":[{"sku":"0781","publicado":197990,"precio":299000,"oferta":197990,"estado":"active","stock":2}],
-"DEATHSTRANDING|PS4":[{"sku":"0770","publicado":104990,"precio":159000,"oferta":104990,"estado":"active","stock":1}],
+"DEATHSTRANDING|PS4":[{"sku":"0770","publicado":104990,"precio":159000,"oferta":104990,"estado":"active","stock":0}],
 "DEMONSSOULS|PS5":[{"sku":"0782","publicado":179990,"precio":250000,"oferta":179990,"estado":"active","stock":2}],
 "DIGIMONSTORYTIMESTRANGERSW2|SWITCH2":[{"sku":"0788","publicado":274990,"precio":350000,"oferta":274990,"estado":"active","stock":2}],
 "DIGIMONSTORYTIMESTRANGER|SWITCH":[{"sku":"0753","publicado":250990,"precio":350000,"oferta":250990,"estado":"active","stock":1}],
@@ -134,7 +134,7 @@
 "ITTAKESTWOEUR|SWITCH":[{"sku":"0162","publicado":173990,"precio":265000,"oferta":173990,"estado":"active","stock":0}],
 "ITTAKESTWO|SWITCH2":[{"sku":"1014","publicado":212990,"precio":299990,"oferta":212990,"estado":"active","stock":0}],
 "JURASSICWORLDEVOLUTION3|PS5":[{"sku":"0665","publicado":256990,"precio":350000,"oferta":256990,"estado":"active","stock":2}],
-"JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":-1}],
+"JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":0}],
 "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH":[{"sku":"01047","publicado":137990,"precio":169990,"oferta":137990,"estado":"active","stock":3}],
 "KENABRIDGEOFSPIRITSDELUXEEDITIONEUR|PS5":[{"sku":"0090","publicado":137990,"precio":205000,"oferta":137990,"estado":"active","stock":2}],
 "KINGDOMCOMEDELIVERANCEII|PS5":[{"sku":"0507","publicado":194990,"precio":399000,"oferta":194990,"estado":"active","stock":1}],
@@ -165,7 +165,7 @@
 "MARIOANDLUIGIBROTHERSHIP|SWITCH":[{"sku":"0392","publicado":208990,"precio":299000,"oferta":208990,"estado":"active","stock":3}],
 "MARIOKART8DELUXE|SWITCH":[{"sku":"0133","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":5}],
 "MARIOKARTWORLD|SWITCH2":[{"sku":"0543","publicado":341990,"precio":450000,"oferta":341990,"estado":"active","stock":0}],
-"MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":2}],
+"MARIOPARTYSUPERSTARS|SWITCH":[{"sku":"0129","publicado":215990,"precio":280000,"oferta":215990,"estado":"active","stock":1}],
 "MARVELSSPIDERMAN2|PS5":[{"sku":"0153","publicado":209990,"precio":369000,"oferta":209990,"estado":"active","stock":10}],
 "MARVELSWOLVERINE|PS5":[{"sku":"0984","publicado":269990,"precio":329990,"oferta":269990,"estado":"active","stock":3}],
 "MARVELTOKONFIGHTINGSOULS|PS5":[{"sku":"01032","publicado":264990,"precio":314990,"oferta":264990,"estado":"active","stock":3}],
@@ -313,5 +313,5 @@
 "ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":0}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":1}],
 "ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":10}],
-"ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":-1}]
+"ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}]
 }}
