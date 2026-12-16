@@ -22,8 +22,11 @@ const stock = (leer("stock.json", {}).productos) || {};
 const vigentes = new Set(((leer("stock.json", {}).listado) || []).map(x => x[0]));   // nombres actuales (hoja LISTADO)
 const sinCeros = c => String(c || "").replace(/\D/g, "").replace(/^0+/, "");
 const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
+// 16-dic-2026: la API de órdenes a veces trae el EAN sin los ceros iniciales (45496597825 en vez de 0045496597825);
+// el mapa se busca también sin ceros (pasó con Pokémon Brilliant Diamond: quedó sin enlazar y sin anotar)
+const mapaSinCeros = {}; for (const [e, k] of Object.entries(mapa)) mapaSinCeros[sinCeros(e)] = k;
 function llave(ean, titulo) {
-  const m = mapa[ean] || mapa[sinCeros(ean)];
+  const m = mapa[ean] || mapaSinCeros[sinCeros(ean)];
   if (m && m !== "CERO") return { k: m, como: "mapa" };
   const c = porCodigo[sinCeros(ean)];
   if (c && vigentes.has(c)) return { k: c, como: "código" };
