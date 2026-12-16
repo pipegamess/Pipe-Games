@@ -1,0 +1,28 @@
+// Diagnóstico (solo lectura) de la API de órdenes de Éxito: cuenta pedidos por estado y muestra
+// número de orden, fecha, estado, EAN, cantidad y enlace con el Excel. NO muestra datos de clientes.
+const fs = require("fs"), path = require("path");
+const RAIZ = path.join(__dirname, "..");
+const LOGIN = "https://chtu7brjqk.execute-api.us-east-1.amazonaws.com/prod/AuthAPI";
+const ORDENES = "https://cl9k3h7xr4.execute-api.us-east-1.amazonaws.com/orders-pdn/api/orders";
+const U = String(process.env.EXITO_USERNAME || "").trim(), C = String(process.env.EXITO_PASSWORD || "").trim(), K = String(process.env.EXITO_API_KEY || "").trim();
+const codigos = JSON.parse(fs.readFileSync(path.join(RAIZ, "marketplaces/codigos.json"), "utf8"));
+const sinCeros = c => String(c || "").replace(/\D/g, "").replace(/^0+/, "");
+const porCodigo = {}; for (const [k, cs] of Object.entries(codigos)) for (const c of cs) porCodigo[sinCeros(c)] = k;
+(async () => {
+  const r = await fetch(LOGIN, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": K }, body: JSON.stringify({ Email: U, Password: C }) });
+  const tk = ((await r.json()).Data || {}).IdToken; if (!tk) throw new Error("sin token " + r.status);
+  const hoy = new Date(Date.now() - 5 * 3600e3), ini = new Date(hoy - 20 * 864e5);
+  const f = d => d.toISOString().slice(0, 10).replace(/-/g, "/");
+  for (const q of [`idStatusOrder=35`, `dateOrderInitial=${f(ini)}&dateOrderFinal=${f(hoy)}`]) {
+    const u = `${ORDENES}?culture=es-CO&limit=100&${q}`;
+    const x = await fetch(u, { headers: { Authorization: tk, "x-api-key": K } });
+    const t = await x.text(); let j; try { j = JSON.parse(t); } catch { j = {}; }
+    console.log(`\n== ${q} → HTTP ${x.status} · claves ${Object.keys(j).join(",")}`);
+    if (!x.ok) { console.log(t.slice(0, 400)); continue; }
+    const d = j.data ?? j.Data ?? j; const l = Array.isArray(d) ? d : (d.list || d.orders || d.Orders || d.items || []);
+    console.log("data:", Array.isArray(d) ? "lista" : Object.keys(d || {}).join(","), "· pedidos:", l.length, "· total:", d.total ?? d.Total ?? "?");
+    if (l[0]) console.log("campos de un pedido:", Object.keys(l[0]).join(","), "· campos de un producto:", Object.keys((l[0].products || [])[0] || {}).join(","));
+    for (const o of l.slice(0, 60)) for (const p of o.products || [])
+      console.log(o.orderNumber, "|", o.dateOrder, "|", o.idStatusOrder, o.statusOrder, "|", o.channel, "|", p.ean, "x", p.quantity, "|", p.idStatusProduct, p.statusProduct, "|", String(p.nameProduct || "").slice(0, 60), "| Excel:", porCodigo[sinCeros(p.ean)] || "-", "| total", o.costTotalOrder);
+  }
+})().catch(e => { console.error("ERROR:", e.message); process.exit(1); });
