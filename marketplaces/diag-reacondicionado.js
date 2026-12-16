@@ -7,16 +7,18 @@ async function falabella() {
   const j = await llamar("GetProducts", { Filter: "all", SkuSellerList: JSON.stringify(["01045", "0118", "0153", "0172", "01048"]), Limit: "10" });
   const ps = lista(((j.SuccessResponse || {}).Body || {}).Products && (j.SuccessResponse.Body.Products.Product || j.SuccessResponse.Body.Products));
   const cats = new Map();
-  for (const p of ps) cats.set(String(p.PrimaryCategory), p.Name);
+  for (const p of ps) cats.set(String(p.PrimaryCategory), String(p.PrimaryCategory));
   // árbol: buscar celulares
   try {
     const t = await llamar("GetCategoryTree", {});
     const raiz = lista(((t.SuccessResponse || {}).Body || {}).Categories && (t.SuccessResponse.Body.Categories.Category || t.SuccessResponse.Body.Categories));
     const camino = [];
-    const rec = (c, ruta) => { const r = ruta + " > " + c.Name; if (/celulares|smartphone/i.test(c.Name) && camino.length < 2) camino.push([c.CategoryId, r]);
+    const nombres = new Set([...cats.values()].map(v => String(v)));
+    const rec = (c, ruta) => { const r = ruta + " > " + c.Name;
+      if (nombres.has(String(c.Name)) || /^(celulares|smartphones?|celulares y smartphones)$/i.test(c.Name) || /reacondicionad|refurb/i.test(c.Name)) camino.push([c.CategoryId, r]);
       for (const h of lista(c.Children && (c.Children.Category || c.Children))) rec(h, r); };
     raiz.forEach(c => rec(c, ""));
-    for (const [id, r] of camino) cats.set(String(id), "(comparación) " + r);
+    cats.clear(); for (const [id, r] of camino.slice(0, 12)) cats.set(String(id), r);
   } catch (e) { console.log("árbol:", e.message.slice(0, 150)); }
   for (const [id, nombre] of cats) {
     try {
@@ -58,4 +60,4 @@ async function exito() {
     } catch (e) { console.log(`Categoría ${id}: ${e.message}`); }
   }
 }
-(async () => { await falabella().catch(e => console.log("Falabella ERROR", e.message)); await exito().catch(e => console.log("Éxito ERROR", e.message)); })();
+(async () => { await falabella().catch(e => console.log("Falabella ERROR", e.message)); if (process.env.SOLO_FA !== "1") await exito().catch(e => console.log("Éxito ERROR", e.message)); })();

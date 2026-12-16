@@ -18,4 +18,5 @@ jobs:
           EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
           EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
           EXITO_API_KEY: ${{ secrets.EXITO_API_KEY }}
+          SOLO_FA: "1"
         run: node marketplaces/diag-reacondicionado.js
