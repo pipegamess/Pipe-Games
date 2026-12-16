@@ -2052,6 +2052,10 @@ async function postOrdenSkx(x, id) {
   // Interrapidísimo exige el documento del destinatario ("el número de documento no puede ser cero ni vacío")
   const ced = String(x.cedula || "").replace(/\D/g, "");
   if (ced) Object.assign(cuerpo.order.recipient_address, { tax_id_number: ced, tax_id_type: "CC" });
+  // 16-dic-2026: Skydropx reemplaza area_level3 por el barrio y "Detalles de la dirección" quedaba con el barrio:
+  // el complemento (conjunto, torre, apto) va también en apartment_number, como ya se hace con el remitente
+  const compDest = String(x.complemento || "").replace(/\s+/g, " ").trim();
+  if (compDest) Object.assign(cuerpo.order.recipient_address, { apartment_number: compDest.slice(0, 50), further_information: compDest.slice(0, 100) });
   // Si se trajo la dirección de Skydropx, sus campos mandan sobre los del formulario
   const dirSkx = S.skx?.direccionSkx;
   if (dirSkx && Object.keys(dirSkx).length) cuerpo.order.shipper_address = { ...cuerpo.order.shipper_address, ...dirSkx };
@@ -2077,7 +2081,7 @@ async function postOrdenSkx(x, id) {
     // Skydropx valida ciudad y departamento del destino contra su lista: se prueban otras formas de escribirlos
     const ciudadDest = m?.c || (x.municipio || "").split(" - ")[0], deptoDest = m?.d || (x.municipio || "").split(" - ")[1] || "";
     const formasDest = variantesDestino(ciudadDest, deptoDest, x.barrio, x.complemento);
-    let iD = 0, iP = 0, r = null, err = null, sinSkx = false;
+    let iD = 0, iP = 0, r = null, err = null, sinSkx = false, apCorto = false;
     for (let intento = 0; intento < 45; intento++) {
       cuerpo.order.shipping_preferences = prefs[Math.min(iP, prefs.length - 1)];
       Object.assign(cuerpo.order.recipient_address, formasDest[iD]);
@@ -2086,6 +2090,7 @@ async function postOrdenSkx(x, id) {
         err = e; const msg = String(e.message || "");
         if (!/422/.test(msg)) break;
         if (/tags/i.test(msg) && cuerpo.order.tags) { delete cuerpo.order.tags; continue; }
+        if (/apartment/i.test(msg) && /recipient|address_to/i.test(msg) && "apartment_number" in cuerpo.order.recipient_address) { cuerpo.order.recipient_address.apartment_number = quitarTildes(compDest).replace(/[^A-Za-z0-9 #.,\-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 30); if (cuerpo.order.recipient_address.apartment_number && !apCorto) { apCorto = true; continue; } delete cuerpo.order.recipient_address.apartment_number; continue; }
         if (/apartment/i.test(msg) && "apartment_number" in cuerpo.order.shipper_address) { delete cuerpo.order.shipper_address.apartment_number; continue; }
         // Si algún campo traído de Skydropx no se acepta en la orden, se vuelve al remitente del formulario
         if (/shipper/i.test(msg) && dirSkx && !sinSkx) { sinSkx = true; cuerpo.order.shipper_address = Object.fromEntries(Object.entries(cuerpo.order.shipper_address).filter(([k]) => !(k in dirSkx) || ["street1", "address", "name", "phone", "email", "company", "reference", "area_level1", "area_level2", "area_level3", "postal_code", "city", "state"].includes(k))); continue; }
@@ -2228,8 +2233,8 @@ async function cotizarSkydropx(d, carriers = CARRIERS_SKX) {
     };
     const vFrom = variantes(d.rem.ciudad || "Bogotá", d.rem.depto || "Cundinamarca", d.rem.barrio, d.rem.cp);
     const vTo = variantes(d.m.c, d.m.d, d.dest.barrio, "");
-    let iF = Math.max(0, S.skx?.variante ?? 0), iT = 0, q = null, ultimoError = null, conCarriers = !!carriers?.length;
-    for (let intento = 0; intento < 18; intento++) {
+    let iF = Math.min(Math.max(0, S.skx?.variante ?? 0), vFrom.length - 1), iT = 0, q = null, ultimoError = null, conCarriers = !!carriers?.length, pruebasF = 0;
+    for (let intento = 0; intento < 30; intento++) {
       const cuerpo = { quotation: { address_from: vFrom[Math.min(iF, vFrom.length - 1)], address_to: vTo[Math.min(iT, vTo.length - 1)], parcels: [{ ...d.paquete, declared_amount: d.valor }], declared_amount: d.valor, ...(conCarriers ? { requested_carriers: carriers } : {}) } };
       try { q = await skx("POST", "/quotations", cuerpo); break; }
       catch (err) {
@@ -2237,11 +2242,10 @@ async function cotizarSkydropx(d, carriers = CARRIERS_SKX) {
         if (!/422/.test(msg)) throw err;
         if (/requested_carriers/.test(msg) && conCarriers) { conCarriers = false; continue; }
         let avanzo = false;
-        if (/address_from/.test(msg) && iF < vFrom.length - 1) {
-          // Código postal desconocido: saltar directo a las formas sin código postal
-          if (/postal_code/.test(msg) && vFrom[iF].postal_code) { const j = vFrom.findIndex(v => !v.postal_code); iF = j >= 0 ? j : iF + 1; } else iF++;
-          avanzo = true;
-        }
+        // La forma guardada de la recogida dejó de servir: se prueban todas las formas, dando la vuelta desde la guardada
+        if (/address_from/.test(msg) && pruebasF < vFrom.length - 1) { iF = (iF + 1) % vFrom.length; pruebasF++; avanzo = true; }
+        // Ninguna forma sirvió con la transportadora pedida: se cotiza sin "requested_carriers" y luego se filtra
+        else if (/address_from/.test(msg) && conCarriers) { conCarriers = false; pruebasF = 0; iF = (iF + 1) % vFrom.length; continue; }
         if (/address_to/.test(msg) && iT < vTo.length - 1) { iT++; avanzo = true; }
         if (!avanzo) throw err;
       }
@@ -2256,7 +2260,8 @@ async function cotizarSkydropx(d, carriers = CARRIERS_SKX) {
     // Transportadoras que no se ofrecen (se pueden cambiar en S.skx.ocultas)
     const ocultas = (S.skx?.ocultas || ["coordinadora", "servientrega"]).map(x => T.envNorm(x).replace(/\s/g, ""));
     const oculta = x => ocultas.some(o => T.envNorm(x.provider_name || x.provider_display_name || "").replace(/\s/g, "").includes(o));
-    let rates = todas.filter(x => x && x.id && +(x.total || x.amount) > 0 && !/no_coverage|not_applicable|error/i.test(x.status || "") && !oculta(x));
+    const activa = x => { const n = T.envNorm(x.provider_name || x.provider_display_name || "").replace(/[^a-z]/g, ""); return CARRIERS_SKX.some(c => n.startsWith(c.slice(0, 5))); };
+    let rates = todas.filter(x => x && x.id && +(x.total || x.amount) > 0 && !/no_coverage|not_applicable|error/i.test(x.status || "") && !oculta(x) && activa(x));
     // Por transportadora: si tiene tarifas con "success: true" se usan esas; si no, las que traen precio
     // (Interrapidísimo suele venir con precio y "success: false")
     const provDe = x => T.envNorm(x.provider_name || x.provider_display_name || "").replace(/[^a-z]/g, "");
