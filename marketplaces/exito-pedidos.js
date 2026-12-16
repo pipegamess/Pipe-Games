@@ -66,7 +66,7 @@ const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
       items: prods.map(p => ({ ref: p.ean, titulo: p.nameProduct, cant: Number(p.quantity) || 1, unit: (Number(p.costProduct) || 0) / (Number(p.quantity) || 1) })),
       llaves: enl.map(e => e.k), cliente: o.clientName || "", neto, guia: (prods.find(p => p.tracking) || {}).tracking || "",
       detalle: `Éxito: total ${fmt(total)} − comisión ${fmt(comision)} − IVA comisión ${fmt(ivaCom)} = ${fmt(neto)} · orden ${num}` });
-    informe.push(`| ${num} | ${o.dateOrder} | ${cancelado ? "CANCELADO" : o.statusOrder} | ` + prods.map((p, i) => `${p.nameProduct} x${p.quantity} → ${enl[i].k ? enl[i].k + " (" + enl[i].como + ")" : "⚠️ SIN ENLACE" + (enl[i].sugerido ? " (¿" + enl[i].sugerido + "?)" : "")}`).join("<br>") + ` | ${fmt(neto)} |`);
+    informe.push(`| ${num} | ${o.dateOrder} | ${cancelado ? "CANCELADO" : o.statusOrder} | ` + prods.map((p, i) => `${p.nameProduct} x${p.quantity} [EAN ${p.ean || "?"}${p.sku && p.sku !== p.ean ? " · SKU " + p.sku : ""}] → ${enl[i].k ? enl[i].k + " (" + enl[i].como + ")" : "⚠️ SIN ENLACE" + (enl[i].sugerido ? " (¿" + enl[i].sugerido + "?)" : "")}`).join("<br>") + ` | ${fmt(neto)} |`);
   }
   let resp = { ok: true, nuevos: 0, cambios: 0 };
   if (pedidos.length) {
