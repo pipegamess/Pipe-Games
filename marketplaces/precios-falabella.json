@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-17T18:50:33.769Z","productos":{
+{"actualizado":"2026-12-17T18:52:17.388Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -53,7 +53,7 @@
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":0}],
 "CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":0}],
-"CUPHEAD|PS4":[{"sku":"0029","publicado":137990,"precio":200000,"oferta":137990,"estado":"active","stock":2}],
+"CUPHEAD|PS4":[{"sku":"0029","publicado":137990,"precio":200000,"oferta":137990,"estado":"active","stock":1}],
 "CUPHEAD|SWITCH":[{"sku":"0123","publicado":149990,"precio":215000,"oferta":149990,"estado":"active","stock":0}],
 "CYBERPUNK2077COLLECTOREDITION|PS4":[{"sku":"0016","publicado":195990,"precio":250000,"oferta":195990,"estado":"active","stock":0}],
 "CYBERPUNK2077ULTIMATEEDITION|PS5":[{"sku":"0409","publicado":249990,"precio":299990,"oferta":249990,"estado":"active","stock":0}],
@@ -236,7 +236,7 @@
 "RESIDENTEVIL2|PS5":[{"sku":"0432","publicado":109990,"precio":199000,"oferta":109990,"estado":"active","stock":1}],
 "RESIDENTEVIL3|PS4":[{"sku":"0024","publicado":119990,"precio":167000,"oferta":119990,"estado":"active","stock":0}],
 "RESIDENTEVIL3|PS5":[{"sku":"0433","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":2}],
-"RESIDENTEVIL4REMAKE|PS4":[{"sku":"0065","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":4}],
+"RESIDENTEVIL4REMAKE|PS4":[{"sku":"0065","publicado":106990,"precio":199000,"oferta":106990,"estado":"active","stock":3}],
 "RESIDENTEVILVILLAGE|PS5":[{"sku":"0082","publicado":106990,"precio":175000,"oferta":106990,"estado":"active","stock":2}],
 "RESONANCEAPLAGUETALELEGACY|PS5":[{"sku":"01033","publicado":237990,"precio":287990,"oferta":237990,"estado":"active","stock":2}],
 "RETURNAL|PS5":[{"sku":"0785","publicado":164990,"precio":220000,"oferta":164990,"estado":"active","stock":2}],
@@ -312,6 +312,6 @@
 "YOSHISCRAFTEDWORLD|SWITCH":[{"sku":"0132","publicado":219990,"precio":279000,"oferta":219990,"estado":"active","stock":0}],
 "ZELDABREATHOFTHEWILD|SWITCH":[{"sku":"0134","publicado":227990,"precio":285000,"oferta":227990,"estado":"active","stock":0}],
 "ZELDALINKSAWAKENING|SWITCH":[{"sku":"0295","publicado":221990,"precio":279990,"oferta":221990,"estado":"active","stock":0}],
-"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":4}],
+"ZELDAOCARINAOFTIME|SWITCH2":[{"sku":"01043","publicado":323990,"precio":399990,"oferta":323990,"estado":"active","stock":3}],
 "ZELDATEARSOFTHEKINGDOM|SWITCH":[{"sku":"0137","publicado":227990,"precio":319000,"oferta":227990,"estado":"active","stock":0}]
 }}
