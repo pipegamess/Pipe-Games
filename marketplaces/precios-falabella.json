@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-17T20:56:40.650Z","productos":{
+{"actualizado":"2026-12-17T21:06:39.711Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -35,7 +35,7 @@
 "CONSOLANINTENDOSWITCH2ESTANDAR|SWITCH2":[{"sku":"0912","publicado":2289990,"precio":2999990,"oferta":2289990,"estado":"active","stock":0}],
 "CONSOLANINTENDOSWITCH2MARIO3MESESONLINE|SWITCH2":[{"sku":"0901","publicado":2529990,"precio":2999990,"oferta":2529990,"estado":"active","stock":0}],
 "CONSOLANINTENDOSWITCHOLEDBLANCA|SWITCH":[{"sku":"0838","publicado":1529990,"precio":1999990,"oferta":1529990,"estado":"active","stock":0}],
-"CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":-1}],
+"CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":3979990,"precio":4399990,"oferta":3979990,"estado":"active","stock":0}],
 "CONSOLAPLAYSTATION5SLIMDISCO|PS5":[{"sku":"0985","publicado":3079990,"precio":3499990,"oferta":3079990,"estado":"active","stock":0}],
 "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":4}],
 "CONTROLDUALSENSECOBALTBLUE|PS5":[{"sku":"0798","publicado":349990,"precio":399000,"oferta":349990,"estado":"active","stock":1}],
@@ -103,7 +103,7 @@
 "GODOFWAR2018|PS4":[{"sku":"0525","publicado":109990,"precio":190000,"oferta":109990,"estado":"active","stock":3}],
 "GODOFWAR3REMASTERED|PS4":[{"sku":"0524","publicado":99990,"precio":190000,"oferta":99990,"estado":"active","stock":0}],
 "GODOFWARRAGNARKLAUNCHEDITION|PS5":[{"sku":"0111","publicado":193990,"precio":340000,"oferta":193990,"estado":"active","stock":4}],
-"GODOFWARRAGNARK|PS4":[{"sku":"0069","publicado":149990,"precio":285000,"oferta":149990,"estado":"active","stock":-1}],
+"GODOFWARRAGNARK|PS4":[{"sku":"0069","publicado":149990,"precio":285000,"oferta":149990,"estado":"active","stock":0}],
 "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY":[{"sku":"01039","publicado":109990,"precio":199990,"oferta":109990,"estado":"active","stock":2}],
 "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY":[{"sku":"01040","publicado":109990,"precio":199990,"oferta":109990,"estado":"active","stock":2}],
 "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY":[{"sku":"01038","publicado":109990,"precio":199990,"oferta":109990,"estado":"active","stock":0}],
