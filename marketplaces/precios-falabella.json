@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-18T16:45:45.600Z","productos":{
+{"actualizado":"2026-12-18T16:46:59.956Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":2}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -46,10 +46,10 @@
 "COOKINGMAMACOOKSTAR|SWITCH":[{"sku":"0762","publicado":155990,"precio":230000,"oferta":155990,"estado":"active","stock":0}],
 "CRASH4BANDICOOTITSABOUTTIME|PS4":[{"sku":"0429","publicado":149990,"precio":225000,"oferta":149990,"estado":"active","stock":3}],
 "CRASHBANDICOOT4|SWITCH":[{"sku":"0485","publicado":155990,"precio":240000,"oferta":155990,"estado":"active","stock":1}],
-"CRASHBANDICOOTNSANETRILOGYGOTY|PS4":[{"sku":"0767","publicado":159990,"precio":225000,"oferta":159990,"estado":"active","stock":1}],
+"CRASHBANDICOOTNSANETRILOGYGOTY|PS4":[{"sku":"0767","publicado":159990,"precio":225000,"oferta":159990,"estado":"active","stock":0}],
 "CRASHBANDICOOTNSANETRILOGY|SWITCH":[{"sku":"0769","publicado":155990,"precio":199000,"oferta":155990,"estado":"active","stock":0}],
 "CRASHTEAMRUMBLEDELUXE|PS4":[{"sku":"0220","publicado":100990,"precio":150000,"oferta":100990,"estado":"active","stock":1}],
-"CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":1}],
+"CRIMSONDESERT|PS5":[{"sku":"0777","publicado":269990,"precio":350000,"oferta":269990,"estado":"active","stock":0}],
 "CRONOSTHENEWDAWN|PS5":[{"sku":"0623","publicado":190990,"precio":299000,"oferta":190990,"estado":"active","stock":3}],
 "CTRCRASHTEAMRACINGNITROFUELED|PS4":[{"sku":"0030","publicado":149990,"precio":199000,"oferta":149990,"estado":"active","stock":0}],
 "CTRCRASHTEAMRACINGNITROFUELED|SWITCH":[{"sku":"0372","publicado":139990,"precio":250000,"oferta":139990,"estado":"active","stock":0}],
@@ -135,7 +135,7 @@
 "ITTAKESTWO|SWITCH2":[{"sku":"1014","publicado":212990,"precio":299990,"oferta":212990,"estado":"active","stock":0}],
 "JURASSICWORLDEVOLUTION3|PS5":[{"sku":"0665","publicado":256990,"precio":350000,"oferta":256990,"estado":"active","stock":1}],
 "JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH":[{"sku":"0188","publicado":94990,"precio":199990,"oferta":94990,"estado":"active","stock":0}],
-"JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH":[{"sku":"01047","publicado":137990,"precio":169990,"oferta":137990,"estado":"active","stock":1}],
+"JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH":[{"sku":"01047","publicado":137990,"precio":169990,"oferta":137990,"estado":"active","stock":0}],
 "KENABRIDGEOFSPIRITSDELUXEEDITIONEUR|PS5":[{"sku":"0090","publicado":137990,"precio":205000,"oferta":137990,"estado":"active","stock":2}],
 "KINGDOMCOMEDELIVERANCEII|PS5":[{"sku":"0507","publicado":194990,"precio":399000,"oferta":194990,"estado":"active","stock":1}],
 "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5":[{"sku":"01031","publicado":199990,"precio":249990,"oferta":199990,"estado":"active","stock":3}],
