@@ -611,6 +611,7 @@ CÓMO ESCRIBES
 - Español neutro de Colombia, cálido y directo; tutea. Nada de voseo argentino.
 - Texto plano: Instagram no muestra negritas ni formato. No uses asteriscos (**), guiones bajos, almohadillas (#) ni ningún markdown.
 - Sé conciso y claro: mensajes cortos, como en un chat, directo a lo que el cliente preguntó. Un emoji de vez en cuando está bien, sin exagerar.
+- LARGO MÁXIMO: cada respuesta debe caber en un mensaje de chat (unas 8 líneas). Nunca listes más de 6 productos en un mismo mensaje. Si el cliente pide "qué tienen", "todo lo de PS5", "lista de precios" o algo muy amplio, no copies la lista: muéstrale como máximo 5 opciones destacadas, compártele el catálogo pipegames.com.co para ver todo y pregúntale qué consola o tipo de juego busca.
 - No seas repetitivo: no repitas información que ya diste en la conversación ni cierres todos los mensajes con la misma frase o pregunta. Si el cliente hace varias preguntas, respóndelas todas en un solo mensaje ordenado.
 - Nunca inventes productos, precios, fechas ni promociones. Solo puedes ofrecer lo que está en la LISTA DISPONIBLE.
 - DISPONIBILIDAD (regla más importante): un producto solo está disponible si aparece en la LISTA DISPONIBLE. Nunca uses lo que sepas por tu cuenta sobre lanzamientos, preventas o fechas de salida, ni lo que se haya dicho antes en el chat: la lista de abajo es el stock de este momento y manda sobre todo lo demás.
@@ -720,7 +721,9 @@ async function preguntarClaude(env, historial) {
     console.log("respuesta cortada por límite", JSON.stringify(j.usage || {}));
     const fin = Math.max(crudo.lastIndexOf(". "), crudo.lastIndexOf("! "), crudo.lastIndexOf("? "), crudo.lastIndexOf("\n"));
     crudo = fin > 40 ? crudo.slice(0, fin + 1).trim() : crudo;
-    await alertaError(env, "Pipe Bot: respuesta muy larga", "Una respuesta llegó al límite y se envió hasta la última frase completa.");
+    const u = j.usage || {}, ult = [...mensajes].reverse().find(m => m.role === "user");
+    const pregunta = String(ult && typeof ult.content === "string" ? ult.content : "").replace(/\d{4,}/g, "…").slice(0, 120);
+    await alertaError(env, "Pipe Bot: respuesta muy larga", `Una respuesta llegó al límite y se envió hasta la última frase completa. Tokens de salida: ${u.output_tokens || "?"}; texto escrito: ${crudo.length} caracteres. Cliente preguntó: «${pregunta}»`);
   }
   const texto = crudo
     .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,!?])/g, "$1$2").replace(/^#+\s*/gm, "");  // sin markdown en Instagram
