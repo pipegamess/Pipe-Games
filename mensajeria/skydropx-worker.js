@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -1567,6 +1567,21 @@ async function notificar(env, titulo, texto, prioridad = 3, etiquetas = []) {
   await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ topic: env.NTFY_TEMA, title: titulo, message: String(texto).slice(0, 900), priority: prioridad, tags: etiquetas }) }).catch(() => {});
 }
+// Aviso de VENTA CANCELADA en Mercado Libre (17-dic-2026, pedido de Felipe): llega por ntfy cada vez que Mercado Libre
+// cancela una orden, esté o no anotada en el Excel. Una sola vez por pedido (se recuerda 30 días en la caché del Worker).
+async function avisarCanceladaML(env, ped, anotado) {
+  try {
+    const cache = caches.default, clave = new Request("https://avisos-cancelada.pipegames/" + encodeURIComponent(ped.id));
+    if (await cache.match(clave)) return false;
+    await cache.put(clave, new Response("1", { headers: { "Cache-Control": "max-age=2592000" } }));
+  } catch {}
+  const its = (ped.items || []).map(x => (x.cant > 1 ? x.cant + " × " : "") + x.titulo).join(", ") || "(sin artículos)";
+  const datos = [ped.cliente && "Cliente: " + ped.cliente, ped.envio && "Envío #" + ped.envio, "Pedido " + String(ped.id).replace(/^ML-/, ""), ped.plataforma].filter(Boolean).join(" · ");
+  const nota = anotado ? "Ya estaba anotada en el Excel: la revisión de canceladas eliminará la fila y devolverá la unidad al stock. No imprimas la guía."
+                       : "Aún no estaba anotada en el Excel: no se anotará.";
+  await notificar(env, "❌ Mercado Libre canceló una venta", `${its}\n${datos}\n${nota}`, 4, ["x", "warning"]);
+  return true;
+}
 // Aviso de venta UNA sola vez por pedido (Mercado Libre manda varios avisos casi al mismo tiempo y
 // Falabella puede llegar en dos revisiones seguidas): se recuerda 2 días en la caché del Worker
 async function avisarVentaUnaVez(env, id, titulo, texto) {
@@ -2615,7 +2630,7 @@ async function avisoML(req, env) {
   p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0 };
   await guardarPedidos(env, tk, p);
   if (!viejo && ped.estado !== "cancelled") { if (await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`)) await dispararSync(env); }
-  if (viejo && ped.estado === "cancelled" && viejo.anotado) await notificar(env, "⚠️ Venta de Mercado Libre cancelada", `${ped.items.map(x => x.titulo).join(", ")} ya estaba anotada en el Excel: revísala.`, 4, ["warning"]);
+  if (ped.estado === "cancelled" && (!viejo || viejo.estado !== "cancelled")) await avisarCanceladaML(env, ped, viejo && viejo.anotado);
 }
 // Firma de Falabella (HMAC-SHA256)
 async function apiFA(env, accion, extra = {}) {
@@ -2874,7 +2889,7 @@ async function rutasSync(req, env, url, responder, ctx) {
             const n = await pedidoML(env, x.id.slice(3));
             x.rv = horas >= 72 ? 2 : horas >= 20 ? Math.max(pase, 1) : pase;
             if (/cálculo aprox/.test(n.detalle || "")) x.rnInt = (x.rnInt || 0) + 1; else x.rn = 1;
-            if (n.estado === "cancelled") x.estado = "cancelled";
+            if (n.estado === "cancelled") { x.estado = "cancelled"; await avisarCanceladaML(env, { ...n, cliente: n.cliente || x.cliente }, x.anotado); }
             else if (Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
               if (x.corr === undefined) x.prev = x.neto;       // lo que quedó anotado en el Excel
               x.neto = n.neto; x.detalle = n.detalle; x.corr = Date.now();
@@ -3028,7 +3043,7 @@ async function rutasSync(req, env, url, responder, ctx) {
         try {
           const n = await pedidoML(env, x.id.slice(3));
           x.rv = 2;
-          if (n.estado === "cancelled") { x.estado = "cancelled"; cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, cancelada: true }); }
+          if (n.estado === "cancelled") { x.estado = "cancelled"; await avisarCanceladaML(env, n, x.anotado); cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, cancelada: true }); }
           else if (url.searchParams.get("todas") === "1" || Math.abs((Number(n.neto) || 0) - (Number(x.neto) || 0)) >= 100) {
             if (x.corr === undefined) x.prev = x.neto;
             cambios.push({ id: x.id, titulo: (x.items[0] || {}).titulo, antes: x.neto, ahora: n.neto, flex: /FLEX/.test(n.plataforma), detalle: n.detalle });
