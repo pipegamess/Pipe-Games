@@ -18,4 +18,5 @@ jobs:
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           IDS: ${{ inputs.ids }}
+          ENVIOS: "1"
         run: node marketplaces/diag-pedido.js
