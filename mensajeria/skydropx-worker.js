@@ -964,6 +964,7 @@ const NOV_INTERESES = { ps5: "PS5", ps4: "PS4", sw: "Nintendo Switch y Switch 2"
 const novFS = env => "https://firestore.googleapis.com/v1/projects/" + env.FIREBASE_PROJECT + "/databases/(default)/documents/";
 const novEsc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const novPesos = v => "$" + Number(v || 0).toLocaleString("es-CO");
+const NOV_CADA_DIAS = 2, NOV_HORA_ENVIO = 18;   // novedades por correo: un correo cada 2 días, desde las 6 p. m.
 const novDia = () => new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
 const novHora = () => new Date(Date.now() - 5 * 3600000).getUTCHours();
 async function novHuella(t) {
@@ -1110,7 +1111,7 @@ async function novEnlace(req, env, url) {
       await novGuardar(env, "suscriptores/" + id, { estado: "activo", confirmado: Date.now() });
       await notificar(env, "🔔 Nuevo suscriptor de novedades", (sub.nombre || "") + " · " + (sub.intereses || []).map(i => NOV_INTERESES[i]).join(", "), 2, ["bell"]);
     }
-    return novPagina("¡Listo, " + String(sub.nombre || "").split(" ")[0] + "!", "Tu suscripción quedó activa. Te escribiré apenas lleguen juegos nuevos, reingresos o preventas de lo que elegiste.");
+    return novPagina("¡Listo, " + String(sub.nombre || "").split(" ")[0] + "!", "Tu suscripción quedó activa. Cada 2 días te escribiré con los juegos nuevos, reingresos y preventas de lo que elegiste (solo si hay novedades).");
   }
   // Baja: con GET se muestra un botón (los revisores de enlaces de los correos abren los links solos);
   // con POST (el botón o la baja de un clic de Gmail) se borra el registro
@@ -1165,12 +1166,22 @@ async function revisarNovedades(env) {
     Object.assign(guardar, { huella, vistos: JSON.stringify(nuevosVistos), pendientes: JSON.stringify(pendientes), cambio });
   }
   const hora = novHora(), deDia = hora >= 7 && hora < 21;
-  // 15 minutos sin cambios → se arma el envío para todos los suscriptores activos
-  if (!cola && Object.keys(pendientes).length && ahora - cambio >= 15 * 60000 && deDia) {
-    const subs = (await novSuscriptores(env)).filter(s => s.estado === "activo");
-    cola = { items: Object.values(pendientes), ids: subs.map(s => s.id), creado: ahora };
+  // Frecuencia (regla de Felipe, 18-dic-2026): UN solo correo cada NOV_CADA_DIAS días con todo lo que llegó,
+  // a partir de las NOV_HORA_ENVIO (hora Bogotá) y con 15 minutos sin cambios (para no partir una carga a medias).
+  const diasDesde = est.ultimoEnvio ? Math.round((Date.parse(novDia()) - Date.parse(est.ultimoEnvio)) / 864e5) : 99;
+  if (!cola && Object.keys(pendientes).length && diasDesde >= NOV_CADA_DIAS && hora >= NOV_HORA_ENVIO && ahora - cambio >= 15 * 60000 && deDia) {
+    // datos al día (precio, foto, nombre) y solo lo que sigue disponible: lo pendiente pudo esperar hasta 2 días
+    let actuales = {};
+    try { for (const x of JSON.parse(txt)) actuales[x.k] = x; } catch { actuales = {}; }
+    const items = Object.values(pendientes).map(c => actuales[c.k] ? { ...c, t: actuales[c.k].t, p: actuales[c.k].p, v: actuales[c.k].v, img: actuales[c.k].img, link: actuales[c.k].link, a: actuales[c.k].a } : c)
+      .filter(c => c.a !== false).map(({ a, ...c }) => c);
     pendientes = {};
     Object.assign(guardar, { pendientes: "{}" });
+    if (items.length) {
+      const subs = (await novSuscriptores(env)).filter(s => s.estado === "activo");
+      cola = { items, ids: subs.map(s => s.id), creado: ahora };
+      guardar.ultimoEnvio = novDia();
+    }
   }
   if (cola && deDia) {
     const cupo = await novCupo(env);
