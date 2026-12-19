@@ -12,6 +12,14 @@ function fechaDespachoML(s) {
   return f;
 }
 (async () => {
+  // W + envíos (W48888814776,W...): pregunta al Worker la fecha de despacho, igual que el botón del Excel
+  const w = (process.env.IDS || "").split(/[ ,]+/).filter(x => /^W\d+$/i.test(x)).map(x => x.slice(1));
+  if (w.length) {
+    const { WORKER, CLAVE } = { WORKER: "https://skydropx-pipegames.pipe-games22.workers.dev", CLAVE: process.env.ML_WORKER_CLAVE };
+    const r = await fetch(WORKER + "/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ despachos: w }) });
+    console.log("WORKER", r.status, (await r.text()).slice(0, 1500));
+    return;
+  }
   const yo = await ml("/users/me");
   for (const id of (process.env.IDS || "").split(/[ ,]+/).filter(Boolean)) {
     if (/^E\d+$/i.test(id)) {   // E + número de envío: solo el envío y su fecha de despacho
