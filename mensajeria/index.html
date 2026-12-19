@@ -243,7 +243,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
                 <button class="btn sec chico" type="button" id="skxMasTipo" style="align-self:flex-start">+ Agregar tipo de producto</button>
                 <label style="max-width:24em">Tipo de producto por defecto<select id="skxTipo"></select></label>
                 <label style="max-width:24em">Formato de la etiqueta<select id="skxFormato"><option value="thermal">Impresora térmica (10 × 15 cm)</option><option value="standard">Hoja carta</option></select></label>
-                <div class="btns"><button class="btn chico" type="button" id="skxGuardar">Guardar</button><button class="btn sec chico" type="button" id="skxProbar">Probar conexión</button><button class="btn sec chico" type="button" id="skxTraer" title="Copia tal cual la dirección de recogida guardada en tu cuenta de Skydropx">Traer mi dirección de Skydropx</button><button class="btn sec chico" type="button" id="skxUltima">Ver remitente de la última orden</button></div>
+                <div class="btns"><button class="btn chico" type="button" id="skxGuardar">Guardar</button><button class="btn sec chico" type="button" id="skxProbar">Probar conexión</button><button class="btn sec chico" type="button" id="skxTraer" title="Copia tal cual la dirección de recogida guardada en tu cuenta de Skydropx">Traer mi dirección de Skydropx</button><button class="btn sec chico" type="button" id="skxUltima">Ver direcciones de la última orden</button></div>
                 <span class="nota" id="skxDirSkx"></span>
               </div></details>
             <div class="fila"><label>Destinatario<input id="skxNom"></label><label>Celular<input id="skxTel" inputmode="numeric"></label></div>
@@ -1854,7 +1854,8 @@ $("#skxUltima").onclick = async () => {
   let guardada = null; try { guardada = JSON.parse(ult.resp || "null"); } catch {}
   const buscar = (o, p = 0) => { if (!o || typeof o !== "object" || p > 8) return null; for (const [k, v] of Object.entries(o)) { if (/shipper|address_from|origin|sender/i.test(k) && v && typeof v === "object") return { [k]: v }; const x = buscar(v, p + 1); if (x) return x; } return null; };
   let actual = null; try { actual = await skx("GET", "/orders/" + ult.orden); } catch {}
-  $("#skxRaw").textContent = `Orden ${ult.orden} · ${ult.cliente} · ${new Date(ult.t).toLocaleString("es-CO")}\n\nREMITENTE SEGÚN SKYDROPX (al crearla):\n${JSON.stringify(buscar(guardada) || guardada, null, 1)}${actual ? "\n\nREMITENTE SEGÚN SKYDROPX (ahora):\n" + JSON.stringify(buscar(actual) || actual, null, 1) : ""}`.slice(0, 20000);
+  const buscarDest = (o, p = 0) => { if (!o || typeof o !== "object" || p > 8) return null; for (const [k, v] of Object.entries(o)) { if (/recipient|address_to|destination|consignee/i.test(k) && v && typeof v === "object") return { [k]: v }; const x = buscarDest(v, p + 1); if (x) return x; } return null; };
+  $("#skxRaw").textContent = `Orden ${ult.orden} · ${ult.cliente} · ${new Date(ult.t).toLocaleString("es-CO")}\n\nDESTINATARIO SEGÚN SKYDROPX (ahora):\n${JSON.stringify(buscarDest(actual) || buscarDest(guardada) || "no se encontró", null, 1)}\n\nREMITENTE SEGÚN SKYDROPX (al crearla):\n${JSON.stringify(buscar(guardada) || guardada, null, 1)}${actual ? "\n\nREMITENTE SEGÚN SKYDROPX (ahora):\n" + JSON.stringify(buscar(actual) || actual, null, 1) : ""}`.slice(0, 20000);
   $("#skxRaw").closest("details").open = true; $("#skxRaw").scrollIntoView({ block: "center" });
 };
 const resumenError = d => { const e = d?.errors || d?.error || d?.message || d; return (typeof e === "string" ? e : JSON.stringify(e)).slice(0, 300); };
@@ -2056,6 +2057,14 @@ async function postOrdenSkx(x, id) {
   // el complemento (conjunto, torre, apto) va también en apartment_number, como ya se hace con el remitente
   const compDest = String(x.complemento || "").replace(/\s+/g, " ").trim();
   if (compDest) Object.assign(cuerpo.order.recipient_address, { apartment_number: compDest.slice(0, 50), further_information: compDest.slice(0, 100) });
+  // 19-dic-2026: aun así Skydropx deja el barrio en "Detalles" y en "Referencia" y el complemento no llega.
+  // Para que siempre lo vea la transportadora: el complemento va pegado a la dirección (Cra 26 # 63B-13, Torre 2 Ap 503)
+  // y en la Referencia (máx. 30) va el complemento corto en vez del barrio (el barrio ya queda en "Detalles").
+  const dirBase = String(x.direccion || "").replace(/\s+/g, " ").trim();
+  const yaIncluido = compDest && quitarTildes(dirBase).toLowerCase().includes(quitarTildes(compDest).toLowerCase());
+  const dirConComp = compDest && !yaIncluido ? dirBase + ", " + compDest : dirBase;
+  if (compDest) Object.assign(cuerpo.order.recipient_address, { address: dirConComp, street1: dirConComp, reference: cortaRef(compDest) || cuerpo.order.recipient_address.reference });
+  let dirCorta = 0;
   // Si se trajo la dirección de Skydropx, sus campos mandan sobre los del formulario
   const dirSkx = S.skx?.direccionSkx;
   if (dirSkx && Object.keys(dirSkx).length) cuerpo.order.shipper_address = { ...cuerpo.order.shipper_address, ...dirSkx };
@@ -2090,6 +2099,8 @@ async function postOrdenSkx(x, id) {
         err = e; const msg = String(e.message || "");
         if (!/422/.test(msg)) break;
         if (/tags/i.test(msg) && cuerpo.order.tags) { delete cuerpo.order.tags; continue; }
+        // Si la dirección con el complemento queda muy larga para Skydropx: primero sin tildes ni signos, luego solo la dirección
+        if (/street1|address1|"address"|street/i.test(msg) && compDest && dirCorta < 2) { dirCorta++; const d2 = dirCorta === 1 ? quitarTildes(dirConComp).replace(/[^A-Za-z0-9 #.,\-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) : dirBase; Object.assign(cuerpo.order.recipient_address, { address: d2, street1: d2 }); continue; }
         if (/apartment/i.test(msg) && /recipient|address_to/i.test(msg) && "apartment_number" in cuerpo.order.recipient_address) { cuerpo.order.recipient_address.apartment_number = quitarTildes(compDest).replace(/[^A-Za-z0-9 #.,\-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 30); if (cuerpo.order.recipient_address.apartment_number && !apCorto) { apCorto = true; continue; } delete cuerpo.order.recipient_address.apartment_number; continue; }
         if (/apartment/i.test(msg) && "apartment_number" in cuerpo.order.shipper_address) { delete cuerpo.order.shipper_address.apartment_number; continue; }
         // Si algún campo traído de Skydropx no se acepta en la orden, se vuelve al remitente del formulario
