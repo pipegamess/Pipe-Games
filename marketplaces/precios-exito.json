@@ -1,6 +1,6 @@
 {
 "actualizado": "2026-12-15 19:45",
-"nota": "Precios de las ofertas de Éxito leídos del Seller Center (15-dic-2026). p = precio, d = precio con descuento, stock = stock al leerlos. La sincronización reenvía ESTOS precios al cambiar el stock: si cambias un precio en Éxito, hay que actualizar este archivo.",
+"nota": "Precios de las ofertas de Éxito leídos del Seller Center (15-dic-2026). p = precio, d = precio con descuento, stock = stock al leerlos. La sincronización reenvía ESTOS precios al cambiar el stock: si cambias un precio en Éxito, hay que actualizar este archivo. 18-dic-2026: NBA 2K27 PS5 y WWE 2K26 PS5 actualizados con sus precios actuales en Éxito.",
 "ofertas": [
 {
 "ean": "0887256112554",
@@ -1547,9 +1547,9 @@
 },
 {
 "ean": "5026555439688",
-"p": 299990,
-"d": 253990,
-"stock": 0,
+"p": 199990,
+"d": 158990,
+"stock": 3,
 "sku": "01022",
 "nombre": "Videojuego Nba 2K27 Ps5 Fisico Nuevo"
 },
@@ -2554,9 +2554,9 @@
 },
 {
 "ean": "0710425673832",
-"p": 359990,
-"d": 299990,
-"stock": 0,
+"p": 199990,
+"d": 136990,
+"stock": 3,
 "sku": "0711",
 "nombre": "Videojuego Wwe 2K26 Ps5 Fisico Nuevo"
 },
