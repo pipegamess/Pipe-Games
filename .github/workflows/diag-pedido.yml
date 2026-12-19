@@ -19,4 +19,5 @@ jobs:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           IDS: ${{ inputs.ids }}
           ENVIOS: "1"
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
         run: node marketplaces/diag-pedido.js

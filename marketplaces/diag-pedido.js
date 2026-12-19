@@ -14,6 +14,13 @@ function fechaDespachoML(s) {
 (async () => {
   // W + envíos (W48888814776,W...): pregunta al Worker la fecha de despacho, igual que el botón del Excel
   const w = (process.env.IDS || "").split(/[ ,]+/).filter(x => /^W\d+$/i.test(x)).map(x => x.slice(1));
+  // NTFYLOG: títulos y horas de los avisos de ntfy de las últimas 2 horas (sin el texto)
+  if ((process.env.IDS || "").split(/[ ,]+/).includes("NTFYLOG")) {
+    const r = await fetch("https://ntfy.sh/" + process.env.NTFY_TEMA + "/json?poll=1&since=2h");
+    console.log("NTFY", r.status);
+    for (const l of (await r.text()).split("\n").filter(Boolean)) { try { const j = JSON.parse(l); console.log("NTFY", new Date((j.time - 5 * 3600) * 1000).toISOString().slice(11, 19), j.event, j.title || "", "|", String(j.message || "").split("\n").length, "líneas"); } catch {} }
+    return;
+  }
   // PNTFY: manda al Worker una lista de prueba de PEND IMPRESION (igual que el botón del Excel) para probar el aviso
   if ((process.env.IDS || "").split(/[ ,]+/).includes("PNTFY")) {
     const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": process.env.ML_WORKER_CLAVE },
