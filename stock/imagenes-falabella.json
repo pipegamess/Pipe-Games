@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T15:46:39.770Z",
+ "actualizado": "2026-12-19T14:59:40.267Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -184,6 +184,7 @@
   "SPIDERMANMILESMORALESULTIMATEEDITION|PS5": "https://media.falabella.com/falabellaCO/155691259_01",
   "HOLLOWKNIGHT|SWITCH": "https://media.falabella.com/falabellaCO/155691271_01",
   "ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2": "https://media.falabella.com/falabellaCO/155691273_01",
+  "WWE2K26|PS5": "https://media.falabella.com/falabellaCO/155691283_01",
   "POKEMONPOKOPIA|SWITCH2": "https://media.falabella.com/falabellaCO/155691285_01",
   "LEGOBATMANLEGACYOFTHEDARKKNIGHT|PS5": "https://media.falabella.com/falabellaCO/155691291_01",
   "FATALFRAMEMAIDENOFBLACKWATERJPN|PS4": "https://media.falabella.com/falabellaCO/155691295_01",
@@ -301,7 +302,7 @@
   "ELDENRINGTARNISHEDEDITION|SWITCH2": "https://media.falabella.com/falabellaCO/160483418_01",
   "ITTAKESTWO|SWITCH2": "https://media.falabella.com/falabellaCO/160484091_01",
   "LEGOBATMANLEGACYOFTHEDARKKNIGHT|SWITCH2": "https://media.falabella.com/falabellaCO/160484429_01",
-  "MINECRAFT|SWITCH2": "https://media.falabella.com/falabellaCO/160488349_01",
+  "MINECRAFT|SWITCH2": "https://storage.googleapis.com/provider-media-service-production/d50f7e5a-1256-474a-98fa-fc28547b0818",
   "NINTENDOSWITCHSPORTSRESORT|SWITCH2": "https://media.falabella.com/falabellaCO/160488676_01",
   "EASPORTSFC27|PS4": "https://media.falabella.com/falabellaCO/160488775_01",
   "SILENTHILLTOWNFALL|PS5": "https://media.falabella.com/falabellaCO/160490254_01",
@@ -1370,6 +1371,12 @@
    "https://media.falabella.com/falabellaCO/155691273_03",
    "https://media.falabella.com/falabellaCO/155691273_04"
   ],
+  "WWE2K26|PS5": [
+   "https://media.falabella.com/falabellaCO/155691283_01",
+   "https://media.falabella.com/falabellaCO/155691283_02",
+   "https://media.falabella.com/falabellaCO/155691283_03",
+   "https://media.falabella.com/falabellaCO/155691283_04"
+  ],
   "POKEMONPOKOPIA|SWITCH2": [
    "https://media.falabella.com/falabellaCO/155691285_01",
    "https://media.falabella.com/falabellaCO/155691285_02",
@@ -2086,10 +2093,10 @@
    "https://media.falabella.com/falabellaCO/160484429_05"
   ],
   "MINECRAFT|SWITCH2": [
-   "https://media.falabella.com/falabellaCO/160488349_01",
-   "https://media.falabella.com/falabellaCO/160488349_02",
-   "https://media.falabella.com/falabellaCO/160488349_03",
-   "https://media.falabella.com/falabellaCO/160488349_04"
+   "https://storage.googleapis.com/provider-media-service-production/d50f7e5a-1256-474a-98fa-fc28547b0818",
+   "https://storage.googleapis.com/provider-media-service-production/c3c72cb7-0aa0-46c7-ba6d-69665bbcb195",
+   "https://storage.googleapis.com/provider-media-service-production/f444309d-b6ac-4f2f-9c4c-ad50068f1b55",
+   "https://storage.googleapis.com/provider-media-service-production/bb5029fc-0259-4b13-90a7-0c788ddb4635"
   ],
   "NINTENDOSWITCHSPORTSRESORT|SWITCH2": [
    "https://media.falabella.com/falabellaCO/160488676_01",
