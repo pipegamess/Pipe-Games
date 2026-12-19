@@ -2587,6 +2587,16 @@ async function netoMercadoPago(env, j) {
     return pagos ? { neto: suma, envioDescontado } : null;
   } catch (e) { ULTIMO_ERROR_MP = "excepción " + e.message; return null; }
 }
+// Día en que hay que despachar un envío de Mercado Libre (aaaa-mm-dd), según /shipments/{id}:
+// Flex (self_service) = día de entrega; agencia/colecta = día límite de despacho (pay_before); si Mercado Libre
+// retiene la etiqueta hasta otro día (buffering) y es más tarde, ese día. "" si no se sabe (la macro lo deja en la lista).
+function fechaDespachoML(s) {
+  const so = s.shipping_option || {}, et = so.estimated_delivery_time || {}, d = x => (x ? String(x).slice(0, 10) : "");
+  const buf = d(so.buffering && so.buffering.date);
+  let f = /self_service/.test(s.logistic_type || "") ? d(et.date) : d(et.pay_before);
+  if (buf && (!f || buf > f)) f = buf;
+  return f;
+}
 async function pedidoML(env, id) {
   const o = await apiML(env, "/orders/" + id);
   if (!o.ok) throw new Error("orders/" + id + " " + o.status);
@@ -3071,6 +3081,19 @@ async function rutasSync(req, env, url, responder, ctx) {
     if (req.method === "POST" && url.pathname === "/sync/anotados") {
       // la macro avisa qué pedidos ya quedaron anotados en el Excel: { ids: ["ML-123", ...] }
       const b = await req.json().catch(() => ({}));
+      // FECHA DE DESPACHO (19-dic-2026): el botón "Exportar PEND IMPRESION" pregunta primero qué día toca despachar
+      // cada venta de Mercado Libre: { despachos: ["48888814776", ...] } (números de envío de la columna K)
+      // → { hoy: "aaaa-mm-dd", despachos: { envío: "aaaa-mm-dd" } }. Flex: el día de entrega; agencia/colecta: el día
+      // límite para despachar; si Mercado Libre retiene la etiqueta hasta otro día (buffering), ese día.
+      if (Array.isArray(b.despachos)) {
+        const ids = [...new Set(b.despachos.map(x => String(x).replace(/\D/g, "")).filter(Boolean))].slice(0, 80);
+        const fechas = {}, errores = [];
+        for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map(async id => {
+          try { const r = await apiML(env, "/shipments/" + id); if (r.ok) fechas[id] = fechaDespachoML(r.j); else errores.push(id + ": " + r.status); }
+          catch (e) { errores.push(id + ": " + String(e.message || e).slice(0, 80)); }
+        }));
+        return responder({ ok: true, hoy: diaBogota(), despachos: fechas, errores });
+      }
       // botón del Excel "Exportar PEND IMPRESION": manda la lista al celular solo cuando Felipe lo pide
       // { pendImpresion: ["C1 | PRODUCTO | PS5", ...] }
       if (Array.isArray(b.pendImpresion)) {
