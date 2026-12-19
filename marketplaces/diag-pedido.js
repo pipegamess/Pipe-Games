@@ -14,6 +14,13 @@ function fechaDespachoML(s) {
 (async () => {
   // W + envíos (W48888814776,W...): pregunta al Worker la fecha de despacho, igual que el botón del Excel
   const w = (process.env.IDS || "").split(/[ ,]+/).filter(x => /^W\d+$/i.test(x)).map(x => x.slice(1));
+  // PNTFY: manda al Worker una lista de prueba de PEND IMPRESION (igual que el botón del Excel) para probar el aviso
+  if ((process.env.IDS || "").split(/[ ,]+/).includes("PNTFY")) {
+    const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": process.env.ML_WORKER_CLAVE },
+      body: JSON.stringify({ pendImpresion: ["PRUEBA | AVISO DE PRUEBA DEL BOTON PEND IMPRESION | -"] }) });
+    console.log("WORKER", r.status, (await r.text()).slice(0, 500));
+    return;
+  }
   if (w.length) {
     const { WORKER, CLAVE } = { WORKER: "https://skydropx-pipegames.pipe-games22.workers.dev", CLAVE: process.env.ML_WORKER_CLAVE };
     const r = await fetch(WORKER + "/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ despachos: w }) });
