@@ -454,6 +454,10 @@ const db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const { esc } = C;
 
+// Contra entrega APAGADA temporalmente (no se borra nada). Para volver a activarla: cambiar false por true.
+const CONTRA_ENTREGA = false;
+// Texto del cobro de una guía: con contra entrega apagada no se muestra "Sin cobro"
+const cobroTxt = g => g.valor || CONTRA_ENTREGA ? C.textoCobro(g) : "";
 const S = { guias: {}, ubic: {}, mens: {}, inv: [], entregas: [], tab: "guias", filtro: "todas", fechaGuias: "", verAnteriores: false, busca: "", pin: null, abierta: null, recogida: null, editRec: false, recPin: null };
 let subs = [];
 
@@ -783,7 +787,7 @@ function datosCobro() {
   // "cliente": la ciudad y el envío los elige el cliente en el link (aquí no se suma envío)
   const envio = ciudad === "cliente" ? 0 : otro ? num($("#cbOtroValor").value) : C.ENVIO_LOCAL;
   const destino = ciudad === "cliente" ? "" : otro ? $("#cbOtroCiudad").value.trim() : NOMBRE_CIUDAD[ciudad];
-  const permitidos = C.METODOS_PAGO.filter(m => !(m.credito && precio >= C.LIMITE_CREDITO));
+  const permitidos = C.METODOS_PAGO.filter(m => !(m.credito && precio >= C.LIMITE_CREDITO) && (CONTRA_ENTREGA || m.id !== "contraentrega"));
   if (cbMetodo !== "cliente" && !permitidos.some(m => m.id === cbMetodo)) cbMetodo = "cliente";
   const base = precio + envio - abonado; // saldo antes del recargo
   // "Escoger medio de pago": se calcula como transferencia (sin recargo); el recargo lo verá el cliente al elegir
@@ -1005,8 +1009,8 @@ $("#cbGuia").onclick = () => {
   irA("nueva");
   $("#nCli").value = d.cliente;
   if (NOMBRE_CIUDAD[d.ciudad]) $("#nCiudad").value = d.ciudad;
-  $("#nTipo").value = d.metodo === "contraentrega" && d.saldo > 0 ? "Contra entrega" : "Directo"; $("#nTipo").onchange();
-  if (d.metodo === "contraentrega" && d.saldo > 0) $("#nVal").value = d.saldo;
+  $("#nTipo").value = CONTRA_ENTREGA && d.metodo === "contraentrega" && d.saldo > 0 ? "Contra entrega" : "Directo"; $("#nTipo").onchange();
+  if (CONTRA_ENTREGA && d.metodo === "contraentrega" && d.saldo > 0) $("#nVal").value = d.saldo;
   $("#nTel").focus();
   toast("Datos pasados a Nueva guía: completa celular y dirección");
 };
@@ -2574,7 +2578,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261220a";
+const VERSION_PANEL = "20261220b";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
@@ -2819,7 +2823,7 @@ function pintarGuias() {
     <div class="item clic" data-g="${esc(g.numero)}" tabindex="0">
       <div class="arriba"><span class="guia">${esc(g.numero)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${imprimible(g) ? `<button type="button" class="pill ${g.impresa ? "entregada" : "pend-imp"}" data-impt="${esc(g.numero)}" title="Toca para cambiar">${g.impresa ? "🖨 Impresa" : "🖨 Pendiente por imprimir"}</button>` : ""}${quieta(g) ? `<span class="pill novedad" title="${TXT_QUIETA[g.estado]}">Atrasada · ${textoHoras(horasQuieta(g))}</span>` : ""}${porComprobar(g) ? `<span class="pill novedad">Comprobar ubicación</span>` : ""}${porAvisar(g) ? `<span class="pill devuelta">Sin avisar</span>` : ""}<span class="pill ${g.estado}">${C.ESTADOS[g.estado] || g.estado}</span></span></div>
       <div><b>${esc(g.cliente)}</b> · <span class="meta">${esc(g.destino?.direccion)} · ${esc(g.destino?.localidad)}</span></div>
-      <div class="meta">${C.fecha(g.creado)}${g.tipoEnvio ? " · " + esc(C.textoTipoEnvio(g)) : ""} · ${C.textoCobro(g)}${g.mensajeroNombre ? " · " + esc(g.mensajeroNombre) : ""}${g.estado === "novedad" ? ` · <span class="error">${esc(g.eventos?.at(-1)?.nota)}</span>` : ""}</div>
+      <div class="meta">${C.fecha(g.creado)}${g.tipoEnvio ? " · " + esc(C.textoTipoEnvio(g)) : ""}${cobroTxt(g) ? " · " + cobroTxt(g) : ""}${g.mensajeroNombre ? " · " + esc(g.mensajeroNombre) : ""}${g.estado === "novedad" ? ` · <span class="error">${esc(g.eventos?.at(-1)?.nota)}</span>` : ""}</div>
       ${porAvisar(g) ? `<div class="btns">${botonAviso(g, true)}</div>` : ""}
     </div>`;
   const vacioHoy = `<div class="vacio">${!todas.length ? "Aún no hay guías. Crea la primera en “Nueva guía”." : S.fechaGuias ? "No hay guías de esa fecha en este filtro." : S.busca ? "No hay guías que coincidan." : "No hay guías pendientes ni de hoy en este filtro."}</div>`;
@@ -3037,7 +3041,7 @@ function pintarDetalle() {
         <dt>Clave de rastreo</dt><dd><span class="guia">${esc(g.clave || "generando…")}</span>${g.clave ? (C.esClaveCodigo(g.clave) ? " · código impreso en la etiqueta" : " · últimos 4 dígitos del celular") : ""}</dd>
         ${g.tipoEnvio ? `<dt>Tipo de envío</dt><dd>${esc(C.textoTipoEnvio(g))}</dd>` : ""}
         ${C.textoMarketplace(g) ? `<dt>Marketplace</dt><dd>${esc(C.textoMarketplace(g))}</dd>` : ""}
-        <dt>Cobro</dt><dd>${C.textoCobro(g)}</dd>
+        ${cobroTxt(g) ? `<dt>Cobro</dt><dd>${cobroTxt(g)}</dd>` : ""}
         ${g.nota ? `<dt>Notas</dt><dd>${esc(g.nota)}</dd>` : ""}
         <dt>Mensajero</dt><dd>${g.mensajeroNombre ? esc(g.mensajeroNombre) + (g.mensajeroPlaca ? " · " + esc(g.mensajeroPlaca) : "") + (u ? ` · señal ${C.hace(u.t)}` : "") : "Sin asignar"}</dd>
         ${r ? `<dt>Recaudo</dt><dd>${C.cop(r.valor)} · ${C.MEDIOS[r.medio] || r.medio}${r.motivo ? " · " + esc(r.motivo) : ""}</dd>` : ""}
@@ -3786,6 +3790,8 @@ $("#fNueva").onsubmit = async e => {
 };
 
 /* Cobro y tipo de envío */
+// Con contra entrega apagada, la opción se esconde en "Tipo de envío" (sigue en el código)
+{ const o = [...$("#nTipo").options].find(x => x.text === "Contra entrega"); if (o && !CONTRA_ENTREGA) { o.hidden = true; o.disabled = true; } }
 // El cobro depende solo del tipo de envío: "Contra entrega" pide valor; los demás son sin cobro.
 const cobroElegido = () => $("#nTipo").value === "Contra entrega" ? "contraentrega" : "sin_cobro";
 const valorCobro = () => parseInt(($("#nVal").value || "0").replace(/\D/g, ""), 10) || 0;
@@ -3836,7 +3842,7 @@ function htmlEtiqueta(g, i) {
       <div><b>${esc(g.remitente)}</b></div>${C.textoMarketplace(g) ? `<div>${esc(C.textoMarketplace(g))}</div>` : ""}</div>
     <div class="et-sec"><div class="et-rot">Contenido</div><div>${esc(g.contenido) || "—"}</div>${g.nota ? `<div style="margin-top:1mm"><b>Nota:</b> ${esc(g.nota)}</div>` : ""}</div>
     <div class="et-sec et-pie"><div class="et-qr">${qr}</div>${C.esClaveCodigo(g.clave) ? `<div class="et-clave">Código de<br>rastreo<b>${esc(g.clave)}</b></div>` : ""}
-      <div class="et-cobro"><span class="et-rot">Tipo de envío: ${esc(C.textoTipoEnvio(g) || (g.valor ? "Contra entrega" : "Directo"))}</span><b>${g.valor ? "COBRAR " + C.cop(g.valor) : "SIN COBRO"}</b></div></div>
+      <div class="et-cobro"><span class="et-rot">Tipo de envío: ${esc(C.textoTipoEnvio(g) || (g.valor ? "Contra entrega" : "Directo"))}</span>${g.valor ? "<b>COBRAR " + C.cop(g.valor) + "</b>" : CONTRA_ENTREGA ? "<b>SIN COBRO</b>" : ""}</div></div>
   </div></div>`;
 }
 function imprimirGuias(lista) {
@@ -3860,7 +3866,7 @@ $("#bImpVarias").onclick = () => {
   const l = Object.values(S.guias).filter(g => imprimible(g) && ["disponible", "tomada", "recogida"].includes(g.estado)).sort((a, b) => a.creado - b.creado);
   el.innerHTML = `<div class="arriba"><b>Imprimir varias guías</b><span class="meta">${l.length} sin salir a ruta</span></div>
     <p class="nota" style="margin:0">Las guías de Mercado Libre y Falabella no aparecen: llevan la etiqueta del marketplace. Quedan marcadas las que aún no se han impreso.</p>
-    ${l.length ? `<div>${l.map(g => `<label class="chk"><input type="checkbox" value="${esc(g.numero)}" ${g.impresa ? "" : "checked"}><span><span class="guia">${esc(g.numero)}</span> · <b>${esc(g.cliente)}</b><br><span class="meta">${esc(g.destino?.direccion)} · ${C.textoCobro(g)}${g.impresa ? " · impresa " + C.fecha(g.impresa) : " · sin imprimir"}</span></span></label>`).join("")}</div>
+    ${l.length ? `<div>${l.map(g => `<label class="chk"><input type="checkbox" value="${esc(g.numero)}" ${g.impresa ? "" : "checked"}><span><span class="guia">${esc(g.numero)}</span> · <b>${esc(g.cliente)}</b><br><span class="meta">${esc(g.destino?.direccion)}${cobroTxt(g) ? " · " + cobroTxt(g) : ""}${g.impresa ? " · impresa " + C.fecha(g.impresa) : " · sin imprimir"}</span></span></label>`).join("")}</div>
     <div class="btns"><button class="btn chico" id="ivImp">Imprimir seleccionadas</button><button class="btn sec chico" id="ivTodas">Marcar todas</button><button class="btn sec chico" id="ivNinguna">Quitar todas</button></div>` : `<div class="vacio">No hay guías pendientes por imprimir.</div>`}`;
   el.hidden = false;
   const marcar = v => el.querySelectorAll("input[type=checkbox]").forEach(c => c.checked = v);
