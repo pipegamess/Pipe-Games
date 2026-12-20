@@ -152,13 +152,31 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   }
   const quietas = filas.filter(f => f.quieta).length;
   filas = filas.filter(f => !f.quieta);
+  // PROTECCIÓN DE PRECIO (20-dic-2026, Felipe: "eso no debe volver a pasar"): si un producto del Excel tiene varias
+  // ofertas en Éxito y una está más barata que la más cara (más de 3 %), esa oferta queda en 0 unidades hasta que
+  // Felipe iguale el precio, y se avisa por ntfy. Pasó con la Switch 2 Sports Resort: una oferta a $1.959.990 y la
+  // otra a $2.375.990; se vendió la barata.
+  const precioReal = f => (f.descuento > 0 && f.descuento < f.precio ? f.descuento : f.precio) || 0;
+  const bloqueoPrecio = new Set(), avisosPrecio = [];
+  let avisosAntes = {}; try { avisosAntes = JSON.parse(fs.readFileSync(path.join(RAIZ, "marketplaces", "avisos-exito.json"), "utf8")); } catch {}
+  const bloqueadosAntes = new Set(avisosAntes.bloqueados || []);   // al igualar el precio, vuelven solas a su stock
+  const gruposVivos = {};
+  for (const f of filas) if (f.k && f.k !== "CERO") (gruposVivos[f.k] = gruposVivos[f.k] || []).push(f);
+  for (const [k, g] of Object.entries(gruposVivos)) if (g.length > 1) {
+    const mayor = Math.max(...g.map(precioReal));
+    for (const f of g) if (mayor > 0 && precioReal(f) > 0 && precioReal(f) < mayor * 0.97) {
+      bloqueoPrecio.add(f.ean);
+      avisosPrecio.push(`${f.nombre} (EAN ${f.ean}): $${Math.round(precioReal(f)).toLocaleString("es-CO")} y la otra oferta está en $${Math.round(mayor).toLocaleString("es-CO")}`);
+    }
+  }
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
-    const o = f.secundaria && !AMBAS_OFERTAS.has(f.k) ? 0 : objetivo(f.k);
+    const o0 = f.secundaria && !AMBAS_OFERTAS.has(f.k) ? 0 : objetivo(f.k);
+    const o = bloqueoPrecio.has(f.ean) && o0 !== null ? 0 : o0;
     if (o === null) { sinExcel.push(f); continue; }
     if (f.stock === o) { iguales.push(f); continue; }
-    if (o < (f.stock || 0) || aprobada(f.ean, o)) { cambios.push({ ...f, nuevo: o }); continue; }
+    if (o < (f.stock || 0) || aprobada(f.ean, o) || (bloqueadosAntes.has(f.ean) && !bloqueoPrecio.has(f.ean))) { cambios.push({ ...f, nuevo: o }); continue; }
     const antes = stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined;
     const llego = (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k)) || (antes !== undefined && Number(antes) < 0);
     const corrigio = antes !== undefined && Math.max(0, Number(antes) || 0) === (f.stock || 0);
@@ -197,6 +215,22 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   md += sinEnlace.map(c => `| ${c.ean} | ${t(c.nombre)} | ${c.stock ?? "?"} | ${c.precio} | ${c.sugerido ? t(c.sugerido) + " (dudoso)" : "—"} |`).join("\n") + "\n\n";
   if (sinExcel.length) md += `## Enlazados pero ya no están en el Excel (${sinExcel.length}) — no se tocan\n\n` + sinExcel.map(c => `- ${c.ean} · ${t(c.nombre)} → ${t(c.k)}`).join("\n") + "\n\n";
   md += `## Ya iguales (${iguales.length})\n\n` + iguales.map(c => `- ${t(c.nombre)}: ${c.stock}`).join("\n") + "\n";
+  // Ofertas sin enlazar con el Excel que tienen unidades: la sincronización no las controla (así se vendió la Switch 2)
+  const sueltas = sinEnlace.filter(f => (f.stock || 0) > 0);
+  const avisosSueltas = sueltas.map(f => `${f.nombre} (EAN ${f.ean}): ${f.stock} und` + (f.sugerido ? ` · ¿es ${f.sugerido}?` : ""));
+  if (avisosPrecio.length) md = md.replace("## Stock que", `## ⚠️ Ofertas repetidas con precio más bajo — quedan en 0 hasta igualar el precio (${avisosPrecio.length})\n\n` + avisosPrecio.map(x => "- " + t(x)).join("\n") + "\n\n## Stock que");
+  if (avisosSueltas.length) md = md.replace("## Stock que", `## ⚠️ Ofertas sin enlazar con unidades — la sincronización no las controla (${avisosSueltas.length})\n\n` + avisosSueltas.map(x => "- " + t(x)).join("\n") + "\n\n## Stock que");
+  if (MODO === "real" && process.env.NTFY_TEMA) {
+    const archivo = path.join(RAIZ, "marketplaces", "avisos-exito.json");
+    const antes = avisosAntes;
+    const ahora = { precio: avisosPrecio.slice().sort(), sueltas: sueltas.map(f => f.ean + ":" + f.stock).sort(), bloqueados: [...bloqueoPrecio].sort() };
+    const msg = [];
+    if (avisosPrecio.length && JSON.stringify(ahora.precio) !== JSON.stringify(antes.precio || [])) msg.push("PRECIO MÁS BAJO en una oferta repetida (quedó en 0 und hasta que iguales el precio en Éxito):\n" + avisosPrecio.join("\n"));
+    if (sueltas.length && JSON.stringify(ahora.sueltas) !== JSON.stringify(antes.sueltas || [])) msg.push("OFERTAS SIN ENLAZAR CON UNIDADES (no siguen el stock del Excel):\n" + avisosSueltas.join("\n"));
+    if (msg.length) await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: process.env.NTFY_TEMA, title: "⚠️ Éxito: revisar ofertas", message: msg.join("\n\n").slice(0, 3800), priority: 4, tags: ["warning"] }) }).catch(() => {});
+    fs.writeFileSync(archivo, JSON.stringify(ahora, null, 1) + "\n");
+  }
   fs.mkdirSync(path.join(RAIZ, "marketplaces", "informes"), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, "marketplaces", "informes", "exito.md"), md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
