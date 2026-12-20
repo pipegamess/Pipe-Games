@@ -142,6 +142,8 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   const ps = Object.values(porEan);
   let filas = ps.map(p => ({ ...p, ...enlazar(p) }));
   // varias ofertas del mismo producto del Excel: solo una lleva el stock (la que tiene unidades); las demás, a 0
+  // Excepción (20-dic-2026, Felipe): productos que deben quedar con TODAS sus ofertas activas, cada una con el stock del Excel
+  const AMBAS_OFERTAS = new Set(["CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2"]);
   const grupos = {};
   for (const f of filas) if (f.k && f.k !== "CERO") (grupos[f.k] = grupos[f.k] || []).push(f);
   for (const g of Object.values(grupos)) if (g.length > 1) {
@@ -153,7 +155,7 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   const cambios = [], iguales = [], sinExcel = [], sinEnlace = [], retenidos = [];
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
-    const o = f.secundaria ? 0 : objetivo(f.k);
+    const o = f.secundaria && !AMBAS_OFERTAS.has(f.k) ? 0 : objetivo(f.k);
     if (o === null) { sinExcel.push(f); continue; }
     if (f.stock === o) { iguales.push(f); continue; }
     if (o < (f.stock || 0) || aprobada(f.ean, o)) { cambios.push({ ...f, nuevo: o }); continue; }
