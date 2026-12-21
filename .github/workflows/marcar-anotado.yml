@@ -5,6 +5,10 @@ on:
       ids:
         description: "ids separados por coma (ML-…, FA-…)"
         required: true
+      accion:
+        description: "marcar (ya anotadas) o desmarcar (volver a anotar en el Excel)"
+        required: false
+        default: "marcar"
 permissions:
   contents: read
 jobs:
@@ -15,6 +19,7 @@ jobs:
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           IDS: ${{ inputs.ids }}
+          ACCION: ${{ inputs.accion }}
         run: |
-          J=$(python3 -c "import json,os;print(json.dumps({'ids':[x.strip() for x in os.environ['IDS'].split(',') if x.strip()]}))")
+          J=$(python3 -c "import json,os;print(json.dumps({('desmarcar' if os.environ.get('ACCION')=='desmarcar' else 'ids'):[x.strip() for x in os.environ['IDS'].split(',') if x.strip()]}))")
           curl -s -X POST -H "Content-Type: application/json" -H "X-Clave: $ML_WORKER_CLAVE" -d "$J" "https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados"

@@ -3104,6 +3104,14 @@ async function rutasSync(req, env, url, responder, ctx) {
         if (!(b.ids || []).length) return responder({ ok: true, aviso: l.length });
       }
       const p = await leerPedidos(env, tk);
+      // DESMARCAR (21-dic-2026): ventas marcadas como anotadas cuyas filas se perdieron en el Excel (no se guardó):
+      // { desmarcar: ["ML-123", "FA-456"] } → vuelven a salir en /sync/pedidos?para=excel y la macro las anota otra vez
+      if (Array.isArray(b.desmarcar)) {
+        const hechos = [];
+        for (const id of b.desmarcar) if (p.lista[id] && p.lista[id].anotado && p.lista[id].estado !== "cancelled") { p.lista[id].anotado = 0; hechos.push(id); }
+        if (hechos.length) await guardarPedidos(env, tk, p);
+        return responder({ ok: true, desmarcados: hechos });
+      }
       let n = 0;
       for (const id of b.ids || []) if (p.lista[id] && !p.lista[id].anotado) { p.lista[id].anotado = Date.now(); n++; }
       // ventas canceladas que la macro ya revisó (eliminó la fila o avisó): no se vuelven a mandar
