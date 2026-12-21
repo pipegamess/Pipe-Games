@@ -579,11 +579,6 @@
   "ean": "196388567690",
   "desde": "2026-12-20T19:31:39.162Z"
  },
- "THECALLISTOPROTOCOL|PS4": {
-  "nombre": "THE CALLISTO PROTOCOL (PS4)",
-  "ean": "811949034731",
-  "desde": "2026-12-20T20:46:44.514Z"
- },
  "POKEMONPOKOPIA|SWITCH2": {
   "nombre": "POKEMON POKOPIA (SWITCH 2)",
   "ean": "045496906047",
@@ -593,35 +588,5 @@
   "nombre": "OVERCOOKED! ALL YOU CAN EAT (SWITCH)",
   "ean": "812303015427",
   "desde": "2026-12-21T00:32:29.734Z"
- },
- "NBA2K27|PS5": {
-  "nombre": "NBA 2K27 (PS5)",
-  "ean": "5026555439688",
-  "desde": "2026-12-21T01:25:35.302Z"
- },
- "DEMONSSOULS|PS5": {
-  "nombre": "DEMON'S SOULS (PS5)",
-  "ean": "",
-  "desde": "2026-12-21T03:21:31.411Z"
- },
- "ASSASSINSCREEDSHADOWS|PS5": {
-  "nombre": "ASSASSIN'S CREED SHADOWS (PS5)",
-  "ean": "",
-  "desde": "2026-12-21T15:09:19.268Z"
- },
- "TONYHAWKPROSKATER12EUR|PS5": {
-  "nombre": "TONY HAWK PRO SKATER 1+2 (EUR) (PS5)",
-  "ean": "5030917294297",
-  "desde": "2026-12-21T16:15:00.466Z"
- },
- "DEATHSTRANDING2ONTHEBEACH|PS5": {
-  "nombre": "DEATH STRANDING 2 ON THE BEACH (PS5)",
-  "ean": "711719597957",
-  "desde": "2026-12-21T16:15:00.466Z"
- },
- "RESIDENTEVIL4REMAKE|PS4": {
-  "nombre": "RESIDENT EVIL 4 REMAKE (PS4)",
-  "ean": "013388560943",
-  "desde": "2026-12-21T16:15:00.466Z"
  }
 }
