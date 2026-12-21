@@ -593,5 +593,20 @@
   "nombre": "NBA2K27|PS5",
   "ean": "5026555439688",
   "desde": "2026-12-21T18:00:42.843Z"
+ },
+ "LUIGISMANSION3|SWITCH": {
+  "nombre": "LUIGISMANSION3|SWITCH",
+  "ean": "045496596408",
+  "desde": "2026-12-21T18:01:56.579Z"
+ },
+ "DEMONSSOULS|PS5": {
+  "nombre": "DEMONSSOULS|PS5",
+  "ean": "",
+  "desde": "2026-12-21T18:01:56.579Z"
+ },
+ "ASSASSINSCREEDSHADOWS|PS5": {
+  "nombre": "ASSASSINSCREEDSHADOWS|PS5",
+  "ean": "",
+  "desde": "2026-12-21T18:01:56.579Z"
  }
 }
