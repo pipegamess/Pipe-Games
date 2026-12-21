@@ -1,5 +1,8 @@
 name: Diag - pedidos Exito en Worker
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      desde: { description: "fecha UTC aaaa-mm-ddThh (vacío = solo Éxito)", required: false, default: "" }
 permissions: { contents: read }
 jobs:
   d:
@@ -7,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node marketplaces/diag-worker-ex.js
-        env: { ML_WORKER_CLAVE: "${{ secrets.ML_WORKER_CLAVE }}" }
+        env: { ML_WORKER_CLAVE: "${{ secrets.ML_WORKER_CLAVE }}", DESDE: "${{ inputs.desde }}" }

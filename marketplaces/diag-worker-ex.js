@@ -6,6 +6,7 @@ const W = "https://skydropx-pipegames.pipe-games22.workers.dev", K = process.env
   console.log("claves:", Object.keys(j).join(","), "desde:", j.desde && new Date(j.desde).toISOString());
   const l = Array.isArray(j) ? j : (j.pedidos || j.lista || []);
   const arr = Array.isArray(l) ? l : Object.values(l);
-  for (const x of arr) if (String(x.id).startsWith("EX-")) console.log(x.id, x.fecha, x.estado, "anotado=" + x.anotado, JSON.stringify(x.llaves));
+  const desde = process.env.DESDE || "";   // con DESDE (aaaa-mm-ddThh): todos los canales desde esa fecha (UTC)
+  for (const x of arr) if (desde ? String(x.fecha) >= desde : String(x.id).startsWith("EX-")) console.log(x.id, x.fecha, x.estado, "anotado=" + x.anotado, JSON.stringify(x.llaves));
   console.log("total pedidos:", arr.length, "últimos:", arr.slice(-3).map(x => x.id + " " + x.fecha).join(" | "));
 })();
