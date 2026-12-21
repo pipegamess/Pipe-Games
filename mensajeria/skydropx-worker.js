@@ -2555,7 +2555,12 @@ async function guardarPedidos(env, tk, p) {
     for (const [k, v] of Object.entries(ult.lista || {})) {
       const m = p.lista[k];
       if (!m) { p.lista[k] = v; continue; }
-      if (v.anotado && !m.anotado) m.anotado = v.anotado;
+      // DESMARCAR (21-dic-2026): la marca "desm" (hora en que se desmarcó) manda sobre la de anotado: si lo guardado
+      // se desmarcó después de que este proceso leyó, se toma lo guardado; si este proceso es el que desmarca, se respeta
+      const dv = Number(v.desm) || 0, dm = Number(m.desm) || 0;
+      if (dv > dm) { m.desm = dv; m.anotado = v.anotado; }
+      else if (dm > dv) { /* este proceso desmarcó: no se vuelve a poner la marca vieja */ }
+      else if (v.anotado && !m.anotado) m.anotado = v.anotado;
       if ((v.llaves || []).some(Boolean) && !(m.llaves || []).some(Boolean)) m.llaves = v.llaves;
     }
     if (!p.desde && ult.desde) p.desde = ult.desde;
@@ -3108,7 +3113,7 @@ async function rutasSync(req, env, url, responder, ctx) {
       // { desmarcar: ["ML-123", "FA-456"] } → vuelven a salir en /sync/pedidos?para=excel y la macro las anota otra vez
       if (Array.isArray(b.desmarcar)) {
         const hechos = [];
-        for (const id of b.desmarcar) if (p.lista[id] && p.lista[id].anotado && p.lista[id].estado !== "cancelled") { p.lista[id].anotado = 0; hechos.push(id); }
+        for (const id of b.desmarcar) if (p.lista[id] && p.lista[id].anotado && p.lista[id].estado !== "cancelled") { p.lista[id].anotado = 0; p.lista[id].desm = Date.now(); hechos.push(id); }
         if (hechos.length) await guardarPedidos(env, tk, p);
         return responder({ ok: true, desmarcados: hechos });
       }
