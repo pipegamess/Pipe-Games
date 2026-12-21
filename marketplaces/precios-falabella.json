@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-21T21:37:17.236Z","productos":{
+{"actualizado":"2026-12-21T21:38:19.401Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":1}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
@@ -19,7 +19,7 @@
 "BATMANARKHAMCOLLECTION|PS4":[{"sku":"0479","publicado":139990,"precio":225000,"oferta":139990,"estado":"active","stock":4}],
 "BATMANARKHAMKNIGHTPLAYSTATIONHITS|PS4":[{"sku":"0169","publicado":107990,"precio":155000,"oferta":107990,"estado":"active","stock":3}],
 "BEASTOFREINCARNATION|PS5":[{"sku":"01030","publicado":232990,"precio":282990,"oferta":232990,"estado":"active","stock":2}],
-"BLACKMYTHWUKONG|PS5":[{"sku":"0778","publicado":245990,"precio":345000,"oferta":245990,"estado":"active","stock":1}],
+"BLACKMYTHWUKONG|PS5":[{"sku":"0778","publicado":245990,"precio":345000,"oferta":245990,"estado":"active","stock":0}],
 "BLEACHREBIRTHOFSOULS|PS5":[{"sku":"0516","publicado":234990,"precio":399000,"oferta":234990,"estado":"active","stock":1}],
 "BLOODBORNEESTNDAR|PS4":[{"sku":"0639","publicado":100990,"precio":199000,"oferta":100990,"estado":"active","stock":3}],
 "BORDERLANDS4|PS5":[{"sku":"0631","publicado":186990,"precio":390990,"oferta":186990,"estado":"active","stock":2}],
@@ -94,7 +94,7 @@
 "FINALFANTASYXVI|PS5":[{"sku":"0103","publicado":145990,"precio":290000,"oferta":145990,"estado":"active","stock":1},{"sku":"0783","publicado":145990,"precio":190990,"oferta":145990,"estado":"active","stock":1}],
 "FIREEMBLEMFORTUNESWEAVE|SWITCH2":[{"sku":"0980","publicado":335990,"precio":399990,"oferta":335990,"estado":"active","stock":0}],
 "FORSPOKEN|PS5":[{"sku":"0226","publicado":119990,"precio":180000,"oferta":119990,"estado":"active","stock":1}],
-"GAMEANDWATCHSUPERMARIOBROS|NINTENDO":[{"sku":"0990","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":6}],
+"GAMEANDWATCHSUPERMARIOBROS|NINTENDO":[{"sku":"0990","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":8}],
 "GAMEANDWATCHZELDA|NINTENDO":[{"sku":"0995","publicado":257990,"precio":299990,"oferta":257990,"estado":"active","stock":3}],
 "GHOSTOFTSUSHIMADIRECTORSCUT|PS4":[{"sku":"0196","publicado":149990,"precio":240000,"oferta":149990,"estado":"active","stock":0}],
 "GHOSTOFTSUSHIMADIRECTORSCUT|PS5":[{"sku":"0640","publicado":196990,"precio":299000,"oferta":196990,"estado":"active","stock":4}],
@@ -248,7 +248,7 @@
 "SNOWRUNNER|PS4":[{"sku":"0049","publicado":161990,"precio":215000,"oferta":161990,"estado":"active","stock":0}],
 "SNOWRUNNER|PS5":[{"sku":"0294","publicado":179990,"precio":225000,"oferta":179990,"estado":"active","stock":3}],
 "SONICFORCES|PS4":[{"sku":"0013","publicado":119990,"precio":199000,"oferta":119990,"estado":"active","stock":0}],
-"SONICRACINGCROSSWORLDS|PS5":[{"sku":"0671","publicado":227990,"precio":285990,"oferta":227990,"estado":"active","stock":2}],
+"SONICRACINGCROSSWORLDS|PS5":[{"sku":"0671","publicado":227990,"precio":285990,"oferta":227990,"estado":"active","stock":1}],
 "SONICXSHADOWGENERATIONS|PS5":[{"sku":"0410","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":0},{"sku":"0544","publicado":156990,"precio":285990,"oferta":156990,"estado":"active","stock":0}],
 "SPIDERMANMILESMORALESULTIMATEEDITION|PS5":[{"sku":"0688","publicado":221990,"precio":299000,"oferta":221990,"estado":"active","stock":3}],
 "SPIDERMANMILESMORALES|PS4":[{"sku":"0223","publicado":149990,"precio":237000,"oferta":149990,"estado":"active","stock":0}],
