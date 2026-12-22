@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="estilos.css?v=20261119g">
 <script>
 // Si el navegador entregó una copia vieja de esta página, cargar la publicada
-(function(){var V="20261210a";fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
+// (el "v" de la dirección se lee antes: al buscar la guía se quita del enlace, y leerlo después recargaba la página sin parar)
+(function(){var V="20261221a",vista=new URLSearchParams(location.search).get("v");fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(String(j.v||"")>V){var u=new URL(location.href);if(vista!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});})();
 </script>
 <link rel="stylesheet" href="tema-catalogo.css?v=20261119g">
 <style>
