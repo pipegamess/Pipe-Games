@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T18:59:33.489Z",
+ "actualizado": "2026-12-22T08:37:18.407Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -327,7 +327,8 @@
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01",
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/161042207_01",
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
-  "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01"
+  "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01",
+  "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": "https://storage.googleapis.com/provider-media-service-production/c69ec811-523f-4e1d-86f5-5fba9ee198a3"
  },
  "todas": {
   "WATCHDOGSLEGION|PS4": [
@@ -2268,6 +2269,13 @@
    "https://media.falabella.com/falabellaCO/161293594_07",
    "https://media.falabella.com/falabellaCO/161293594_08",
    "https://media.falabella.com/falabellaCO/161293594_09"
+  ],
+  "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": [
+   "https://storage.googleapis.com/provider-media-service-production/c69ec811-523f-4e1d-86f5-5fba9ee198a3",
+   "https://storage.googleapis.com/provider-media-service-production/eafadf19-c1a2-4741-b98f-77e351349edd",
+   "https://storage.googleapis.com/provider-media-service-production/ccca14dd-89c2-486c-bd02-35353fd3e66c",
+   "https://storage.googleapis.com/provider-media-service-production/30223c65-393f-48dc-b183-df14c52c6073",
+   "https://storage.googleapis.com/provider-media-service-production/e4f4986e-89a6-4be4-a43a-c7898b862472"
   ]
  }
 }
