@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, avisoVentasML: 2, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -2702,6 +2702,9 @@ async function revisarPedidos(env) {
   if (!p.desde) { p.desde = Date.now(); await guardarPedidos(env, tk, p); return; }   // arranque: solo cuentan los pedidos desde hoy
   const desde = Math.max(p.desde, Date.now() - 2 * 864e5);
   let nuevos = 0, cambios = 0;
+  // 22-dic-2026: si el aviso instantáneo de Mercado Libre no llega, esta revisión también notifica la venta o la
+  // cancelación al celular (antes solo la registraba en silencio)
+  const porAvisar = [];
   if (env.ML_CLIENT_ID) {
     try {
       const { userId } = await tokenML(env);
@@ -2713,6 +2716,7 @@ async function revisarPedidos(env) {
         const ped = await pedidoML(env, o.id);
         p.lista[k] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
         v ? cambios++ : nuevos++;
+        if (ped.estado === "cancelled" ? (!v || v.estado !== "cancelled") : !v) porAvisar.push(ped);
       }
     } catch (e) { await alertaError(env, "Pedidos de Mercado Libre", String(e.message || e)); }
   }
@@ -2727,7 +2731,18 @@ async function revisarPedidos(env) {
       }
     } catch (e) { await alertaError(env, "Pedidos de Falabella", String(e.message || e)); }
   }
-  if (nuevos || cambios) { await guardarPedidos(env, tk, p); if (nuevos) await dispararSync(env); }
+  if (nuevos || cambios) {
+    // si mientras tanto el aviso instantáneo ya registró el pedido, él ya notificó: no se repite
+    let ult = {};
+    if (porAvisar.length) try { ult = (await leerPedidos(env, tk)).lista; } catch {}
+    await guardarPedidos(env, tk, p);
+    for (const ped of porAvisar) {
+      const u = ult[ped.id];
+      if (ped.estado === "cancelled") { if (!u || u.estado !== "cancelled") await avisarCanceladaML(env, ped, (u && u.anotado) || p.lista[ped.id] && p.lista[ped.id].anotado); }
+      else if (!u) await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`);
+    }
+    if (nuevos) await dispararSync(env);
+  }
 }
 // Lanza la sincronización de stock en GitHub (si hay GITHUB_TOKEN); si no, la sincronización corre sola cada 10 minutos
 async function dispararSync(env) {
