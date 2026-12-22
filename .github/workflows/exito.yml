@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths: [stock.json]
+  repository_dispatch:
+    types: [pedido-nuevo]   # venta nueva (el Worker avisa): Éxito se descuenta sin esperar al Excel; solo baja stock
   workflow_dispatch:
     inputs:
       modo:
@@ -41,6 +43,7 @@ jobs:
       - name: Sincronizar stock con Exito
         env:
           MODO: ${{ inputs.modo || 'real' }}
+          EVENTO: ${{ github.event_name }}
           SOLO_EAN: ${{ inputs.solo_ean }}
           EXITO_USERNAME: ${{ secrets.EXITO_USERNAME }}
           EXITO_PASSWORD: ${{ secrets.EXITO_PASSWORD }}
