@@ -41,6 +41,12 @@ const preciosArchivo = leer("marketplaces/precios-exito.json", { ofertas: [] }).
 const estado = leer("marketplaces/estado-exito.json", {});
 const aprobados = leer("marketplaces/aprobados-exito.json", {});
 const HOY = new Date().toISOString().slice(0, 10);
+// 22-dic-2026 (Felipe): Éxito también se descuenta con cada venta de Mercado Libre / Falabella, sin esperar a que se guarde
+// el Excel. En esas corridas (aviso "pedido-nuevo" del Worker) SOLO se baja stock; las subidas esperan al Excel.
+const POR_PEDIDO = process.env.EVENTO === "repository_dispatch";
+// lo que se bajó por una venta sin anotar: { EAN: { de, a, f } }. Si esa venta se cancela, al guardar el Excel vuelve a su stock.
+const porVenta = estado._porVenta || {};
+const porVentaAntes = JSON.stringify(porVenta);
 const aprobada = (ean, n) => { const a = aprobados[ean]; return !!a && n <= Number(a.stock) && (!a.vence || a.vence >= HOY); };
 
 // versión anterior de stock.json (guardado anterior del Excel)
@@ -129,8 +135,15 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
   // pedidos sin anotar en el Excel (Mercado Libre, Falabella y Éxito): se restan, como en las otras plataformas
   let avisoPend = "";
   try {
-    const { pedidosSinAnotar } = require("./comun");
-    const r = await pedidosSinAnotar({ enlaceML: () => null, enlaceFA: () => null });
+    const { enlazarML, pedidosSinAnotar } = require("./comun");
+    // enlaza aquí mismo los pedidos nuevos (mismas reglas que falabella.js), sin depender de que otra corrida los enlace antes
+    const mapaML = leer("marketplaces/mapa-ml.json", {}), mapaFA = leer("marketplaces/mapa-falabella.json", {});
+    const porSku = {};
+    for (const [k, l] of Object.entries(leer("marketplaces/precios-falabella.json", {}).productos || {})) for (const x of l) porSku[x.sku] = k;
+    for (const [s, k] of Object.entries(mapaFA)) if (k === "CERO") delete porSku[s]; else porSku[s] = k;
+    const r = await pedidosSinAnotar({
+      enlaceML: (ref, v, titulo) => { const m = mapaML[ref + "/" + v] || mapaML[ref]; return m === "NO" ? null : m || enlazarML(titulo).k; },
+      enlaceFA: sku => porSku[sku] || null });
     pend = r.pend || {}; if (r.error) avisoPend = r.error;
   } catch (e) { avisoPend = e.message; }
   // todas las ofertas: las del archivo de precios + las propias (en vivo: stock y precio reales)
@@ -175,12 +188,18 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     const o0 = f.secundaria && !AMBAS_OFERTAS.has(f.k) ? 0 : objetivo(f.k);
     const o = bloqueoPrecio.has(f.ean) && o0 !== null ? 0 : o0;
     if (o === null) { sinExcel.push(f); continue; }
-    if (f.stock === o) { iguales.push(f); continue; }
+    if (f.stock === o) {
+      if (!POR_PEDIDO && !avisoPend && !(pend[f.k] > 0)) delete porVenta[f.ean];   // venta ya anotada en el Excel: no hay nada que devolver
+      iguales.push(f); continue;
+    }
+    if (POR_PEDIDO && o > (f.stock || 0)) { retenidos.push({ ...f, nuevo: o, porque: "subida: espera a que se guarde el Excel" }); continue; }
     if (o < (f.stock || 0) || aprobada(f.ean, o) || (bloqueadosAntes.has(f.ean) && !bloqueoPrecio.has(f.ean))) { cambios.push({ ...f, nuevo: o }); continue; }
     const antes = stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined;
     const llego = (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k)) || (antes !== undefined && Number(antes) < 0);
     const corrigio = antes !== undefined && Math.max(0, Number(antes) || 0) === (f.stock || 0);
-    if (corrigio && !llego) cambios.push({ ...f, nuevo: o });
+    const v = porVenta[f.ean];
+    const cancelada = !!v && !avisoPend && f.stock === v.a && o <= v.de;   // se bajó por una venta que se canceló
+    if ((corrigio || cancelada) && !llego) cambios.push({ ...f, nuevo: o });
     else retenidos.push({ ...f, nuevo: o, porque: llego ? "llegó (importación o devuelto)" : "Éxito tiene menos: ¿venta de Éxito sin anotar?" });
   }
   // sin precio no se puede enviar (Éxito lo exige): se deja en el informe
@@ -199,7 +218,16 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
       envio += `Enviados ${Math.min(100, enviar.length - i)} cambios. Respuesta de Éxito: ${JSON.stringify(j).slice(0, 600)}\n`;
     }
     envio += "Éxito procesa por lotes: puede tardar hasta 4 horas en verse en la tienda.";
-    for (const c of enviar) estado[c.ean] = c.nuevo;
+    for (const c of enviar) {
+      estado[c.ean] = c.nuevo;
+      const v = porVenta[c.ean];
+      if (c.k !== "CERO" && pend[c.k] > 0 && c.nuevo < c.stock) porVenta[c.ean] = { de: v && v.a === c.stock ? v.de : c.stock, a: c.nuevo, f: HOY };
+      else if (v && pend[c.k] > 0) porVenta[c.ean] = { ...v, a: c.nuevo };
+      else delete porVenta[c.ean];
+    }
+  }
+  if (MODO === "real" && (enviar.length || JSON.stringify(porVenta) !== porVentaAntes)) {
+    if (Object.keys(porVenta).length) estado._porVenta = porVenta; else delete estado._porVenta;
     fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-exito.json"), JSON.stringify(estado, null, 1) + "\n");
   }
   let md = `# Éxito · ${MODO === "real" ? "SINCRONIZACIÓN" : "PRUEBA (no se cambió nada)"}${SOLO ? " · solo EAN " + SOLO : ""}\n\n`;
