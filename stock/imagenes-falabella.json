@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T08:37:18.407Z",
+ "actualizado": "2026-12-22T16:48:30.443Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -314,7 +314,7 @@
   "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://media.falabella.com/falabellaCO/160923793_01",
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": "https://media.falabella.com/falabellaCO/160923795_01",
   "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY": "https://media.falabella.com/falabellaCO/160923797_01",
-  "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923799_01",
+  "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://storage.googleapis.com/provider-media-service-production/c2080748-34a6-4781-89e4-c22d4461a381",
   "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923801_01",
   "BEASTOFREINCARNATION|PS5": "https://media.falabella.com/falabellaCO/160923805_01",
   "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5": "https://media.falabella.com/falabellaCO/160923808_01",
@@ -2168,10 +2168,11 @@
    "https://media.falabella.com/falabellaCO/160923797_03"
   ],
   "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": [
-   "https://media.falabella.com/falabellaCO/160923799_01",
-   "https://media.falabella.com/falabellaCO/160923799_02",
-   "https://media.falabella.com/falabellaCO/160923799_03",
-   "https://media.falabella.com/falabellaCO/160923799_04"
+   "https://storage.googleapis.com/provider-media-service-production/c2080748-34a6-4781-89e4-c22d4461a381",
+   "https://storage.googleapis.com/provider-media-service-production/5ffb4edd-a82c-45ec-91c3-66d99aede1e9",
+   "https://storage.googleapis.com/provider-media-service-production/a1290512-e83e-4404-8bb9-8991f1826514",
+   "https://storage.googleapis.com/provider-media-service-production/32c4d7b3-f42e-473b-acfd-6a924b817f98",
+   "https://storage.googleapis.com/provider-media-service-production/e90d0861-84c3-4577-84cb-a0da3bd9843e"
   ],
   "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY": [
    "https://media.falabella.com/falabellaCO/160923801_01",
