@@ -91,9 +91,9 @@ function envCotizar(x) {
     .catch(() => { envCotEstado[x.key] = { fallo: Date.now() }; })
     .finally(() => { try { window.dispatchEvent(new Event('envio-cotizado')); } catch (e) {} });
 }
-/* Consolas, parlantes e iPads: fuera de Bogotá, Chía y Soacha no se muestra costo de envío; se confirma por WhatsApp.
+/* Consolas, parlantes, iPads y Ring Fit: fuera de Bogotá, Chía y Soacha no se muestra costo de envío; se confirma por WhatsApp.
    En Bogotá, Chía y Soacha aplica el domicilio normal ($10.000) para todo el catálogo. */
-const ENVIO_OCULTO_RX = /\b(CONSOLA|PARLANTE|IPAD)\b/i;
+const ENVIO_OCULTO_RX = /\b(CONSOLA|PARLANTE|IPAD|RING FIT)\b/i;
 function envOcultoItems(items) { return (items || []).some(i => ENVIO_OCULTO_RX.test(i && i.name || '')); }
 function simItemsActuales() { return !simItem ? [] : (simItem.tipo === 'cart' ? cart : [simItem]); }
 function envioPedido(txt, items) {
