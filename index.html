@@ -1563,8 +1563,8 @@ header.pg-hero::before{display:none}
 .pg-bn.es-aviso .horas{display:none;flex-direction:column;gap:10px}
 .pg-bn.es-aviso .horas span{font:700 30px/1 'Rajdhani',sans-serif;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,15,.5);border-radius:12px;padding:10px 16px;text-align:center}
 @media (min-width:600px){.pg-bn.es-aviso h2{font-size:32px}.pg-bn.es-aviso .filas p{font-size:15px}.pg-bn.es-aviso .filas .lug{font-size:16px}.pg-bn.es-aviso .filas .ico{font-size:22px}.pg-bn.es-aviso .horas{display:flex}}
-.pg-bn.es-bono{background:#12121a}.pg-bn.es-bono .txt{gap:10px}.pg-bn.es-bono h2{font-size:30px;text-transform:none}.pg-bn.es-bono .desc{font-size:15px}.pg-bn.es-bono .ver{background:#e8e8f0;color:#0a0a0f;min-height:44px}.pg-bn.es-bono .lazo{width:150px;height:auto}
-@media (min-width:600px){.pg-bn.es-bono h2{font-size:42px}.pg-bn.es-bono .desc{font-size:17px}.pg-bn.es-bono .lazo{width:290px}}
+.pg-bn.es-bono{background:#0b0b10}.pg-bn.es-bono .in{grid-template-columns:minmax(0,54%)}.pg-bn.es-bono .txt{gap:10px}.pg-bn.es-bono h2{font-size:30px;text-transform:none}.pg-bn.es-bono .desc{font-size:15px}.pg-bn.es-bono .ver{background:#e8e8f0;color:#0a0a0f;min-height:44px}.pg-bn.es-bono .mando{position:absolute;right:-175px;bottom:-22px;width:335px;height:auto}
+@media (min-width:600px){.pg-bn.es-bono h2{font-size:42px}.pg-bn.es-bono .desc{font-size:17px}.pg-bn.es-bono .in{grid-template-columns:270px}.pg-bn.es-bono .mando{right:-90px;bottom:-40px;width:470px}}
 .pg-bn-flecha{position:absolute;top:50%;z-index:3;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,15,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:none;place-items:center}
 .pg-bn-flecha.izq{left:8px}.pg-bn-flecha.der{right:8px}
 .pg-bn-puntos{display:flex;justify-content:center;gap:7px;margin-top:10px}
@@ -5859,7 +5859,7 @@ function pgBannersRender(forzar) {
         <h2>Bonos de Regalo</h2>
         <p class="desc">Tú pones el valor. Quien lo recibe elige el juego.</p>
         <button class="ver" type="button">Crear un Bono</button>
-      </div><img class="lazo" src="bonos/lazo.svg" alt="" width="900" height="600"></div>
+      </div></div><img class="mando" src="bonos/control.webp" alt="">
       <div class="barra"></div>
     </div>` : `
     <div class="pg-bn es-aviso" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#d63031;--dur:${PG_BN_AVISO_DUR}ms" data-dur="${PG_BN_AVISO_DUR}" data-accion="comprar">

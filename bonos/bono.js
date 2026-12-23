@@ -16,8 +16,8 @@ export function fechaCorta(t) { const d = new Date(t - BOG); return `${d.getUTCD
 export async function cargarFuentes() {
   try { await Promise.all(["700 100px Rajdhani", "600 40px Rajdhani", "500 38px Barlow"].map(f => document.fonts.load(f, "Bono $1ñ"))); } catch {}
 }
-let logoP = null;
-const cargarLogo = () => logoP ||= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = new URL("../portadas/sitio/logo.webp", import.meta.url).href; });
+const imagenes = {};
+const cargarImagen = ruta => imagenes[ruta] ||= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete imagenes[ruta]; ok(null); }; i.src = new URL(ruta, import.meta.url).href; });
 
 function lineas(c, texto, ancho) {
   const l = [""];
@@ -38,46 +38,32 @@ function recorta(c, t, ancho) { t = String(t); if (c.measureText(t).width <= anc
 // Dibuja el bono (1080 × 1440) en un <canvas>
 export async function dibujarBono(canvas, d) {
   const turno = canvas._turno = (canvas._turno || 0) + 1;
-  const [logo] = await Promise.all([cargarLogo(), cargarFuentes()]);
+  const [logo, fondo] = await Promise.all([cargarImagen("../portadas/sitio/logo.webp"), cargarImagen("fondo.webp"), cargarFuentes()]);
   if (turno !== canvas._turno) return;
   canvas.width = 1080; canvas.height = 1440;
-  const c = canvas.getContext("2d"), CL = "#e8e8f0";
-  c.fillStyle = "#0a0a0f"; c.fillRect(0, 0, 1080, 1440);
+  const c = canvas.getContext("2d");
+  c.fillStyle = "#08080b"; c.fillRect(0, 0, 1080, 1440);
+  if (fondo) c.drawImage(fondo, 0, 0, 1080, 1440);
   const txt = (t, x, y, fuente, color, alin = "left", esp = "0px") => { c.font = fuente; c.fillStyle = color; c.textAlign = alin; if ("letterSpacing" in c) c.letterSpacing = esp; c.fillText(t, x, y); if ("letterSpacing" in c) c.letterSpacing = "0px"; };
   // Encabezado
-  if (logo) { c.save(); c.beginPath(); c.arc(118, 110, 54, 0, 7); c.clip(); c.drawImage(logo, 64, 56, 108, 108); c.restore(); }
-  txt("PIPE GAMES", 196, 127, "700 52px Rajdhani", CL, "left", "3px");
-  txt("Bono de Regalo", 1016, 123, "600 40px Rajdhani", CL, "right");
-  // Control con el cable en forma de lazo
-  c.save(); c.translate(0, 100); c.lineCap = c.lineJoin = "round"; c.strokeStyle = CL;
-  const traza = (p, g, f) => { const q = new Path2D(p); if (f) { c.fillStyle = f; c.fill(q); } if (g) { c.lineWidth = g; c.stroke(q); } };
-  traza("M-20 402H1100", 14);
-  c.translate(540, 402); c.scale(.88, .88); c.translate(-540, -402);
-  traza("M540 290C480 150 330 20 205 66 90 112 180 292 540 290", 16);
-  traza("M540 290C600 150 750 20 875 66 990 112 900 292 540 290", 16);
-  traza("M400 282H680C764 282 796 336 812 420 830 506 838 584 784 604 730 620 700 552 664 506H416C380 552 350 620 296 604 242 584 250 506 268 420 284 336 316 282 400 282Z", 10, "#1a1a26");
-  traza("M514 262h52a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-52a10 10 0 0 1-10-10v-20a10 10 0 0 1 10-10Z", 0, CL);
-  traza("M356 354h32v28h28v32h-28v28h-32v-28h-28v-32h28Z", 0, CL);
-  traza("M512 362h56", 10);
-  const circ = (x, y, r, f, g) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); if (g) { c.lineWidth = g; c.stroke(); } };
-  circ(462, 452, 36, "#0a0a0f", 8); circ(618, 452, 36, "#0a0a0f", 8);
-  circ(708, 354, 17, CL); circ(708, 442, 17, "#3a7bd5"); circ(664, 398, 17, "#00c896"); circ(752, 398, 17, "#e84040");
-  c.restore();
+  if (logo) { c.save(); c.beginPath(); c.arc(116, 104, 52, 0, 7); c.clip(); c.drawImage(logo, 64, 52, 104, 104); c.restore(); }
+  txt("PIPE GAMES", 190, 120, "700 52px Rajdhani", "#ffffff", "left", "3px");
+  txt("Bono de Regalo", 1016, 116, "700 38px Rajdhani", "#ffffff", "right");
   // Valor y mensaje
   c.font = "500 38px Barlow";
   const men = d.mensaje ? lineas(c, d.mensaje, 952).slice(0, 2) : [], sube = men.length > 1 ? 49 : 0;
-  let tam = 196; c.font = `700 ${tam}px Rajdhani`; while (c.measureText(d.valor).width > 952) c.font = `700 ${tam -= 4}px Rajdhani`;
-  txt(d.valor, 62, 931 - sube, `700 ${tam}px Rajdhani`, "#ffffff", "left", "-4px");
-  men.forEach((l, i) => txt(l, 64, 1010 - sube + i * 49, "500 38px Barlow", "#c9c9da"));
+  let tam = 216; c.font = `700 ${tam}px Rajdhani`; while (c.measureText(d.valor).width > 952) c.font = `700 ${tam -= 4}px Rajdhani`;
+  txt(d.valor, 62, 934 - sube, `700 ${tam}px Rajdhani`, "#ffffff", "left", "-5px");
+  men.forEach((l, i) => txt(l, 64, 1027 - sube + i * 49, "500 38px Barlow", "#d0d0dc"));
   // Para / De
   [["Para", d.para, 64], ["De", d.de, 556]].forEach(([k, v, x]) => {
     if (!v) return;
-    txt(k, x, 1082, "500 30px Barlow", "#a5a5bf");
-    c.font = "700 50px Rajdhani"; txt(recorta(c, v, 460), x, 1134, "700 50px Rajdhani", CL);
+    txt(k, x, 1092, "500 28px Barlow", "#a5a5b8");
+    c.font = "700 48px Rajdhani"; txt(recorta(c, v, 460), x, 1139, "700 48px Rajdhani", "#ffffff");
   });
-  // Código y vencimiento
-  c.beginPath(); c.fillStyle = CL; if (c.roundRect) c.roundRect(64, 1174, 952, 138, 20); else c.rect(64, 1174, 952, 138); c.fill();
-  txt("Código", 96, 1224, "500 28px Barlow", "#45455c"); txt(d.codigo, 96, 1279, "700 54px Rajdhani", "#0a0a0f", "left", "1.6px");
-  txt("Válido hasta", 984, 1224, "500 28px Barlow", "#45455c", "right"); txt(d.vence, 984, 1276, "700 44px Rajdhani", "#0a0a0f", "right");
-  txt("pipegames.com.co", 64, 1374, "500 32px Barlow", "#c9c9da"); txt("WhatsApp 311 883 6995", 1016, 1374, "500 32px Barlow", "#c9c9da", "right");
+  // Placa del código y vencimiento
+  c.beginPath(); c.fillStyle = "#e8e8f0"; [[64, 1179], [986, 1179], [1016, 1209], [1016, 1318], [94, 1318], [64, 1288]].forEach(p => c.lineTo(...p)); c.fill();
+  txt("Código", 98, 1231, "500 28px Barlow", "#45455c"); txt(d.codigo, 98, 1284, "700 54px Rajdhani", "#08080b");
+  txt("Válido hasta", 982, 1231, "500 28px Barlow", "#45455c", "right"); txt(d.vence, 982, 1281, "700 44px Rajdhani", "#08080b", "right");
+  txt("pipegames.com.co", 64, 1378, "500 31px Barlow", "#c4c4d0"); txt("WhatsApp 311 883 6995", 1016, 1378, "500 31px Barlow", "#c4c4d0", "right");
 }
