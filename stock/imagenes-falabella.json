@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T06:53:37.436Z",
+ "actualizado": "2026-12-23T16:39:01.076Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -317,7 +317,7 @@
   "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://media.falabella.com/falabellaCO/160923793_01",
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": "https://media.falabella.com/falabellaCO/160923795_01",
   "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY": "https://media.falabella.com/falabellaCO/160923797_01",
-  "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://storage.googleapis.com/provider-media-service-production/c2080748-34a6-4781-89e4-c22d4461a381",
+  "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923799_01",
   "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923801_01",
   "BEASTOFREINCARNATION|PS5": "https://media.falabella.com/falabellaCO/160923805_01",
   "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5": "https://media.falabella.com/falabellaCO/160923808_01",
@@ -331,7 +331,7 @@
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/161042207_01",
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01",
-  "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": "https://storage.googleapis.com/provider-media-service-production/c69ec811-523f-4e1d-86f5-5fba9ee198a3"
+  "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": "https://media.falabella.com/falabellaCO/161791813_01"
  },
  "todas": {
   "WATCHDOGSLEGION|PS4": [
@@ -2189,11 +2189,11 @@
    "https://media.falabella.com/falabellaCO/160923797_03"
   ],
   "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": [
-   "https://storage.googleapis.com/provider-media-service-production/c2080748-34a6-4781-89e4-c22d4461a381",
-   "https://storage.googleapis.com/provider-media-service-production/5ffb4edd-a82c-45ec-91c3-66d99aede1e9",
-   "https://storage.googleapis.com/provider-media-service-production/a1290512-e83e-4404-8bb9-8991f1826514",
-   "https://storage.googleapis.com/provider-media-service-production/32c4d7b3-f42e-473b-acfd-6a924b817f98",
-   "https://storage.googleapis.com/provider-media-service-production/e90d0861-84c3-4577-84cb-a0da3bd9843e"
+   "https://media.falabella.com/falabellaCO/160923799_01",
+   "https://media.falabella.com/falabellaCO/160923799_02",
+   "https://media.falabella.com/falabellaCO/160923799_03",
+   "https://media.falabella.com/falabellaCO/160923799_04",
+   "https://media.falabella.com/falabellaCO/160923799_05"
   ],
   "GORRATOMMYCOLORNEGROLETRASOSCURAS|TOMMY": [
    "https://media.falabella.com/falabellaCO/160923801_01",
@@ -2293,11 +2293,11 @@
    "https://media.falabella.com/falabellaCO/161293594_09"
   ],
   "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": [
-   "https://storage.googleapis.com/provider-media-service-production/c69ec811-523f-4e1d-86f5-5fba9ee198a3",
-   "https://storage.googleapis.com/provider-media-service-production/eafadf19-c1a2-4741-b98f-77e351349edd",
-   "https://storage.googleapis.com/provider-media-service-production/ccca14dd-89c2-486c-bd02-35353fd3e66c",
-   "https://storage.googleapis.com/provider-media-service-production/30223c65-393f-48dc-b183-df14c52c6073",
-   "https://storage.googleapis.com/provider-media-service-production/e4f4986e-89a6-4be4-a43a-c7898b862472"
+   "https://media.falabella.com/falabellaCO/161791813_01",
+   "https://media.falabella.com/falabellaCO/161791813_02",
+   "https://media.falabella.com/falabellaCO/161791813_03",
+   "https://media.falabella.com/falabellaCO/161791813_04",
+   "https://media.falabella.com/falabellaCO/161791813_05"
   ]
  }
 }
