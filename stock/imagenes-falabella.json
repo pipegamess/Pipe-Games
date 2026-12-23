@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T16:48:30.443Z",
+ "actualizado": "2026-12-23T01:18:43.311Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -204,6 +204,7 @@
   "SPLATOON3|SWITCH": "https://media.falabella.com/falabellaCO/155691836_01",
   "TEKKEN8|PS5": "https://media.falabella.com/falabellaCO/155691873_01",
   "FARCRY6|PS4": "https://media.falabella.com/falabellaCO/155691911_01",
+  "CONTROLDUALSENSECOSMICRED|PS5": "https://media.falabella.com/falabellaCO/155691913_01",
   "MEMORIAMICROSD256GBSANDISK|SWITCH": "https://media.falabella.com/falabellaCO/155691982_01",
   "ASSETTOCORSAULTIMATEEDITION|PS4": "https://media.falabella.com/falabellaCO/155692059_01",
   "NARUTOXBORUTOULTIMATENINJASTORMCONNECTIONS|PS4": "https://media.falabella.com/falabellaCO/155692072_01",
@@ -259,6 +260,7 @@
   "RETURNAL|PS5": "https://media.falabella.com/falabellaCO/156632352_01",
   "DIGIMONSTORYTIMESTRANGERSW2|SWITCH2": "https://media.falabella.com/falabellaCO/156632532_01",
   "DRAGONBALLZKAKAROT|PS4": "https://media.falabella.com/falabellaCO/156644144_01",
+  "CONTROLDUALSENSEMIDNIGHTBLACK|PS5": "https://media.falabella.com/falabellaCO/156646608_01",
   "CONTROLDUALSENSECOBALTBLUE|PS5": "https://media.falabella.com/falabellaCO/156646830_02",
   "CONTROLDUALSENSEREMIXGREEN|PS5": "https://media.falabella.com/falabellaCO/156646972_02",
   "CONTROLDUALSENSEGALACTICPURPLE|PS5": "https://media.falabella.com/falabellaCO/156647039_02",
@@ -1488,6 +1490,12 @@
    "https://media.falabella.com/falabellaCO/155691911_03",
    "https://media.falabella.com/falabellaCO/155691911_04"
   ],
+  "CONTROLDUALSENSECOSMICRED|PS5": [
+   "https://media.falabella.com/falabellaCO/155691913_01",
+   "https://media.falabella.com/falabellaCO/155691913_02",
+   "https://media.falabella.com/falabellaCO/155691913_03",
+   "https://media.falabella.com/falabellaCO/155691913_04"
+  ],
   "MEMORIAMICROSD256GBSANDISK|SWITCH": [
    "https://media.falabella.com/falabellaCO/155691982_01",
    "https://media.falabella.com/falabellaCO/155691982_02",
@@ -1821,6 +1829,12 @@
    "https://media.falabella.com/falabellaCO/156644144_01",
    "https://media.falabella.com/falabellaCO/156644144_02",
    "https://media.falabella.com/falabellaCO/156644144_03"
+  ],
+  "CONTROLDUALSENSEMIDNIGHTBLACK|PS5": [
+   "https://media.falabella.com/falabellaCO/156646608_01",
+   "https://media.falabella.com/falabellaCO/156646608_02",
+   "https://media.falabella.com/falabellaCO/156646608_03",
+   "https://media.falabella.com/falabellaCO/156646608_04"
   ],
   "CONTROLDUALSENSECOBALTBLUE|PS5": [
    "https://media.falabella.com/falabellaCO/156646830_01",
