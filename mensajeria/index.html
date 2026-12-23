@@ -88,6 +88,14 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
 .sugerencias .t1{font-weight:600}
 .sugerencias .t2{font-size:12px;color:var(--muted)}
 .sugerencias .estado{padding:9px 12px;font-size:13px;color:var(--muted)}
+.ce-caja{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:end}
+.ce-caja>b{padding-bottom:12px;white-space:nowrap}
+.ce-caja .btn{min-height:44px}
+.ce-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.ce-res{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ce-res>div{display:flex;flex-direction:column;min-width:0}
+.ce-res .ce-val{text-align:right;white-space:nowrap}
+.ce-res .ce-val b{font-family:var(--f-display);font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
 /* Etiqueta imprimible */
 #etiqueta{display:none}
 .et{box-sizing:border-box;width:100mm;min-height:138mm;break-inside:avoid;page-break-inside:avoid;border:1.5px solid #000;color:#000;background:#fff;font-family:var(--f-body);font-size:10.5pt;line-height:1.3;display:flex;flex-direction:column}
@@ -183,6 +191,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
         <button role="tab" data-tab="mensajeros" aria-selected="false">Mensajeros</button>
         <button role="tab" data-tab="recaudo" aria-selected="false" class="solo-maestro">Recaudo</button>
         <button role="tab" data-tab="cobros" aria-selected="false" class="solo-maestro">Cobros</button>
+        <button role="tab" data-tab="costos" aria-selected="false" class="solo-maestro">Costos de envío</button>
       </nav>
 
       <!-- GUÍAS -->
@@ -424,6 +433,21 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
           <div class="lista" id="cbLista" style="margin-top:8px"></div>
         </details>
       </section>
+
+      <!-- COSTOS DE ENVÍO: importación por cajas (costos-envio.js) -->
+      <section class="panel" id="t-costos" hidden>
+        <h2>Costos de envío</h2>
+        <p class="nota" style="margin:0">Cuánto cuesta traer cada artículo de una importación. Los FEE se reparten según el peso de cada caja. No incluye el precio de compra.</p>
+        <form class="lista" autocomplete="off">
+          <div id="ceCajas" class="lista"></div>
+          <button class="btn sec chico" type="button" id="ceMas" style="align-self:flex-start">+ Agregar caja</button>
+          <label>Valor de la libra (USD)<input id="ceLibra" inputmode="decimal"></label>
+          <div class="ce-dos"><label>FEE 1 (USD)<input id="ceFee1" inputmode="decimal"></label><label>FEE 2 (USD)<input id="ceFee2" inputmode="decimal"></label></div>
+          <div class="ce-dos"><label>Total cobrado (USD)<input id="ceUsd" inputmode="decimal" placeholder="Opcional"></label><label>Total cobrado (COP)<input id="ceCop" inputmode="decimal"></label></div>
+          <div class="item" id="ceRes" aria-live="polite"></div>
+          <div class="btns"><button class="btn chico" type="button" id="ceCopiar">Copiar resultado</button><button class="btn sec chico" type="button" id="ceNuevo">Nuevo envío</button></div>
+        </form>
+      </section>
     </div>
   </div>
 </div>
@@ -441,6 +465,7 @@ header.barra{display:flex;align-items:center;justify-content:space-between;gap:1
 import { firebaseConfig, ADMIN_UID, URL_APK, FIREBASE_VERSION, TOMTOM_KEY, SKYDROPX_URL } from "./config.js?v=20261119g";
 import * as C from "./comun.js?v=20261125a";
 import * as T from "./tarifas-envio.js?v=20261216a";
+import { montarCostos } from "./costos-envio.js?v=20261222a";
 import { PRODUCTOS } from "./productos-catalogo.js?v=20261119g";
 const V = FIREBASE_VERSION;
 const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -2481,7 +2506,7 @@ function aplicarModo() {
   const m = esMaestro();
   document.body.classList.toggle("basico", !m);
   $("#tituloPanel").innerHTML = m ? `Pipe <span class="marca">Games</span> · Panel maestro` : `${esc(EMPRESA?.nombre || "Empresa")} · <span class="marca">Despacho</span>`;
-  if (!m && S.tab === "cobros") irA("guias");
+  if (!m && (S.tab === "cobros" || S.tab === "costos")) irA("guias");
 }
 async function mostrarIngreso() {
   $("#vPanel").hidden = true;
@@ -2578,7 +2603,7 @@ function escuchar() {
 }
 
 // Si se abre una versión más nueva del panel en cualquier equipo, los paneles viejos se recargan solos
-const VERSION_PANEL = "20261222a";
+const VERSION_PANEL = "20261222b";
 let versionRevisada = false;
 // Además, se compara con version.json (sin caché): si el navegador entregó una copia vieja, recarga con ?v=
 async function revisarVersionPublicada() {
@@ -2688,6 +2713,7 @@ function pintarMapa() {
 
 /* ---------- pestañas ---------- */
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => irA(b.dataset.tab));
+montarCostos($("#t-costos"), { cop: C.cop, copiar });
 function verMensajero(id) {
   S.verMens = id || null; ajustado = "";
   if (S.abierta) cerrarDetalle();
@@ -2699,7 +2725,7 @@ function irA(t) {
   S.tab = t; S.abierta = null; $("#vDetalle").hidden = true; if (t !== "mensajeros") S.verMens = null;
   if (t === "cobros") cargarDisponibles();
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
-  ["guias", "nueva", "mensajeros", "recaudo", "cobros"].forEach(x => $("#t-" + x).hidden = x !== t);
+  ["guias", "nueva", "mensajeros", "recaudo", "cobros", "costos"].forEach(x => $("#t-" + x).hidden = x !== t);
   pintar();
 }
 
