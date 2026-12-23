@@ -51,7 +51,11 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
     <div><h2>Crear un Bono</h2><p class="sub" style="margin-top:6px">Créalo solo cuando el pago ya esté confirmado: desde ese momento el código sirve y empiezan los 3 meses.</p></div>
     <label>Pega aquí el mensaje de WhatsApp del cliente (llena los campos solo)<textarea id="pegar" rows="2" placeholder="Hola, quiero un Bono de Regalo de Pipe Games. Valor: $150.000…"></textarea></label>
     <div class="campos">
-      <label>Valor<input id="valor" inputmode="numeric" placeholder="$100.000" required></label>
+      <label>Tipo de bono<select id="tipo"><option value="valor">Por valor</option><option value="navidad">Navideño con juego</option></select></label>
+      <label id="lJuego" class="ancho" hidden>Juego<select id="juego"><option value="">Cargando juegos…</option></select></label>
+      <label id="lCiudad" hidden>Ciudad de entrega<input id="ciudad" maxlength="50"></label>
+      <label id="lEnvio" hidden>Envío que pagó<input id="envio" inputmode="numeric" placeholder="$10.000"></label>
+      <label><span id="tValor">Valor</span><input id="valor" inputmode="numeric" placeholder="$100.000" required></label>
       <label>Para<input id="para" maxlength="18"></label>
       <label>De<input id="de" maxlength="18"></label>
       <label>Pagó con<select id="medio"><option>Llave Bre-B</option><option>Tarjeta (Bold)</option></select></label>
@@ -72,7 +76,7 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
 <div id="toast" role="status" hidden></div>
 <script type="module">
 import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION } from "../../mensajeria/config.js?v=20261118a";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono } from "../bono.js?v=1";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=2";
 const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 const { initializeApp } = await import(G + "firebase-app.js");
 const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(G + "firebase-auth.js");
@@ -99,33 +103,59 @@ async function cambiar(id, fn) {
 const falla = e => e.aviso || "No se pudo guardar: " + (e.code || e.message);
 const aviso = t => Object.assign(new Error(t), { aviso: t });
 
-$("pegar").addEventListener("input", () => {
+// ── Bono Navideño: lista de juegos disponibles ──
+let JUEGOS = null, cargando = null;
+const esNav = () => $("tipo").value === "navidad";
+async function verTipo() {
+  const n = esNav(); for (const k of ["lJuego", "lCiudad", "lEnvio"]) $(k).hidden = !n;
+  $("tValor").textContent = n ? "Precio del juego" : "Valor";
+  if (n && !JUEGOS) {
+    cargando ||= cargarJuegos().then(l => { JUEGOS = l; $("juego").innerHTML = '<option value="">Escoge el juego</option>' + l.map((j, i) => `<option value="${i}">${esc(j.n)} · ${esc(j.p)} · ${pesos(j.v)}</option>`).join(""); })
+      .catch(() => { cargando = null; $("juego").innerHTML = '<option value="">No se pudo cargar la lista</option>'; });
+    await cargando;
+  }
+}
+$("tipo").addEventListener("change", verTipo);
+$("juego").addEventListener("change", () => { const j = JUEGOS?.[$("juego").value]; if (j && $("juego").value !== "") $("valor").value = pesos(j.v); });
+$("envio").addEventListener("input", e => { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; });
+$("pegar").addEventListener("input", async () => {
   const t = $("pegar").value, saca = k => (t.match(new RegExp("^\\s*" + k + ":[ \\t]*(.*)$", "im"))?.[1] || "").trim().replace(/^-$/, "");
   const n = aNumero(saca("Valor")); if (!n) return;
+  const titulo = saca("Juego"); $("eNuevo").textContent = "";
+  $("tipo").value = titulo ? "navidad" : "valor"; const lista = verTipo();
+  if (titulo) {
+    $("ciudad").value = saca("Ciudad de entrega").slice(0, 50); await lista;
+    const i = (JUEGOS || []).findIndex(j => plano(j.n) === plano(titulo) && plano(j.p) === plano(saca("Consola")));
+    $("juego").value = i < 0 ? "" : i;
+    if (i < 0) $("eNuevo").textContent = `"${titulo}" ya no aparece disponible en el catálogo. Revisa el stock antes de cobrar.`;
+  }
   $("valor").value = pesos(n); $("para").value = saca("Para").slice(0, 18); $("de").value = saca("De").slice(0, 18); $("mensaje").value = saca("Mensaje").slice(0, 90);
 });
 $("valor").addEventListener("input", e => { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; });
 $("fNuevo").addEventListener("submit", async e => {
   e.preventDefault(); $("eNuevo").textContent = "";
   const valor = aNumero($("valor").value);
-  if (valor < MINIMO || valor > MAXIMO) { $("eNuevo").textContent = `El valor debe estar entre ${pesos(MINIMO)} y ${pesos(MAXIMO)}.`; $("valor").focus(); return; }
+  const nav = esNav(), j = nav && $("juego").value !== "" ? JUEGOS?.[$("juego").value] : null;
+  if (nav && !j) { $("eNuevo").textContent = "Escoge el juego del bono."; $("juego").focus(); return; }
+  if (nav && !valor) { $("eNuevo").textContent = "Escribe el precio del juego."; $("valor").focus(); return; }
+  if (!nav && (valor < MINIMO || valor > MAXIMO)) { $("eNuevo").textContent = `El valor debe estar entre ${pesos(MINIMO)} y ${pesos(MAXIMO)}.`; $("valor").focus(); return; }
   const codigo = codigoNuevo(), id = codigo.replace(/-/g, ""), creado = Date.now(), v = k => $(k).value.trim();
   $("crear").disabled = true;
   try {
-    const b = await cambiar(id, previo => { if (previo) throw aviso("Ese código ya existe. Toca Crear otra vez."); return { codigo, valor, saldo: valor, para: v("para"), de: v("de"), mensaje: v("mensaje"), medio: $("medio").value, contacto: v("contacto"), creado, vence: vencimiento(creado), usos: [], anulado: false }; });
-    $("fNuevo").reset(); BONOS[id] = b; pintar(); ver(id);
+    const b = await cambiar(id, previo => { if (previo) throw aviso("Ese código ya existe. Toca Crear otra vez."); return { codigo, valor, saldo: valor, para: v("para"), de: v("de"), mensaje: v("mensaje"), medio: $("medio").value, contacto: v("contacto"), creado, vence: vencimiento(creado), usos: [], anulado: false, ...(j ? { juego: { n: j.n, p: j.p, img: j.img }, ciudad: v("ciudad"), envio: aNumero($("envio").value) } : {}) }; });
+    $("fNuevo").reset(); verTipo(); BONOS[id] = b; pintar(); ver(id);
   } catch (err) { $("eNuevo").textContent = falla(err); }
   $("crear").disabled = false;
 });
 
 function tarjeta([id, b]) {
   const es = estado(b), color = es === "vigente" ? "ok" : es === "anulado" || es === "vencido" ? "err" : "";
-  const txt = { vigente: "Vigente hasta el " + fechaCorta(b.vence), vencido: "Venció el " + fechaCorta(b.vence), usado: "Usado por completo", anulado: "Anulado" }[es];
-  return `<article class="bono"><div class="cab"><span class="cod">${esc(b.codigo)}</span><span class="sal">Saldo ${pesos(b.saldo)}</span></div>
-    <div><span class="est ${color}">${txt}</span><br><span class="sub">Bono de ${pesos(b.valor)}${b.para ? " para " + esc(b.para) : ""}${b.de ? ", de " + esc(b.de) : ""}. Creado el ${fechaCorta(b.creado)}, pagado con ${esc(b.medio)}${b.contacto ? ". WhatsApp " + esc(b.contacto) : ""}.</span></div>
+  const txt = { vigente: "Vigente hasta el " + fechaCorta(b.vence), vencido: "Venció el " + fechaCorta(b.vence), usado: b.juego ? "Juego entregado" : "Usado por completo", anulado: "Anulado" }[es];
+  return `<article class="bono"><div class="cab"><span class="cod">${esc(b.codigo)}</span><span class="sal">${b.juego ? (b.saldo > 0 ? "Por entregar" : "Entregado") : "Saldo " + pesos(b.saldo)}</span></div>
+    <div><span class="est ${color}">${txt}</span><br><span class="sub">${b.juego ? `<b style="color:var(--text)">${esc(b.juego.n)} (${esc(b.juego.p)})</b><br>Bono navideño de ` : "Bono de "}${pesos(b.valor)}${b.envio ? " + envío " + pesos(b.envio) : ""}${b.para ? " para " + esc(b.para) : ""}${b.de ? ", de " + esc(b.de) : ""}. Creado el ${fechaCorta(b.creado)}, pagado con ${esc(b.medio)}${b.contacto ? ". WhatsApp " + esc(b.contacto) : ""}${b.ciudad ? ". Entrega en " + esc(b.ciudad) : ""}.</span></div>
     ${b.usos?.length ? `<ul class="usos">${b.usos.map(u => `<li>${fechaCorta(u.t)}: ${pesos(u.valor)}${u.detalle ? ", " + esc(u.detalle) : ""}</li>`).join("")}</ul>` : ""}
     ${abierto === id && es === "vigente" ? `<form class="usar" data-usar="${id}"><label>Valor a descontar<input name="valor" inputmode="numeric" value="${pesos(b.saldo)}" required></label><label>Qué compró<input name="detalle" maxlength="80" placeholder="Juego y envío"></label><button class="pri">Descontar</button></form>` : ""}
-    <div class="fila">${es === "vigente" ? `<button type="button" data-a="abrir" data-id="${id}">${abierto === id ? "Cancelar" : "Usar Bono"}</button>` : ""}
+    <div class="fila">${es === "vigente" && b.juego ? `<button type="button" data-a="entregar" data-id="${id}">Marcar Entregado</button>` : es === "vigente" ? `<button type="button" data-a="abrir" data-id="${id}">${abierto === id ? "Cancelar" : "Usar Bono"}</button>` : ""}
       ${es === "vigente" ? `<button type="button" data-a="ver" data-id="${id}">Ver Imagen</button>` : ""}
       ${b.usos?.length && !b.anulado ? `<button type="button" class="mal" data-a="deshacer" data-id="${id}">Deshacer Último Uso</button>` : ""}
       ${es === "vigente" ? `<button type="button" class="mal" data-a="anular" data-id="${id}">Anular</button>` : ""}
@@ -134,7 +164,7 @@ function tarjeta([id, b]) {
 function pintar() {
   const todos = Object.entries(BONOS).sort((a, b) => b[1].creado - a[1].creado), vig = todos.filter(x => estado(x[1]) === "vigente");
   $("resumen").innerHTML = `<span><b>${vig.length}</b>vigentes</span><span><b>${pesos(vig.reduce((a, x) => a + x[1].saldo, 0))}</b>por redimir</span>`;
-  const q = plano($("buscar").value), l = q ? todos.filter(([, b]) => plano(b.codigo).includes(q) || plano(b.para).includes(q) || plano(b.de).includes(q) || plano(b.contacto).includes(q)) : todos;
+  const q = plano($("buscar").value), l = q ? todos.filter(([, b]) => plano(b.codigo).includes(q) || plano(b.para).includes(q) || plano(b.de).includes(q) || plano(b.contacto).includes(q) || plano(b.juego?.n).includes(q)) : todos;
   $("lista").innerHTML = l.map(tarjeta).join("") || `<p class="sub">${q ? "No existe ningún bono con ese código o nombre." : "Aún no has creado bonos."}</p>`;
 }
 $("buscar").addEventListener("input", pintar);
@@ -158,6 +188,7 @@ $("lista").addEventListener("click", async e => {
   bt.disabled = true;
   try {
     BONOS[id] = await cambiar(id, b => {
+      if (a === "entregar") { if (!b || estado(b) !== "vigente") throw aviso("Este bono ya no está vigente."); return { ...b, saldo: 0, usos: [...(b.usos || []), { t: Date.now(), valor: b.saldo, detalle: "Entregado: " + b.juego.n }] }; }
       if (a !== "deshacer") return { ...b, anulado: a === "anular" };
       const u = [...(b.usos || [])], x = u.pop(); if (!x) throw aviso("Este bono no tiene usos.");
       return { ...b, usos: u, saldo: b.saldo + x.valor };
@@ -173,7 +204,7 @@ async function ver(id) {
   await dibujarBono($("lienzo"), { ...b, valor: pesos(b.valor), vence: fechaCorta(b.vence) });
   $("lienzo").toBlob(x => { if (actual !== b) return; archivo = new File([x], `Bono ${b.codigo}.png`, { type: "image/png" }); $("descargar").disabled = false; $("compartir").disabled = false; $("compartir").hidden = !navigator.canShare?.({ files: [archivo] }); }, "image/png");
 }
-const mensaje = b => `¡Listo! 🎁 Aquí tienes el Bono de Regalo de Pipe Games por ${pesos(b.valor)}${b.para ? " para " + b.para : ""}.\nCódigo: ${b.codigo}\nVálido hasta el ${fechaCorta(b.vence)}.\nPara usarlo, solo debe escribirme por aquí con el código y elegir en pipegames.com.co`;
+const mensaje = b => b.juego ? `¡Listo! 🎁 Aquí tienes el Bono Navideño de Pipe Games${b.para ? " para " + b.para : ""}: ${b.juego.n} (${b.juego.p}).\nCódigo: ${b.codigo}\nVálido hasta el ${fechaCorta(b.vence)}.\nEl juego y el envío ya están pagos. Para recibirlo, solo debe escribirme por aquí con el código y su dirección.` : `¡Listo! 🎁 Aquí tienes el Bono de Regalo de Pipe Games por ${pesos(b.valor)}${b.para ? " para " + b.para : ""}.\nCódigo: ${b.codigo}\nVálido hasta el ${fechaCorta(b.vence)}.\nPara usarlo, solo debe escribirme por aquí con el código y elegir en pipegames.com.co`;
 $("compartir").onclick = () => navigator.share({ files: [archivo] }).catch(e => { if (e.name !== "AbortError") toast("No se pudo compartir. Usa Descargar."); });
 $("descargar").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); };
 $("copiar").onclick = async () => { try { await navigator.clipboard.writeText(mensaje(actual)); $("copiar").textContent = "Copiado"; setTimeout(() => $("copiar").textContent = "Copiar Mensaje", 2000); } catch { $("copiar").textContent = "No se pudo copiar"; } };

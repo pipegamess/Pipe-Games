@@ -41,6 +41,18 @@ input::placeholder,textarea::placeholder{color:#8a8aa8}
 .pista.err{color:var(--err)}
 #pedir{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--text);color:#0a0a0f;font:700 21px/1 'Rajdhani',sans-serif;cursor:pointer}
 #pedir:hover{background:#fff}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:600;font-size:16px;margin-bottom:6px}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tipos label{position:relative;display:grid;align-content:center;min-height:64px;padding:10px 14px;border:1px solid var(--borde);border-radius:12px;background:var(--surface);cursor:pointer;line-height:1.25}
+.tipos input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.tipos small{font-weight:400;font-size:14px;color:var(--muted)}
+.tipos label:has(:checked){background:var(--text);color:#0a0a0f;border-color:var(--text)}.tipos label:has(:checked) small{color:#45455c}
+.tipos label:has(:focus-visible){outline:3px solid #6ea3ee;outline-offset:2px}
+#juegos{display:grid;gap:6px;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:6px}
+.juego{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 10px 6px 6px;border:0;border-radius:8px;background:none;color:var(--text);font:600 16px/1.2 'Barlow',Arial,sans-serif;text-align:left;cursor:pointer}
+.juego:hover{background:#1d1d2a}.juego img{width:44px;height:56px;object-fit:contain}.juego small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+#elegido{display:grid;gap:8px}#elegido .juego{border:2px solid var(--text);border-radius:12px;background:var(--surface);cursor:default}
+#cambiar{justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--borde);background:none;color:var(--text);font:600 15px 'Barlow',Arial,sans-serif;cursor:pointer}
 section{border-top:1px solid var(--line);padding-top:28px}
 h2{margin:0 0 14px;font:700 28px/1 'Rajdhani',sans-serif;color:#fff}
 ol,ul{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--suave)}
@@ -52,8 +64,8 @@ section a{color:#fff}
 <div class="top"><a href="../" aria-label="Pipe Games, ir al inicio"><img src="../portadas/sitio/logo.webp" alt=""><b>PIPE GAMES</b></a><a class="volver" href="../">Volver al Catálogo</a></div>
 <main>
   <div>
-    <h1>Regala el juego sin tener que adivinar cuál</h1>
-    <p class="intro">Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.</p>
+    <h1 id="titulo">Regala el juego sin tener que adivinar cuál</h1>
+    <p class="intro" id="intro">Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.</p>
   </div>
   <div class="cols">
     <figure class="vista">
@@ -61,7 +73,14 @@ section a{color:#fff}
       <figcaption>Así se verá tu bono. El código se asigna al confirmar el pago.</figcaption>
     </figure>
     <form id="f" novalidate autocomplete="off">
-      <div class="campo"><label for="valor">Valor del Bono</label>
+      <fieldset id="cTipo" hidden><legend>Tipo de Bono</legend><div class="tipos">
+        <label><input type="radio" name="tipo" value="valor" checked>Por Valor<small>Elige el juego quien lo recibe</small></label>
+        <label><input type="radio" name="tipo" value="navidad">Navideño con Juego<small>Tú escoges el título</small></label></div></fieldset>
+      <div class="campo" id="cJuego" hidden><label for="bJuego">Escoge el Juego</label>
+        <div id="buscador" class="campo"><input id="bJuego" type="search" placeholder="Busca por título o consola" aria-describedby="pJuego"><div id="juegos"></div></div>
+        <div id="elegido" hidden></div>
+        <div class="pista" id="pJuego" role="status">Solo aparecen los juegos disponibles hoy.</div></div>
+      <div class="campo" id="cValor"><label for="valor">Valor del Bono</label>
         <input id="valor" inputmode="numeric" placeholder="$100.000" aria-describedby="pValor">
         <div class="pista" id="pValor" role="status">Entre $50.000 y $1.000.000.</div></div>
       <div class="dos">
@@ -71,15 +90,27 @@ section a{color:#fff}
       <div class="campo"><label for="mensaje">Mensaje</label>
         <textarea id="mensaje" rows="3" maxlength="90" placeholder="Feliz cumpleaños, disfrútalo mucho" aria-describedby="pMensaje"></textarea>
         <div class="pista" id="pMensaje">Hasta 90 caracteres.</div></div>
+      <div class="campo" id="cCiudad" hidden><label for="ciudad">Ciudad de Entrega</label><input id="ciudad" maxlength="50" placeholder="Dónde vive quien lo recibe" aria-describedby="pCiudad">
+        <div class="pista" id="pCiudad" role="status">Con la ciudad te confirmo por WhatsApp cuánto vale el envío.</div></div>
       <button id="pedir" type="submit">Pedir Bono por WhatsApp</button>
     </form>
   </div>
   <div class="info">
-    <section><h2>Cómo Funciona</h2><ol>
+    <section><h2>Cómo Funciona</h2><ol id="pasosNavidad" hidden>
+      <li>Me llega tu pedido por WhatsApp y te confirmo el juego, el envío y los datos para pagar.</li>
+      <li>Confirmo el pago, aparto el juego y te envío la imagen del bono con su código.</li>
+      <li>Quien lo recibe me escribe con el código y su dirección, y le envío el juego.</li></ol><ol id="pasosValor">
       <li>Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
       <li>Confirmo el pago y te envío la imagen del bono con su código.</li>
       <li>Quien lo recibe me escribe con el código y elige lo que quiera del catálogo.</li></ol></section>
-    <section><h2>Condiciones</h2><ul>
+    <section><h2>Condiciones</h2><ul id="condNavidad" hidden>
+      <li>Es para el juego que escogiste. Lo aparto desde que confirmo el pago.</li>
+      <li>Pagas el juego y el envío al comprar el bono: quien lo recibe no paga nada.</li>
+      <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
+      <li>El precio del juego no aparece en la imagen del bono.</li>
+      <li>El bono se paga con Llave Bre-B sin recargo, o con tarjeta de crédito (3,59% + $900).</li>
+      <li>Quien tenga el código puede usarlo: compártelo solo con quien lo va a recibir.</li>
+      <li>Más detalles en los <a href="../terminos.html#bonos">Términos y Condiciones</a>.</li></ul><ul id="condValor">
       <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
       <li>Sirve para cualquier producto disponible en pipegames.com.co y también cubre el envío.</li>
       <li>Si sobra saldo, queda a favor en el mismo código hasta la fecha de vencimiento. Si la compra cuesta más, se paga la diferencia.</li>
@@ -89,14 +120,47 @@ section a{color:#fff}
   </div>
 </main>
 <script type="module">
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono } from "./bono.js?v=1";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos } from "./bono.js?v=2";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
-let tocado = false;
+let tocado = false, JUEGOS = null, juego = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const navidad = () => $("f").tipo.value === "navidad";
+// ── Bono Navideño: escoger el juego ──
+const fila = j => `${j.img ? `<img src="../${esc(j.img)}" alt="" loading="lazy">` : "<span></span>"}<span>${esc(j.n)}<small>${esc(j.p)}</small></span><span>${pesos(j.v)}</span>`;
+function listar() {
+  if (!JUEGOS) return;
+  const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + " " + j.p) + " " + norm(j.p).replace(/ /g, ""); return q.every(w => t.includes(w)); });
+  $("juegos").innerHTML = l.map(([j, i]) => `<button type="button" class="juego" data-i="${i}">${fila(j)}</button>`).join("") || `<p class="pista" style="margin:10px">Ese juego no está disponible hoy. Prueba con otro título.</p>`;
+}
+function elegir(j) {
+  juego = j; $("buscador").hidden = !!j; $("elegido").hidden = !j;
+  if (j) { $("elegido").innerHTML = `<div class="juego">${fila(j)}</div><button type="button" id="cambiar">Cambiar Juego</button>`; $("cambiar").onclick = () => { elegir(null); $("bJuego").focus(); }; }
+  avisar("pJuego", ""); pintar();
+}
+const TEXTO = { pJuego: "Solo aparecen los juegos disponibles hoy.", pCiudad: $("pCiudad").textContent };
+function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? "El envío se suma aparte, según la ciudad." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
+async function cambiarTipo() {
+  const n = navidad();
+  for (const id of ["cJuego", "cCiudad", "pasosNavidad", "condNavidad"]) $(id).hidden = !n;
+  for (const id of ["cValor", "pasosValor", "condValor"]) $(id).hidden = n;
+  $("titulo").textContent = n ? "Regala su juego esta Navidad" : "Regala el juego sin tener que adivinar cuál";
+  $("intro").textContent = n ? "Tú escoges el título y yo lo aparto. Quien lo recibe solo lo reclama con su código." : "Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.";
+  $("mensaje").placeholder = n ? "Feliz Navidad, disfrútalo mucho" : "Feliz cumpleaños, disfrútalo mucho";
+  pintar();
+  if (n && !JUEGOS) {
+    $("juegos").innerHTML = '<p class="pista" style="margin:10px">Cargando juegos…</p>';
+    try { JUEGOS = await cargarJuegos(); listar(); } catch { $("juegos").innerHTML = '<p class="pista err" style="margin:10px">No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir la página.</p>'; }
+  }
+}
+$("juegos").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { elegir(JUEGOS[b.dataset.i]); $("cambiar").focus({ preventScroll: true }); } });
+$("bJuego").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+$("cTipo").addEventListener("change", cambiarTipo);
 function pintar() {
   const n = aNumero($("valor").value);
-  dibujarBono($("vista"), { valor: pesos(n || 100000), para: limpio("para") || "Quien lo recibe", de: limpio("de") || "Tu nombre",
-    mensaje: limpio("mensaje") || "Elige el juego que quieras.", codigo: "PIPE-XXXX-XXXX", vence: fechaCorta(vencimiento()) });
+  dibujarBono($("vista"), { ...(navidad() ? { juego: juego || { n: "El juego que escojas", p: "Consola", img: "" } } : {}), valor: pesos(n || 100000), para: limpio("para") || "Quien lo recibe", de: limpio("de") || "Tu nombre",
+    mensaje: limpio("mensaje") || (navidad() ? "Feliz Navidad. Disfrútalo mucho." : "Elige el juego que quieras."), codigo: "PIPE-XXXX-XXXX", vence: fechaCorta(vencimiento()) });
   $("pMensaje").textContent = $("mensaje").value ? `Te quedan ${90 - $("mensaje").value.length} caracteres.` : "Hasta 90 caracteres.";
 }
 function revisar() {
@@ -106,17 +170,29 @@ function revisar() {
   return !mal;
 }
 $("f").addEventListener("input", e => {
+  if (e.target.id === "bJuego") return listar();
+  if (e.target.name === "tipo") return;
+  if (e.target.id === "ciudad") return avisar("pCiudad", "");
   if (e.target.id === "valor") { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; if (tocado) revisar(); }
   pintar();
 });
 $("valor").addEventListener("change", () => { tocado = true; revisar(); });
 $("f").addEventListener("submit", e => {
-  e.preventDefault(); tocado = true;
+  e.preventDefault();
+  const abrir = t => window.open("https://wa.me/573118836995?text=" + encodeURIComponent(t), "_blank", "noopener");
+  const datos = () => `Para: ${limpio("para") || "-"}\nDe: ${limpio("de") || "-"}\nMensaje: ${limpio("mensaje") || "-"}`;
+  if (navidad()) {
+    avisar("pJuego", juego ? "" : "Escoge un juego de la lista."); avisar("pCiudad", limpio("ciudad") ? "" : "Escribe la ciudad de quien lo recibe.");
+    if (!juego) return $("bJuego").focus();
+    if (!limpio("ciudad")) return $("ciudad").focus();
+    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}\nValor: ${pesos(juego.v)} + envío\nCiudad de entrega: ${limpio("ciudad")}\n${datos()}`);
+  }
+  tocado = true;
   if (!revisar()) { $("valor").focus(); return; }
-  const t = `Hola, quiero un Bono de Regalo de Pipe Games.\nValor: ${pesos(aNumero($("valor").value))}\nPara: ${limpio("para") || "-"}\nDe: ${limpio("de") || "-"}\nMensaje: ${limpio("mensaje") || "-"}`;
-  window.open("https://wa.me/573118836995?text=" + encodeURIComponent(t), "_blank", "noopener");
+  abrir(`Hola, quiero un Bono de Regalo de Pipe Games.\nValor: ${pesos(aNumero($("valor").value))}\n${datos()}`);
 });
-pintar();
+if (esNavidad()) { $("cTipo").hidden = false; if (new URLSearchParams(location.search).get("tipo") === "navidad") $("f").tipo.value = "navidad"; }
+cambiarTipo();
 </script>
 </body>
 </html>

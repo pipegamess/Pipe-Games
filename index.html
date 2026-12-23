@@ -5833,6 +5833,7 @@ const PG_BN_AVISO = { tag: "🎄 Temporada Navideña", con: "Horarios de despach
   horas: ["2:00 PM", "3:30 PM"] };
 /* Banner fijo de los Bonos de Regalo: va después del informativo. Para quitarlo: const PG_BN_BONO = null; */
 const PG_BN_BONO = { bono: "bonos/" };
+const pgBnNavidad = () => { const d = new Date(Date.now() - 5 * 3600000), x = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); return x >= 1115 || x <= 106; };   // 15 nov a 6 ene
 const PG_BN_DUR = 8000, PG_BN_AVISO_DUR = 5000;
 let pgBnIdx = 0, pgBnTimer = null, pgBnPausa = false;
 function pgBnColor(p) { return /SWITCH/i.test(p) ? "#e60012" : /PS5/i.test(p) ? "#00b386" : /PS4/i.test(p) ? "#1f6fe0" : "#3a7bd5"; }
@@ -5857,7 +5858,7 @@ function pgBannersRender(forzar) {
     <div class="pg-bn es-aviso es-bono" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#e8e8f0;--dur:${PG_BN_DUR}ms" data-accion="bono">
       <div class="in"><div class="txt">
         <h2>Bonos de Regalo</h2>
-        <p class="desc">Tú pones el valor. Quien lo recibe elige el juego.</p>
+        <p class="desc">${pgBnNavidad() ? "Pon el valor, o escoge el juego y regala un bono navideño." : "Tú pones el valor. Quien lo recibe elige el juego."}</p>
         <button class="ver" type="button">Crear un Bono</button>
       </div></div><img class="mando" src="bonos/control.webp" alt="">
       <div class="barra"></div>
