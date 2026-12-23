@@ -75,12 +75,14 @@ const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
     if (Date.parse(o.dateOrder) < DESDE) continue;
     const prods = o.products || [];
     const cobrado = Number(o.costTotalOrder) || prods.reduce((a, p) => a + (Number(p.costProduct) || 0), 0);
-    const llenos = prods.map(p => precioCompleto(Number(p.costProduct) || 0, Number(p.commission) || 0));
-    const descuento = llenos.reduce((a, x, i) => a + x - (Number(prods[i].costProduct) || 0), 0), total = cobrado + descuento;
+    const comisiones = prods.map(p => Number(p.commission) || (prods.length === 1 ? Number(o.costTotalCommission) || 0 : 0));
+    const llenos = prods.map((p, i) => precioCompleto(Number(p.costProduct) || 0, comisiones[i]));
+    // El descuento puede venir en el artículo (costo rebajado) o solo en el total de la orden (artículo a precio completo)
+    const total = Math.max(cobrado, llenos.reduce((a, x) => a + x, 0)), descuento = total - cobrado;
     const comision = Number(o.costTotalCommission) || prods.reduce((a, p) => a + (Number(p.commission) || 0), 0);
     const ivaCom = Math.round(comision * IVA), neto = Math.round(total - comision - ivaCom);
     // Neto de cada artículo (su propia comisión): el Worker reparte el neto del pedido con este peso
-    const netos = llenos.map((x, i) => Math.max(0, x - (Number(prods[i].commission) || 0) * (1 + IVA)));
+    const netos = llenos.map((x, i) => Math.max(0, x - comisiones[i] * (1 + IVA)));
     // Ventas que Felipe ya anotó a mano antes de que quedaran enlazadas: no se envían con llave (si no, se anotarían dos veces)
     const enl = YA_ANOTADAS.has(num) ? prods.map(() => ({ k: "", porque: "ya anotada a mano" })) : prods.map(p => llave(p.ean, p.nameProduct));
     const cancelado = Number(o.idStatusOrder) === 80 || /cancel/i.test(o.statusOrder || "");
