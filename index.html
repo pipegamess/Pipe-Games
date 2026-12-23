@@ -1576,7 +1576,26 @@ header.pg-hero::before{display:none}
 @keyframes pgBnBarra{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){.pg-bn,.pg-bn.on{transition:opacity .3s}.pg-bn.on .fondo,.pg-bn.on .cover,.pg-bn.on .txt>*{animation:none}}
 #pgPortadaModal .pg-bn-sug{align-self:flex-start;background:#1a1a26;color:#e8e8f0;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 11px;font:600 13px 'Barlow',sans-serif;cursor:pointer}
-#pgPortadaModal .bn-slot{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+#pgPortadaModal .caja.bn-caja{max-width:560px;max-height:90vh;max-height:90dvh}
+#pgPortadaModal .bn-cuerpo{overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+#pgPortadaModal .bn-cuerpo>*{flex-shrink:0}
+#pgPortadaModal .bn-resumen{font-size:14px;color:#a5a5bf}#pgPortadaModal .bn-resumen b{color:#e8e8f0}
+#pgPortadaModal #pgBnLista,#pgPortadaModal #pgBnRes{display:flex;flex-direction:column;gap:8px}
+#pgPortadaModal #pgBnRes:empty{display:none}
+#pgPortadaModal .bn-fila{border:1px solid rgba(255,255,255,.12);border-left:3px solid #3ecf8e;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+#pgPortadaModal .bn-fila.no{border-left-color:#ff7a7a}#pgPortadaModal .bn-fila.no img.bn-foto{opacity:.45}
+#pgPortadaModal .bn-cab{display:flex;gap:10px;align-items:center}
+#pgPortadaModal .bn-foto{width:46px;height:58px;object-fit:contain;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;background:#1a1a26;border-radius:6px}
+#pgPortadaModal .bn-inf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;text-align:left}
+#pgPortadaModal .bn-inf b{font-size:14px;line-height:1.25;color:#e8e8f0;overflow-wrap:anywhere}#pgPortadaModal .bn-inf small{font-size:12px;color:#a5a5bf;font-weight:500}
+#pgPortadaModal .bn-est{font-size:12.5px;font-weight:600}#pgPortadaModal .bn-est.si{color:#3ecf8e}#pgPortadaModal .bn-est.no{color:#ff9a9a}
+#pgPortadaModal .bn-acc{display:flex;gap:6px}
+#pgPortadaModal .bn-acc button{padding:9px 4px;font-size:13px;min-height:40px}#pgPortadaModal .bn-acc button:nth-child(-n+2){flex:0 0 40px;font-size:16px}
+#pgPortadaModal .bn-acc button:disabled{opacity:.3;cursor:default}
+#pgPortadaModal .bn-ed{display:flex;flex-direction:column;gap:8px}#pgPortadaModal .bn-ed .pg-bn-sug{flex:none}
+#pgPortadaModal .bn-op{flex:none;display:flex;gap:10px;align-items:center;padding:8px 10px;background:#1a1a26}
+#pgPortadaModal .bn-op:disabled{opacity:.55;cursor:default}#pgPortadaModal .bn-mas{flex:none;font-size:13px;color:#e8e8f0}
+#pgPortadaModal .bn-caja>.btns,#pgPortadaModal .bn-caja>.msg{flex:none}#pgPortadaModal .bn-caja>.msg:empty{display:none}#pgPortadaModal #pgBnBuscar{font-size:16px}
 #pgPortadaModal textarea{background:#0a0a0f;color:#e8e8f0;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px;font:16px 'Barlow',sans-serif;resize:vertical;min-height:54px}
 .pg-hero-sub{margin:0;color:#b4b4cc;font-size:15px;max-width:34em;line-height:1.45}
 .pg-hero h1{margin:0;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:34px;line-height:1.05;color:#fff;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
@@ -5815,7 +5834,7 @@ function pgBnConsola(p) { return /SWITCH 2/i.test(p) ? "Nintendo Switch 2" : /SW
 function pgBnPrecio(v) { const n = parseInt(String(v).replace(/\D/g, ""), 10); return isNaN(n) ? String(v) : "$" + n.toLocaleString("es-CO"); }
 function pgBannersRender(forzar) {
   const cont = document.getElementById("pgBanners"), port = document.getElementById("pgPortadas"); if (!cont) return;
-  const prods = PG_BANNERS.map(b => ({ b, g: pgBuscarProd(b.k) })).filter(x => x.g && x.g.active && x.g.img);
+  const est = pgBnEstados(PG_BANNERS), prods = PG_BANNERS.map((b, i) => ({ b, g: est[i].g, ve: est[i].ve })).filter(x => x.ve);
   const items = (PG_BN_AVISO ? [{ aviso: PG_BN_AVISO, b: {}, g: {} }] : []).concat(prods);
   if (port) port.style.display = items.length ? "none" : "";
   cont.style.display = items.length ? "" : "none";
@@ -6008,42 +6027,123 @@ function pgBnSugerir(g, n) {
   if (cant === 1 && desc.length < 95 && !/una unidad/i.test(desc)) desc += " ¡Última unidad!";
   return { tag: tg[n % tg.length], d: desc.slice(0, 140) };
 }
-async function pgBnAutoSugerir(i, otra) {
-  const el = document.getElementById("pgBnK" + i);
-  const g = pgBuscarProd(el.value.trim()); if (!g) return;
-  if (typeof pgFichasCargar === "function") { try { await pgFichasCargar(); } catch (e) {} }
-  const n = otra ? (parseInt(el.dataset.sug || "0", 10) + 1) : 0; el.dataset.sug = n;
-  const sg = pgBnSugerir(g, n);
-  document.getElementById("pgBnT" + i).value = sg.tag;
-  document.getElementById("pgBnD" + i).value = sg.d;
+/* ══ Editor de banners (23-dic-2026): dice de cada banner si se ve o no, por qué, y en qué turno sale ══ */
+const PG_BN_MAX = 8, PG_BN_GUARDAR_MAX = 16;   // visibles a la vez / guardados en total (los ocultos no ocupan cupo)
+let pgBnEd = [], pgBnAbierto = -1, pgBnCambio = false;
+/* Estado de cada banner de la lista. El carrusel usa esta misma función: lo que dice el editor es lo que se ve. */
+function pgBnEstados(lista) {
+  let n = 0; const base = PG_BN_AVISO ? 1 : 0;
+  return lista.map(b => {
+    const g = pgBuscarProd(b.k);
+    if (b.off) return { g, ve: false, t: "Apagado por ti" };
+    if (!g) return { g, ve: false, t: "Oculto: ya no está en el catálogo" };
+    if (!g.img) return { g, ve: false, t: "Oculto: le falta la foto" };
+    if (!g.active) return { g, ve: false, t: "Oculto: está agotado (vuelve solo cuando haya unidades)" };
+    if (n >= PG_BN_MAX) return { g, ve: false, t: "En espera: ya hay " + PG_BN_MAX + " visibles" };
+    n++; return { g, ve: true, t: "Visible · sale en el turno " + (n + base) };
+  });
 }
+const pgBnEsc = t => String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const pgBnNorm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function pgAbrirBanners() {
   let m = document.getElementById("pgPortadaModal"); if (m) m.remove();
+  pgBnEd = PG_BANNERS.map(b => ({ ...b })); pgBnAbierto = -1; pgBnCambio = false;
+  const auto = typeof ghToken === "function" && ghToken() && ghAutoOn();
   m = document.createElement("div"); m.id = "pgPortadaModal";
-  const esc = t => String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-  m.innerHTML = `<div class="caja" style="max-height:90vh;overflow-y:auto"><h3>Banners de la portada</h3>
-    <p class="msg" style="margin:0">Hasta 8 banners que cambian solos. El precio y la foto salen del producto. Al elegir un producto te sugiero etiqueta y descripción; puedes editarlas o pedir otra con ✨. Deja el producto vacío para quitar un banner. Si el producto se agota, su banner se oculta solo.</p>
-    ${[0,1,2,3,4,5,6,7].map(i => `<div class="bn-slot"><b style="font-size:13px">Banner ${i + 1}</b>
-      <label>Producto<input list="pgBnLista" id="pgBnK${i}" value="${esc(PG_BANNERS[i] && PG_BANNERS[i].k)}" oninput="pgBnAutoSugerir(${i})"></label>
-      <label>Etiqueta (p. ej. Estreno, Preventa, Gran Precio)<input id="pgBnT${i}" maxlength="22" value="${esc(PG_BANNERS[i] && PG_BANNERS[i].tag)}"></label>
-      <label>Descripción corta<textarea id="pgBnD${i}" maxlength="140">${esc(PG_BANNERS[i] && PG_BANNERS[i].d)}</textarea></label>
-      <button type="button" class="pg-bn-sug" onclick="pgBnAutoSugerir(${i}, true)">✨ Sugerir Otra</button></div>`).join("")}
-    <datalist id="pgBnLista">${pgTodos().filter(g => g.img && g.active).map(g => `<option value="${esc(g.name + "|" + g.platform)}">`).join("")}</datalist>
-    <div class="msg" id="pgBnMsg"></div>
-    <div class="btns"><button type="button" onclick="pgCerrarModal()">Cancelar</button><button type="button" class="ok" onclick="pgGuardarBanners()">Guardar</button></div></div>`;
-  m.addEventListener("click", e => { if (e.target === m) pgCerrarModal(); });
+  m.innerHTML = `<div class="caja bn-caja"><h3>Banners de la Portada</h3>
+    <div class="bn-cuerpo">
+      <div class="bn-resumen" id="pgBnResumen"></div>
+      <label>Agregar un producto<input id="pgBnBuscar" type="search" autocomplete="off" placeholder="Escribe el nombre, p. ej. mario kart" oninput="pgBnBuscar()"></label>
+      <div id="pgBnRes"></div>
+      <div id="pgBnLista"></div>
+    </div>
+    <div class="msg" id="pgBnMsg" role="status"></div>
+    <p class="msg" style="margin:0">${auto ? "Al guardar, el cambio se publica solo en unos segundos." : "⚠️ La publicación automática está apagada: después de guardar, toca ☁️ Publicar para que lo vean los clientes."}</p>
+    <div class="btns"><button type="button" onclick="pgBnCancelar()">Cancelar</button><button type="button" class="ok" id="pgBnOk" onclick="pgGuardarBanners()">Guardar</button></div></div>`;
+  m.addEventListener("click", e => { if (e.target === m) pgBnCancelar(); });
   document.body.appendChild(m); m.classList.add("open");
+  pgBnPintar();
+}
+function pgBnCancelar() {
+  if (pgBnCambio && !confirm("Tienes cambios sin guardar en los banners. ¿Salir sin guardarlos?")) return;
+  pgCerrarModal();
+}
+function pgBnPintar() {
+  const est = pgBnEstados(pgBnEd), ven = est.filter(e => e.ve).length, oc = est.length - ven;
+  document.getElementById("pgBnResumen").innerHTML = `<b>${ven} de ${PG_BN_MAX} visibles</b>${oc ? ` · ${oc} oculto${oc > 1 ? "s" : ""} (no ocupa${oc > 1 ? "n" : ""} cupo)` : ""}`;
+  document.getElementById("pgBnLista").innerHTML = (PG_BN_AVISO ? `<div class="bn-fila fijo"><div class="bn-cab"><span class="bn-foto">📌</span><div class="bn-inf"><b>${pgBnEsc(PG_BN_AVISO.tit)}</b><span class="bn-est si">Visible · siempre sale de primero (aviso fijo)</span></div></div></div>` : "") +
+    pgBnEd.map((b, i) => { const e = est[i], g = e.g, [n, p] = String(b.k).split("|"), ab = i === pgBnAbierto; return `
+    <div class="bn-fila${e.ve ? "" : " no"}">
+      <div class="bn-cab">${g && g.img ? `<img class="bn-foto" src="${pgBnEsc(g.img)}" alt="">` : `<span class="bn-foto">🚫</span>`}
+        <div class="bn-inf"><b>${pgBnEsc(n)}</b><small>${pgBnEsc(p || "")}${g ? " · " + pgBnEsc(pgBnPrecio(g.price)) : ""}</small><span class="bn-est ${e.ve ? "si" : "no"}">${pgBnEsc(e.t)}</span></div></div>
+      <div class="bn-acc">
+        <button type="button" onclick="pgBnMover(${i},-1)" ${i ? "" : "disabled"} aria-label="Subir ${pgBnEsc(n)}">↑</button>
+        <button type="button" onclick="pgBnMover(${i},1)" ${i < pgBnEd.length - 1 ? "" : "disabled"} aria-label="Bajar ${pgBnEsc(n)}">↓</button>
+        <button type="button" onclick="pgBnEditar(${i})" aria-expanded="${ab}">${ab ? "Cerrar" : "Editar"}</button>
+        <button type="button" onclick="pgBnApagar(${i})">${b.off ? "Mostrar" : "Ocultar"}</button>
+        <button type="button" onclick="pgBnQuitar(${i})">Quitar</button>
+      </div>
+      ${ab ? `<div class="bn-ed"><label>Etiqueta (p. ej. Estreno, Preventa, Gran Precio)<input id="pgBnT" maxlength="22" value="${pgBnEsc(b.tag)}" oninput="pgBnEscribir(${i})"></label>
+        <label>Descripción corta<textarea id="pgBnD" maxlength="140" oninput="pgBnEscribir(${i})">${pgBnEsc(b.d)}</textarea></label>
+        ${g ? `<button type="button" class="pg-bn-sug" onclick="pgBnOtra(${i})">✨ Sugerir Otra</button>` : ""}</div>` : ""}
+    </div>`; }).join("");
+  pgBnBuscar();
+}
+function pgBnTocado(msg) { pgBnCambio = true; document.getElementById("pgBnMsg").textContent = msg || "Cambios sin guardar."; document.getElementById("pgBnOk").textContent = "Guardar Cambios"; }
+function pgBnBuscar() {
+  const q = pgBnNorm(document.getElementById("pgBnBuscar").value).split(/\s+/).filter(Boolean), res = document.getElementById("pgBnRes");
+  if (q.join("").length < 2) { res.innerHTML = ""; return; }
+  const ya = new Set(pgBnEd.map(b => b.k));
+  const hay = pgTodos().filter(g => { const t = pgBnNorm(g.name + " " + g.platform); return q.every(w => t.includes(w)); })
+    .sort((a, b) => (b.active && !!b.img) - (a.active && !!a.img)).slice(0, 12);
+  res.innerHTML = hay.length ? hay.map(g => { const k = g.name + "|" + g.platform, esta = ya.has(k);
+    const nota = esta ? "Ya está en los banners" : !g.img ? "Le falta la foto: no se verá todavía" : !g.active ? "Agotado: no se verá hasta que haya unidades" : "Disponible";
+    return `<button type="button" class="bn-op" data-k="${pgBnEsc(k)}" ${esta ? "disabled" : ""} onclick="pgBnAgregar(this.dataset.k)">${g.img ? `<img class="bn-foto" src="${pgBnEsc(g.img)}" alt="" loading="lazy">` : `<span class="bn-foto">🚫</span>`}
+      <span class="bn-inf"><b>${pgBnEsc(g.name)}</b><small>${pgBnEsc(g.platform)} · ${pgBnEsc(pgBnPrecio(g.price))}</small><span class="bn-est ${!esta && g.img && g.active ? "si" : "no"}">${nota}</span></span>${esta ? "" : `<span class="bn-mas">+ Agregar</span>`}</button>`; }).join("")
+    : `<p class="msg" style="margin:0">No hay ningún producto con ese nombre en el catálogo.</p>`;
+}
+async function pgBnAgregar(k) {
+  const g = pgBuscarProd(k); if (!g || pgBnEd.some(b => b.k === k)) return;
+  if (pgBnEd.length >= PG_BN_GUARDAR_MAX) { document.getElementById("pgBnMsg").textContent = "Ya hay " + PG_BN_GUARDAR_MAX + " banners guardados. Quita uno para agregar otro."; return; }
+  if (typeof pgFichasCargar === "function") { try { await pgFichasCargar(); } catch (e) {} }
+  if (!document.getElementById("pgBnLista") || pgBnEd.some(b => b.k === k)) return;
+  const antes = pgBnEstados(pgBnEd).map((e, i) => e.ve ? pgBnEd[i] : null).filter(Boolean);
+  const sg = pgBnSugerir(g, 0);
+  pgBnEd.unshift({ k, tag: sg.tag, d: sg.d }); pgBnAbierto = 0;
+  document.getElementById("pgBnBuscar").value = "";
+  pgBnPintar();
+  const est = pgBnEstados(pgBnEd), sale = antes.find(b => !est[pgBnEd.indexOf(b)].ve);
+  pgBnTocado(!est[0].ve ? "Agregado, pero no se verá todavía. " + est[0].t + "."
+    : sale ? "Agregado. Como solo caben " + PG_BN_MAX + ", queda en espera: " + sale.k.split("|")[0] + "." : "Agregado de primero. Puedes moverlo con las flechas.");
+  document.querySelector("#pgPortadaModal .bn-cuerpo").scrollTop = 0;
+}
+function pgBnMover(i, d) {
+  const j = i + d; if (j < 0 || j >= pgBnEd.length) return;
+  [pgBnEd[i], pgBnEd[j]] = [pgBnEd[j], pgBnEd[i]];
+  if (pgBnAbierto === i) pgBnAbierto = j; else if (pgBnAbierto === j) pgBnAbierto = i;
+  pgBnPintar(); pgBnTocado();
+}
+function pgBnEditar(i) { pgBnAbierto = pgBnAbierto === i ? -1 : i; pgBnPintar(); }
+function pgBnApagar(i) { if (pgBnEd[i].off) delete pgBnEd[i].off; else pgBnEd[i].off = true; pgBnPintar(); pgBnTocado(); }
+function pgBnQuitar(i) {
+  const [b] = pgBnEd.splice(i, 1);
+  if (pgBnAbierto === i) pgBnAbierto = -1; else if (pgBnAbierto > i) pgBnAbierto--;
+  pgBnPintar(); pgBnTocado("Quitaste " + b.k.split("|")[0] + ". Falta guardar.");
+}
+function pgBnEscribir(i) { pgBnEd[i].tag = document.getElementById("pgBnT").value; pgBnEd[i].d = document.getElementById("pgBnD").value; pgBnTocado(); }
+let pgBnSugN = 0;
+async function pgBnOtra(i) {
+  const b = pgBnEd[i], g = pgBuscarProd(b.k); if (!g) return;
+  if (typeof pgFichasCargar === "function") { try { await pgFichasCargar(); } catch (e) {} }
+  if (!document.getElementById("pgBnLista") || !pgBnEd.includes(b)) return;
+  const sg = pgBnSugerir(g, ++pgBnSugN); b.tag = sg.tag; b.d = sg.d; pgBnPintar(); pgBnTocado();
 }
 function pgGuardarBanners() {
-  const v = [];
-  for (let i = 0; i < 8; i++) {
-    const k = document.getElementById("pgBnK" + i).value.trim(); if (!k) continue;
-    if (!pgBuscarProd(k)) { document.getElementById("pgBnMsg").textContent = "No encontré: " + k + ". Elígelo de la lista."; return; }
-    v.push({ k, tag: document.getElementById("pgBnT" + i).value.trim(), d: document.getElementById("pgBnD" + i).value.replace(/\s+/g, " ").trim() });
-  }
+  const v = pgBnEd.map(b => ({ k: b.k, tag: String(b.tag || "").trim(), d: String(b.d || "").replace(/\s+/g, " ").trim(), ...(b.off ? { off: true } : {}) }));
+  const cambio = JSON.stringify(v) !== JSON.stringify(PG_BANNERS);
   PG_BANNERS.splice(0, PG_BANNERS.length, ...v);
-  pgBnIdx = 0; pgBannersRender(true); pgCerrarModal();
-  if (typeof ghProgramar === "function") ghProgramar("Banners de la portada");
+  pgBnCambio = false; pgBnIdx = 0; pgBannersRender(true); pgCerrarModal();
+  if (cambio && typeof ghProgramar === "function") ghProgramar("Banners de la portada");
 }
 function pgTodos() { return ["ps4","ps5","switch","acc"].flatMap(t => (datasets[t] || [])); }
 function pgBuscarProd(clave) { const [n, p] = String(clave).split("|"); return pgTodos().find(g => g.name === n && (!p || g.platform === p)); }
