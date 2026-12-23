@@ -1,7 +1,9 @@
 // Pedidos de Éxito → Worker (15-dic-2026). Lee las órdenes recientes con la API de órdenes de Éxito y las envía al
 // Worker (/sync/pedidos-ex) como canal "EX". Así una venta en Éxito se descuenta de inmediato en Mercado Libre y
 // Falabella (mientras el Excel no la anota) y la macro del Excel la anota sola (ÉXITO COORDINADORA, PEND IMPRESION).
-// Neto (regla de Felipe): total − comisión − IVA de la comisión (19 %). El envío lo asume Éxito (Envíos Éxito).
+// Neto (regla de Felipe): precio − comisión − IVA de la comisión (19 %). El envío lo asume Éxito (Envíos Éxito).
+// 23-dic-2026: los DESCUENTOS al cliente los asume Éxito, así que el neto sale siempre del precio COMPLETO del artículo
+// (no del total rebajado que trae la orden). Éxito cobra la comisión sobre el precio completo: de ahí se deduce.
 // Enlace con el Excel: 1) marketplaces/mapa-exito.json { "EAN": "LLAVE|CONSOLA" }  2) código de barras (codigos.json)
 //                      3) nombre y consola (igual que Mercado Libre).
 // Este registro es PÚBLICO (repositorio público): no se imprimen nombres de clientes ni direcciones.
@@ -36,6 +38,16 @@ function llave(ean, titulo) {
   if (e.k) return { k: e.k, como: "nombre" };
   return { k: "", porque: e.porque, sugerido: e.sugerido };
 }
+// Comisiones de Éxito: 15 % accesorios (estuches, bases de carga...), 10 % videojuegos, 8 % consolas y tecnología.
+const TASAS = [0.15, 0.10, 0.08];
+// Precio completo de una línea del pedido: con descuento, el costo es menor que el precio sobre el que se cobró la comisión.
+function precioCompleto(costo, comision) {
+  if (!(costo > 0) || !(comision > 0)) return costo;
+  const bases = TASAS.map(t => Math.round(comision / t / 10) * 10).filter(b => b >= costo - 20);
+  if (!bases.length || bases.some(b => Math.abs(b - costo) <= 20)) return costo;      // sin descuento
+  const b = bases.find(x => x % 1000 === 990) || 0;                                   // los precios de Felipe terminan en 990
+  return b || costo;                                                                  // si no se puede deducir, queda como antes
+}
 const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
 
 (async () => {
@@ -62,16 +74,20 @@ const fmt = n => "$" + Math.round(n).toLocaleString("es-CO");
     if (!num || vistos.has(num)) continue; vistos.add(num);
     if (Date.parse(o.dateOrder) < DESDE) continue;
     const prods = o.products || [];
-    const total = Number(o.costTotalOrder) || prods.reduce((a, p) => a + (Number(p.costProduct) || 0), 0);
+    const cobrado = Number(o.costTotalOrder) || prods.reduce((a, p) => a + (Number(p.costProduct) || 0), 0);
+    const llenos = prods.map(p => precioCompleto(Number(p.costProduct) || 0, Number(p.commission) || 0));
+    const descuento = llenos.reduce((a, x, i) => a + x - (Number(prods[i].costProduct) || 0), 0), total = cobrado + descuento;
     const comision = Number(o.costTotalCommission) || prods.reduce((a, p) => a + (Number(p.commission) || 0), 0);
     const ivaCom = Math.round(comision * IVA), neto = Math.round(total - comision - ivaCom);
+    // Neto de cada artículo (su propia comisión): el Worker reparte el neto del pedido con este peso
+    const netos = llenos.map((x, i) => Math.max(0, x - (Number(prods[i].commission) || 0) * (1 + IVA)));
     // Ventas que Felipe ya anotó a mano antes de que quedaran enlazadas: no se envían con llave (si no, se anotarían dos veces)
     const enl = YA_ANOTADAS.has(num) ? prods.map(() => ({ k: "", porque: "ya anotada a mano" })) : prods.map(p => llave(p.ean, p.nameProduct));
     const cancelado = Number(o.idStatusOrder) === 80 || /cancel/i.test(o.statusOrder || "");
     pedidos.push({ id: "EX-" + num, fecha: new Date(Date.parse(o.dateOrder)).toISOString(), estado: cancelado ? "cancelled" : String(o.statusOrder || o.idStatusOrder),
-      items: prods.map(p => ({ ref: p.ean, titulo: p.nameProduct, cant: Number(p.quantity) || 1, unit: (Number(p.costProduct) || 0) / (Number(p.quantity) || 1) })),
+      items: prods.map((p, i) => ({ ref: p.ean, titulo: p.nameProduct, cant: Number(p.quantity) || 1, unit: netos[i] / (Number(p.quantity) || 1) })),
       llaves: enl.map(e => e.k), cliente: o.clientName || "", neto, guia: (prods.find(p => p.tracking) || {}).tracking || "",
-      detalle: `Éxito: total ${fmt(total)} − comisión ${fmt(comision)} − IVA comisión ${fmt(ivaCom)} = ${fmt(neto)} · orden ${num}` });
+      detalle: `Éxito: total ${fmt(total)} − comisión ${fmt(comision)} − IVA comisión ${fmt(ivaCom)} = ${fmt(neto)} · orden ${num}` + (descuento > 0 ? ` · el cliente pagó ${fmt(cobrado)}: el descuento de ${fmt(descuento)} lo asume Éxito` : "") });
     informe.push(`| ${num} | ${o.dateOrder} | ${cancelado ? "CANCELADO" : o.statusOrder} | ` + prods.map((p, i) => `${p.nameProduct} x${p.quantity} [EAN ${p.ean || "?"}${p.sku && p.sku !== p.ean ? " · SKU " + p.sku : ""}] → ${enl[i].k ? enl[i].k + " (" + enl[i].como + ")" : "⚠️ SIN ENLACE" + (enl[i].sugerido ? " (¿" + enl[i].sugerido + "?)" : "")}`).join("<br>") + ` | ${fmt(neto)} |`);
   }
   let resp = { ok: true, nuevos: 0, cambios: 0 };
