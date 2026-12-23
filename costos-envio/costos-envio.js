@@ -39,6 +39,7 @@ export function calcularCostos({ cajas, libraUsd, fee1 = 0, fee2 = 0, totalUsd =
 }
 
 const CLAVE = "pg_costos_envio";
+const LIBRA_USD = "5,50"; // valor predeterminado de la libra; se puede cambiar en la casilla
 const usdTxt = v => new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) + " USD";
 const numTxt = v => new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 }).format(v);
 
@@ -52,6 +53,8 @@ export function montarCostos(raiz, { cop, copiar }) {
     const g = JSON.parse(localStorage.getItem(CLAVE) || "null");
     if (g) { campos.forEach(k => el[k].value = g[k] || ""); if (Array.isArray(g.cajas) && g.cajas.length) cajas = g.cajas.map(c => ({ libras: String(c.libras ?? ""), articulos: String(c.articulos ?? "") })); }
   } catch {}
+
+  if (!el.libraUsd.value.trim()) el.libraUsd.value = LIBRA_USD;
 
   function pintarCajas() {
     const cont = $("#ceCajas"); cont.replaceChildren();
@@ -83,8 +86,8 @@ export function montarCostos(raiz, { cop, copiar }) {
 
   campos.forEach(k => el[k].addEventListener("input", actualizar));
   $("#ceMas").onclick = () => { cajas.push({ libras: "", articulos: "" }); pintarCajas(); actualizar(); $("#ceCajas").lastElementChild.querySelector("input").focus(); };
-  // El valor de la libra y los FEE suelen repetirse: "Nuevo envío" los conserva
-  $("#ceNuevo").onclick = () => { cajas = vacias(); el.totalUsd.value = el.totalCop.value = ""; pintarCajas(); actualizar(); };
+  // "Nuevo envío" conserva los FEE y vuelve la libra a su valor predeterminado
+  $("#ceNuevo").onclick = () => { cajas = vacias(); el.libraUsd.value = LIBRA_USD; el.totalUsd.value = el.totalCop.value = ""; pintarCajas(); actualizar(); };
   $("#ceCopiar").onclick = () => { if (texto) copiar(texto, "Resultado copiado"); };
   raiz.querySelector("form").onsubmit = e => e.preventDefault();
   pintarCajas(); actualizar();
