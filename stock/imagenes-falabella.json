@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T01:18:43.311Z",
+ "actualizado": "2026-12-23T06:14:42.964Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -218,6 +218,7 @@
   "MARIOKARTWORLD|SWITCH2": "https://media.falabella.com/falabellaCO/155692189_01",
   "ECHODOT5TAGENERACINNEGRO|AMAZON": "https://media.falabella.com/falabellaCO/155692223_01",
   "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2": "https://media.falabella.com/falabellaCO/155692249_01",
+  "IPADA16128GBAZULINDIGO|APPLE": "https://media.falabella.com/falabellaCO/155692251_01",
   "TOMCLANCYSTHEDIVISION|PS4": "https://media.falabella.com/falabellaCO/155692256_01",
   "CONTROLDUALSENSETECHNORED|PS5": "https://media.falabella.com/falabellaCO/155692260_03",
   "CONTROLDUALSENSEMARATHONLIMITEDEDITION|PS5": "https://media.falabella.com/falabellaCO/155692262_04",
@@ -1575,6 +1576,12 @@
    "https://media.falabella.com/falabellaCO/155692249_02",
    "https://media.falabella.com/falabellaCO/155692249_03",
    "https://media.falabella.com/falabellaCO/155692249_04"
+  ],
+  "IPADA16128GBAZULINDIGO|APPLE": [
+   "https://media.falabella.com/falabellaCO/155692251_01",
+   "https://media.falabella.com/falabellaCO/155692251_02",
+   "https://media.falabella.com/falabellaCO/155692251_03",
+   "https://media.falabella.com/falabellaCO/155692251_04"
   ],
   "TOMCLANCYSTHEDIVISION|PS4": [
    "https://media.falabella.com/falabellaCO/155692256_01",
