@@ -51,6 +51,19 @@ async function ponerPrecio(id, precio) {
   }
 }
 
+// PAREJAS (22-dic-2026): la publicación de catálogo y la tradicional de un mismo producto comparten el stock, pero no el
+// precio. Cuando la sincronización pone precio en una, pone el mismo en su pareja, aunque esa no esté enlazada con el Excel.
+// Solo si es el mismo producto (user product), el mismo tipo de publicación y está activa o pausada.
+const hermanas = (filas, c, precio) => filas.filter(f => c.up && f.up === c.up && f.id !== c.id && f.lt === c.lt && !f.conVariantes && (f.status === "active" || f.status === "paused") && f.precio !== precio);
+async function igualarPareja(filas, c, precio, duda) {
+  let bien = true;
+  for (const h of hermanas(filas, c, precio)) {
+    try { await ponerPrecio(h.id, precio); console.log(`PAREJA ${c.id} → ${h.id}: ${h.precio} → ${precio}`); h.precio = precio; }
+    catch (err) { bien = false; duda(h, `no se pudo igualar el precio con su otra publicación ${c.id} (${err.message.slice(0, 100)})`, "pareja" + precio); }
+  }
+  return bien;
+}
+
 (async () => {
   const yo = await ml("/users/me");
   const uid = yo.id;
@@ -181,8 +194,18 @@ async function ponerPrecio(id, precio) {
     try {
       await ponerPrecio(c.id, c.precioNuevo);
       est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: est[c.id].pa.d };
+      if (await igualarPareja(filas, c, c.precioNuevo, duda)) est[c.id].pa.h = 1;
       activados.push({ nombre: ((llegados[c.k] || {}).nombre || c.titulo) + " (precio corregido)", precio: c.precioNuevo, stock: c.stock, queda: c.queda });
     } catch (err) { duda(c, `Mercado Libre no aceptó el precio corregido (${err.message.slice(0, 120)})`, "putc" + c.neto); }
+  }
+
+  // llegadas de los últimos 3 días cuya pareja quedó con otro precio: se iguala UNA sola vez (marca h), así un precio
+  // que Felipe cambie después a mano no se vuelve a tocar
+  if (MODO === "real") for (const f of filas) {
+    const pa = est[f.id] && est[f.id].pa;
+    if (!pa || pa.h || f.status !== "active" || f.conVariantes || f.precio !== pa.p || (Date.parse(HOY) - Date.parse(pa.d)) / 864e5 > 3) continue;
+    if (cambios.some(c => c.precioNuevo && c.up && c.up === f.up)) continue;
+    if (await igualarPareja(filas, f, pa.p, duda)) pa.h = 1;
   }
 
   // llegadas con precio que no tienen ninguna publicación en Mercado Libre
@@ -211,7 +234,7 @@ async function ponerPrecio(id, precio) {
           try { await ml("/items/" + c.id, "PUT", { status: "active" }); if (est[c.id]) delete est[c.id].revm; }
           catch (err) { duda(c, `se cargó stock y precio pero Mercado Libre no dejó reactivarla (${err.message.slice(0, 100)}): actívala tú`, "act"); }
         }
-        if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; delete est[c.id].okDif; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
+        if (c.precioNuevo) { activados.push({ nombre: (llegados[c.k] || {}).nombre || c.titulo, precio: c.precioNuevo, stock: c.nuevo, queda: c.queda }); est[c.id].rev = false; delete est[c.id].okDif; est[c.id].f = c.nuevo; est[c.id].pa = { p: c.precioNuevo, n: c.neto, d: HOY }; if (await igualarPareja(filas, c, c.precioNuevo, duda)) est[c.id].pa.h = 1; if (est._avisos) for (const q of Object.keys(est._avisos)) if (q.startsWith(c.id + ":")) delete est._avisos[q]; }
       }
       catch (e) { errores.push(`${c.id}: ${e.message}`); if (est[c.id]) delete est[c.id].f; }
     }
