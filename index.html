@@ -2002,6 +2002,7 @@ body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abier
       <div class="cc-tabla">
         <div class="cc-fila"><b><span class="cc-t">🛵 Bogotá, Chía y Soacha</span> <em>$10.000</em></b><span>Si pagas antes de las 2:00 p.&nbsp;m., te lo entrego el mismo día (lunes a sábado).</span></div>
         <div class="cc-fila"><b><span class="cc-t">🚚 Resto de Colombia</span> <em>$9.000 – $22.000</em></b><span>Si pagas antes de las 3:30 p.&nbsp;m., lo despacho el mismo día por Interrapidísimo. El valor depende de tu ubicación; el valor exacto para tu ciudad lo ves en <a onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>.</span></div>
+        <div class="cc-fila"><b><span class="cc-t">📦 Artículos grandes</span> <em>Por WhatsApp</em></b><span>Consolas, parlantes, iPad y Ring Fit: el costo del envío fuera de Bogotá, Chía y Soacha te lo confirmo por WhatsApp.</span></div>
       </div>
     </div>
     <div class="cc-claves"><span>✨ Nuevos y Sellados</span><span>🎮 Más de 5 Años de Experiencia</span><span>🎧 Atención Personalizada</span></div>
@@ -3436,9 +3437,9 @@ function envCotizar(x) {
     .catch(() => { envCotEstado[x.key] = { fallo: Date.now() }; })
     .finally(() => { try { window.dispatchEvent(new Event('envio-cotizado')); } catch (e) {} });
 }
-/* Consolas, parlantes e iPads: fuera de Bogotá, Chía y Soacha no se muestra costo de envío; se confirma por WhatsApp.
+/* Consolas, parlantes, iPads y Ring Fit: fuera de Bogotá, Chía y Soacha no se muestra costo de envío; se confirma por WhatsApp.
    En Bogotá, Chía y Soacha aplica el domicilio normal ($10.000) para todo el catálogo. */
-const ENVIO_OCULTO_RX = /\b(CONSOLA|PARLANTE|IPAD)\b/i;
+const ENVIO_OCULTO_RX = /\b(CONSOLA|PARLANTE|IPAD|RING FIT)\b/i;
 function envOcultoItems(items) { return (items || []).some(i => ENVIO_OCULTO_RX.test(i && i.name || '')); }
 function simItemsActuales() { return !simItem ? [] : (simItem.tipo === 'cart' ? cart : [simItem]); }
 function envioPedido(txt, items) {

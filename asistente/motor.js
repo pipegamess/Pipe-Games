@@ -179,7 +179,7 @@ function preciosPago(base) {
 function envioTexto(m, esGrande, cli) {
   const e = T.envioDeCiudad(T.envEtiqueta(m));
   if (e.tipo === "local") return { valor: e.valor, html: `<p><b>${esc(e.ciudad)}</b>: domicilio <b>${cop(e.valor)}</b> con nuestro mensajero. Mismo día si compra antes de las 2:00 p. m.</p>` };
-  if (esGrande && (e.tipo === "nacional" || e.tipo === "otro")) return { valor: null, html: cli ? `<p><b>${esc(e.ciudad)}</b>: para consolas, parlantes e iPads fuera de Bogotá, Chía y Soacha te confirmamos el valor del envío por <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : `<p><b>${esc(e.ciudad)}</b>: consolas, parlantes e iPads fuera de Bogotá se cotizan en Skydropx (tarifa + $2.000, redondeado a los mil de arriba).</p>` };
+  if (esGrande && (e.tipo === "nacional" || e.tipo === "otro")) return { valor: null, html: cli ? `<p><b>${esc(e.ciudad)}</b>: para consolas, parlantes, iPads y Ring Fit fuera de Bogotá, Chía y Soacha te confirmamos el valor del envío por <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : `<p><b>${esc(e.ciudad)}</b>: consolas, parlantes, iPads y Ring Fit fuera de Bogotá se cotizan en Skydropx (tarifa + $2.000, redondeado a los mil de arriba).</p>` };
   if (e.tipo === "nacional") {
     const ops = (e.opciones || []).filter(o => o.v).sort((a, b) => a.v - b.v);
     if (ops.length) return { valor: ops[0].v, html: `<p><b>${esc(e.ciudad)}</b>: ${ops.map(o => `${esc(o.n)} <b>${cop(o.v)}</b>`).join(" · ")}. Entrega en 1 a 3 días hábiles.</p>` };
@@ -236,7 +236,7 @@ function responder(q, opts = {}) {
 
   // Productos
   const prods = (r.tema && !r.tokens.length) ? [] : buscarProductos(r);
-  const grande = prods.some(p => /\b(consola|parlante|ipad)\b/.test(p.t));
+  const grande = prods.some(p => /\b(consola|parlante|ipad|ring fit)\b/.test(p.t));
   if (prods.length === 1) {
     partes.push(ficha(prods[0], cli));
   } else if (prods.length > 1) {
@@ -302,9 +302,9 @@ function ciudadCliente(texto) {
   if (c) return { multi: T.ENVIO_MUNI.filter(x => x.k === c.m.k).slice(0, 6).map(m => T.envEtiqueta(m)) };
   return null;
 }
-// Envío del pedido a esa ciudad (consolas, parlantes e iPads fuera de Bogotá, Chía y Soacha: por confirmar)
+// Envío del pedido a esa ciudad (consolas, parlantes, iPads y Ring Fit fuera de Bogotá, Chía y Soacha: por confirmar)
 function envioCliente(etiqueta, nombres) {
-  const e = T.envioDeCiudad(etiqueta), grande = (nombres || []).some(n => /\b(consola|parlante|ipad)\b/i.test(n));
+  const e = T.envioDeCiudad(etiqueta), grande = (nombres || []).some(n => /\b(consola|parlante|ipad|ring fit)\b/i.test(n));
   if (e.tipo === "local") return { valor: e.valor, texto: `Domicilio en ${e.ciudad}: ${cop(e.valor)} (mismo día si compras antes de las 2:00 p. m.)` };
   if (e.tipo === "nacional" && !grande) { const o = (e.opciones || []).filter(x => x.v).sort((a, b) => a.v - b.v)[0]; return { valor: o.v, texto: `Envío a ${e.ciudad} por ${o.n}: ${cop(o.v)} (1 a 3 días hábiles)` }; }
   return { valor: 0, porConfirmar: true, texto: `Envío a ${e.ciudad}: te confirmamos el valor por WhatsApp` };
