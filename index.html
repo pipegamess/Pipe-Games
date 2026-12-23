@@ -1563,6 +1563,8 @@ header.pg-hero::before{display:none}
 .pg-bn.es-aviso .horas{display:none;flex-direction:column;gap:10px}
 .pg-bn.es-aviso .horas span{font:700 30px/1 'Rajdhani',sans-serif;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,15,.5);border-radius:12px;padding:10px 16px;text-align:center}
 @media (min-width:600px){.pg-bn.es-aviso h2{font-size:32px}.pg-bn.es-aviso .filas p{font-size:15px}.pg-bn.es-aviso .filas .lug{font-size:16px}.pg-bn.es-aviso .filas .ico{font-size:22px}.pg-bn.es-aviso .horas{display:flex}}
+.pg-bn.es-bono{background:#12121a}.pg-bn.es-bono .txt{gap:10px}.pg-bn.es-bono h2{font-size:30px;text-transform:none}.pg-bn.es-bono .desc{font-size:15px}.pg-bn.es-bono .ver{background:#e8e8f0;color:#0a0a0f;min-height:44px}.pg-bn.es-bono .lazo{width:150px;height:auto}
+@media (min-width:600px){.pg-bn.es-bono h2{font-size:42px}.pg-bn.es-bono .desc{font-size:17px}.pg-bn.es-bono .lazo{width:290px}}
 .pg-bn-flecha{position:absolute;top:50%;z-index:3;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,15,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:none;place-items:center}
 .pg-bn-flecha.izq{left:8px}.pg-bn-flecha.der{right:8px}
 .pg-bn-puntos{display:flex;justify-content:center;gap:7px;margin-top:10px}
@@ -1932,6 +1934,7 @@ body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abier
   <a class="navbtn" href="#" onclick="openSimulador(false);return false;">Calcula tu Costo</a>
   <a class="navbtn" href="#" id="pgNavOp" hidden onclick="pgIr('opiniones');return false;">Opiniones</a>
   <a class="navbtn" href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
+  <a class="navbtn" href="bonos/">Bonos de Regalo</a>
   <a class="navbtn" href="garantias.html">Garantías</a>
 </nav>
 
@@ -2314,7 +2317,7 @@ body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abier
   <div class="pg-pie-cols">
     <div class="col"><h4>AYUDA</h4>
       <a onclick="openProcesoModal()">Cómo Comprar</a><a href="#preguntas-frecuentes" onclick="pgAbrirSeccion('preguntas-frecuentes');return false;">Preguntas Frecuentes</a><a href="#quienes-somos" onclick="pgAbrirSeccion('quienes-somos');return false;">Quiénes Somos</a><a id="pgNovPie" href="#novedades" onclick="document.getElementById('novedades').scrollIntoView({behavior:'smooth'});return false;">Novedades por Correo</a><a href="opinar.html" target="_blank" rel="noopener">Deja tu Opinión</a><a href="garantias.html#garantia">Garantías</a><a href="garantias.html#cambios">Cambios y Devoluciones</a>
-      <a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
+      <a href="bonos/">Bonos de Regalo</a><a onclick="openSimulador(false)">Calcula tu Costo</a><a href="https://tracking.skydropx.com.co/es-CO/page/PipeGames" target="_blank" rel="noopener">Rastrea tu Pedido</a>
       <a href="terminos.html">Términos y Condiciones</a><a href="privacidad.html">Privacidad</a></div>
     <div class="col"><h4>CONTACTO</h4>
       <a href="https://wa.me/573118836995" target="_blank" rel="noopener">WhatsApp 311 883 6995</a>
@@ -5828,6 +5831,8 @@ const PG_BANNERS = [{"k":"IPAD A16 128 GB AZUL|OTROS","tag":"Garantía 12 Meses"
 const PG_BN_AVISO = { tag: "🎄 Temporada Navideña", con: "Horarios de despacho", tit: "Nuevos Horarios de Corte",
   filas: [["🛵", "Bogotá, Chía y Soacha", "Paga antes de las <b>2:00 p.&nbsp;m.</b> y recibes el mismo día."], ["🚚", "Resto del país", "Paga antes de las <b>3:30 p.&nbsp;m.</b> y te despacho el mismo día."]],
   horas: ["2:00 PM", "3:30 PM"] };
+/* Banner fijo de los Bonos de Regalo: va después del informativo. Para quitarlo: const PG_BN_BONO = null; */
+const PG_BN_BONO = { bono: "bonos/" };
 const PG_BN_DUR = 8000, PG_BN_AVISO_DUR = 5000;
 let pgBnIdx = 0, pgBnTimer = null, pgBnPausa = false;
 function pgBnColor(p) { return /SWITCH/i.test(p) ? "#e60012" : /PS5/i.test(p) ? "#00b386" : /PS4/i.test(p) ? "#1f6fe0" : "#3a7bd5"; }
@@ -5836,7 +5841,7 @@ function pgBnPrecio(v) { const n = parseInt(String(v).replace(/\D/g, ""), 10); r
 function pgBannersRender(forzar) {
   const cont = document.getElementById("pgBanners"), port = document.getElementById("pgPortadas"); if (!cont) return;
   const est = pgBnEstados(PG_BANNERS), prods = PG_BANNERS.map((b, i) => ({ b, g: est[i].g, ve: est[i].ve })).filter(x => x.ve);
-  const items = (PG_BN_AVISO ? [{ aviso: PG_BN_AVISO, b: {}, g: {} }] : []).concat(prods);
+  const items = (PG_BN_AVISO ? [{ aviso: PG_BN_AVISO, b: {}, g: {} }] : []).concat(PG_BN_BONO ? [{ aviso: PG_BN_BONO, b: {}, g: {} }] : []).concat(prods);
   if (port) port.style.display = items.length ? "none" : "";
   cont.style.display = items.length ? "" : "none";
   const firma = JSON.stringify(items.map(x => x.aviso ? x.aviso : [x.b, x.g.price, x.g.img]));
@@ -5848,7 +5853,15 @@ function pgBannersRender(forzar) {
   const nom = g => { let t = (typeof pgNombre === "function" ? pgNombre(g) : g.name).replace(/\s*\((?!EUR\))[^)]*\)\s*/g, " ").replace(/\s*:[^(]*/, " ").replace(/\s+/g, " ").trim();
     if (pgBnTipo(g) === "consola") t = t.replace(/^CONSOLA\s+/i, "").replace(/^NINTENDO\s+/i, "").replace(/PLAY\s*STATION\s*5/i, "PS5").replace(/\s+-\s+/g, " + ").replace(/\s*\+\s*\d+\s*MESES\s*(DE\s*)?ONLINE/i, "");
     return t; };
-  const aviso = (x, i) => `
+  const aviso = (x, i) => x.aviso.bono ? `
+    <div class="pg-bn es-aviso es-bono" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#e8e8f0;--dur:${PG_BN_DUR}ms" data-accion="bono">
+      <div class="in"><div class="txt">
+        <h2>Bonos de Regalo</h2>
+        <p class="desc">Tú pones el valor. Quien lo recibe elige el juego.</p>
+        <button class="ver" type="button">Crear un Bono</button>
+      </div><img class="lazo" src="bonos/lazo.svg" alt="" width="900" height="600"></div>
+      <div class="barra"></div>
+    </div>` : `
     <div class="pg-bn es-aviso" role="group" aria-roledescription="banner" aria-label="${i + 1} de ${items.length}" style="--ac:#d63031;--dur:${PG_BN_AVISO_DUR}ms" data-dur="${PG_BN_AVISO_DUR}" data-accion="comprar">
       <div class="in"><div class="txt">
         <span class="tag">${esc(x.aviso.tag)}</span>
@@ -5875,6 +5888,7 @@ function pgBannersRender(forzar) {
   pgBnIdx = Math.min(pgBnIdx, items.length - 1);
   cont.querySelectorAll(".pg-bn").forEach(el => el.addEventListener("click", e => {
     if (typeof isAdmin !== "undefined" && isAdmin) return;
+    if (el.dataset.accion === "bono") { location.href = PG_BN_BONO.bono; return; }
     if (el.dataset.accion === "comprar") { if (typeof openProcesoModal === "function") openProcesoModal(); return; }
     if (typeof pgAbrirFicha === "function") pgAbrirFicha(el.dataset.k);
   }));

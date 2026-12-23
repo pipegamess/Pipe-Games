@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonos de Regalo | Pipe Games</title>
+<meta name="description" content="Regala un bono de Pipe Games: tú pones el valor y el mensaje, y quien lo recibe elige su videojuego, consola o accesorio.">
+<link rel="canonical" href="https://pipegames.com.co/bonos/">
+<meta property="og:title" content="Bonos de Regalo | Pipe Games">
+<meta property="og:description" content="Tú pones el valor. Quien lo recibe elige el juego.">
+<meta property="og:url" content="https://pipegames.com.co/bonos/">
+<meta property="og:image" content="https://pipegames.com.co/portadas/sitio/compartir.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0a0a0f;--surface:#12121a;--line:#2a2a3a;--borde:#5a5a72;--text:#e8e8f0;--suave:#c9c9da;--muted:#a5a5bf;--err:#ff8f8f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.45 'Barlow',Arial,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#0d0d14;border-bottom:1px solid #22222d}
+.top a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--text);text-decoration:none}
+.top img{width:42px;height:42px;border-radius:50%}
+.top b{font:700 21px/1 'Rajdhani',sans-serif;letter-spacing:.06em}
+.top .volver{font-size:14px;font-weight:600;border:1px solid #3a3a4e;border-radius:9px;padding:0 14px}
+main{max-width:1040px;margin:0 auto;padding:36px 16px 56px;display:grid;gap:32px}
+h1{margin:0 0 10px;font:700 clamp(36px,9vw,60px)/.95 'Rajdhani',sans-serif;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--suave);max-width:72ch}
+.cols{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.vista{flex:1 1 320px;min-width:0;display:grid;justify-items:center;gap:12px;margin:0}
+.vista canvas{display:block;width:100%;max-width:360px;aspect-ratio:3/4;border-radius:16px;border:1px solid #3a3a4e;background:var(--bg)}
+.vista figcaption,.pista{font-size:15px;color:var(--muted)}
+.vista figcaption{text-align:center;text-wrap:balance}
+form{flex:1 1 320px;min-width:0;display:grid;gap:20px}
+.campo{display:grid;gap:6px;min-width:0}.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600;font-size:16px}
+input,textarea{width:100%;min-width:0;border-radius:10px;border:1px solid var(--borde);background:var(--surface);color:#fff;font:500 17px/1.4 'Barlow',Arial,sans-serif;padding:12px 14px}
+textarea{resize:none}#valor{border:2px solid var(--text);border-radius:12px;font:700 40px/1 'Rajdhani',sans-serif;padding:14px 18px}
+input::placeholder,textarea::placeholder{color:#8a8aa8}
+:focus-visible{outline:3px solid #6ea3ee;outline-offset:2px}
+.pista.err{color:var(--err)}
+#pedir{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--text);color:#0a0a0f;font:700 21px/1 'Rajdhani',sans-serif;cursor:pointer}
+#pedir:hover{background:#fff}
+section{border-top:1px solid var(--line);padding-top:28px}
+h2{margin:0 0 14px;font:700 28px/1 'Rajdhani',sans-serif;color:#fff}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--suave)}
+.info{display:grid;gap:32px 40px}@media(min-width:800px){.info{grid-template-columns:1fr 1fr}}
+section a{color:#fff}
+</style>
+</head>
+<body>
+<div class="top"><a href="../" aria-label="Pipe Games, ir al inicio"><img src="../portadas/sitio/logo.webp" alt=""><b>PIPE GAMES</b></a><a class="volver" href="../">Volver al Catálogo</a></div>
+<main>
+  <div>
+    <h1>Regala el juego sin tener que adivinar cuál</h1>
+    <p class="intro">Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.</p>
+  </div>
+  <div class="cols">
+    <figure class="vista">
+      <canvas id="vista" width="1080" height="1440" role="img" aria-label="Vista previa del bono"></canvas>
+      <figcaption>Así se verá tu bono. El código se asigna al confirmar el pago.</figcaption>
+    </figure>
+    <form id="f" novalidate autocomplete="off">
+      <div class="campo"><label for="valor">Valor del Bono</label>
+        <input id="valor" inputmode="numeric" placeholder="$100.000" aria-describedby="pValor">
+        <div class="pista" id="pValor" role="status">Entre $50.000 y $1.000.000.</div></div>
+      <div class="dos">
+        <div class="campo"><label for="para">Para</label><input id="para" maxlength="18" placeholder="Quien lo recibe"></div>
+        <div class="campo"><label for="de">De</label><input id="de" maxlength="18" placeholder="Tu nombre"></div>
+      </div>
+      <div class="campo"><label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="3" maxlength="90" placeholder="Feliz cumpleaños, disfrútalo mucho" aria-describedby="pMensaje"></textarea>
+        <div class="pista" id="pMensaje">Hasta 90 caracteres.</div></div>
+      <button id="pedir" type="submit">Pedir Bono por WhatsApp</button>
+    </form>
+  </div>
+  <div class="info">
+    <section><h2>Cómo Funciona</h2><ol>
+      <li>Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
+      <li>Confirmo el pago y te envío la imagen del bono con su código.</li>
+      <li>Quien lo recibe me escribe con el código y elige lo que quiera del catálogo.</li></ol></section>
+    <section><h2>Condiciones</h2><ul>
+      <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
+      <li>Sirve para cualquier producto disponible en pipegames.com.co y también cubre el envío.</li>
+      <li>Si sobra saldo, queda a favor en el mismo código hasta la fecha de vencimiento. Si la compra cuesta más, se paga la diferencia.</li>
+      <li>El bono se paga con Llave Bre-B sin recargo, o con tarjeta de crédito (3,59% + $900).</li>
+      <li>Quien tenga el código puede usarlo: compártelo solo con quien lo va a recibir.</li>
+      <li>Más detalles en los <a href="../terminos.html#bonos">Términos y Condiciones</a>.</li></ul></section>
+  </div>
+</main>
+<script type="module">
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono } from "./bono.js?v=1";
+const $ = id => document.getElementById(id);
+const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
+let tocado = false;
+function pintar() {
+  const n = aNumero($("valor").value);
+  dibujarBono($("vista"), { valor: pesos(n || 100000), para: limpio("para") || "Quien lo recibe", de: limpio("de") || "Tu nombre",
+    mensaje: limpio("mensaje") || "Elige el juego que quieras.", codigo: "PIPE-XXXX-XXXX", vence: fechaCorta(vencimiento()) });
+  $("pMensaje").textContent = $("mensaje").value ? `Te quedan ${90 - $("mensaje").value.length} caracteres.` : "Hasta 90 caracteres.";
+}
+function revisar() {
+  const n = aNumero($("valor").value), mal = n < MINIMO ? "El valor mínimo es " + pesos(MINIMO) + "." : n > MAXIMO ? "El valor máximo es " + pesos(MAXIMO) + "." : "";
+  $("pValor").textContent = tocado && mal ? mal : "Entre $50.000 y $1.000.000.";
+  $("pValor").classList.toggle("err", !!(tocado && mal)); $("valor").setAttribute("aria-invalid", String(!!(tocado && mal)));
+  return !mal;
+}
+$("f").addEventListener("input", e => {
+  if (e.target.id === "valor") { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; if (tocado) revisar(); }
+  pintar();
+});
+$("valor").addEventListener("change", () => { tocado = true; revisar(); });
+$("f").addEventListener("submit", e => {
+  e.preventDefault(); tocado = true;
+  if (!revisar()) { $("valor").focus(); return; }
+  const t = `Hola, quiero un Bono de Regalo de Pipe Games.\nValor: ${pesos(aNumero($("valor").value))}\nPara: ${limpio("para") || "-"}\nDe: ${limpio("de") || "-"}\nMensaje: ${limpio("mensaje") || "-"}`;
+  window.open("https://wa.me/573118836995?text=" + encodeURIComponent(t), "_blank", "noopener");
+});
+pintar();
+</script>
+</body>
+</html>

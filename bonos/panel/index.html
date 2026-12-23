@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de Bonos · Pipe Games</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Los bonos se guardan solo en Firestore (documento privado del administrador, campo "bonos"). Aquí no hay datos de clientes. */
+:root{--bg:#0a0a0f;--s:#12121a;--s2:#1a1a26;--line:#2f2f40;--text:#e8e8f0;--muted:#a5a5bf;--ok:#3ecf8e;--err:#ff8f8f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.45 'Barlow',Arial,sans-serif;padding:20px 16px 56px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+h1{margin:0;font:700 34px/1 'Rajdhani',sans-serif}h2{margin:0;font:700 23px/1 'Rajdhani',sans-serif}
+.panel{background:var(--s);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px;min-width:0}
+.login{max-width:400px;margin:8vh auto 0}
+label{display:grid;gap:6px;font-weight:600;font-size:15px;min-width:0}
+input,select,textarea{width:100%;min-width:0;border-radius:9px;border:1px solid #5a5a72;background:var(--s2);color:#fff;font:500 16px/1.4 'Barlow',Arial,sans-serif;padding:10px 12px}
+textarea{resize:vertical}:focus-visible{outline:3px solid #6ea3ee;outline-offset:2px}
+.campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.ancho{grid-column:1/-1}
+button,.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #4a4a60;background:var(--s2);color:var(--text);font:600 15px/1 'Barlow',Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.pri{background:var(--text);color:#0a0a0f;border-color:var(--text);font:700 18px/1 'Rajdhani',sans-serif}
+button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;border-color:var(--err)}button:disabled{opacity:.5}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sub{margin:0;color:var(--muted);font-size:15px}.err{color:var(--err)}.ok{color:var(--ok)}
+.resumen{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}.resumen b{font:700 24px/1.1 'Rajdhani',sans-serif;display:block}
+#lista{display:grid;gap:12px}
+.bono{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
+.bono .cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.bono .cod{font:700 23px/1 'Rajdhani',sans-serif;letter-spacing:.02em}.bono .sal{font:700 23px/1 'Rajdhani',sans-serif}
+.est{font-weight:600;font-size:14px}.usos{margin:0;padding-left:20px;font-size:15px;color:var(--muted)}
+.usar{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
+#dlg{border:1px solid var(--line);border-radius:16px;background:var(--s);color:var(--text);padding:18px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+#dlg::backdrop{background:rgba(0,0,0,.75)}#dlg canvas{display:block;width:auto;max-width:100%;height:min(480px,58dvh);aspect-ratio:3/4;margin:0 auto 14px;border-radius:12px;border:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#0a0a0f;font-weight:600;padding:12px 16px;border-radius:10px;max-width:calc(100% - 32px);z-index:9}
+</style>
+</head>
+<body>
+<form class="panel login" id="vLogin" hidden>
+  <h2>Panel de Bonos</h2><p class="sub">Entra con tu correo y contraseña de administrador de Pipe Games.</p>
+  <label>Correo<input id="lCorreo" type="email" autocomplete="username" required></label>
+  <label>Contraseña<input id="lClave" type="password" autocomplete="current-password" required></label>
+  <button class="pri" id="lEntrar">Entrar</button><div class="err" id="lError" role="alert"></div>
+</form>
+<div class="wrap" id="vApp" hidden>
+  <header><h1>Panel de Bonos</h1><div class="fila"><a class="btn" href="../../inicio/">Centro de Mando</a><a class="btn" href="../" target="_blank" rel="noopener">Ver la Página</a><button id="salir" type="button">Salir</button></div></header>
+  <form class="panel" id="fNuevo" autocomplete="off">
+    <div><h2>Crear un Bono</h2><p class="sub" style="margin-top:6px">Créalo solo cuando el pago ya esté confirmado: desde ese momento el código sirve y empiezan los 3 meses.</p></div>
+    <label>Pega aquí el mensaje de WhatsApp del cliente (llena los campos solo)<textarea id="pegar" rows="2" placeholder="Hola, quiero un Bono de Regalo de Pipe Games. Valor: $150.000…"></textarea></label>
+    <div class="campos">
+      <label>Valor<input id="valor" inputmode="numeric" placeholder="$100.000" required></label>
+      <label>Para<input id="para" maxlength="18"></label>
+      <label>De<input id="de" maxlength="18"></label>
+      <label>Pagó con<select id="medio"><option>Llave Bre-B</option><option>Tarjeta (Bold)</option></select></label>
+      <label class="ancho">Mensaje<input id="mensaje" maxlength="90"></label>
+      <label>WhatsApp de quien compra (opcional)<input id="contacto" inputmode="tel" placeholder="300 123 4567"></label>
+    </div>
+    <div class="fila"><button class="pri" id="crear">Crear Bono</button><span class="err" id="eNuevo" role="alert"></span></div>
+  </form>
+  <section class="panel">
+    <h2>Bonos</h2>
+    <p class="resumen" id="resumen"></p>
+    <label>Buscar por código o nombre<input id="buscar" type="search" placeholder="PIPE-7K4M-92QX"></label>
+    <div id="lista"></div>
+  </section>
+</div>
+<dialog id="dlg" aria-label="Imagen del bono"><canvas id="lienzo" width="1080" height="1440" role="img" aria-label="Bono"></canvas>
+  <div class="fila" style="justify-content:center"><button class="pri" id="compartir" type="button">Compartir Imagen</button><button id="descargar" type="button">Descargar</button><button id="copiar" type="button">Copiar Mensaje</button><button id="cerrar" type="button">Cerrar</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION } from "../../mensajeria/config.js?v=20261118a";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono } from "../bono.js?v=1";
+const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+const { initializeApp } = await import(G + "firebase-app.js");
+const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(G + "firebase-auth.js");
+const { getFirestore, doc, onSnapshot, runTransaction } = await import(G + "firebase-firestore.js");
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), REF = doc(db, "usuarios", ADMIN_UID);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const plano = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+let BONOS = {}, abierto = null;
+function toast(t) { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 4000); }
+
+const LETRAS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";   // 32 signos, sin 0/O ni 1/I
+function codigoNuevo() { const a = [...crypto.getRandomValues(new Uint8Array(8))].map(n => LETRAS[n % 32]).join(""); return `PIPE-${a.slice(0, 4)}-${a.slice(4)}`; }
+const estado = b => b.anulado ? "anulado" : b.saldo <= 0 ? "usado" : Date.now() > b.vence ? "vencido" : "vigente";
+
+// Todo cambio pasa por una transacción: lee lo último guardado, así un bono no se descuenta dos veces.
+async function cambiar(id, fn) {
+  return runTransaction(db, async tx => {
+    const s = await tx.get(REF), b = (s.exists() && s.data().bonos?.[id]) || null, n = fn(b);
+    tx.set(REF, { bonos: { [id]: n } }, { merge: true });
+    return n;
+  });
+}
+const falla = e => e.aviso || "No se pudo guardar: " + (e.code || e.message);
+const aviso = t => Object.assign(new Error(t), { aviso: t });
+
+$("pegar").addEventListener("input", () => {
+  const t = $("pegar").value, saca = k => (t.match(new RegExp("^\\s*" + k + ":[ \\t]*(.*)$", "im"))?.[1] || "").trim().replace(/^-$/, "");
+  const n = aNumero(saca("Valor")); if (!n) return;
+  $("valor").value = pesos(n); $("para").value = saca("Para").slice(0, 18); $("de").value = saca("De").slice(0, 18); $("mensaje").value = saca("Mensaje").slice(0, 90);
+});
+$("valor").addEventListener("input", e => { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; });
+$("fNuevo").addEventListener("submit", async e => {
+  e.preventDefault(); $("eNuevo").textContent = "";
+  const valor = aNumero($("valor").value);
+  if (valor < MINIMO || valor > MAXIMO) { $("eNuevo").textContent = `El valor debe estar entre ${pesos(MINIMO)} y ${pesos(MAXIMO)}.`; $("valor").focus(); return; }
+  const codigo = codigoNuevo(), id = codigo.replace(/-/g, ""), creado = Date.now(), v = k => $(k).value.trim();
+  $("crear").disabled = true;
+  try {
+    const b = await cambiar(id, previo => { if (previo) throw aviso("Ese código ya existe. Toca Crear otra vez."); return { codigo, valor, saldo: valor, para: v("para"), de: v("de"), mensaje: v("mensaje"), medio: $("medio").value, contacto: v("contacto"), creado, vence: vencimiento(creado), usos: [], anulado: false }; });
+    $("fNuevo").reset(); BONOS[id] = b; pintar(); ver(id);
+  } catch (err) { $("eNuevo").textContent = falla(err); }
+  $("crear").disabled = false;
+});
+
+function tarjeta([id, b]) {
+  const es = estado(b), color = es === "vigente" ? "ok" : es === "anulado" || es === "vencido" ? "err" : "";
+  const txt = { vigente: "Vigente hasta el " + fechaCorta(b.vence), vencido: "Venció el " + fechaCorta(b.vence), usado: "Usado por completo", anulado: "Anulado" }[es];
+  return `<article class="bono"><div class="cab"><span class="cod">${esc(b.codigo)}</span><span class="sal">Saldo ${pesos(b.saldo)}</span></div>
+    <div><span class="est ${color}">${txt}</span><br><span class="sub">Bono de ${pesos(b.valor)}${b.para ? " para " + esc(b.para) : ""}${b.de ? ", de " + esc(b.de) : ""}. Creado el ${fechaCorta(b.creado)}, pagado con ${esc(b.medio)}${b.contacto ? ". WhatsApp " + esc(b.contacto) : ""}.</span></div>
+    ${b.usos?.length ? `<ul class="usos">${b.usos.map(u => `<li>${fechaCorta(u.t)}: ${pesos(u.valor)}${u.detalle ? ", " + esc(u.detalle) : ""}</li>`).join("")}</ul>` : ""}
+    ${abierto === id && es === "vigente" ? `<form class="usar" data-usar="${id}"><label>Valor a descontar<input name="valor" inputmode="numeric" value="${pesos(b.saldo)}" required></label><label>Qué compró<input name="detalle" maxlength="80" placeholder="Juego y envío"></label><button class="pri">Descontar</button></form>` : ""}
+    <div class="fila">${es === "vigente" ? `<button type="button" data-a="abrir" data-id="${id}">${abierto === id ? "Cancelar" : "Usar Bono"}</button>` : ""}
+      ${es === "vigente" ? `<button type="button" data-a="ver" data-id="${id}">Ver Imagen</button>` : ""}
+      ${b.usos?.length && !b.anulado ? `<button type="button" class="mal" data-a="deshacer" data-id="${id}">Deshacer Último Uso</button>` : ""}
+      ${es === "vigente" ? `<button type="button" class="mal" data-a="anular" data-id="${id}">Anular</button>` : ""}
+      ${es === "anulado" ? `<button type="button" data-a="reactivar" data-id="${id}">Quitar Anulación</button>` : ""}</div></article>`;
+}
+function pintar() {
+  const todos = Object.entries(BONOS).sort((a, b) => b[1].creado - a[1].creado), vig = todos.filter(x => estado(x[1]) === "vigente");
+  $("resumen").innerHTML = `<span><b>${vig.length}</b>vigentes</span><span><b>${pesos(vig.reduce((a, x) => a + x[1].saldo, 0))}</b>por redimir</span>`;
+  const q = plano($("buscar").value), l = q ? todos.filter(([, b]) => plano(b.codigo).includes(q) || plano(b.para).includes(q) || plano(b.de).includes(q) || plano(b.contacto).includes(q)) : todos;
+  $("lista").innerHTML = l.map(tarjeta).join("") || `<p class="sub">${q ? "No existe ningún bono con ese código o nombre." : "Aún no has creado bonos."}</p>`;
+}
+$("buscar").addEventListener("input", pintar);
+$("lista").addEventListener("input", e => { if (e.target.name === "valor") { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; } });
+$("lista").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, id = f.dataset.usar, n = aNumero(f.valor.value), detalle = f.detalle.value.trim(), bt = f.querySelector("button"); bt.disabled = true;
+  try {
+    const b = await cambiar(id, b => {
+      if (!b || estado(b) !== "vigente") throw aviso("Este bono ya no está vigente.");
+      if (n < 1 || n > b.saldo) throw aviso("El valor debe estar entre $1 y " + pesos(b.saldo) + ".");
+      return { ...b, saldo: b.saldo - n, usos: [...(b.usos || []), { t: Date.now(), valor: n, detalle }] };
+    });
+    abierto = null; BONOS[id] = b; pintar(); toast(b.saldo ? "Descontado. Quedan " + pesos(b.saldo) + " de saldo." : "Descontado. El bono quedó usado por completo.");
+  } catch (err) { toast(falla(err)); bt.disabled = false; }
+});
+$("lista").addEventListener("click", async e => {
+  const bt = e.target.closest("button[data-a]"); if (!bt) return; const { a, id } = bt.dataset;
+  if (a === "abrir") { abierto = abierto === id ? null : id; pintar(); $("lista").querySelector("form input")?.select(); return; }
+  if (a === "ver") return ver(id);
+  if (a !== "reactivar" && !bt.classList.contains("seguro")) { const t = bt.textContent; bt.classList.add("seguro"); bt.textContent = "Toca otra vez para confirmar"; setTimeout(() => { bt.classList.remove("seguro"); bt.textContent = t; }, 4000); return; }
+  bt.disabled = true;
+  try {
+    BONOS[id] = await cambiar(id, b => {
+      if (a !== "deshacer") return { ...b, anulado: a === "anular" };
+      const u = [...(b.usos || [])], x = u.pop(); if (!x) throw aviso("Este bono no tiene usos.");
+      return { ...b, usos: u, saldo: b.saldo + x.valor };
+    }); pintar(); toast("Guardado");
+  } catch (err) { toast(falla(err)); bt.disabled = false; }
+});
+
+// ── Imagen ──
+let actual = null, archivo = null;
+async function ver(id) {
+  const b = actual = BONOS[id]; archivo = null; if (!$("dlg").open) $("dlg").showModal();
+  $("compartir").disabled = $("descargar").disabled = true;
+  await dibujarBono($("lienzo"), { ...b, valor: pesos(b.valor), vence: fechaCorta(b.vence) });
+  $("lienzo").toBlob(x => { if (actual !== b) return; archivo = new File([x], `Bono ${b.codigo}.png`, { type: "image/png" }); $("descargar").disabled = false; $("compartir").disabled = false; $("compartir").hidden = !navigator.canShare?.({ files: [archivo] }); }, "image/png");
+}
+const mensaje = b => `¡Listo! 🎁 Aquí tienes el Bono de Regalo de Pipe Games por ${pesos(b.valor)}${b.para ? " para " + b.para : ""}.\nCódigo: ${b.codigo}\nVálido hasta el ${fechaCorta(b.vence)}.\nPara usarlo, solo debe escribirme por aquí con el código y elegir en pipegames.com.co`;
+$("compartir").onclick = () => navigator.share({ files: [archivo] }).catch(e => { if (e.name !== "AbortError") toast("No se pudo compartir. Usa Descargar."); });
+$("descargar").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); };
+$("copiar").onclick = async () => { try { await navigator.clipboard.writeText(mensaje(actual)); $("copiar").textContent = "Copiado"; setTimeout(() => $("copiar").textContent = "Copiar Mensaje", 2000); } catch { $("copiar").textContent = "No se pudo copiar"; } };
+$("cerrar").onclick = () => $("dlg").close();
+
+// ── Acceso: solo la cuenta de administrador ──
+$("vLogin").addEventListener("submit", async e => {
+  e.preventDefault(); $("lError").textContent = ""; $("lEntrar").disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("lCorreo").value.trim(), $("lClave").value); } catch { $("lError").textContent = "Correo o contraseña incorrectos."; }
+  $("lEntrar").disabled = false;
+});
+$("salir").onclick = () => signOut(auth);
+let deja = null;
+onAuthStateChanged(auth, async u => {
+  if (u && u.uid !== ADMIN_UID) { await signOut(auth); $("lError").textContent = "Esta cuenta no tiene acceso a los bonos."; return; }
+  $("vLogin").hidden = !!u; $("vApp").hidden = !u; deja?.(); deja = null; BONOS = {};
+  if (u) deja = onSnapshot(REF, s => { const nuevo = (s.exists() && s.data().bonos) || {}, igual = JSON.stringify(nuevo) === JSON.stringify(BONOS); BONOS = nuevo; if (!igual || !$("lista").innerHTML) pintar(); }, e => toast("No se pudieron leer los bonos: " + e.code));
+});
+</script>
+</body>
+</html>
