@@ -167,6 +167,17 @@ function paginaStock(filas) {
     cuerpo += `<h2>${esc(k)}</h2>\n<h3>${esc(k)}: disponibles (${si.length})</h3>\n${lista(si)}\n<h3>${esc(k)}: agotados, NO disponibles (${no.length})</h3>\n${lista(no)}\n`;
   }
   const total = filas.filter(f => f.availability === "in stock").length;
+  // Bonos de regalo: para que el agente de WhatsApp sepa responder (reglas completas en terminos.html#bonos)
+  const BONOS = `<h2>Bonos de regalo</h2>
+<ul>
+<li>Pipe Games sí vende bonos de regalo. Se piden en https://pipegames.com.co/bonos/ y el pedido llega a WhatsApp.</li>
+<li>Bono por valor: entre $50.000 y $1.000.000. Quien lo recibe elige cualquier producto disponible y también cubre el envío. Si sobra saldo, queda a favor en el mismo código hasta que venza; si la compra cuesta más, paga la diferencia.</li>
+<li>Bono navideño con juego (solo del 15 de noviembre al 6 de enero): quien regala escoge el juego en https://pipegames.com.co/bonos/?tipo=navidad y se aparta al confirmar el pago. Paga el juego y el envío; quien lo recibe no paga nada.</li>
+<li>Todos los bonos duran 3 meses desde que se confirma el pago. Se pagan solo con Llave Bre-B o tarjeta de crédito, no con Addi ni Sistecrédito. No se cambian por dinero en efectivo.</li>
+<li>Los bonos se redimen solo con Pipe Games, por WhatsApp, Instagram o Facebook, con el código que empieza por PIPE-. No funcionan en PlayStation Store ni en otras tiendas digitales. Pipe Games no vende saldo ni tarjetas de PlayStation Store, Nintendo eShop o Xbox.</li>
+<li>Si un cliente quiere usar un bono o envía un código, la validez y el saldo los confirma Felipe. No confirmes un bono por tu cuenta.</li>
+</ul>
+`;
   const contenido = `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Pipe Games - Stock y precios actualizados</title>
@@ -176,7 +187,7 @@ function paginaStock(filas) {
 <p>Lista oficial de disponibilidad de Pipe Games, tienda virtual de videojuegos en Bogotá, Colombia. Se actualiza automáticamente con el inventario. Actualizado: __FECHA__ (hora Colombia).</p>
 <p>Reglas: los precios están en pesos colombianos (COP). Los juegos son físicos, nuevos y sellados, salvo que el nombre diga otra cosa (por ejemplo Open Box o Reacondicionado). Un producto que aparece como "agotado" NO está disponible y no se debe ofrecer; si no aparece en esta lista, tampoco está disponible. Antes de cerrar una compra, la disponibilidad la confirma Felipe. Catálogo con fotos y pedidos: https://pipegames.com.co</p>
 <p>Total disponibles: ${total} de ${filas.length} productos.</p>
-${cuerpo}</body></html>
+${BONOS}${cuerpo}</body></html>
 `;
   const dir = path.join(RAIZ, "stock"), destino = path.join(dir, "index.html");
   // Versión CSV para subirla como archivo al agente de WhatsApp (pipegames.com.co/stock/stock.csv)

@@ -2,6 +2,7 @@
 // Lo usan el asistente del Centro de Mando (burbuja abajo a la derecha) y la página asistente/.
 import { METODOS_PAGO } from "../mensajeria/comun.js";
 import * as T from "../mensajeria/tarifas-envio.js";
+import { esNavidad } from "../bonos/bono.js?v=5";
 import { PRODUCTOS as PRODUCTOS_BASE } from "../mensajeria/productos-catalogo.js";
 /* Buscar por siglas: "GTA", "GTA V" o "GTA 6" encuentran Grand Theft Auto (también si el nombre dice "Grand Thef") */
 function pgSiglas(nombre) {
@@ -213,9 +214,27 @@ function ficha(p, cli) {
 }
 // opts.modo === "cliente": versión para el catálogo; solo precios, disponibilidad, envíos, pagos, horario y contacto
 const WA = "https://wa.me/573118836995";
+// ── Bonos de regalo (reglas completas en terminos.html#bonos) ──
+const CODIGO_BONO = /\bPIPE[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}\b/i;
+const pideBono = (q, n) => CODIGO_BONO.test(q) && /\d|-/.test(q.match(CODIGO_BONO)[0]) ? "codigo"
+  : !/\bbonos?\b/.test(n) && /\b(tarjetas?|gift ?cards?|saldo|recargas?|codigos?)\b.*\b(psn|playstation|play|nintendo|eshop|xbox)\b/.test(n) && !/\b(pagar|credito)\b/.test(n) ? "tienda"
+  : /\bbonos?\b|\bgift ?cards?\b|tarjetas? de regalo/.test(n) ? "info" : null;
+function bonos(tipo, q, cli) {
+  const base = new URL("../bonos/", import.meta.url).href, nav = esNavidad();
+  if (!cli) return `<h3>Bonos de regalo</h3><p>Créalos, busca un código o descuenta saldo en el <a href="${base}panel/">Panel de Bonos</a>.</p>`;
+  if (tipo === "codigo") { const c = q.match(CODIGO_BONO)[0].toUpperCase();
+    return `<h3>¡Tienes un bono! 🎁</h3><p>Por aquí no puedo revisar el saldo ni la vigencia. Escríbenos por WhatsApp con tu código y te ayudamos a usarlo.</p><p><a class="pb-cta" href="${WA}?text=${encodeURIComponent("Hola, quiero usar mi bono de Pipe Games. Código: " + c)}" target="_blank" rel="noopener">Usar mi Bono por WhatsApp</a></p>`; }
+  if (tipo === "tienda") return `<h3>No vendemos tarjetas ni saldo digital</h3><p>No manejamos tarjetas, saldo ni códigos de PlayStation Store, Nintendo eShop o Xbox.</p><p>Si es para regalar, tenemos <b>bonos de Pipe Games</b>: quien lo recibe lo usa aquí para juegos físicos, consolas o accesorios.</p><p><a class="pb-cta" href="${base}">Ver Bonos de Regalo</a></p>`;
+  return `<h3>Sí, tenemos bonos de regalo 🎁</h3><p><b>Por valor:</b> de $50.000 a $1.000.000. Quien lo recibe elige lo que quiera del catálogo; también cubre el envío y, si sobra saldo, le queda a favor.</p>
+    ${nav ? `<p><b>Navideño con juego:</b> tú escoges el título y nosotros lo apartamos. Pagas el juego y el envío, y quien lo recibe no paga nada.</p>` : ""}
+    <p>Duran 3 meses y se pagan con Llave Bre-B o tarjeta de crédito. Te enviamos la imagen con su código por WhatsApp al confirmar el pago.</p>
+    <p><b>Se redimen solo con Pipe Games</b>, por WhatsApp, Instagram o Facebook. No funcionan en PlayStation Store ni en otras tiendas digitales.</p>
+    <p><a class="pb-cta" href="${base}${nav ? "?tipo=navidad" : ""}">Crear un Bono</a></p>`;
+}
 function responder(q, opts = {}) {
   const cli = opts.modo === "cliente";
   const r = leer(q), partes = [];
+  const bono = pideBono(q, r.n); if (bono) return bonos(bono, q, cli);
   if (pideRecomendacion(r.n) && !r.ciudad && !r.monto) return recomendar(r, cli);
   if (r.fisica) return `<h3>Somos una tienda 100% virtual 🎮</h3><p>Estamos ubicados en <b>Bogotá</b>, pero no tenemos tienda física ni punto de retiro.</p><p>Entregamos a domicilio en Bogotá, Chía y Soacha (mismo día si compras antes de las 2:00 p. m.) y hacemos envíos a todo el país por Interrapidísimo.</p>${cli ? `<p class="nota">Pregúntame el envío a tu ciudad, por ejemplo: <i>envío a Medellín</i>.</p>` : ""}`;
   if (cli) {
