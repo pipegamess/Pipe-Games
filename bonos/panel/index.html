@@ -77,7 +77,7 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
 <script type="module">
 import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION } from "../../mensajeria/config.js?v=20261118a";
 import * as T from "../../mensajeria/tarifas-envio.js";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=3";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=4";
 const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 const { initializeApp } = await import(G + "firebase-app.js");
 const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(G + "firebase-auth.js");

@@ -3,6 +3,12 @@
 import { METODOS_PAGO } from "../mensajeria/comun.js";
 import * as T from "../mensajeria/tarifas-envio.js";
 import { PRODUCTOS as PRODUCTOS_BASE } from "../mensajeria/productos-catalogo.js";
+/* Buscar por siglas: "GTA", "GTA V" o "GTA 6" encuentran Grand Theft Auto (también si el nombre dice "Grand Thef") */
+function pgSiglas(nombre) {
+  const m = /GRAND THEFT? AUTO:?\s*(.*)$/i.exec(nombre || ""); if (!m) return "";
+  const num = { III: 3, IV: 4, V: 5, VI: 6 }[(m[1].match(/^[IV]+\b/i) || [""])[0].toUpperCase()];
+  return ` grand theft auto ${m[1]} gta ${m[1]}${num ? " gta " + num : ""}`;
+}
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
 const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -22,7 +28,7 @@ async function cargar() {
     let disp = p.a;
     if (usar && p.k) { let c = Array.isArray(p.k) ? (v => v.length ? (v.some(x => x > 0) ? v.filter(x => x > 0).reduce((a, x) => a + x, 0) : (v.some(x => x < 0) ? -1 : 0)) : undefined)(p.k.map(x => prod[x]).filter(x => x !== undefined)) : prod[p.k]; if (c === undefined && p.e) c = 0; if (c !== undefined && c >= 0) disp = c > 0; }
     const f = fichaJuego(p);
-    return { ...p, disp, t: norm(p.n), tp: norm(p.p).replace(/\s/g, ""), g: f && f.g, edad: f && f.e, b: f && (f.b || f.d) };
+    return { ...p, disp, t: norm(p.n + pgSiglas(p.n)), tp: norm(p.p).replace(/\s/g, ""), g: f && f.g, edad: f && f.e, b: f && (f.b || f.d) };
   });
   cargado = Date.now();
   return PROD.filter(p => p.disp).length;

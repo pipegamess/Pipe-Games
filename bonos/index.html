@@ -128,7 +128,7 @@ section a{color:#fff}
 <script type="module">
 import * as T from "../mensajeria/tarifas-envio.js";
 import { METODOS_PAGO } from "../mensajeria/comun.js";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos } from "./bono.js?v=3";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos, pgSiglas } from "./bono.js?v=4";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
 let tocado = false, JUEGOS = null, juego = null;
@@ -139,7 +139,7 @@ const navidad = () => $("f").tipo.value === "navidad";
 const fila = j => `${j.img ? `<img src="../${esc(j.img)}" alt="" loading="lazy">` : "<span></span>"}<span>${esc(j.n)}<small>${esc(j.p)}${j.camino ? " · En camino" : ""}</small></span><span>${pesos(j.v)}</span>`;
 function listar() {
   if (!JUEGOS) return;
-  const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + " " + j.p) + " " + norm(j.p).replace(/ /g, "") + (/grand theft auto/i.test(j.n) ? " gta" : ""); return q.every(w => t.includes(w)); });
+  const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + pgSiglas(j.n) + " " + j.p) + " " + norm(j.p).replace(/ /g, ""); return q.every(w => t.includes(w)); });
   $("juegos").innerHTML = l.map(([j, i]) => `<button type="button" class="juego" data-i="${i}">${fila(j)}</button>`).join("") || `<p class="pista" style="margin:10px">Ese juego no está disponible hoy. Prueba con otro título.</p>`;
 }
 // ── Envío: el mismo cotizador del catálogo (domicilio local o Skydropx en vivo) ──

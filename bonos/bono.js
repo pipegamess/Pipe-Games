@@ -13,6 +13,13 @@ export function vencimiento(desde = Date.now()) {
 }
 export function fechaCorta(t) { const d = new Date(t - BOG); return `${d.getUTCDate()} ${MES[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 
+/* Buscar por siglas: "GTA", "GTA V" o "GTA 6" encuentran Grand Theft Auto (también si el nombre dice "Grand Thef") */
+export function pgSiglas(nombre) {
+  const m = /GRAND THEFT? AUTO:?\s*(.*)$/i.exec(nombre || ""); if (!m) return "";
+  const num = { III: 3, IV: 4, V: 5, VI: 6 }[(m[1].match(/^[IV]+\b/i) || [""])[0].toUpperCase()];
+  return ` grand theft auto ${m[1]} gta ${m[1]}${num ? " gta " + num : ""}`;
+}
+
 // El Bono Navideño (con un juego escogido) solo se ofrece del 15 de noviembre al 6 de enero
 export function esNavidad(t = Date.now()) { const d = new Date(t - BOG), m = d.getUTCMonth() + 1, dia = d.getUTCDate(); return m === 12 || (m === 11 && dia >= 15) || (m === 1 && dia <= 6); }
 
