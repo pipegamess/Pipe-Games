@@ -1,5 +1,5 @@
-{"actualizado":"2026-12-24T16:36:33.685Z","productos":{
-"007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":0}],
+{"actualizado":"2026-12-24T16:41:36.279Z","productos":{
+"007FIRSTLIGHT|PS5":[{"sku":"728","publicado":309990,"precio":350000,"oferta":309990,"estado":"active","stock":-1}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":294990,"precio":350000,"oferta":294990,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":165990,"precio":210000,"oferta":165990,"estado":"active","stock":1}],
 "ANIMALCROSSINGNEWHORIZONSSW2|SWITCH2":[{"sku":"0700","publicado":299990,"precio":399000,"oferta":299990,"estado":"active","stock":0}],
@@ -116,7 +116,7 @@
 "GORRATOMMYHILFIGERCOLORROJO|TOMMY":[{"sku":"01036","publicado":109990,"precio":199990,"oferta":109990,"estado":"active","stock":0}],
 "GRANBLUEFANTASYRELINKENDLESSRAGNAROKSW2|SWITCH2":[{"sku":"01034","publicado":239990,"precio":289990,"oferta":239990,"estado":"active","stock":2}],
 "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5":[{"sku":"01029","publicado":209990,"precio":259990,"oferta":209990,"estado":"active","stock":3}],
-"GRANDTHEFTAUTOTHETRILOGYTHEDEFINITIVEEDITION|PS4":[{"sku":"0045","publicado":129990,"precio":185000,"oferta":129990,"estado":"active","stock":1}],
+"GRANDTHEFTAUTOTHETRILOGYTHEDEFINITIVEEDITION|PS4":[{"sku":"0045","publicado":129990,"precio":185000,"oferta":129990,"estado":"active","stock":0}],
 "GRANDTHEFTAUTOVICDIGOENCAJA|PS5":[{"sku":"01044","publicado":369990,"precio":399990,"oferta":369990,"estado":"active","stock":0}],
 "GRANDTHEFTAUTOVPREMIUMEDITION|PS4":[{"sku":"0017","publicado":106990,"precio":155000,"oferta":106990,"estado":"active","stock":0}],
 "GRANDTHEFTAUTOV|PS5":[{"sku":"0206","publicado":108990,"precio":205000,"oferta":108990,"estado":"active","stock":5}],
@@ -278,7 +278,7 @@
 "THEBLOODOFDAWNWALKER|PS5":[{"sku":"0987","publicado":319990,"precio":399990,"oferta":319990,"estado":"active","stock":2}],
 "THECALLISTOPROTOCOL|PS4":[{"sku":"0057","publicado":148990,"precio":230000,"oferta":148990,"estado":"active","stock":1}],
 "THECREW2|PS4":[{"sku":"0027","publicado":100990,"precio":166000,"oferta":100990,"estado":"active","stock":2}],
-"THECREWMOTORFEST|PS4":[{"sku":"0191","publicado":159990,"precio":298000,"oferta":159990,"estado":"active","stock":0}],
+"THECREWMOTORFEST|PS4":[{"sku":"0191","publicado":159990,"precio":298000,"oferta":159990,"estado":"active","stock":-1}],
 "THECREWMOTORFEST|PS5":[{"sku":"0192","publicado":159990,"precio":255000,"oferta":159990,"estado":"active","stock":0}],
 "THEFIRSTBERSERKERKHAZAN|PS5":[{"sku":"0756","publicado":179990,"precio":250990,"oferta":179990,"estado":"active","stock":5}],
 "THELASTOFUSPART2EUR|PS4":[{"sku":"0019","publicado":184990,"precio":280000,"oferta":184990,"estado":"active","stock":0}],
