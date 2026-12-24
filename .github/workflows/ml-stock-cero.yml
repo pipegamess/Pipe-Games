@@ -1,0 +1,22 @@
+name: Mercado Libre - dejar en 0 publicaciones pausadas
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Publicaciones pausadas (MCO..., separadas por coma)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  cero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          IDS: ${{ inputs.ids }}
+        run: node marketplaces/ml-stock-cero.js
