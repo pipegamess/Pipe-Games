@@ -1,0 +1,28 @@
+name: Diagnóstico - publicaciones por título (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      rx:
+        description: "Expresión a buscar en el título (vacío = GTA VI)"
+        default: ""
+      cuenta:
+        description: "Falabella: 1 = principal (y Mercado Libre) · 2 = la otra cuenta"
+        default: "1"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          FALABELLA_USER_ID: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_USER_ID || secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_API_KEY || secrets.FALABELLA_API_KEY }}
+          CANAL: ${{ inputs.cuenta == '2' && 'falabella' || '' }}
+          RX: ${{ inputs.rx }}
+        run: node marketplaces/diag-titulo.js
