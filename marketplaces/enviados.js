@@ -12,6 +12,10 @@ const CORTE_FLEX = 14;
 const bog = t => new Date(t - 5 * 3600e3);
 const entregaFlex = iso => { const d = bog(Date.parse(iso)); if (d.getUTCHours() >= CORTE_FLEX) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const HOY = bog(Date.now()).toISOString().slice(0, 10);
+// 23-dic-2026 (Felipe): la fecha de entrega del Flex es la que Mercado Libre programó para el envío
+// (shipping_option.estimated_delivery_time.date, la misma regla del Worker y del Excel); la hora de corte queda solo de respaldo
+const fechaFlex = (sh, iso) => { const so = (sh && sh.shipping_option) || {}, et = so.estimated_delivery_time || {}, buf = so.buffering && so.buffering.date ? String(so.buffering.date).slice(0, 10) : "";
+  let f = et.date ? String(et.date).slice(0, 10) : ""; if (buf && (!f || buf > f)) f = buf; return f || entregaFlex(iso); };   // si ML retiene la etiqueta (buffering) hasta otro día, ese día
 const LIMITE_FLEX = Date.now() + 864e5;
 (async () => {
   const r = await enviarEntregas().catch(e => ({ error: e.message }));
@@ -26,14 +30,14 @@ const LIMITE_FLEX = Date.now() + 864e5;
       for (const o of res.results || []) {
         const t = o.tags || [];
         if (o.status !== "paid" || t.includes("delivered") || Date.parse(o.date_created) > LIMITE_FLEX || !(o.shipping && o.shipping.id)) continue;
-        let st = "?", tipo = "", quien = "";
-        try { const sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; quien = (sh.receiver_address && sh.receiver_address.receiver_name) || ""; } catch {}
+        let st = "?", tipo = "", quien = "", sh = null;
+        try { sh = await ml("/shipments/" + o.shipping.id); st = [sh.status, sh.substatus].filter(Boolean).join("/"); tipo = sh.logistic_type || ""; quien = (sh.receiver_address && sh.receiver_address.receiver_name) || ""; } catch {}
         // 14-dic-2026: también cuenta como despachado lo que ya dejó en la agencia o recogió la transportadora
         // (ML lo muestra "ready_to_ship/dropped_off" o "picked_up" hasta que la transportadora lo escanea en ruta)
         if (/^shipped|^ready_to_ship\/(dropped_off|picked_up|in_hub|in_packing_list|in_warehouse)/.test(st)) enviados["ML-" + o.id] = { c: "ML", f: dia(o.date_created), n: quien + " | PRODUCTO " + (o.order_items || []).map(x => x.item && x.item.title).join(" + ").toUpperCase().slice(0, 100) };
         if (/^(delivered|cancelled)/.test(st)) continue;
         const linea = `• ${dia(o.date_created)} ${(o.order_items || []).map(x => x.item && x.item.title).join(" + ").slice(0, 45)} — ${st} — #${o.id}`;
-        if (tipo === "self_service") { if (entregaFlex(o.date_created) <= HOY) flex.push(linea + (entregaFlex(o.date_created) < HOY ? " ⚠️ atrasado" : "")); continue; }   // Mercado Flex: lo entrega Felipe
+        if (tipo === "self_service") { const fe = fechaFlex(sh, o.date_created); if (fe <= HOY) flex.push(linea + (fe < HOY ? " ⚠️ atrasado" : "")); continue; }   // Mercado Flex: lo entrega Felipe
         if (Date.parse(o.date_created) > LIMITE) continue;
         if (/^(ready_to_ship|handling|pending)/.test(st)) continue;          // aún no despachado: lo ves en el Excel como PEND ENVÍO
         malML.push(linea);

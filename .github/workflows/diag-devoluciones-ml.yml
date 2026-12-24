@@ -1,0 +1,22 @@
+name: Diagnóstico devoluciones Mercado Libre (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Cuántos días hacia atrás"
+        default: "60"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          DIAS: ${{ inputs.dias }}
+        run: node marketplaces/diag-devoluciones-ml.js
