@@ -76,7 +76,7 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
 <div id="toast" role="status" hidden></div>
 <script type="module">
 import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION } from "../../mensajeria/config.js?v=20261118a";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=2";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=3";
 const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 const { initializeApp } = await import(G + "firebase-app.js");
 const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(G + "firebase-auth.js");
@@ -110,7 +110,7 @@ async function verTipo() {
   const n = esNav(); for (const k of ["lJuego", "lCiudad", "lEnvio"]) $(k).hidden = !n;
   $("tValor").textContent = n ? "Precio del juego" : "Valor";
   if (n && !JUEGOS) {
-    cargando ||= cargarJuegos().then(l => { JUEGOS = l; $("juego").innerHTML = '<option value="">Escoge el juego</option>' + l.map((j, i) => `<option value="${i}">${esc(j.n)} · ${esc(j.p)} · ${pesos(j.v)}</option>`).join(""); })
+    cargando ||= cargarJuegos().then(l => { JUEGOS = l; $("juego").innerHTML = '<option value="">Escoge el juego</option>' + l.map((j, i) => `<option value="${i}">${esc(j.n)} · ${esc(j.p)} · ${pesos(j.v)}${j.camino ? " · EN CAMINO" : ""}</option>`).join(""); })
       .catch(() => { cargando = null; $("juego").innerHTML = '<option value="">No se pudo cargar la lista</option>'; });
     await cargando;
   }

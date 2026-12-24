@@ -16,18 +16,25 @@ export function fechaCorta(t) { const d = new Date(t - BOG); return `${d.getUTCD
 // El Bono Navideño (con un juego escogido) solo se ofrece del 15 de noviembre al 6 de enero
 export function esNavidad(t = Date.now()) { const d = new Date(t - BOG), m = d.getUTCMonth() + 1, dia = d.getUTCDate(); return m === 12 || (m === 11 && dia >= 15) || (m === 1 && dia <= 6); }
 
+// Juegos que se pueden escoger aunque sigan EN IMPORTACION en el Excel (salen con el aviso "En camino").
+// Al llegar, el aviso se quita solo; si se agotan, dejan de salir. Formato: "NOMBRE DEL CATÁLOGO|CONSOLA"
+const EN_CAMINO = ["GRAND THEF AUTO VI (CÓDIGO EN CAJA) LATAM|PS5"];
+
 // Juegos disponibles hoy (catálogo + stock.json, misma regla del catálogo). Sin accesorios ni consolas.
 export async function cargarJuegos() {
   const { PRODUCTOS } = await import(`../mensajeria/productos-catalogo.js?t=${Date.now()}`);
   let prod = {};
   try { const r = await fetch(new URL("../stock.json?_=" + Date.now(), import.meta.url), { cache: "no-store" }); if (r.ok) prod = (await r.json()).productos || {}; } catch {}
   const usar = Object.keys(prod).length >= 50;
+  const cantidades = p => [].concat(p.k || []).map(k => prod[k]).filter(x => x !== undefined);
+  const enCamino = p => usar && EN_CAMINO.includes(p.n + "|" + p.p) && !cantidades(p).some(x => x > 0) && cantidades(p).some(x => x < 0);
   return PRODUCTOS.filter(p => {
     if (p.l === "acc" || p.v > MAXIMO || /^consola\b/i.test(p.n)) return false;
+    if (enCamino(p)) return true;
     if (!usar || !p.k) return p.a;
-    const v = [].concat(p.k).map(k => prod[k]).filter(x => x !== undefined);
+    const v = cantidades(p);
     return v.length ? v.some(x => x > 0) : (p.e ? false : p.a);
-  }).map(p => ({ n: p.n, p: p.p, v: p.v, img: p.i || "" })).sort((a, b) => a.n.localeCompare(b.n, "es"));
+  }).map(p => ({ n: p.n.replace(/\bTHEF\b/, "THEFT"), p: p.p, v: p.v, img: p.i || "", ...(enCamino(p) ? { camino: true } : {}) })).sort((a, b) => a.n.localeCompare(b.n, "es"));
 }
 
 export async function cargarFuentes() {

@@ -79,7 +79,7 @@ section a{color:#fff}
       <div class="campo" id="cJuego" hidden><label for="bJuego">Escoge el Juego</label>
         <div id="buscador" class="campo"><input id="bJuego" type="search" placeholder="Busca por título o consola" aria-describedby="pJuego"><div id="juegos"></div></div>
         <div id="elegido" hidden></div>
-        <div class="pista" id="pJuego" role="status">Solo aparecen los juegos disponibles hoy.</div></div>
+        <div class="pista" id="pJuego" role="status">Solo aparecen los juegos disponibles hoy o en camino.</div></div>
       <div class="campo" id="cValor"><label for="valor">Valor del Bono</label>
         <input id="valor" inputmode="numeric" placeholder="$100.000" aria-describedby="pValor">
         <div class="pista" id="pValor" role="status">Entre $50.000 y $1.000.000.</div></div>
@@ -120,7 +120,7 @@ section a{color:#fff}
   </div>
 </main>
 <script type="module">
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos } from "./bono.js?v=2";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos } from "./bono.js?v=3";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
 let tocado = false, JUEGOS = null, juego = null;
@@ -128,10 +128,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const navidad = () => $("f").tipo.value === "navidad";
 // ── Bono Navideño: escoger el juego ──
-const fila = j => `${j.img ? `<img src="../${esc(j.img)}" alt="" loading="lazy">` : "<span></span>"}<span>${esc(j.n)}<small>${esc(j.p)}</small></span><span>${pesos(j.v)}</span>`;
+const fila = j => `${j.img ? `<img src="../${esc(j.img)}" alt="" loading="lazy">` : "<span></span>"}<span>${esc(j.n)}<small>${esc(j.p)}${j.camino ? " · En camino" : ""}</small></span><span>${pesos(j.v)}</span>`;
 function listar() {
   if (!JUEGOS) return;
-  const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + " " + j.p) + " " + norm(j.p).replace(/ /g, ""); return q.every(w => t.includes(w)); });
+  const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + " " + j.p) + " " + norm(j.p).replace(/ /g, "") + (/grand theft auto/i.test(j.n) ? " gta" : ""); return q.every(w => t.includes(w)); });
   $("juegos").innerHTML = l.map(([j, i]) => `<button type="button" class="juego" data-i="${i}">${fila(j)}</button>`).join("") || `<p class="pista" style="margin:10px">Ese juego no está disponible hoy. Prueba con otro título.</p>`;
 }
 function elegir(j) {
@@ -139,8 +139,8 @@ function elegir(j) {
   if (j) { $("elegido").innerHTML = `<div class="juego">${fila(j)}</div><button type="button" id="cambiar">Cambiar Juego</button>`; $("cambiar").onclick = () => { elegir(null); $("bJuego").focus(); }; }
   avisar("pJuego", ""); pintar();
 }
-const TEXTO = { pJuego: "Solo aparecen los juegos disponibles hoy.", pCiudad: $("pCiudad").textContent };
-function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? "El envío se suma aparte, según la ciudad." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
+const TEXTO = { pJuego: "Solo aparecen los juegos disponibles hoy o en camino.", pCiudad: $("pCiudad").textContent };
+function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? (juego.camino ? "Este juego viene en camino: te confirmo la fecha de entrega antes de que pagues. " : "") + "El envío se suma aparte, según la ciudad." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
 async function cambiarTipo() {
   const n = navidad();
   for (const id of ["cJuego", "cCiudad", "pasosNavidad", "condNavidad"]) $(id).hidden = !n;
@@ -185,7 +185,7 @@ $("f").addEventListener("submit", e => {
     avisar("pJuego", juego ? "" : "Escoge un juego de la lista."); avisar("pCiudad", limpio("ciudad") ? "" : "Escribe la ciudad de quien lo recibe.");
     if (!juego) return $("bJuego").focus();
     if (!limpio("ciudad")) return $("ciudad").focus();
-    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}\nValor: ${pesos(juego.v)} + envío\nCiudad de entrega: ${limpio("ciudad")}\n${datos()}`);
+    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}${juego.camino ? "\nDisponibilidad: en camino" : ""}\nValor: ${pesos(juego.v)} + envío\nCiudad de entrega: ${limpio("ciudad")}\n${datos()}`);
   }
   tocado = true;
   if (!revisar()) { $("valor").focus(); return; }
