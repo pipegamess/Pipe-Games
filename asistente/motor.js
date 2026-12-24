@@ -217,7 +217,7 @@ const WA = "https://wa.me/573118836995";
 // ── Bonos de regalo (reglas completas en terminos.html#bonos) ──
 const CODIGO_BONO = /\bPIPE[\s-]?[A-Z0-9]{4}[\s-]?[A-Z0-9]{4}\b/i;
 const pideBono = (q, n) => CODIGO_BONO.test(q) && /\d|-/.test(q.match(CODIGO_BONO)[0]) ? "codigo"
-  : !/\bbonos?\b/.test(n) && /\b(tarjetas?|gift ?cards?|saldo|recargas?|codigos?)\b.*\b(psn|playstation|play|nintendo|eshop|xbox)\b/.test(n) && !/\b(pagar|credito)\b/.test(n) ? "tienda"
+  : !/\bbonos?\b/.test(n) && /\b(tarjetas?|gift ?cards?|saldo|recargas?|codigos?)\b.*\b(psn|playstation|play|nintendo|eshop|xbox)\b/.test(n) && !/\b(pagar|credito|caja|memoria)\b/.test(n) ? "tienda"
   : /\bbonos?\b|\bgift ?cards?\b|tarjetas? de regalo/.test(n) ? "info" : null;
 function bonos(tipo, q, cli) {
   const base = new URL("../bonos/", import.meta.url).href, nav = esNavidad();
