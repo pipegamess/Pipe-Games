@@ -52,6 +52,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:60
 .juego{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 10px 6px 6px;border:0;border-radius:8px;background:none;color:var(--text);font:600 16px/1.2 'Barlow',Arial,sans-serif;text-align:left;cursor:pointer}
 .juego:hover{background:#1d1d2a}.juego img{width:44px;height:56px;object-fit:contain}.juego small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
 #elegido{display:grid;gap:8px}#elegido .juego{border:2px solid var(--text);border-radius:12px;background:var(--surface);cursor:default}
+#ciudades{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:6px}
+#ciudades button{min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--text);font:500 16px/1.25 'Barlow',Arial,sans-serif;text-align:left;cursor:pointer}#ciudades button:hover{background:#1d1d2a}
+#total{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px}
+#total dt,#total dd{margin:0}#total dd{text-align:right;font-weight:600}#total .t{border-top:1px solid var(--line);padding-top:10px;font:700 24px/1.1 'Rajdhani',sans-serif;color:#fff}#total .s{font-size:15px;color:var(--muted)}
 #cambiar{justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--borde);background:none;color:var(--text);font:600 15px 'Barlow',Arial,sans-serif;cursor:pointer}
 section{border-top:1px solid var(--line);padding-top:28px}
 h2{margin:0 0 14px;font:700 28px/1 'Rajdhani',sans-serif;color:#fff}
@@ -90,14 +94,16 @@ section a{color:#fff}
       <div class="campo"><label for="mensaje">Mensaje</label>
         <textarea id="mensaje" rows="3" maxlength="90" placeholder="Feliz cumpleaños, disfrútalo mucho" aria-describedby="pMensaje"></textarea>
         <div class="pista" id="pMensaje">Hasta 90 caracteres.</div></div>
-      <div class="campo" id="cCiudad" hidden><label for="ciudad">Ciudad de Entrega</label><input id="ciudad" maxlength="50" placeholder="Dónde vive quien lo recibe" aria-describedby="pCiudad">
-        <div class="pista" id="pCiudad" role="status">Con la ciudad te confirmo por WhatsApp cuánto vale el envío.</div></div>
+      <div class="campo" id="cCiudad" hidden><label for="ciudad">Ciudad de Entrega</label><input id="ciudad" maxlength="50" placeholder="Municipio de quien lo recibe" aria-describedby="pCiudad">
+        <div id="ciudades" hidden></div>
+        <div class="pista" id="pCiudad" role="status">Escribe el municipio y te muestro el envío y el total.</div>
+        <dl id="total" hidden></dl></div>
       <button id="pedir" type="submit">Pedir Bono por WhatsApp</button>
     </form>
   </div>
   <div class="info">
     <section><h2>Cómo Funciona</h2><ol id="pasosNavidad" hidden>
-      <li>Me llega tu pedido por WhatsApp y te confirmo el juego, el envío y los datos para pagar.</li>
+      <li>Aquí mismo ves el total con envío. Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
       <li>Confirmo el pago, aparto el juego y te envío la imagen del bono con su código.</li>
       <li>Quien lo recibe me escribe con el código y su dirección, y le envío el juego.</li></ol><ol id="pasosValor">
       <li>Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
@@ -120,6 +126,8 @@ section a{color:#fff}
   </div>
 </main>
 <script type="module">
+import * as T from "../mensajeria/tarifas-envio.js";
+import { METODOS_PAGO } from "../mensajeria/comun.js";
 import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos } from "./bono.js?v=3";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
@@ -134,13 +142,39 @@ function listar() {
   const q = norm($("bJuego").value).split(" ").filter(Boolean), l = JUEGOS.map((j, i) => [j, i]).filter(([j]) => { const t = norm(j.n + " " + j.p) + " " + norm(j.p).replace(/ /g, "") + (/grand theft auto/i.test(j.n) ? " gta" : ""); return q.every(w => t.includes(w)); });
   $("juegos").innerHTML = l.map(([j, i]) => `<button type="button" class="juego" data-i="${i}">${fila(j)}</button>`).join("") || `<p class="pista" style="margin:10px">Ese juego no está disponible hoy. Prueba con otro título.</p>`;
 }
+// ── Envío: el mismo cotizador del catálogo (domicilio local o Skydropx en vivo) ──
+const conTarjeta = METODOS_PAGO.find(m => m.id === "tarjeta").calc;
+const espera = {};   // municipio → momento en que empezó a cotizarse (máximo 9 s; después se usa la tarifa de la tabla)
+function envio() {
+  const txt = limpio("ciudad"), e = T.envioDeCiudad(txt), x = T.envBuscar(txt)?.x;
+  if (!x) return { ...e, valor: 0, ok: false };
+  let consultando = false;
+  if (T.envCotEstado[x.key] === "pend") { if (!espera[x.key]) { espera[x.key] = Date.now(); setTimeout(verEnvio, 9100); } consultando = Date.now() - espera[x.key] < 9000; }
+  const grande = juego && /\bring fit\b/i.test(juego.n) && e.tipo !== "local";   // envío de tamaño especial: lo confirma Felipe
+  return { ...e, ok: true, consultando: consultando && !grande, valor: grande ? 0 : e.valor };
+}
+function verEnvio() {
+  const txt = limpio("ciudad"), n = T.envNorm(txt), e = envio(), caja = $("ciudades");
+  const l = e.ok || n.length < 2 ? [] : e.multi || T.ENVIO_MUNI.filter(m => m.k.includes(n)).sort((a, b) => (b.k.startsWith(n) - a.k.startsWith(n)) || (!!b.tar - !!a.tar) || a.c.localeCompare(b.c, "es")).slice(0, 6);
+  caja.hidden = !l.length; caja.innerHTML = l.map(m => `<button type="button">${esc(T.envEtiqueta(m))}</button>`).join("");
+  $("total").hidden = !(e.ok && juego && !e.consultando);
+  if (!$("total").hidden) {
+    const t = juego.v + e.valor;
+    $("total").innerHTML = `<dt>Juego</dt><dd>${pesos(juego.v)}</dd><dt>${esc(e.titulo)}</dt><dd>${e.valor ? pesos(e.valor) : "Por confirmar"}</dd>`
+      + (e.valor ? `<dt class="t">Total con Llave Bre-B</dt><dd class="t">${pesos(t)}</dd><dt class="s">Con tarjeta de crédito</dt><dd class="s">${pesos(conTarjeta(t))}</dd>` : "");
+  }
+  avisar("pCiudad", n.length > 2 && !e.ok && !l.length ? "No encuentro ese municipio. Revisa cómo está escrito." : "");
+  if (!$("pCiudad").classList.contains("err")) $("pCiudad").textContent = e.consultando ? "Consultando el valor del envío…" : e.ok && !e.valor ? "El envío a ese municipio te lo confirmo por WhatsApp." : e.ok ? (juego ? "" : "Escoge el juego para ver el total.") : l.length ? "Escoge el municipio de la lista." : TEXTO.pCiudad;
+}
+window.addEventListener("envio-cotizado", verEnvio);
+$("ciudades").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("ciudad").value = b.textContent; verEnvio(); $("ciudad").focus({ preventScroll: true }); } });
 function elegir(j) {
   juego = j; $("buscador").hidden = !!j; $("elegido").hidden = !j;
   if (j) { $("elegido").innerHTML = `<div class="juego">${fila(j)}</div><button type="button" id="cambiar">Cambiar Juego</button>`; $("cambiar").onclick = () => { elegir(null); $("bJuego").focus(); }; }
-  avisar("pJuego", ""); pintar();
+  avisar("pJuego", ""); verEnvio(); pintar();
 }
 const TEXTO = { pJuego: "Solo aparecen los juegos disponibles hoy o en camino.", pCiudad: $("pCiudad").textContent };
-function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? (juego.camino ? "Este juego viene en camino: te confirmo la fecha de entrega antes de que pagues. " : "") + "El envío se suma aparte, según la ciudad." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
+function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? (juego.camino ? "Este juego viene en camino: te confirmo la fecha de entrega antes de que pagues. " : "") + "El precio no aparece en la imagen del bono." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
 async function cambiarTipo() {
   const n = navidad();
   for (const id of ["cJuego", "cCiudad", "pasosNavidad", "condNavidad"]) $(id).hidden = !n;
@@ -172,7 +206,7 @@ function revisar() {
 $("f").addEventListener("input", e => {
   if (e.target.id === "bJuego") return listar();
   if (e.target.name === "tipo") return;
-  if (e.target.id === "ciudad") return avisar("pCiudad", "");
+  if (e.target.id === "ciudad") { clearTimeout(verEnvio.t); verEnvio.t = setTimeout(verEnvio, 300); return; }
   if (e.target.id === "valor") { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; if (tocado) revisar(); }
   pintar();
 });
@@ -182,10 +216,12 @@ $("f").addEventListener("submit", e => {
   const abrir = t => window.open("https://wa.me/573118836995?text=" + encodeURIComponent(t), "_blank", "noopener");
   const datos = () => `Para: ${limpio("para") || "-"}\nDe: ${limpio("de") || "-"}\nMensaje: ${limpio("mensaje") || "-"}`;
   if (navidad()) {
-    avisar("pJuego", juego ? "" : "Escoge un juego de la lista."); avisar("pCiudad", limpio("ciudad") ? "" : "Escribe la ciudad de quien lo recibe.");
+    avisar("pJuego", juego ? "" : "Escoge un juego de la lista."); clearTimeout(verEnvio.t); verEnvio();
+    const env = envio();
     if (!juego) return $("bJuego").focus();
-    if (!limpio("ciudad")) return $("ciudad").focus();
-    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}${juego.camino ? "\nDisponibilidad: en camino" : ""}\nValor: ${pesos(juego.v)} + envío\nCiudad de entrega: ${limpio("ciudad")}\n${datos()}`);
+    if (!env.ok) { avisar("pCiudad", "Escribe el municipio de quien lo recibe y escógelo de la lista."); return $("ciudad").focus(); }
+    if (env.consultando) return;
+    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}${juego.camino ? "\nDisponibilidad: en camino" : ""}\nValor: ${pesos(juego.v)}\nEnvío: ${env.valor ? pesos(env.valor) : "por confirmar"}${env.valor ? `\nTotal: ${pesos(juego.v + env.valor)}` : ""}\nCiudad de entrega: ${env.ciudad}\n${datos()}`);
   }
   tocado = true;
   if (!revisar()) { $("valor").focus(); return; }

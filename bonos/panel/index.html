@@ -54,7 +54,7 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
       <label>Tipo de bono<select id="tipo"><option value="valor">Por valor</option><option value="navidad">Navideño con juego</option></select></label>
       <label id="lJuego" class="ancho" hidden>Juego<select id="juego"><option value="">Cargando juegos…</option></select></label>
       <label id="lCiudad" hidden>Ciudad de entrega<input id="ciudad" maxlength="50"></label>
-      <label id="lEnvio" hidden>Envío que pagó<input id="envio" inputmode="numeric" placeholder="$10.000"></label>
+      <label id="lEnvio" hidden>Envío que pagó<input id="envio" inputmode="numeric" placeholder="$10.000"><span class="sub" id="pEnvio" style="font-weight:400"></span></label>
       <label><span id="tValor">Valor</span><input id="valor" inputmode="numeric" placeholder="$100.000" required></label>
       <label>Para<input id="para" maxlength="18"></label>
       <label>De<input id="de" maxlength="18"></label>
@@ -76,6 +76,7 @@ button.mal{color:var(--err)}button.seguro{background:var(--err);color:#200;borde
 <div id="toast" role="status" hidden></div>
 <script type="module">
 import { firebaseConfig, ADMIN_UID, FIREBASE_VERSION } from "../../mensajeria/config.js?v=20261118a";
+import * as T from "../../mensajeria/tarifas-envio.js";
 import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, cargarJuegos } from "../bono.js?v=3";
 const G = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 const { initializeApp } = await import(G + "firebase-app.js");
@@ -117,19 +118,30 @@ async function verTipo() {
 }
 $("tipo").addEventListener("change", verTipo);
 $("juego").addEventListener("change", () => { const j = JUEGOS?.[$("juego").value]; if (j && $("juego").value !== "") $("valor").value = pesos(j.v); });
+// El envío se cotiza solo al escribir la ciudad (mismo cotizador del catálogo); se puede corregir a mano
+function cotizar() {
+  if (!esNav()) return;
+  const x = T.envBuscar($("ciudad").value)?.x, e = T.envioDeCiudad($("ciudad").value), pend = x && T.envCotEstado[x.key] === "pend";
+  $("pEnvio").textContent = !x ? "Escribe el municipio para cotizar" : pend ? "Consultando…" : e.valor ? "Cotizador hoy: " + pesos(e.valor) : "Sin tarifa: confírmalo a mano";
+  if (x && !pend && e.valor && !$("envio").value) $("envio").value = pesos(e.valor);
+}
+window.addEventListener("envio-cotizado", cotizar);
+$("ciudad").addEventListener("input", () => { clearTimeout(cotizar.t); cotizar.t = setTimeout(() => { $("envio").value = ""; cotizar(); }, 400); });
 $("envio").addEventListener("input", e => { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; });
 $("pegar").addEventListener("input", async () => {
   const t = $("pegar").value, saca = k => (t.match(new RegExp("^\\s*" + k + ":[ \\t]*(.*)$", "im"))?.[1] || "").trim().replace(/^-$/, "");
   const n = aNumero(saca("Valor")); if (!n) return;
+  $("valor").value = pesos(n);
   const titulo = saca("Juego"); $("eNuevo").textContent = "";
   $("tipo").value = titulo ? "navidad" : "valor"; const lista = verTipo();
   if (titulo) {
-    $("ciudad").value = saca("Ciudad de entrega").slice(0, 50); await lista;
+    $("ciudad").value = saca("Ciudad de entrega").slice(0, 50); $("envio").value = aNumero(saca("Envío")) ? pesos(aNumero(saca("Envío"))) : ""; cotizar(); await lista;
     const i = (JUEGOS || []).findIndex(j => plano(j.n) === plano(titulo) && plano(j.p) === plano(saca("Consola")));
     $("juego").value = i < 0 ? "" : i;
     if (i < 0) $("eNuevo").textContent = `"${titulo}" ya no aparece disponible en el catálogo. Revisa el stock antes de cobrar.`;
+    else if (JUEGOS[i].v !== n) { $("eNuevo").textContent = `El mensaje dice ${pesos(n)}, pero el precio del catálogo es ${pesos(JUEGOS[i].v)}. Dejé el del catálogo.`; $("valor").value = pesos(JUEGOS[i].v); }
   }
-  $("valor").value = pesos(n); $("para").value = saca("Para").slice(0, 18); $("de").value = saca("De").slice(0, 18); $("mensaje").value = saca("Mensaje").slice(0, 90);
+  $("para").value = saca("Para").slice(0, 18); $("de").value = saca("De").slice(0, 18); $("mensaje").value = saca("Mensaje").slice(0, 90);
 });
 $("valor").addEventListener("input", e => { const n = aNumero(e.target.value); e.target.value = n ? pesos(n) : ""; });
 $("fNuevo").addEventListener("submit", async e => {
