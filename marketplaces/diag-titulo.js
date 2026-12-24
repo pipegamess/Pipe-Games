@@ -5,19 +5,16 @@ const { llamar, lista } = require("./falabella");
 const RX = new RegExp(process.env.RX || "GTA ?(VI|6)\\b|THEFT? AUTO:? ?(VI|6)\\b", "i");
 (async () => {
   if (process.env.CANAL !== "falabella") try {
-    const yo = await ml("/users/me"), ids = new Set();
-    for (const st of ["active", "paused", "under_review", "inactive"]) {
-      let scroll = "";
-      for (let i = 0; i < 60; i++) {
-        const d = await ml(`/users/${yo.id}/items/search?search_type=scan&status=${st}&limit=100` + (scroll ? `&scroll_id=${encodeURIComponent(scroll)}` : "")).catch(e => { console.log("ML", st, e.message.slice(0, 120)); return {}; });
-        if (!(d.results || []).length) break;
-        d.results.forEach(x => ids.add(x)); scroll = d.scroll_id; if (!scroll) break;
-      }
+    const yo = await ml("/users/me"), ids = new Set(String(process.env.IDS || "MCO4482125258,MCO4584805378,MCO4482125260").split(",").filter(Boolean));
+    for (const q of String(process.env.Q || "gta,gta vi,gta 6,grand theft auto,grand theft auto vi").split(",")) for (const st of ["", "active", "paused", "under_review"]) for (let off = 0; off < 200; off += 50) {
+      const d = await ml(`/users/${yo.id}/items/search?q=${encodeURIComponent(q)}${st ? "&status=" + st : ""}&limit=50&offset=${off}`).catch(e => { console.log("ML aviso", q, st, e.message.slice(0, 120)); return {}; });
+      (d.results || []).forEach(x => ids.add(x)); if ((d.results || []).length < 50) break;
     }
-    const l = [...ids]; let n = 0; console.log("ML publicaciones revisadas:", l.length);
-    for (let i = 0; i < l.length; i += 20) for (const r of await ml(`/items?ids=${l.slice(i, i + 20).join(",")}&attributes=id,title,status,sub_status,available_quantity,price,catalog_listing,variations,permalink`)) {
-      const it = r.body || {}; if (r.code !== 200) { console.log("ML sin leer", r.code); continue; }
-      if (RX.test(it.title || "")) { n++; console.log(`ML ${it.id} | ${it.title} | ${it.status} ${JSON.stringify(it.sub_status)} | stock ${it.available_quantity} | precio ${it.price} | catálogo ${it.catalog_listing}`); }
+    let n = 0; console.log("ML publicaciones revisadas:", ids.size);
+    for (const id of ids) {
+      const it = await ml("/items/" + id).catch(e => { console.log("ML sin leer", id, e.message.slice(0, 80)); return {}; });
+      if (RX.test(it.title || "")) { n++; console.log(`ML ${it.id} | ${it.title} | ${it.status} ${JSON.stringify(it.sub_status)} | stock ${it.available_quantity} | precio ${it.price} | catálogo ${it.catalog_listing} | tiendas ${(it.variations || []).length} var`); }
+      else console.log(`ML otro ${id} | ${it.title}`);
     }
     console.log("ML coincidencias:", n);
   } catch (e) { console.log("ML ERROR", e.message.slice(0, 200)); }
