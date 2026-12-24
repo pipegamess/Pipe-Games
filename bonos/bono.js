@@ -45,7 +45,7 @@ export async function cargarJuegos() {
 }
 
 export async function cargarFuentes() {
-  try { await Promise.all(["700 100px Rajdhani", "600 40px Rajdhani", "500 38px Barlow"].map(f => document.fonts.load(f, "Bono $1ñ"))); } catch {}
+  try { await Promise.all(["700 100px Rajdhani", "600 40px Rajdhani", "500 38px Barlow", "600 33px Barlow"].map(f => document.fonts.load(f, "Bono $1ñ"))); } catch {}
 }
 const imagenes = {};
 const cargarImagen = ruta => imagenes[ruta] ||= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete imagenes[ruta]; ok(null); }; i.src = new URL(ruta, import.meta.url).href; });
@@ -144,5 +144,6 @@ export async function dibujarBono(canvas, d) {
   c.beginPath(); c.fillStyle = "#e8e8f0"; [[64, 1179], [986, 1179], [1016, 1209], [1016, 1318], [94, 1318], [64, 1288]].forEach(p => c.lineTo(...p)); c.fill();
   txt("Código", 98, 1231, "500 28px Barlow", "#45455c"); txt(d.codigo, 98, 1284, "700 54px Rajdhani", "#08080b");
   txt("Válido hasta", 982, 1231, "500 28px Barlow", "#45455c", "right"); txt(d.vence, 982, 1281, "700 44px Rajdhani", "#08080b", "right");
-  txt("pipegames.com.co", 64, 1378, "500 31px Barlow", nav ? "#ffffff" : "#c4c4d0"); txt("WhatsApp 311 883 6995", 1016, 1378, "500 31px Barlow", nav ? "#ffffff" : "#c4c4d0", "right");
+  txt("pipegames.com.co", 64, 1360, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0"); txt("WhatsApp 311 883 6995", 1016, 1360, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0", "right");
+  txt("Se redime solo con Pipe Games. No sirve en PlayStation Store.", 540, 1411, "600 33px Barlow", "#ffffff", "center");
 }

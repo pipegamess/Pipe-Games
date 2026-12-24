@@ -110,6 +110,7 @@ section a{color:#fff}
       <li>Confirmo el pago y te envío la imagen del bono con su código.</li>
       <li>Quien lo recibe me escribe con el código y elige lo que quiera del catálogo.</li></ol></section>
     <section><h2>Condiciones</h2><ul id="condNavidad" hidden>
+      <li>Se redime directamente con Pipe Games, por WhatsApp, Instagram o Facebook. No funciona en PlayStation Store ni en otras tiendas digitales.</li>
       <li>Es para el juego que escogiste. Lo aparto desde que confirmo el pago.</li>
       <li>Pagas el juego y el envío al comprar el bono: quien lo recibe no paga nada.</li>
       <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
@@ -117,6 +118,7 @@ section a{color:#fff}
       <li>El bono se paga con Llave Bre-B sin recargo, o con tarjeta de crédito (3,59% + $900).</li>
       <li>Quien tenga el código puede usarlo: compártelo solo con quien lo va a recibir.</li>
       <li>Más detalles en los <a href="../terminos.html#bonos">Términos y Condiciones</a>.</li></ul><ul id="condValor">
+      <li>Se redime directamente con Pipe Games, por WhatsApp, Instagram o Facebook. No funciona en PlayStation Store ni en otras tiendas digitales.</li>
       <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
       <li>Sirve para cualquier producto disponible en pipegames.com.co y también cubre el envío.</li>
       <li>Si sobra saldo, queda a favor en el mismo código hasta la fecha de vencimiento. Si la compra cuesta más, se paga la diferencia.</li>
@@ -128,7 +130,7 @@ section a{color:#fff}
 <script type="module">
 import * as T from "../mensajeria/tarifas-envio.js";
 import { METODOS_PAGO } from "../mensajeria/comun.js";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos, pgSiglas } from "./bono.js?v=4";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos, pgSiglas } from "./bono.js?v=5";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
 let tocado = false, JUEGOS = null, juego = null;
