@@ -174,6 +174,7 @@ function paginaStock(filas) {
 <li>Bono por valor: entre $50.000 y $1.000.000. Quien lo recibe elige cualquier producto disponible y también cubre el envío. Si sobra saldo, queda a favor en el mismo código hasta que venza; si la compra cuesta más, paga la diferencia.</li>
 <li>Bono navideño con juego (solo del 15 de noviembre al 6 de enero): quien regala escoge el juego en https://pipegames.com.co/bonos/?tipo=navidad y se aparta al confirmar el pago. Paga el juego y el envío; quien lo recibe no paga nada.</li>
 <li>Todos los bonos duran 3 meses desde que se confirma el pago. Se pagan solo con Llave Bre-B o tarjeta de crédito, no con Addi ni Sistecrédito. No se cambian por dinero en efectivo.</li>
+<li>Los bonos son para recibir el juego o producto físico a domicilio, no una versión digital. No se cambian por descargas, saldo ni códigos para la consola. Acláralo siempre al hablar de los bonos. Los títulos que dicen "Código en caja" llegan en su caja física con un código de descarga adentro en vez del disco o cartucho.</li>
 <li>Los bonos se redimen solo con Pipe Games, por WhatsApp, Instagram o Facebook, con el código que empieza por PIPE-. No funcionan en PlayStation Store ni en otras tiendas digitales. Pipe Games no vende saldo ni tarjetas de PlayStation Store, Nintendo eShop o Xbox.</li>
 <li>Si un cliente quiere usar un bono o envía un código, la validez y el saldo los confirma Felipe. No confirmes un bono por tu cuenta.</li>
 </ul>

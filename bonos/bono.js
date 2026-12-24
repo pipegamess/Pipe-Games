@@ -110,6 +110,9 @@ function juegoNavidad(c, txt, j, foto) {
   c.fillStyle = "#ffffff"; c.fillRect(tx, ty, pw, 54); txt(j.p, tx + 20, ty + 40, "700 38px Rajdhani", "#08080b");
 }
 
+// Los juegos "Código en Caja" son físicos, pero traen un código de descarga adentro en vez del disco o cartucho
+export const enCaja = n => /c[oó]digo en caja/i.test(String(n || ""));
+
 // Dibuja el bono (1080 × 1440) en un <canvas>
 export async function dibujarBono(canvas, d) {
   const turno = canvas._turno = (canvas._turno || 0) + 1;
@@ -133,8 +136,9 @@ export async function dibujarBono(canvas, d) {
   let tam = 216; c.font = `700 ${tam}px Rajdhani`; while (c.measureText(d.valor).width > 952) c.font = `700 ${tam -= 4}px Rajdhani`;
   txt(d.valor, 62, 934 - sube, `700 ${tam}px Rajdhani`, "#ffffff", "left", "-5px");
   }
-  men.forEach((l, i) => txt(l, 64, (nav ? 1010 - sube / 2 : 1027 - sube) + i * 49, "500 38px Barlow", nav ? "#ffffff" : "#d0d0dc"));
+  men.forEach((l, i) => txt(l, 64, (nav ? 1010 - sube / 2 : 1016 - sube) + i * 49, "500 38px Barlow", nav ? "#ffffff" : "#d0d0dc"));
   // Para / De
+  c.save(); c.translate(0, -18);
   [["Para", d.para, 64], ["De", d.de, 556]].forEach(([k, v, x]) => {
     if (!v) return;
     txt(k, x, 1092, "500 28px Barlow", nav ? "#f3c6c9" : "#a5a5b8");
@@ -144,6 +148,8 @@ export async function dibujarBono(canvas, d) {
   c.beginPath(); c.fillStyle = "#e8e8f0"; [[64, 1179], [986, 1179], [1016, 1209], [1016, 1318], [94, 1318], [64, 1288]].forEach(p => c.lineTo(...p)); c.fill();
   txt("Código", 98, 1231, "500 28px Barlow", "#45455c"); txt(d.codigo, 98, 1284, "700 54px Rajdhani", "#08080b");
   txt("Válido hasta", 982, 1231, "500 28px Barlow", "#45455c", "right"); txt(d.vence, 982, 1281, "700 44px Rajdhani", "#08080b", "right");
-  txt("pipegames.com.co", 64, 1360, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0"); txt("WhatsApp 311 883 6995", 1016, 1360, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0", "right");
-  txt("Se redime solo con Pipe Games. No sirve en PlayStation Store.", 540, 1411, "600 33px Barlow", "#ffffff", "center");
+  c.restore();
+  txt("pipegames.com.co", 64, 1341, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0"); txt("WhatsApp 311 883 6995", 1016, 1341, "500 29px Barlow", nav ? "#ffffff" : "#c4c4d0", "right");
+  txt(!nav ? "Para juegos y productos físicos, no digitales." : enCaja(d.juego.n) ? "Se entrega en su caja física, con el código adentro." : "Es para recibir el juego físico, no digital.", 540, 1386, "600 33px Barlow", "#ffffff", "center");
+  txt("Se redime solo con Pipe Games. No sirve en PlayStation Store.", 540, 1420, "500 28px Barlow", nav ? "#ffffff" : "#d0d0dc", "center");
 }

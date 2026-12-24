@@ -228,6 +228,7 @@ function bonos(tipo, q, cli) {
   return `<h3>Sí, tenemos bonos de regalo 🎁</h3><p><b>Por valor:</b> de $50.000 a $1.000.000. Quien lo recibe elige lo que quiera del catálogo; también cubre el envío y, si sobra saldo, le queda a favor.</p>
     ${nav ? `<p><b>Navideño con juego:</b> tú escoges el título y nosotros lo apartamos. Pagas el juego y el envío, y quien lo recibe no paga nada.</p>` : ""}
     <p>Duran 3 meses y se pagan con Llave Bre-B o tarjeta de crédito. Te enviamos la imagen con su código por WhatsApp al confirmar el pago.</p>
+    <p><b>Son para recibir el juego físico, no digital.</b> Llega a domicilio; no son descargas ni códigos para la consola.</p>
     <p><b>Se redimen solo con Pipe Games</b>, por WhatsApp, Instagram o Facebook. No funcionan en PlayStation Store ni en otras tiendas digitales.</p>
     <p><a class="pb-cta" href="${base}${nav ? "?tipo=navidad" : ""}">Crear un Bono</a></p>`;
 }

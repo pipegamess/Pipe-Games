@@ -61,7 +61,7 @@ section{border-top:1px solid var(--line);padding-top:28px}
 h2{margin:0 0 14px;font:700 28px/1 'Rajdhani',sans-serif;color:#fff}
 ol,ul{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--suave)}
 .info{display:grid;gap:32px 40px}@media(min-width:800px){.info{grid-template-columns:1fr 1fr}}
-section a{color:#fff}
+section a,section strong{color:#fff}
 </style>
 </head>
 <body>
@@ -69,7 +69,7 @@ section a{color:#fff}
 <main>
   <div>
     <h1 id="titulo">Regala el juego sin tener que adivinar cuál</h1>
-    <p class="intro" id="intro">Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.</p>
+    <p class="intro" id="intro">Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo y le llega el juego físico a su casa.</p>
   </div>
   <div class="cols">
     <figure class="vista">
@@ -103,13 +103,14 @@ section a{color:#fff}
   </div>
   <div class="info">
     <section><h2>Cómo Funciona</h2><ol id="pasosNavidad" hidden>
-      <li>Aquí mismo ves el total con envío. Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
-      <li>Confirmo el pago, aparto el juego y te envío la imagen del bono con su código.</li>
-      <li>Quien lo recibe me escribe con el código y su dirección, y le envío el juego.</li></ol><ol id="pasosValor">
-      <li>Me llega tu pedido por WhatsApp y te comparto los datos para pagar.</li>
-      <li>Confirmo el pago y te envío la imagen del bono con su código.</li>
-      <li>Quien lo recibe me escribe con el código y elige lo que quiera del catálogo.</li></ol></section>
+      <li><strong>Personaliza el regalo.</strong> Escoge el juego y la ciudad de entrega, agrega tu mensaje y consulta el total con envío. Luego envíame la solicitud por WhatsApp.</li>
+      <li><strong>Realiza el pago.</strong> Te comparto los datos por WhatsApp. Al confirmarlo, aparto el juego y te envío la imagen del bono con su código único.</li>
+      <li><strong>Entrega la sorpresa.</strong> Quien lo recibe me escribe con el código y su dirección, y el juego físico llega a su casa.</li></ol><ol id="pasosValor">
+      <li><strong>Personaliza el bono.</strong> Define el valor, agrega los nombres y tu mensaje, y envíame la solicitud por WhatsApp.</li>
+      <li><strong>Realiza el pago.</strong> Te comparto los datos por WhatsApp. Al confirmarlo, te envío la imagen del bono con su código único.</li>
+      <li><strong>Entrega la sorpresa.</strong> Quien lo recibe me escribe con el código, elige su producto del catálogo y lo recibe en su casa.</li></ol></section>
     <section><h2>Condiciones</h2><ul id="condNavidad" hidden>
+      <li><strong>Es para recibir el juego físico, no digital.</strong> El juego le llega a su casa: no es una descarga ni un código para la consola. Solo los títulos que dicen “Código en Caja” traen en su caja física un código de descarga en vez del disco o cartucho.</li>
       <li>Se redime directamente con Pipe Games, por WhatsApp, Instagram o Facebook. No funciona en PlayStation Store ni en otras tiendas digitales.</li>
       <li>Es para el juego que escogiste. Lo aparto desde que confirmo el pago.</li>
       <li>Pagas el juego y el envío al comprar el bono: quien lo recibe no paga nada.</li>
@@ -118,6 +119,7 @@ section a{color:#fff}
       <li>El bono se paga con Llave Bre-B sin recargo, o con tarjeta de crédito (3,59% + $900).</li>
       <li>Quien tenga el código puede usarlo: compártelo solo con quien lo va a recibir.</li>
       <li>Más detalles en los <a href="../terminos.html#bonos">Términos y Condiciones</a>.</li></ul><ul id="condValor">
+      <li><strong>Es para juegos y productos físicos, no digitales.</strong> Lo que elija le llega a su casa: el bono no se cambia por descargas, saldo ni códigos para la consola. Solo los títulos que dicen “Código en Caja” traen en su caja física un código de descarga en vez del disco o cartucho.</li>
       <li>Se redime directamente con Pipe Games, por WhatsApp, Instagram o Facebook. No funciona en PlayStation Store ni en otras tiendas digitales.</li>
       <li>Tiene 3 meses de vigencia desde que confirmo el pago.</li>
       <li>Sirve para cualquier producto disponible en pipegames.com.co y también cubre el envío.</li>
@@ -130,7 +132,7 @@ section a{color:#fff}
 <script type="module">
 import * as T from "../mensajeria/tarifas-envio.js";
 import { METODOS_PAGO } from "../mensajeria/comun.js";
-import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos, pgSiglas } from "./bono.js?v=5";
+import { MINIMO, MAXIMO, pesos, aNumero, vencimiento, fechaCorta, dibujarBono, esNavidad, cargarJuegos, pgSiglas, enCaja } from "./bono.js?v=6";
 const $ = id => document.getElementById(id);
 const limpio = id => $(id).value.replace(/\s+/g, " ").trim();
 let tocado = false, JUEGOS = null, juego = null;
@@ -176,13 +178,13 @@ function elegir(j) {
   avisar("pJuego", ""); verEnvio(); pintar();
 }
 const TEXTO = { pJuego: "Solo aparecen los juegos disponibles hoy o en camino.", pCiudad: $("pCiudad").textContent };
-function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? (juego.camino ? "Este juego viene en camino: te confirmo la fecha de entrega antes de que pagues. " : "") + "El precio no aparece en la imagen del bono." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
+function avisar(id, error) { $(id).textContent = error || (id === "pJuego" && juego ? (juego.camino ? "Este juego viene en camino: te confirmo la fecha de entrega antes de que pagues. " : "") + (enCaja(juego.n) ? "Llega en su caja física, con un código de descarga adentro en vez del disco. " : "Es el juego físico, no digital. ") + "El precio no aparece en la imagen del bono." : TEXTO[id]); $(id).classList.toggle("err", !!error); }
 async function cambiarTipo() {
   const n = navidad();
   for (const id of ["cJuego", "cCiudad", "pasosNavidad", "condNavidad"]) $(id).hidden = !n;
   for (const id of ["cValor", "pasosValor", "condValor"]) $(id).hidden = n;
   $("titulo").textContent = n ? "Regala su juego esta Navidad" : "Regala el juego sin tener que adivinar cuál";
-  $("intro").textContent = n ? "Tú escoges el título y yo lo aparto. Quien lo recibe solo lo reclama con su código." : "Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo.";
+  $("intro").textContent = n ? "Tú escoges el título y yo lo aparto. Quien lo recibe lo reclama con su código y le llega el juego físico a su casa." : "Tú pones el valor y el mensaje. Quien lo recibe elige lo que quiera del catálogo y le llega el juego físico a su casa.";
   $("mensaje").placeholder = n ? "Feliz Navidad, disfrútalo mucho" : "Feliz cumpleaños, disfrútalo mucho";
   pintar();
   if (n && !JUEGOS) {
@@ -223,7 +225,7 @@ $("f").addEventListener("submit", e => {
     if (!juego) return $("bJuego").focus();
     if (!env.ok) { avisar("pCiudad", "Escribe el municipio de quien lo recibe y escógelo de la lista."); return $("ciudad").focus(); }
     if (env.consultando) return;
-    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}${juego.camino ? "\nDisponibilidad: en camino" : ""}\nValor: ${pesos(juego.v)}\nEnvío: ${env.valor ? pesos(env.valor) : "por confirmar"}${env.valor ? `\nTotal: ${pesos(juego.v + env.valor)}` : ""}\nCiudad de entrega: ${env.ciudad}\n${datos()}`);
+    return abrir(`Hola, quiero un Bono Navideño de Pipe Games.\nJuego: ${juego.n}\nConsola: ${juego.p}\nFormato: ${enCaja(juego.n) ? "caja física con código" : "físico"}${juego.camino ? "\nDisponibilidad: en camino" : ""}\nValor: ${pesos(juego.v)}\nEnvío: ${env.valor ? pesos(env.valor) : "por confirmar"}${env.valor ? `\nTotal: ${pesos(juego.v + env.valor)}` : ""}\nCiudad de entrega: ${env.ciudad}\n${datos()}`);
   }
   tocado = true;
   if (!revisar()) { $("valor").focus(); return; }
