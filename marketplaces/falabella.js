@@ -363,31 +363,7 @@ if (require.main === module) (async () => {
   // x = último stock del Excel visto, rev = subida por llegada (importación/devuelto) esperando revisión de precio.
   const est = leer("marketplaces/estado-falabella.json", {});
   est._total = ps.length;
-  let ventasRecientes = null;   // SKUs con pedidos en Falabella en los últimos 7 días (se consulta solo si hace falta)
-  const huboVenta = async sku => {
-    if (ventasRecientes === null) {
-      ventasRecientes = new Set();
-      try {
-        const desde = new Date(Date.now() - 7 * 864e5).toISOString().replace(/\.\d{3}Z$/, "+00:00");
-        const ids = [];
-        for (let off = 0; off < 2000; off += 100) {
-          const j = await llamar("GetOrders", { CreatedAfter: desde, Limit: "100", Offset: String(off) });
-          const b = (j.SuccessResponse && j.SuccessResponse.Body) || {};
-          const os = lista(b.Orders && (b.Orders.Order || b.Orders));
-          ids.push(...os.map(o => o.OrderId).filter(Boolean));
-          if (os.length < 100) break;
-        }
-        for (let i = 0; i < ids.length; i += 50) {
-          const j = await llamar("GetMultipleOrderItems", { OrderIdList: "[" + ids.slice(i, i + 50).join(",") + "]" });
-          const b = (j.SuccessResponse && j.SuccessResponse.Body) || {};
-          for (const o of lista(b.Orders && (b.Orders.Order || b.Orders)))
-            for (const it of lista(o.OrderItems && (o.OrderItems.OrderItem || o.OrderItems))) ventasRecientes.add(String(it.Sku || it.SellerSku || ""));
-        }
-        console.log(`Pedidos de Falabella (7 días): ${ids.length} · SKUs: ${[...ventasRecientes].join(", ")}`);
-      } catch (e) { console.log("No se pudieron leer los pedidos de Falabella: " + e.message); ventasRecientes = "ERROR"; }
-    }
-    return ventasRecientes === "ERROR" ? true : ventasRecientes.has(String(sku));   // si no se pudo leer: por seguridad, se retiene
-  };
+  const { motivoEspera } = require("./comun");
   for (const f of filas) {
     if (!f.k) { sinEnlace.push(f); continue; }
     const o = objetivoFA(f.k);
@@ -399,7 +375,9 @@ if (require.main === module) (async () => {
     const xAntes = e.x !== undefined ? e.x : (stockPrevio && f.k !== "CERO" ? stockPrevio[f.k] : undefined);
     if (o > 0 && ((xAntes !== undefined && Number(xAntes) < 0) || (llegadosAhora.has(f.k) && !llegadosAntes.has(f.k) && e.x === undefined))) e.rev = true;
     if (o <= fal) e.rev = false;   // ya no hay subida pendiente
+    const subio = xAntes !== undefined && Number(xAntes) >= 0 && xRaw > Number(xAntes);   // la cantidad del Excel subió
     e.x = xRaw;
+    if (o <= fal) { delete e.b; delete e.s; }
     if (f.stock === o) { iguales.push(f); e.f = e.f === undefined ? fal : Math.min(e.f, fal); continue; }
     if (o < (f.stock || 0) || o === 0 || aprobada(f.sku, o)) { cambios.push({ ...f, nuevo: o }); e.f = o; if (aprobada(f.sku, o)) e.rev = false; continue; }   // bajadas: siempre
     // subida: el Excel manda, salvo (1) llegada sin revisar precio o (2) Falabella vendió sola y aún no está en el Excel
@@ -420,11 +398,11 @@ if (require.main === module) (async () => {
       activados.push({ nombre: l.nombre, precio: r.precio, stock: o, queda: r.queda });
       continue;
     }
-    let vendio;
-    if (e.f !== undefined) vendio = fal < e.f;                 // Falabella bajó por su cuenta desde lo que le enviamos
-    else vendio = await huboVenta(f.sku);                       // sin historial: ¿hubo pedido de ese SKU en 7 días?
-    if (!vendio) { cambios.push({ ...f, nuevo: o }); e.f = o; }
-    else retenidos.push({ ...f, nuevo: o, porque: e.f !== undefined ? `Falabella bajó sola (${e.f} → ${fal}): ¿venta de Falabella sin anotar?` : "hubo pedido de Falabella en 7 días: ¿venta sin anotar?" });
+    // el Excel manda también al subir (28-dic-2026): ver motivoEspera en comun.js
+    const pendFA = (pendientes.pendCanal && pendientes.pendCanal.FA && pendientes.pendCanal.FA[f.k]) || 0;
+    const espera = motivoEspera(e, { cur: fal, obj: o, subio, bloqueo: f.stock === null || f.stock === undefined ? "Falabella no informó el stock en esta lectura" : pendientes.error ? "no se pudieron leer los pedidos" : pendFA > 0 ? "hay una venta de Falabella sin anotar" : "" });
+    if (espera) { retenidos.push({ ...f, nuevo: o, porque: espera }); continue; }
+    cambios.push({ ...f, nuevo: o }); e.f = o;
   }
   // corrección del precio en LISTADO dentro de los 3 días siguientes a la llegada (regla de Felipe, 8-dic-2026):
   // si cambió el precio de LISTADO, se recalcula y se cambia el precio (el stock se reenvía igual al que tiene Falabella)

@@ -98,4 +98,22 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
   return { pend, pendCanal, pedidos: d.pedidos || [], sinEnlace };
 }
 
-module.exports = { RAIZ, leer, actual, stock, ml, norm, platDe, enlazarML, pedidosSinAnotar };
+// SUBIDAS DE STOCK (regla de Felipe, 28-dic-2026: "cuando yo modifique cantidades manualmente deben reflejarse en las
+// plataformas"): el Excel manda también cuando la plataforma tiene MENOS unidades. Antes esas subidas quedaban retenidas.
+//  - si la cantidad del Excel subió (cambio a mano, devolución), se envía de inmediato;
+//  - si el Excel no cambió pero la plataforma quedó por debajo, se envía cuando la diferencia se repite en dos revisiones
+//    (así una venta que está entrando en ese momento alcanza a registrarse);
+//  - no se envía si hay una venta de ese producto sin anotar o no se pudieron leer los pedidos (bloqueo).
+// e = estado guardado de esa publicación (guarda b = diferencia vista, s = subida enviada). Devuelve "" si se puede enviar, o el motivo.
+function motivoEspera(e, { cur, obj, subio, bloqueo, ahora = Date.now() }) {
+  if (bloqueo) return bloqueo;
+  if (!subio) {
+    if (e.s && e.s.n === obj && e.s.c === cur && ahora - e.s.t < 6 * 3600e3) return "ya se envió: la plataforma todavía no la muestra";
+    if (!e.b || e.b.c !== cur || e.b.n !== obj) { e.b = { c: cur, n: obj, t: ahora }; return "se confirma en la próxima revisión"; }
+    if (ahora - e.b.t < 4 * 60e3) return "se confirma en la próxima revisión";
+  }
+  delete e.b; e.s = { n: obj, c: cur, t: ahora };
+  return "";
+}
+
+module.exports = { motivoEspera, RAIZ, leer, actual, stock, ml, norm, platDe, enlazarML, pedidosSinAnotar };

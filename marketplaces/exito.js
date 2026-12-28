@@ -47,6 +47,10 @@ const POR_PEDIDO = process.env.EVENTO === "repository_dispatch";
 // lo que se bajó por una venta sin anotar: { EAN: { de, a, f } }. Si esa venta se cancela, al guardar el Excel vuelve a su stock.
 const porVenta = estado._porVenta || {};
 const porVentaAntes = JSON.stringify(porVenta);
+const estadoAntes = JSON.stringify(estado);
+// 28-dic-2026: último stock del Excel visto (_x) y subidas en espera (_sub), para que el Excel mande también al subir
+const xVisto = estado._x || {}, subidas = estado._sub || {};
+const vendidosSinEnlace = new Set();   // EAN con una venta de Éxito sin anotar y sin enlazar
 const aprobada = (ean, n) => { const a = aprobados[ean]; return !!a && n <= Number(a.stock) && (!a.vence || a.vence >= HOY); };
 
 // versión anterior de stock.json (guardado anterior del Excel)
@@ -145,6 +149,7 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
       enlaceML: (ref, v, titulo) => { const m = mapaML[ref + "/" + v] || mapaML[ref]; return m === "NO" ? null : m || enlazarML(titulo).k; },
       enlaceFA: sku => porSku[sku] || null });
     pend = r.pend || {}; if (r.error) avisoPend = r.error;
+    for (const p of r.pedidos || []) if (p.canal === "EX" && !p.anotado && p.estado !== "cancelled") p.items.forEach((it, i) => { if (!(p.llaves || [])[i]) vendidosSinEnlace.add(sinCeros(it.ref)); });
   } catch (e) { avisoPend = e.message; }
   // todas las ofertas: las del archivo de precios + las propias (en vivo: stock y precio reales)
   const porEan = {};
@@ -188,6 +193,7 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     const o0 = f.secundaria && !AMBAS_OFERTAS.has(f.k) ? 0 : objetivo(f.k);
     const o = bloqueoPrecio.has(f.ean) && o0 !== null ? 0 : o0;
     if (o === null) { sinExcel.push(f); continue; }
+    if (o <= (f.stock || 0)) delete subidas[f.ean];
     if (f.stock === o) {
       if (!POR_PEDIDO && !avisoPend && !(pend[f.k] > 0)) delete porVenta[f.ean];   // venta ya anotada en el Excel: no hay nada que devolver
       iguales.push(f); continue;
@@ -199,8 +205,15 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
     const corrigio = antes !== undefined && Math.max(0, Number(antes) || 0) === (f.stock || 0);
     const v = porVenta[f.ean];
     const cancelada = !!v && !avisoPend && f.stock === v.a && o <= v.de;   // se bajó por una venta que se canceló
-    if ((corrigio || cancelada) && !llego) cambios.push({ ...f, nuevo: o });
-    else retenidos.push({ ...f, nuevo: o, porque: llego ? "llegó (importación o devuelto)" : "Éxito tiene menos: ¿venta de Éxito sin anotar?" });
+    if ((corrigio || cancelada) && !llego) { cambios.push({ ...f, nuevo: o }); continue; }
+    if (llego) { retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto)" }); continue; }
+    // el Excel manda también al subir (28-dic-2026): ver motivoEspera en comun.js
+    const xa = xVisto[f.k] !== undefined ? xVisto[f.k] : antes;
+    const e = subidas[f.ean] = subidas[f.ean] || {};
+    const espera = require("./comun").motivoEspera(e, { cur: f.stock || 0, obj: o, subio: xa !== undefined && Number(xa) >= 0 && Number(stock[f.k]) > Number(xa),
+      bloqueo: avisoPend ? "no se pudieron leer los pedidos" : vendidosSinEnlace.has(sinCeros(f.ean)) ? "hay una venta de Éxito sin anotar" : "" });
+    if (espera) retenidos.push({ ...f, nuevo: o, porque: espera });
+    else cambios.push({ ...f, nuevo: o });
   }
   // sin precio no se puede enviar (Éxito lo exige): se deja en el informe
   const sinPrecio = cambios.filter(c => !(c.precio > 0));
@@ -226,7 +239,12 @@ const objetivo = k => { if (k === "CERO") return 0; const v = stock[k]; return v
       else delete porVenta[c.ean];
     }
   }
-  if (MODO === "real" && (enviar.length || JSON.stringify(porVenta) !== porVentaAntes)) {
+  if (MODO === "real" && !SOLO) {
+    if (!POR_PEDIDO) for (const f of filas) if (f.k && f.k !== "CERO" && stock[f.k] !== undefined) xVisto[f.k] = Number(stock[f.k]);
+    estado._x = xVisto;
+    if (Object.keys(subidas).length) estado._sub = subidas; else delete estado._sub;
+  }
+  if (MODO === "real" && (enviar.length || JSON.stringify(porVenta) !== porVentaAntes || JSON.stringify(estado) !== estadoAntes)) {
     if (Object.keys(porVenta).length) estado._porVenta = porVenta; else delete estado._porVenta;
     fs.writeFileSync(path.join(RAIZ, "marketplaces", "estado-exito.json"), JSON.stringify(estado, null, 1) + "\n");
   }

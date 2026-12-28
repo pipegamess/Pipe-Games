@@ -5,10 +5,11 @@
 // Nunca toca: publicaciones pausadas por el vendedor, en revisión, cerradas, con variantes, o sin enlace.
 // Subidas: se envían salvo (1) llegada de importación/devolución: espera a que tenga precio en LISTADO; con precio,
 //          se reactiva sola con un precio que deja NETO el de LISTADO (precios.js); si algo no cuadra se avisa por ntfy
-//          (o se aprueba a mano en aprobados-ml.json), o (2) Mercado Libre bajó por su cuenta (venta sin registrar).
+//          (o se aprueba a mano en aprobados-ml.json), o (2) hay una venta sin anotar o la diferencia
+//          aún no se confirma en dos revisiones (motivoEspera en comun.js, 28-dic-2026: el Excel manda también al subir).
 const fs = require("fs");
 const path = require("path");
-const { RAIZ, leer, stock, ml, platDe, enlazarML, pedidosSinAnotar } = require("./comun");
+const { RAIZ, leer, stock, ml, platDe, enlazarML, pedidosSinAnotar, motivoEspera } = require("./comun");
 const { llegados, muyDistinto, precioMercadoLibre, avisar } = require("./precios");
 
 const MODO = (process.env.MODO || "prueba").toLowerCase();
@@ -113,6 +114,10 @@ async function igualarPareja(filas, c, precio, duda) {
   // decisiones
   const est = leer("marketplaces/estado-ml.json", {});
   if (est._deposito) deposito = est._deposito;
+  // ventas sin anotar de publicaciones que no están enlazadas con el Excel: comparten el stock con su pareja (mismo user product)
+  const upVendidos = new Set();
+  for (const p of ped.pedidos || []) if (p.canal === "ML" && !p.anotado && p.estado !== "cancelled")
+    for (const it of p.items) { const f = porId[it.ref]; if (f && f.up && !f.k) upVendidos.add(f.up); }
   const cambios = [], iguales = [], retenidos = [], quietas = [], candidatos = [], dudas = [], activados = [];
   const duda = (f, motivo, tipo) => dudas.push({ clave: `${f.id || f.k}:${tipo}`, nombre: (llegados[f.k] && llegados[f.k].nombre) || f.titulo || f.k, motivo });
   for (const f of filas) {
@@ -143,7 +148,9 @@ async function igualarPareja(filas, c, precio, duda) {
     const cur = Math.max(0, f.stock || 0);
     if (o > 0 && e.x !== undefined && e.x < 0) e.rev = true;          // llegó de importación o devolución
     if (o <= cur) e.rev = false;
+    const subio = e.x !== undefined && e.x >= 0 && xRaw > e.x;   // la cantidad del Excel subió desde la última revisión
     e.x = xRaw;
+    if (o <= cur) { delete e.b; delete e.s; }
     if (o === cur) { iguales.push(f); e.f = e.f === undefined ? cur : Math.min(e.f, cur); continue; }
     if (o < cur || aprobada(f.id, o)) { cambios.push({ ...f, nuevo: o }); e.f = o; if (aprobada(f.id, o)) e.rev = false; continue; }
     if (e.rev) {
@@ -151,7 +158,8 @@ async function igualarPareja(filas, c, precio, duda) {
       else retenidos.push({ ...f, nuevo: o, porque: "llegó (importación o devuelto): falta el precio en LISTADO" });
       continue;
     }
-    if (e.f !== undefined && cur < e.f) { retenidos.push({ ...f, nuevo: o, porque: `Mercado Libre bajó sola (${e.f} → ${cur}): ¿venta sin registrar?` }); continue; }
+    const espera = motivoEspera(e, { cur, obj: o, subio, bloqueo: ped.error ? "no se pudieron leer los pedidos" : upVendidos.has(f.up) ? "hay una venta de Mercado Libre sin anotar en su otra publicación" : "" });
+    if (espera) { retenidos.push({ ...f, nuevo: o, porque: espera }); continue; }
     cambios.push({ ...f, nuevo: o }); e.f = o;
   }
 
