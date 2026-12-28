@@ -118,12 +118,21 @@ async function igualarPareja(filas, c, precio, duda) {
   const upVendidos = new Set();
   for (const p of ped.pedidos || []) if (p.canal === "ML" && !p.anotado && p.estado !== "cancelled")
     for (const it of p.items) { const f = porId[it.ref]; if (f && f.up && !f.k) upVendidos.add(f.up); }
+  // publicaciones que comparten el stock pero están enlazadas con productos distintos del Excel (ej. Switch y Switch 2):
+  // se usa la cantidad menor, para no vender de más ni subir y bajar el stock en cada revisión
+  const llavesUp = {}, menorUp = {};
+  for (const f of filas) if (f.up && f.k && f.status !== "closed") (llavesUp[f.up] = llavesUp[f.up] || new Set()).add(f.k);
+  for (const [up, ks] of Object.entries(llavesUp)) if (ks.size > 1) {
+    const v = [...ks].map(objetivo).filter(x => x !== null);
+    if (v.length) { menorUp[up] = Math.min(...v); console.log(`STOCK COMPARTIDO entre productos distintos: ${filas.filter(f => f.up === up).map(f => f.id).join(", ")} → ${[...ks].join(" y ")} → se usa ${menorUp[up]}`); }
+  }
   const cambios = [], iguales = [], retenidos = [], quietas = [], candidatos = [], dudas = [], activados = [];
   const duda = (f, motivo, tipo) => dudas.push({ clave: `${f.id || f.k}:${tipo}`, nombre: (llegados[f.k] && llegados[f.k].nombre) || f.titulo || f.k, motivo });
   for (const f of filas) {
     if (!f.k) continue;
-    const o = objetivo(f.k);
+    let o = objetivo(f.k);
     if (o === null) continue;
+    if (menorUp[f.up] !== undefined) o = Math.min(o, menorUp[f.up]);
     const manual = f.sub.includes("paused_by_seller") || (f.status === "paused" && !f.sub.includes("out_of_stock"));
     // pausada a mano + LLEGÓ de importación/devolución (regla de Felipe, 8-dic-2026): también se reactiva sola con precio neto
     if (manual && f.status === "paused" && !f.conVariantes) {
