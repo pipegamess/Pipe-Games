@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, avisoVentasML: 2, avisosRespaldo: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, avisoVentasML: 2, avisosRespaldo: 1, ventasViejas: 1, avisoVentasReintento: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -316,9 +316,15 @@ export default {
     // Reseñas de Google: se actualizan una vez al día
     ctx.waitUntil(actualizarResenasGoogle(env).catch(e => alertaError(env, "Reseñas de Google", String(e && e.message || e))));
     // Pedidos nuevos de Mercado Libre y Falabella (respaldo de los avisos; la sincronización de stock los descuenta en la otra plataforma)
-    ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e))));
+    // (va antes que Skydropx y no a la vez: comparten el cupo de consultas de cada corrida y el aviso de una venta se perdía)
+    ctx.waitUntil(revisarPedidos(env).catch(e => alertaError(env, "Revisión de pedidos", String(e && e.message || e)))
+      .then(() => revisarSkydropx(env)).catch(e => {
+        const m = String(e && e.message || e), hora = new Date(Date.now() - 5 * 3600e3).getUTCHours();
+        // 429 = "vas muy rápido": sigue solo en la próxima corrida; solo se avisa si a las 8 p. m. aún no ha terminado
+        if (/^Skydropx 429/.test(m) && hora < 20) return;
+        return alertaError(env, "Envíos de Skydropx", m.replace(/\/shipments\/[0-9a-f-]{20,}/i, "/shipments/…"));
+      }));
     // Envíos nacionales de Skydropx (Envía, Interrapidísimo): despachados y entregados para el Excel (1 vez al día, 4:00 p. m.)
-    ctx.waitUntil(revisarSkydropx(env).catch(e => alertaError(env, "Envíos de Skydropx", String(e && e.message || e))));
     // Entregas directas del panel de despacho (Bogotá, Chía y Soacha): para el Excel 1 vez al día, 9:30 p. m.
     ctx.waitUntil(revisarEntregasLocales(env).catch(e => alertaError(env, "Entregas del panel", String(e && e.message || e))));
     // Falabella no deja leer pedidos desde Cloudflare: cada 5 minutos se le pide a GitHub que los lea
@@ -1574,7 +1580,7 @@ async function opinionesAdmin(env, pedido) {
 /* ---------- Notificaciones al celular (ntfy) ----------
    Secreto NTFY_TEMA en este Worker (el mismo tema de la app ntfy). */
 async function notificar(env, titulo, texto, prioridad = 3, etiquetas = []) {
-  await enviarNtfy(env, titulo, String(texto).slice(0, 900), prioridad, etiquetas);
+  return await enviarNtfy(env, titulo, String(texto).slice(0, 900), prioridad, etiquetas);
 }
 // Envío con respaldo (29-dic-2026): ntfy.sh a veces rechaza lo que sale desde Cloudflare y antes ese rechazo no se
 // miraba (el Excel decía "enviado" y al celular no llegaba nada). Ahora se revisa la respuesta; si ntfy no lo aceptó, el
@@ -1623,14 +1629,28 @@ async function avisarCanceladaML(env, ped, anotado) {
 }
 // Aviso de venta UNA sola vez por pedido (Mercado Libre manda varios avisos casi al mismo tiempo y
 // Falabella puede llegar en dos revisiones seguidas): se recuerda 2 días en la caché del Worker
+// 29-dic-2026: si el aviso no salió por ninguna vía se olvida la marca, para que revisarPedidos lo reintente
 async function avisarVentaUnaVez(env, id, titulo, texto) {
+  const clave = new Request("https://avisos-venta.pipegames/" + encodeURIComponent(id));
   try {
-    const cache = caches.default, clave = new Request("https://avisos-venta.pipegames/" + encodeURIComponent(id));
+    const cache = caches.default;
     if (await cache.match(clave)) return false;
     await cache.put(clave, new Response("1", { headers: { "Cache-Control": "max-age=172800" } }));
   } catch {}
-  await notificar(env, titulo, texto, 3, ["moneybag"]);
+  const r = await notificar(env, titulo, texto, 3, ["moneybag"]);
+  if (r && r.ok === false) { try { await caches.default.delete(clave); } catch {} return false; }
   return true;
+}
+const textoVentaML = ped => `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`;
+// Marca en Firestore que la venta ya se avisó (av: 1). Las ventas nuevas de Mercado Libre se guardan con nv: 1 y, mientras
+// no tengan av, revisarPedidos reintenta el aviso cada 5 minutos durante 24 horas.
+async function marcarAvisadas(env, tk, ids) {
+  if (!ids.length) return;
+  try {
+    const p = await leerPedidos(env, tk);
+    let n = 0; for (const id of ids) if (p.lista[id] && !p.lista[id].av) { p.lista[id].av = 1; n++; }
+    if (n) await guardarPedidos(env, tk, p);
+  } catch {}
 }
 // Errores: máximo un aviso por hora por cada tipo de error
 async function alertaError(env, donde, detalle) {
@@ -2589,6 +2609,8 @@ async function guardarPedidos(env, tk, p) {
       if (dv > dm) { m.desm = dv; m.anotado = v.anotado; }
       else if (dm > dv) { /* este proceso desmarcó: no se vuelve a poner la marca vieja */ }
       else if (v.anotado && !m.anotado) m.anotado = v.anotado;
+      if (v.nv) m.nv = 1;
+      if (v.av) m.av = 1;
       if ((v.llaves || []).some(Boolean) && !(m.llaves || []).some(Boolean)) m.llaves = v.llaves;
     }
     if (!p.desde && ult.desde) p.desde = ult.desde;
@@ -2672,6 +2694,7 @@ async function pedidoML(env, id) {
   return { id: "ML-" + j.id, canal: "ML", fecha: j.date_created, estado: j.status, items, cliente: nombreBonito(cliente), envio: String((j.shipping && j.shipping.id) || ""),
     plataforma: flex ? "MERCADO FLEX ESNEYDER" : "MERCADO LIBRE", neto, detalle };
 }
+const pedidoViejo = fecha => Date.now() - Date.parse(fecha) > 19 * 864e5;   // ya salió (o está por salir) de la memoria de pedidos
 async function avisoML(req, env) {
   const b = await req.json().catch(() => ({}));
   if (!/^orders/.test(String(b.topic || "")) || !/^\/orders\/\d+$/.test(String(b.resource || ""))) return;
@@ -2681,9 +2704,15 @@ async function avisoML(req, env) {
   if (Date.parse(ped.fecha) < (p.desde || Date.now())) return;   // pedido anterior al inicio: ya está en el Excel
   const viejo = p.lista[ped.id];
   if (viejo && viejo.estado === ped.estado) return;
-  p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0 };
+  // 29-dic-2026: guardarPedidos borra los pedidos de más de 20 días; si Mercado Libre manda un movimiento de uno de ellos
+  // (p. ej. liberación del pago a los 21 días) NO es una venta nueva (llegaron avisos falsos de Wolverine, GTA VI y Zelda del 8-dic)
+  if (!viejo && ped.estado !== "cancelled" && pedidoViejo(ped.fecha)) return;
+  p.lista[ped.id] = { ...ped, llaves: viejo ? viejo.llaves : [], anotado: viejo ? viejo.anotado : 0, ...(viejo ? {} : { nv: 1 }) };
   await guardarPedidos(env, tk, p);
-  if (!viejo && ped.estado !== "cancelled") { if (await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`)) await dispararSync(env); }
+  if (!viejo && ped.estado !== "cancelled") {
+    await dispararSync(env);   // primero el descuento de stock: no depende de que salga el aviso
+    if (await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", textoVentaML(ped))) await marcarAvisadas(env, tk, [ped.id]);
+  }
   if (ped.estado === "cancelled" && (!viejo || viejo.estado !== "cancelled")) await avisarCanceladaML(env, ped, viejo && viejo.anotado);
 }
 // Firma de Falabella (HMAC-SHA256)
@@ -2742,7 +2771,7 @@ async function revisarPedidos(env) {
         const k = "ML-" + o.id, v = p.lista[k];
         if (v && v.estado === o.status) continue;
         const ped = await pedidoML(env, o.id);
-        p.lista[k] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0 };
+        p.lista[k] = { ...ped, llaves: v ? v.llaves : [], anotado: v ? v.anotado : 0, ...(v ? {} : { nv: 1 }) };
         v ? cambios++ : nuevos++;
         if (ped.estado === "cancelled" ? (!v || v.estado !== "cancelled") : !v) porAvisar.push(ped);
       }
@@ -2767,9 +2796,20 @@ async function revisarPedidos(env) {
     for (const ped of porAvisar) {
       const u = ult[ped.id];
       if (ped.estado === "cancelled") { if (!u || u.estado !== "cancelled") await avisarCanceladaML(env, ped, (u && u.anotado) || p.lista[ped.id] && p.lista[ped.id].anotado); }
-      else if (!u) await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", `${ped.items.map(x => x.cant + " × " + x.titulo).join(", ")} · ${ped.plataforma}`);
     }
     if (nuevos) await dispararSync(env);
+  }
+  // ventas de Mercado Libre de las últimas 24 horas cuyo aviso todavía no salió (nuevas o que fallaron antes)
+  const faltan = Object.values(p.lista).filter(x => x.nv && !x.av && x.estado !== "cancelled" && Date.now() - Date.parse(x.fecha) < 864e5).slice(0, 5);
+  if (faltan.length) {
+    let ult = {}; try { ult = (await leerPedidos(env, tk)).lista; } catch {}
+    const listas = [];
+    for (const ped of faltan) {
+      if (ult[ped.id] && ult[ped.id].av) continue;
+      // false también cuando otro proceso lo está enviando en este momento: se vuelve a mirar en la próxima revisión
+      if (await avisarVentaUnaVez(env, ped.id, "🟡 Venta en Mercado Libre", textoVentaML(ped))) listas.push(ped.id);
+    }
+    await marcarAvisadas(env, tk, listas);
   }
 }
 // Lanza la sincronización de stock en GitHub (si hay GITHUB_TOKEN); si no, la sincronización corre sola cada 10 minutos
@@ -2859,6 +2899,7 @@ async function revisarSkydropx(env, diag = false) {
     info.faltanHoy = Math.max(0, faltan.length - 6);
     let muestra = null;
     for (const [id, v] of pend) {
+      await new Promise(r => setTimeout(r, 1200));   // Skydropx limita la velocidad (error 429)
       const j = await get("/shipments/" + id);
       if (!muestra) muestra = j;
       if (!v.n) v.n = destinatarioSkx(j).toUpperCase().slice(0, 80);
@@ -3010,6 +3051,7 @@ async function rutasSync(req, env, url, responder, ctx) {
       let nuevos = 0, cambios = 0;
       for (const x of (b.pedidos || []).slice(0, 200)) {
         if (!x || !/^FA-\d+$/.test(String(x.id)) || Date.parse(x.fecha) < p.desde) continue;
+        if (!p.lista[String(x.id)] && pedidoViejo(x.fecha)) continue;   // pedido viejo que ya salió de la memoria: no es venta nueva
         const ped = { id: String(x.id), canal: "FA", fecha: String(x.fecha), estado: String(x.estado || "pending").slice(0, 60),
           items: (x.items || []).slice(0, 20).map(i => ({ ref: String(i.ref || "").slice(0, 40), var: "", titulo: String(i.titulo || "").slice(0, 200), cant: Number(i.cant) || 1, unit: Number(i.unit) || 0 })),
           cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: String(x.plataforma || "FALABELLA IBIS").slice(0, 40), neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300),
@@ -3037,6 +3079,7 @@ async function rutasSync(req, env, url, responder, ctx) {
       let nuevos = 0, cambios = 0;
       for (const x of (b.pedidos || []).slice(0, 200)) {
         if (!x || !/^EX-\d+$/.test(String(x.id)) || Date.parse(x.fecha) < p.desde) continue;
+        if (!p.lista[String(x.id)] && pedidoViejo(x.fecha)) continue;   // pedido viejo que ya salió de la memoria: no es venta nueva
         const ped = { id: String(x.id), canal: "EX", fecha: String(x.fecha), estado: String(x.estado || "pending").slice(0, 60),
           items: (x.items || []).slice(0, 20).map(i => ({ ref: String(i.ref || "").slice(0, 40), var: "", titulo: String(i.titulo || "").slice(0, 200), cant: Number(i.cant) || 1, unit: Number(i.unit) || 0 })),
           cliente: nombreBonito(String(x.cliente || "").slice(0, 80)), plataforma: "ÉXITO COORDINADORA", neto: Math.round(Number(x.neto) || 0), detalle: String(x.detalle || "").slice(0, 300),
