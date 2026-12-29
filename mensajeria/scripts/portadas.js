@@ -63,7 +63,7 @@ async function bordesClaros(png) {
   return sharp(png).extract({ left: izq, top: 0, width: ancho, height: H });
 }
 
-const NO_JUEGO = /CONSOLA|CONTROL|DUALSENSE|DUALSHOCK|AUD[IÍ]FON|HEADSET|MEMORIA|TARJETA|BASE|CARGADOR|ESTUCHE|FUNDA|VOLANTE/i;
+const NO_JUEGO = /CONSOLA|CONTROL|DUALSENSE|DUALSHOCK|AUD[IÍ]FON|HEADSET|MEMORIA|TARJETA|BASE|CARGADOR|ESTUCHE|FUNDA|VOLANTE|UNIDAD DE DISCO/i;
 const enCurso = new Map();
 async function portada(src, juego) {
   src = String(src || "");
