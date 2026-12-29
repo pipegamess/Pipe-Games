@@ -3,6 +3,14 @@
 "nota": "Precios de las ofertas de Éxito leídos del Seller Center (15-dic-2026). p = precio, d = precio con descuento, stock = stock al leerlos. La sincronización reenvía ESTOS precios al cambiar el stock: si cambias un precio en Éxito, hay que actualizar este archivo. 18-dic-2026: NBA 2K27 PS5 y WWE 2K26 PS5 actualizados con sus precios actuales en Éxito.",
 "ofertas": [
 {
+"ean": "0711719579106",
+"p": 549990,
+"d": 450990,
+"stock": 9,
+"sku": "01051",
+"nombre": "Unidad de Disco Ps5 Consola Digital Blanco"
+},
+{
 "ean": "0887256112554",
 "p": 199000,
 "d": 119990,

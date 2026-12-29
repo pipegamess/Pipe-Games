@@ -75,7 +75,11 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
     if (!r.ok || !d.ok) throw new Error((d && d.error) || r.status);
   } catch (e) { return { pend: {}, pedidos: [], sinEnlace: [], error: "no se pudieron leer los pedidos: " + e.message }; }
   const pend = {}, pendCanal = { ML: {}, FA: {} }, cambios = {}, sinEnlace = [];
+  // ventas de publicaciones de marketplaces/ignorar.json (tienda de herramientas): se marcan como anotadas para que el
+  // Excel no las pida ni avise (regla de Felipe, 28-dic-2026). Solo si TODOS los artículos del pedido son ignorados.
+  const ignorar = leer("marketplaces/ignorar.json", {}), ignorados = [];
   for (const p of d.pedidos || []) {
+    if (!p.anotado && p.estado !== "cancelled" && p.items.length && p.items.every(it => (ignorar[p.canal] || {})[it.ref])) { ignorados.push(p.id); continue; }
     const llaves = p.items.map((it, i) => {
       const k = p.canal === "ML" ? enlaceML(it.ref, it.var, it.titulo) : p.canal === "FA" ? enlaceFA(it.ref, it.titulo) : null;   // Éxito (EX): llaves ya calculadas por exito-pedidos.js
       return k || p.llaves[i] || "";
@@ -91,6 +95,11 @@ async function pedidosSinAnotar({ enlaceML, enlaceFA }) {
       }
       else sinEnlace.push(`${p.id} · ${it.titulo}`);
     });
+  }
+  if (ignorados.length) {
+    console.log("Ventas ignoradas (no son de Pipe Games): " + ignorados.join(", "));
+    if ((process.env.MODO || "").toLowerCase() === "real")
+      await fetch(WORKER + "/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify({ ids: ignorados }) }).catch(() => {});
   }
   if (Object.keys(cambios).length) {
     await fetch(WORKER + "/sync/llaves", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify(cambios) }).catch(() => {});
