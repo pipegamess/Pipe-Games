@@ -28,9 +28,14 @@ async function enviar(accion, cuerpo) {
   }
   console.log("DESCRIPCION", ficha.descripcion || "(sin cambio)");
   if (!REAL) return console.log("MODO prueba: no se envió nada");
-  if (ficha.descripcion) await enviar("ProductUpdate", `<Product><SellerSku>${x(SKU)}</SellerSku><Description><![CDATA[${ficha.descripcion}]]></Description></Product>`);
+  const leerP = async () => { const j = await llamar("GetProducts", { Filter: "all", SkuSellerList: JSON.stringify([SKU]) }); const b = j.SuccessResponse.Body; return lista(b.Products && (b.Products.Product || b.Products)); };
+  if (ficha.descripcion) {
+    // Falabella exige BusinessUnits: se reenvía el mismo stock que tiene la publicación en este momento (precio y estado no se envían)
+    const p = (await leerP())[0], bu = p && lista(p.BusinessUnits && p.BusinessUnits.BusinessUnit)[0];
+    if (!bu || !/^\d+$/.test(String(bu.Stock))) throw new Error("no se pudo leer el stock actual");
+    console.log("ANTES", JSON.stringify(bu));
+    await enviar("ProductUpdate", `<Product><SellerSku>${x(SKU)}</SellerSku><Description><![CDATA[${ficha.descripcion}]]></Description><BusinessUnits><BusinessUnit><OperatorCode>${x(bu.OperatorCode)}</OperatorCode><Stock>${bu.Stock}</Stock></BusinessUnit></BusinessUnits></Product>`);
+  }
   if ((ficha.fotos || []).length) await enviar("Image", `<ProductImage><SellerSku>${x(SKU)}</SellerSku><Images>${ficha.fotos.map(f => `<Image>${x(f)}</Image>`).join("")}</Images></ProductImage>`);
-  const j = await llamar("GetProducts", { Filter: "all", SkuSellerList: JSON.stringify([SKU]) });
-  const b = j.SuccessResponse.Body;
-  for (const p of lista(b.Products && (b.Products.Product || b.Products))) console.log("QUEDÓ", JSON.stringify({ fotos: p.Images, descripcion: p.Description, qc: p.QCStatus, bu: p.BusinessUnits }));
+  for (const p of await leerP()) console.log("QUEDÓ", JSON.stringify({ fotos: p.Images, descripcion: p.Description, qc: p.QCStatus, bu: p.BusinessUnits }));
 })().catch(e => { console.error("ERROR", e.message); process.exit(1); });
