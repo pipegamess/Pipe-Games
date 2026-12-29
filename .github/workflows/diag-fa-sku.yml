@@ -5,6 +5,12 @@ on:
       cuenta:
         description: "1 = principal · 2 = la otra cuenta"
         default: "1"
+      skus:
+        description: "SKU separados por coma"
+        default: "0316,0073,0533,0118,0485,0488"
+      detalle:
+        description: "1 = ficha completa"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -19,5 +25,6 @@ jobs:
       - env:
           FALABELLA_USER_ID: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_USER_ID || secrets.FALABELLA_USER_ID }}
           FALABELLA_API_KEY: ${{ inputs.cuenta == '2' && secrets.FALABELLA2_API_KEY || secrets.FALABELLA_API_KEY }}
-          SKUS: "0316,0073,0533,0118,0485,0488"
+          SKUS: ${{ inputs.skus }}
+          DETALLE: ${{ inputs.detalle }}
         run: node marketplaces/diag-fa-sku.js
