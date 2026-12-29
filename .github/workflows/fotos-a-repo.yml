@@ -1,0 +1,25 @@
+# Copia al repositorio las fotos de marketplaces/fichas-falabella.json de un SKU (para usarlas en Éxito, que no abre las de Mercado Libre)
+name: Copiar fotos de una ficha al repositorio
+on:
+  workflow_dispatch:
+    inputs:
+      sku:
+        required: true
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SKU: ${{ inputs.sku }}
+        run: |
+          [[ "$SKU" =~ ^[0-9A-Za-z_-]+$ ]] || exit 1
+          mkdir -p portadas/fichas; n=0
+          while read -r u; do n=$((n+1)); curl -sf --retry 3 "$u" -o "portadas/fichas/$SKU-$n.jpg"; file "portadas/fichas/$SKU-$n.jpg"; done < <(jq -r --arg s "$SKU" '.[$s].fotos[]' marketplaces/fichas-falabella.json)
+          git config user.name "pipe-games-bot"; git config user.email "bot@pipegames.com.co"
+          git add portadas/fichas; git diff --cached --quiet && exit 0
+          git commit -qm "Fotos de la ficha $SKU"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*3)); done; exit 1
