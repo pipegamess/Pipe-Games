@@ -47,7 +47,7 @@ const Manejador = {
     if (req.method === "GET" && url.pathname === "/salud") {
       return responder({ ok: true, base, credenciales: !!(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET), firebase: !!env.FIREBASE_PROJECT, admin: !!env.ADMIN_UID,
         addi: !!(env.ADDI_CLIENT_ID && env.ADDI_CLIENT_SECRET), addiAvisos: !!(env.ADDI_NOTI_USER && env.ADDI_NOTI_PASS), cuentaServicio: !!env.FIREBASE_SA,
-        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, avisoVentasML: 2, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
+        versionCotizador: "3-dane", opiniones: 1, visitas: 1, versionMati: "26-nov-sin-importacion", versionTomi: "10", preguntas: true, esperaWeb: 2, marketplace: true, versionAnto: "2-en-pausa", mlApi: 1, pedidos: 1, avisoCanceladasML: 1, avisoVentasML: 2, avisosRespaldo: 1, netoML: "mp-1", falabella: !!(env.FALABELLA_USER_ID && env.FALABELLA_API_KEY), github: !!env.GITHUB_TOKEN, informesEquipo: "sábados 5:30 p. m.", esperaInstagram: !!env.CLAVE_AGENTE, novedades: !!env.BREVO_API_KEY, resenasGoogle: !!env.GOOGLE_PLACES_KEY, alertas: !!env.NTFY_TEMA, mercadoLibre: !!(env.ML_CLIENT_ID && env.ML_CLIENT_SECRET), sistecredito: scConfig(env) ? scConfig(env).modo + " · " + scConfig(env).origen : false });
     }
     // Aviso de Addi con el resultado del crédito (no lleva token de Firebase: se valida con Basic Auth)
     if (req.method === "POST" && url.pathname === "/addi/aviso") return avisoAddi(req, env, url);
@@ -1574,9 +1574,37 @@ async function opinionesAdmin(env, pedido) {
 /* ---------- Notificaciones al celular (ntfy) ----------
    Secreto NTFY_TEMA en este Worker (el mismo tema de la app ntfy). */
 async function notificar(env, titulo, texto, prioridad = 3, etiquetas = []) {
-  if (!env.NTFY_TEMA) return;
-  await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ topic: env.NTFY_TEMA, title: titulo, message: String(texto).slice(0, 900), priority: prioridad, tags: etiquetas }) }).catch(() => {});
+  await enviarNtfy(env, titulo, String(texto).slice(0, 900), prioridad, etiquetas);
+}
+// Envío con respaldo (29-dic-2026): ntfy.sh a veces rechaza lo que sale desde Cloudflare y antes ese rechazo no se
+// miraba (el Excel decía "enviado" y al celular no llegaba nada). Ahora se revisa la respuesta; si ntfy no lo aceptó, el
+// aviso se guarda en Firestore y GitHub (flujo enviar-avisos.yml) lo recoge con la clave y lo envía desde allá.
+// A GitHub solo viaja un número al azar, nunca el texto (el repositorio es público).
+// Devuelve { ok, via: "ntfy" | "github", estado: respuesta de ntfy, error }
+async function enviarNtfy(env, titulo, texto, prioridad = 3, etiquetas = []) {
+  if (!env.NTFY_TEMA) return { ok: false, error: "falta NTFY_TEMA" };
+  // ntfy acepta hasta 4096 bytes (tildes y emojis pesan más de uno)
+  let mensaje = String(texto);
+  const peso = t => new TextEncoder().encode(t).length;
+  if (peso(mensaje) > 3900) { while (peso(mensaje) > 3870) mensaje = mensaje.slice(0, -20); mensaje += "\n… (lista recortada)"; }
+  let estado = 0;
+  try {
+    const r = await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: env.NTFY_TEMA, title: titulo, message: mensaje, priority: prioridad, tags: etiquetas }) });
+    estado = r.status;
+    if (r.ok) return { ok: true, via: "ntfy", estado };
+  } catch {}
+  console.log("ntfy no aceptó el aviso:", estado);
+  try {
+    if (!env.GITHUB_TOKEN) throw new Error("falta GITHUB_TOKEN");
+    const id = crypto.randomUUID();
+    await novGuardar(env, "avisos/" + id, { titulo, mensaje, prioridad: String(prioridad), etiquetas: etiquetas.join(","), creado: String(Date.now()) });
+    const g = await fetch("https://api.github.com/repos/pipegamess/Pipe-Games/dispatches", { method: "POST",
+      headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "pipe-games-worker" },
+      body: JSON.stringify({ event_type: "enviar-aviso", client_payload: { id } }) });
+    if (!g.ok) { await novBorrar(env, "avisos/" + id).catch(() => {}); throw new Error("GitHub " + g.status); }
+    return { ok: true, via: "github", estado };
+  } catch (e) { return { ok: false, estado, error: "ntfy " + (estado || "sin respuesta") + "; respaldo: " + String(e.message || e).slice(0, 80) }; }
 }
 // Aviso de VENTA CANCELADA en Mercado Libre (17-dic-2026, pedido de Felipe): llega por ntfy cada vez que Mercado Libre
 // cancela una orden, esté o no anotada en el Excel. Una sola vez por pedido (se recuerda 30 días en la caché del Worker).
@@ -3098,6 +3126,15 @@ async function rutasSync(req, env, url, responder, ctx) {
       return responder({ ok: true, total: todosML.length, siguiente: sig, cambios, errores, errorMP: ULTIMO_ERROR_MP, costosFlex: COSTOS_FLEX,
         revisadas: todosML.slice(desde, desde + 6).map(x => ({ id: x.id, titulo: (x.items[0] || {}).titulo, neto: x.neto, fecha: x.fecha })) });
     }
+    // Avisos que ntfy no aceptó desde Cloudflare: el flujo enviar-avisos.yml lee el texto (GET) y lo borra al enviarlo (DELETE)
+    if (url.pathname === "/sync/aviso") {
+      const id = url.searchParams.get("id") || "";
+      if (!/^[0-9a-f-]{36}$/.test(id)) return responder({ error: "id no válido" }, 400);
+      if (req.method === "DELETE") { await novBorrar(env, "avisos/" + id); return responder({ ok: true }); }
+      const a = await novLeer(env, "avisos/" + id);
+      if (!a) return responder({ error: "no existe" }, 404);
+      return responder({ title: a.titulo, message: a.mensaje, priority: Number(a.prioridad) || 3, tags: String(a.etiquetas || "").split(",").filter(Boolean) });
+    }
     if (req.method === "POST" && url.pathname === "/sync/anotados") {
       // la macro avisa qué pedidos ya quedaron anotados en el Excel: { ids: ["ML-123", ...] }
       const b = await req.json().catch(() => ({}));
@@ -3122,9 +3159,9 @@ async function rutasSync(req, env, url, responder, ctx) {
         const l = b.pendImpresion.map(x => { const t = String(x).slice(0, 200); return /^---/.test(t) ? "\n" + t : "• " + t; });
         const und = Number.isFinite(b.unidades) ? b.unidades : l.length;
         const msg = l.length ? "Artículos pendientes de impresión:\n" + l.join("\n") : "No hay artículos pendientes de impresión.";
-        await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ topic: env.NTFY_TEMA, title: "🖨️ Pendientes de impresión: " + und + (Number.isFinite(b.unidades) ? (und === 1 ? " unidad" : " unidades") : ""), message: msg.slice(0, 3800), priority: 4, tags: ["printer"] }) });
-        if (!(b.ids || []).length) return responder({ ok: true, aviso: l.length });
+        const env1 = await enviarNtfy(env, "🖨️ Pendientes de impresión: " + und + (Number.isFinite(b.unidades) ? (und === 1 ? " unidad" : " unidades") : ""), msg, 4, ["printer"]);
+        // la macro busca "aviso" en la respuesta para decir "enviado": solo va si de verdad salió
+        if (!(b.ids || []).length) return responder(env1.ok ? { ok: true, aviso: l.length, via: env1.via, ntfy: env1.estado } : { ok: false, error: env1.error });
       }
       const p = await leerPedidos(env, tk);
       // DESMARCAR (21-dic-2026): ventas marcadas como anotadas cuyas filas se perdieron en el Excel (no se guardó):

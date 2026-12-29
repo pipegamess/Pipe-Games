@@ -1,0 +1,28 @@
+# Respaldo de avisos al celular: cuando ntfy no acepta un aviso desde Cloudflare, el Worker lo guarda y llama este flujo.
+# El texto nunca se imprime aquí (el repositorio es público).
+name: Enviar aviso al celular (respaldo)
+on:
+  repository_dispatch:
+    types: [enviar-aviso]
+permissions: {}
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          ID: ${{ github.event.client_payload.id }}
+        run: |
+          [[ "$ID" =~ ^[0-9a-f-]{36}$ ]] || { echo "id no válido"; exit 1; }
+          U="https://skydropx-pipegames.pipe-games22.workers.dev/sync/aviso?id=$ID"
+          curl -sf --retry 3 -H "X-Clave: $CLAVE" "$U" -o aviso.json || { echo "no se pudo leer el aviso"; exit 1; }
+          jq --arg t "$NTFY_TEMA" '. + {topic:$t}' aviso.json > envio.json
+          for i in 1 2 3 4; do
+            C=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" --data @envio.json https://ntfy.sh/ || true)
+            echo "ntfy: $C"
+            if [ "$C" = 200 ]; then curl -s -o /dev/null -X DELETE -H "X-Clave: $CLAVE" "$U" || true; exit 0; fi
+            sleep $((i*10))
+          done
+          exit 1
