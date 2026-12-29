@@ -21,6 +21,12 @@ function fechaDespachoML(s) {
     for (const l of (await r.text()).split("\n").filter(Boolean)) { try { const j = JSON.parse(l); console.log("NTFY", new Date((j.time - 5 * 3600) * 1000).toISOString().slice(11, 19), j.event, j.title || "", "|", String(j.message || "").split("\n").length, "líneas"); if (/^(⚠️ Error|🟡 Venta|🟢 Venta)/u.test(j.title || "")) console.log("NTFYTXT", String(j.message || "").slice(0, 260)); } catch {} }
     return;
   }
+  // SALUD: marcas de versión del Worker publicado
+  if ((process.env.IDS || "").split(/[ ,]+/).includes("SALUD")) {
+    const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/salud"), t = await r.text();
+    console.log("SALUD", r.status, (t.match(/"(ventasViejas|avisoVentasReintento|avisosRespaldo)":[^,}]+/g) || []).join(" "));
+    return;
+  }
   // PNTFY: manda al Worker una lista de prueba de PEND IMPRESION (igual que el botón del Excel) para probar el aviso
   if ((process.env.IDS || "").split(/[ ,]+/).includes("PNTFY")) {
     const r = await fetch("https://skydropx-pipegames.pipe-games22.workers.dev/sync/anotados", { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": process.env.ML_WORKER_CLAVE },
