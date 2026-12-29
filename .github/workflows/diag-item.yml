@@ -4,6 +4,10 @@ on:
     inputs:
       ids:
         required: true
+      detalle:
+        description: "1 = fotos, atributos y descripción"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -18,4 +22,5 @@ jobs:
       - env:
           ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
           IDS: ${{ inputs.ids }}
+          DETALLE: ${{ inputs.detalle }}
         run: node marketplaces/diag-item.js
