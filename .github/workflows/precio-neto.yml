@@ -1,0 +1,28 @@
+name: Precio que deja un neto (Mercado Libre y Falabella)
+on:
+  workflow_dispatch:
+    inputs:
+      llave: { description: "Llave del Excel, p. ej. UNIDADDEDISCOPARAPS5|PS5", required: true }
+      neto: { description: "Lo que debe quedar neto", required: true }
+      ml: { description: "Publicaciones de Mercado Libre (MCO…)", required: false, default: "" }
+      fa: { description: "SKU de Falabella", required: false, default: "" }
+      modo: { type: choice, options: [prueba, real], default: prueba, required: true }
+permissions: { contents: read }
+jobs:
+  precio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - env:
+          ML_WORKER_CLAVE: ${{ secrets.ML_WORKER_CLAVE }}
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          LLAVE: ${{ inputs.llave }}
+          NETO: ${{ inputs.neto }}
+          ML: ${{ inputs.ml }}
+          FA: ${{ inputs.fa }}
+          MODO: ${{ inputs.modo }}
+        run: node marketplaces/precio-neto.js
