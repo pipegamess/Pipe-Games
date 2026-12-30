@@ -9,16 +9,105 @@
   "ofertaDesde": "2026-12-29 00:00:00",
   "ofertaHasta": "2027-12-31 23:59:59",
   "atributos": {
-   "Model": "Funda para AirTag", "PackageWidth": "10", "PackageLength": "12", "PackageHeight": "4", "PackageWeight": "0.1",
-   "TaxPercentage": "0", "ConditionType": "Nuevo", "SellerWarrantyInMonths": "1", "TipoDeAccesorioDeTelefonia": "Cobertores",
-   "ConectividadConexion": "No aplica", "Material": "Silicona", "PackageContent": "1 llavero funda de silicona con tapa y argolla metálica (no incluye AirTag)"
+   "Model": "Funda para AirTag",
+   "PackageWidth": "10",
+   "PackageLength": "12",
+   "PackageHeight": "4",
+   "PackageWeight": "0.1",
+   "TaxPercentage": "0",
+   "ConditionType": "Nuevo",
+   "SellerWarrantyInMonths": "1",
+   "TipoDeAccesorioDeTelefonia": "Cobertores",
+   "ConectividadConexion": "No aplica",
+   "Material": "Silicona",
+   "PackageContent": "1 llavero funda de silicona con tapa y argolla metálica (no incluye AirTag)"
   },
   "descripcion": "<p>LLAVERO FUNDA DE SILICONA COMPATIBLE CON AIRTAG</p><p>ESTADO: NUEVO</p><p>MATERIAL: SILICONA FLEXIBLE Y ARGOLLA METÁLICA</p><p>MARCA: GENÉRICA</p><p></p><p>Funda tipo llavero para llevar tu AirTag en las llaves, la maleta, el morral, el bolso o el collar de tu mascota. El AirTag va completamente cubierto dentro de la silicona, que lo ayuda a proteger de rayones y golpes del día a día.</p><p></p><p>La tapa de silicona es removible: la retiras, pones el AirTag y la vuelves a encajar. La argolla metálica abre y cierra a presión, para engancharla y soltarla fácilmente.</p><p></p><p>INCLUYE: 1 llavero funda de silicona con tapa y argolla metálica, en el color elegido.</p><p></p><p>IMPORTANTE: NO INCLUYE EL AIRTAG. Es un accesorio genérico compatible, no es un producto de Apple.</p>",
   "variantes": [
-   { "sku": "01052", "color": "Negro", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-negro.jpg"] },
-   { "sku": "01053", "color": "Blanco", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-blanco.jpg"] },
-   { "sku": "01054", "color": "Rojo", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-rojo.jpg"] },
-   { "sku": "01055", "color": "Azul Oscuro", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-azul.jpg"] }
+   {
+    "sku": "01052",
+    "color": "Negro",
+    "stock": 1,
+    "fotos": [
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-negro.jpg"
+    ]
+   },
+   {
+    "sku": "01053",
+    "color": "Blanco",
+    "stock": 1,
+    "fotos": [
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-blanco.jpg"
+    ]
+   },
+   {
+    "sku": "01054",
+    "color": "Rojo",
+    "stock": 1,
+    "fotos": [
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-rojo.jpg"
+    ]
+   },
+   {
+    "sku": "01055",
+    "color": "Azul Oscuro",
+    "stock": 1,
+    "fotos": [
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-azul.jpg"
+    ]
+   }
+  ]
+ },
+ "consola-switch2-zelda": {
+  "padre": "01056",
+  "nombre": "Consola Nintendo Switch 2 Edicion The Legend of Zelda 40 Aniversario 256GB Nueva",
+  "marca": "Nintendo",
+  "categoria": "380",
+  "precio": 3159990,
+  "oferta": 2899990,
+  "ofertaDesde": "2026-12-29 00:00:00",
+  "ofertaHasta": "2027-12-31 23:59:59",
+  "atributos": {
+   "Model": "Zelda Edicion 40 Aniversario",
+   "PackageWidth": "35",
+   "PackageLength": "35",
+   "PackageHeight": "20",
+   "PackageWeight": "2",
+   "TaxPercentage": "0",
+   "FormaUso": "Usa la consola en modo portátil o conéctala al televisor con el dock y el cable HDMI incluidos. Desacopla los Joy-Con 2 para jugar en modo multijugador.",
+   "SellerWarrantyInMonths": "1",
+   "MarcaProcesadorConsola": "NVIDIA Tegra",
+   "RecomendacionesDeUso": "Ideal para jugar en casa o fuera de ella, solo o con amigos y familia, en el televisor o en modo portátil.",
+   "ConditionType": "Nuevo",
+   "NombreDelFabricanteOImportador": "Nintendo",
+   "CuidadoDelProducto": "Evita golpes, humedad y temperaturas extremas. Limpia la pantalla con un paño suave y seco y guarda la consola en un estuche al transportarla.",
+   "MemoriaRam": "12GB",
+   "CantidadDeControles": "2",
+   "CapacidadDeAlmacenamiento": "256 GB",
+   "Dimensiones": "11.6 cm x 27.2 cm x 1.4 cm",
+   "RequiereImei": "No",
+   "RequiereSerialNumber": "Si",
+   "ResolucionDePantalla": "1920x1080",
+   "TamanoDelaPantalla": "7.9",
+   "TipoDeConsola": "Nintendo switch 2",
+   "VelocidadDeImagen": "120Hz"
+  },
+  "descripcion": "<p><strong>CONSOLA NINTENDO SWITCH 2 - THE LEGEND OF ZELDA - EDICIÓN 40 ANIVERSARIO</strong></p><p></p><p>CONSOLA: NINTENDO SWITCH 2<br>ESTADO: NUEVA Y SELLADA<br>ALMACENAMIENTO: 256 GB (AMPLIABLE CON MICROSD EXPRESS)<br>MEMORIA RAM: 12 GB<br>AÑO DE LANZAMIENTO: 2026</p><p></p><p><strong>IMPORTANTE: NO INCLUYE JUEGO.</strong></p><p></p><p>Edición especial que celebra los 40 años de The Legend of Zelda. La consola y el dock llevan detalles en negro y dorado con el símbolo de la Trifuerza, y los Joy-Con 2 vienen en tonos verdes con detalles dorados.</p><p>Juega en el televisor con el dock o llévala contigo en modo portátil gracias a su pantalla táctil de 7,9 pulgadas en Full HD, con hasta 120 cuadros por segundo en juegos compatibles.</p><p></p><p><strong>Contenido de la caja:</strong></p><p>Consola Nintendo Switch 2, Joy-Con 2 (izquierdo y derecho), agarre para Joy-Con 2, correas para Joy-Con 2, dock de Nintendo Switch 2, cable HDMI de ultra alta velocidad, adaptador de corriente y cable USB-C.</p>",
+  "variantes": [
+   {
+    "sku": "01056",
+    "color": "Negro",
+    "stock": 15,
+    "fotos": [
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-1.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-2.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-3.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-4.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-5.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-6.jpg",
+     "https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/consola-switch2-zelda-7.jpg"
+    ]
+   }
   ]
  }
 }
