@@ -13,6 +13,12 @@ const redondear = x => Math.ceil((x + 10) / 1000) * 1000 - 10;
 const DIF_MAX = 0.35;
 const muyDistinto = (nuevo, viejo) => viejo > 0 && Math.abs(nuevo - viejo) / viejo > DIF_MAX;
 
+// PRECIO FIJO POR PLATAFORMA (29-dic-2026, Felipe): marketplaces/precios-fijos.json { "LLAVE|CONSOLA": { neto, ml, fa } }.
+// Reemplaza el calculado mientras el precio de LISTADO siga siendo ese "neto"; si Felipe cambia LISTADO, vuelve a mandar LISTADO.
+let fijos = {};
+try { fijos = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "precios-fijos.json"), "utf8")); } catch (e) { if (e.code !== "ENOENT") throw e; }
+const precioFijo = (k, plat, neto) => { const f = k && fijos[k]; return f && Number(f.neto) === Number(neto) && Number(f[plat]) > 0 ? Number(f[plat]) : 0; };
+
 // ---------- Falabella ----------
 // publicado = (neto + envío) / (1 − impuesto 2 % − comisión); comisión 15 %, consolas 10 %; envío $8.800, consolas PS5 $25.200
 function precioFalabella(k, neto) {
@@ -20,9 +26,9 @@ function precioFalabella(k, neto) {
   const consola = /^CONSOLA/.test(nombre.replace(/ /g, "")) || /\bCONSOLA\b/.test(nombre);
   const ps5 = consola && (/\|PS5$/.test(k) || /PS5|PLAY ?STATION 5/.test(nombre));
   const com = consola ? 0.10 : 0.15, envio = ps5 ? 25200 : 8800;
-  const p = redondear((neto + envio) / (1 - 0.02 - com));
+  const fijo = precioFijo(k, "fa", neto), p = fijo || redondear((neto + envio) / (1 - 0.02 - com));
   const queda = Math.round(p - p * 0.02 - p * com - envio);
-  return { precio: p, queda, detalle: `comisión ${Math.round(com * 100)} % + 2 % impuesto + envío $${envio.toLocaleString("es-CO")}` };
+  return { precio: p, queda, detalle: `comisión ${Math.round(com * 100)} % + 2 % impuesto + envío $${envio.toLocaleString("es-CO")}` + (fijo ? " · precio fijo" : "") };
 }
 
 // ---------- Mercado Libre ----------
@@ -46,6 +52,11 @@ async function precioMercadoLibre(ml, uid, it, neto) {
     if (!isFinite(v)) throw new Error("Mercado Libre no devolvió el costo del envío gratis");
     return v;
   };
+  const fijo = precioFijo(it.k, "ml", neto);
+  if (fijo) {
+    const c = await cargo(fijo), e = await envio(fijo), ret = Math.round(fijo * RET_ML);
+    return { precio: fijo, queda: Math.round(fijo - c - e - ret), detalle: `cargo ML $${Math.round(c).toLocaleString("es-CO")} + envío $${Math.round(e).toLocaleString("es-CO")} + impuestos 2 % $${ret.toLocaleString("es-CO")} · precio fijo` };
+  }
   let p = redondear(neto / 0.8), mejor = null;
   const probados = new Set();
   for (let i = 0; i < 10 && !probados.has(p); i++) {
@@ -77,4 +88,4 @@ async function avisar(plataforma, est, activados, dudas, real) {
     nuevas.map(d => `• ${d.nombre}: ${d.motivo}`).join("\n") + "\n\nNo se cambió nada en esas publicaciones.", ["warning"], 4);
 }
 
-module.exports = { llegados, redondear, muyDistinto, precioFalabella, precioMercadoLibre, avisar, UMBRAL_ENVIO_ML };
+module.exports = { precioFijo, llegados, redondear, muyDistinto, precioFalabella, precioMercadoLibre, avisar, UMBRAL_ENVIO_ML };

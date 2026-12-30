@@ -13,7 +13,7 @@ const esperar = ms => new Promise(r => setTimeout(r, ms));
   const yo = await ml("/users/me"), items = [];
   for (const id of cod(process.env.ML)) items.push(await ml("/items/" + id));
   const calc = [];
-  for (const it of items) { if (it.seller_id !== yo.id) throw new Error(it.id + " no es tuya"); calc.push(await precioMercadoLibre(ml, yo.id, { id: it.id, lt: it.listing_type_id, cat: it.category_id }, neto)); }
+  for (const it of items) { if (it.seller_id !== yo.id) throw new Error(it.id + " no es tuya"); calc.push(await precioMercadoLibre(ml, yo.id, { id: it.id, lt: it.listing_type_id, cat: it.category_id, k: llave }, neto)); }
   const pML = Math.max(...calc.map(c => c.precio));   // publicaciones del mismo producto: un solo precio
   for (const [i, it] of items.entries()) {
     console.log("ML", it.id, "antes", it.price, "nuevo", pML, "| queda", calc[i].queda, "|", calc[i].detalle);
