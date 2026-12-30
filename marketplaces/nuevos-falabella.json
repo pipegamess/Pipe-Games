@@ -1,0 +1,24 @@
+{
+ "llavero-airtag": {
+  "padre": "01052",
+  "nombre": "Llavero Funda de Silicona Compatible con AirTag con Argolla Metalica",
+  "marca": "GENERICO",
+  "categoria": "44",
+  "precio": 36990,
+  "oferta": 28990,
+  "ofertaDesde": "2026-12-29 00:00:00",
+  "ofertaHasta": "2027-12-31 23:59:59",
+  "atributos": {
+   "Model": "Funda para AirTag", "PackageWidth": "10", "PackageLength": "12", "PackageHeight": "4", "PackageWeight": "0.1",
+   "TaxPercentage": "0", "ConditionType": "Nuevo", "SellerWarrantyInMonths": "1", "TipoDeAccesorioDeTelefonia": "Cobertores",
+   "ConectividadConexion": "No aplica", "Material": "Silicona", "PackageContent": "1 llavero funda de silicona con tapa y argolla metálica (no incluye AirTag)"
+  },
+  "descripcion": "<p>LLAVERO FUNDA DE SILICONA COMPATIBLE CON AIRTAG</p><p>ESTADO: NUEVO</p><p>MATERIAL: SILICONA FLEXIBLE Y ARGOLLA METÁLICA</p><p>MARCA: GENÉRICA</p><p></p><p>Funda tipo llavero para llevar tu AirTag en las llaves, la maleta, el morral, el bolso o el collar de tu mascota. El AirTag va completamente cubierto dentro de la silicona, que lo ayuda a proteger de rayones y golpes del día a día.</p><p></p><p>La tapa de silicona es removible: la retiras, pones el AirTag y la vuelves a encajar. La argolla metálica abre y cierra a presión, para engancharla y soltarla fácilmente.</p><p></p><p>INCLUYE: 1 llavero funda de silicona con tapa y argolla metálica, en el color elegido.</p><p></p><p>IMPORTANTE: NO INCLUYE EL AIRTAG. Es un accesorio genérico compatible, no es un producto de Apple.</p>",
+  "variantes": [
+   { "sku": "01052", "color": "Negro", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-negro.jpg"] },
+   { "sku": "01053", "color": "Blanco", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-blanco.jpg"] },
+   { "sku": "01054", "color": "Rojo", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-rojo.jpg"] },
+   { "sku": "01055", "color": "Azul Oscuro", "stock": 1, "fotos": ["https://raw.githubusercontent.com/pipegamess/Pipe-Games/main/publicaciones/fotos/llavero-airtag-azul.jpg"] }
+  ]
+ }
+}

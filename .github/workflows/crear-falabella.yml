@@ -1,0 +1,28 @@
+name: Falabella - crear publicación nueva
+on:
+  workflow_dispatch:
+    inputs:
+      llave:
+        required: true
+      modo:
+        required: true
+        default: prueba
+        type: choice
+        options: [prueba, real]
+permissions:
+  contents: read
+jobs:
+  ficha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          FALABELLA_USER_ID: ${{ secrets.FALABELLA_USER_ID }}
+          FALABELLA_API_KEY: ${{ secrets.FALABELLA_API_KEY }}
+          LLAVE: ${{ inputs.llave }}
+          MODO: ${{ inputs.modo }}
+        run: node marketplaces/crear-falabella.js
