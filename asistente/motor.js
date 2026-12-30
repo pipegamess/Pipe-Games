@@ -232,7 +232,17 @@ function bonos(tipo, q, cli) {
     <p><b>Se redimen solo con Pipe Games</b>, por WhatsApp, Instagram o Facebook. No funcionan en PlayStation Store ni en otras tiendas digitales.</p>
     <p><a class="pb-cta" href="${base}${nav ? "?tipo=navidad" : ""}">Crear un Bono</a></p>`;
 }
+// Cierre de fin de año 2026: hasta el 3 de enero, al cliente no se le promete entrega el mismo día. El 4 de enero de 2027 se quita solo.
+const enCierre = () => Date.now() < Date.parse("2027-01-04T00:00:00-05:00");
+const NOTA_CIERRE = `<p><b>📢 Cierre de fin de año:</b> despachamos hasta el miércoles 30 de diciembre, con pago antes de las 2:00 p. m. en Bogotá, Chía y Soacha, y antes de las 3:00 p. m. para el resto del país. Del 31 de diciembre al 3 de enero no respondemos mensajes ni realizamos ventas; retomamos el lunes 4 de enero.</p><p>Puedes dejar tu pedido en la página y el lunes te escribimos por WhatsApp para el cobro.</p>`;
 function responder(q, opts = {}) {
+  const h = responderBase(q, opts);
+  if (opts.modo !== "cliente" || !enCierre()) return h;
+  const t = h.replace("Bogotá, Chía y Soacha: mismo día si compra antes de las 2:00 p. m. Otras ciudades: despacho el mismo día si compra antes de las 3:30 p. m. y llega en 1 a 3 días hábiles por Interrapidísimo.", "Otras ciudades: llega en 1 a 3 días hábiles después del despacho, por Interrapidísimo.")
+    .replace(/,? ?\(?(el )?mismo día si compras? antes de las 2:00 p\. m\.\)?/gi, "");
+  return t !== h || /<h3>(Horario|Envío|Contacto|Tiempos de entrega|¡Claro!|Sí, enviamos|Somos una tienda)/.test(h) ? t + NOTA_CIERRE : t;
+}
+function responderBase(q, opts = {}) {
   const cli = opts.modo === "cliente";
   const r = leer(q), partes = [];
   const bono = pideBono(q, r.n); if (bono) return bonos(bono, q, cli);
@@ -331,7 +341,7 @@ function ciudadCliente(texto) {
 // Envío del pedido a esa ciudad (consolas, parlantes, iPads y Ring Fit fuera de Bogotá, Chía y Soacha: por confirmar)
 function envioCliente(etiqueta, nombres) {
   const e = T.envioDeCiudad(etiqueta), grande = (nombres || []).some(n => /\b(consola|parlante|ipad|ring fit)\b/i.test(n));
-  if (e.tipo === "local") return { valor: e.valor, texto: `Domicilio en ${e.ciudad}: ${cop(e.valor)} (mismo día si compras antes de las 2:00 p. m.)` };
+  if (e.tipo === "local") return { valor: e.valor, texto: `Domicilio en ${e.ciudad}: ${cop(e.valor)} ${enCierre() ? "(despachos hasta el 30 de diciembre; retomamos el lunes 4 de enero)" : "(mismo día si compras antes de las 2:00 p. m.)"}` };
   if (e.tipo === "nacional" && !grande) { const o = (e.opciones || []).filter(x => x.v).sort((a, b) => a.v - b.v)[0]; return { valor: o.v, texto: `Envío a ${e.ciudad} por ${o.n}: ${cop(o.v)} (1 a 3 días hábiles)` }; }
   return { valor: 0, porConfirmar: true, texto: `Envío a ${e.ciudad}: te confirmamos el valor por WhatsApp` };
 }

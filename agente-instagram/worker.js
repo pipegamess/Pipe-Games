@@ -583,10 +583,20 @@ function festivosColombia(y) {
     ...[dia(1, 6), dia(3, 19), dia(6, 29), dia(8, 15), dia(10, 12), dia(11, 1), dia(11, 11), mas(p, 39), mas(p, 60), mas(p, 68)].map(lunes)];
   return new Set(lista.map(f => f.toISOString().slice(0, 10)));
 }
+// Cierre de fin de año: esos días Felipe no atiende ni despacha. Se desactiva solo el 4 de enero de 2027.
+const DIAS_CIERRE = new Set(["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]);
+const FIN_CIERRE = Date.parse("2027-01-04T00:00:00-05:00");
+const avisoCierre = () => Date.now() >= FIN_CIERRE ? "" : `
+CIERRE DE FIN DE AÑO (vigente ahora; manda sobre cualquier otro dato de entregas, horarios y ventas)
+- Hay despachos solo hasta el miércoles 30 de diciembre: con pago antes de las 2:00 p. m. en Bogotá, Chía y Soacha, y antes de las 3:00 p. m. para el resto del país. Guíate por la fecha y hora de arriba: si ya pasó ese corte, NO prometas despacho ni entrega antes del lunes 4 de enero.
+- Felipe retoma el lunes 4 de enero. Del 31 de diciembre al 3 de enero no responde mensajes ni realiza ventas.
+- El cliente sí puede ver el stock disponible y dejar su pedido en pipegames.com.co; el lunes 4 de enero se le escribe por WhatsApp para hacer el cobro. No le digas que el producto queda apartado.
+- Si pregunta por entregas, envíos, horarios o quiere comprar, explícale esto en una o dos frases.
+`;
 function horario(ahora = new Date()) {
   const bog = new Date(ahora.getTime() - 5 * 3600000); // Bogotá: UTC-5 todo el año
   const fecha = f => f.toISOString().slice(0, 10);
-  const habil = f => f.getUTCDay() !== 0 && !festivosColombia(f.getUTCFullYear()).has(fecha(f));
+  const habil = f => f.getUTCDay() !== 0 && !festivosColombia(f.getUTCFullYear()).has(fecha(f)) && !DIAS_CIERRE.has(fecha(f));
   const min = bog.getUTCHours() * 60 + bog.getUTCMinutes();
   const dentro = habil(bog) && min >= 570 && min < 1140;
   let sig = new Date(bog);
@@ -678,7 +688,7 @@ DISPONIBLES SOLO POR ATENCIÓN PERSONAL (nombres del inventario, sin espacios; h
 ${otros}` : ""}`;
   const variable = `ESTADO ACTUAL
 Hoy es ${ahora} (hora de Bogotá).
-
+${avisoCierre()}
 HORARIO DE ATENCIÓN PERSONAL
 Felipe atiende personalmente de lunes a sábado de 9:30 a. m. a 7:00 p. m. (hora de Colombia). Domingos y festivos de Colombia no hay atención personal. Tú respondes a cualquier hora.
 ${estado}

@@ -2005,6 +2005,7 @@ body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abier
       </div>
     </div>
     <div class="cc-sec"><h3>📦 Entregas y Envíos</h3>
+      <p class="cc-aviso pg-cierre-nota" hidden>📢 <strong>Cierre de fin de año:</strong> despacho hasta el miércoles 30 de diciembre, con pago antes de las 2:00 p.&nbsp;m. en Bogotá, Chía y Soacha, y antes de las 3:00 p.&nbsp;m. para el resto del país. Retomo el lunes 4 de enero. Puedes dejar tu pedido en la página y ese día te escribo por WhatsApp para el cobro.</p>
       <div class="cc-tabla">
         <div class="cc-fila"><b><span class="cc-t">🛵 Bogotá, Chía y Soacha</span> <em>$10.000</em></b><span>Si pagas antes de las 2:00 p.&nbsp;m., te lo entrego el mismo día (lunes a sábado).</span></div>
         <div class="cc-fila"><b><span class="cc-t">🚚 Resto de Colombia</span> <em>$9.000 – $22.000</em></b><span>Si pagas antes de las 3:30 p.&nbsp;m., lo despacho el mismo día por Interrapidísimo. El valor depende de tu ubicación; el valor exacto para tu ciudad lo ves en <a onclick="closeProcesoModal();openSimulador(false)">Calcula tu Costo</a>.</span></div>
@@ -2302,7 +2303,7 @@ body.carrito-abierto .pb-boton,body.carrito-abierto .pb-globo,body.carrito-abier
   <div class="pg-faq" id="preguntas-frecuentes">
    <h2>Preguntas Frecuentes</h2>
    <details><summary>¿Los juegos son originales?</summary><p>Sí. Todos son físicos, originales, nuevos y sellados de fábrica. No vendemos juegos digitales.</p></details>
-   <details><summary>¿Cuánto se demora el envío?</summary><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 2:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país despachamos el mismo día las compras de antes de las 3:30 p.&nbsp;m.; el tiempo de llegada depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
+   <details><summary>¿Cuánto se demora el envío?</summary><p class="pg-cierre-nota" hidden>📢 <strong>Cierre de fin de año:</strong> despacho hasta el miércoles 30 de diciembre, con pago antes de las 2:00 p.&nbsp;m. en Bogotá, Chía y Soacha, y antes de las 3:00 p.&nbsp;m. para el resto del país. Retomo el lunes 4 de enero. Puedes dejar tu pedido en la página y ese día te escribo por WhatsApp para el cobro.</p><p>En Bogotá, Chía y Soacha entregamos el mismo día si compras antes de las 2:00 p.&nbsp;m., de lunes a sábado (no hacemos envíos domingos ni festivos). Al resto del país despachamos el mismo día las compras de antes de las 3:30 p.&nbsp;m.; el tiempo de llegada depende de la ciudad y la transportadora: el tiempo y el valor te aparecen en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
    <details><summary>¿Cómo se hace el pago?</summary><p>La página no tiene pasarela de pagos. Por tu seguridad, cada cobro lo hace Pipe directamente por WhatsApp, Instagram o Facebook, cuando confirmas tu pedido.</p></details>
    <details><summary>¿Puedo pagar a cuotas?</summary><p>Sí, con Addi, Sistecrédito o tarjeta de crédito. También recibimos Llave Bre-B y transferencia. Cada medio tiene su propio recargo: míralo en <a onclick="openSimulador(false)">Calcula tu Costo</a>.</p></details>
    <details><summary>¿Tienen tienda física?</summary><p>Somos una Tienda Virtual en Bogotá: no tenemos local ni punto de recogida. Todas las compras se entregan a domicilio o por envío.</p></details>
@@ -2411,7 +2412,7 @@ let activeTab = "ps4";
 
 // INIT
 (function() {
-  var VERSION = '2025-export-1798606014647';
+  var VERSION = '2025-export-1798606316296';
   if (localStorage.getItem('pgCatalogVersion') !== VERSION) {
     ['ps4','ps5','switch','acc'].forEach(function(tab) {
       localStorage.removeItem('pgFull_' + tab);
@@ -5818,7 +5819,7 @@ function pgPintarResenas(d) {
 })();
 </script>
 
-<script type="module" src="asistente/widget.js?modo=cliente&v=20261223a"></script>
+<script type="module" src="asistente/widget.js?modo=cliente&v=20261230a"></script>
 
 <script>
 
@@ -5846,7 +5847,9 @@ const PG_BN_CIERRE = { clase: "es-cierre", dur: 12000, tag: "📢 Información I
     ["📅", "Retomo el lunes 4 de enero", "Mientras tanto no respondo mensajes ni realizo ventas."],
     ["🛒", "Deja tu pedido en la página", "Aquí ves el stock disponible. El lunes te escribo por WhatsApp para el cobro."]],
   horas: [] };
-const PG_BN_AVISO = Date.now() < Date.parse("2027-01-04T00:00:00-05:00") ? PG_BN_CIERRE : PG_BN_HORARIO;
+const PG_EN_CIERRE = Date.now() < Date.parse("2027-01-04T00:00:00-05:00");
+const PG_BN_AVISO = PG_EN_CIERRE ? PG_BN_CIERRE : PG_BN_HORARIO;
+if (PG_EN_CIERRE) document.querySelectorAll(".pg-cierre-nota").forEach(n => { n.hidden = false; });
 /* Banner fijo de los Bonos de Regalo: va de 4.º (después del informativo y de los 2 primeros productos). Para quitarlo: const PG_BN_BONO = null; */
 const PG_BN_BONO = { bono: "bonos/" };
 const pgBnNavidad = () => { const d = new Date(Date.now() - 5 * 3600000), x = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); return x >= 1115 || x <= 106; };   // 15 nov a 6 ene
@@ -6436,7 +6439,7 @@ pgMontarSugerencias(document.getElementById("pgBuscarTop"), document.getElementB
         <div class="chips">${etq.replace("pg-tag ", "pg-tag ")}${pgEsCodigo(g) ? "<span>CÓDIGO EN CAJA</span>" : fmt ? `<span>${fmt.toUpperCase()}</span>` : ""}<span>${esc(plat)}</span>${ob ? "<span>CAJA ABIERTA</span>" : ""}${esReacond(g) ? "<span>REACONDICIONADO</span>" : ""}</div>
         <h1>${esc(pgNombre(g))}</h1>${pgEsCodigo(g) ? `<div class="disp" style="color:#8fb4ff"><span>🔑 Viene en caja física con un código para descargar el juego. Funciona en cuentas de ${/SWITCH/i.test(plat) ? "Nintendo" : "PlayStation"} de Colombia o Latinoamérica.</span></div>` : ""}
         ${activo ? `<div><div class="precio">${esc(g.price)}</div><div class="cuotas">Precio con transferencia o Llave Bre-B. Con tarjeta, Addi o Sistecrédito el total cambia: calcúlalo abajo.</div></div>
-        <div class="disp"><i></i><span>Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 2:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia.</span></div>
+        <div class="disp"><i></i><span>${PG_EN_CIERRE ? "Disponible · despacho hasta el miércoles 30 de diciembre y retomo el lunes 4 de enero. Envíos a todo Colombia." : "Disponible · entrega hoy en Bogotá, Chía y Soacha si compras antes de las 2:00 p.&nbsp;m. (lunes a sábado). Envíos a todo Colombia."}</span></div>
         ${hasGal ? `<button class="b1" type="button" onclick="pgCerrarFicha();openProductGallery('${it.tab}',${it.idx},0)">Elegir color y añadir al carrito</button>`
                  : `<button class="b1" type="button" onclick="addToCart('${q(g.name)}','${q(plat)}','${q(g.price)}','${q(g.img || "")}',this)"><span class="cart-txt">Añadir al carrito</span></button>`}
         <div class="b2"><button type="button" onclick="pgCerrarFicha();openWA('${q(g.name)}','${q(g.price)}','${q(plat)}')">Comprar por WhatsApp</button><button type="button" onclick="pgCompartirFicha('${q(g.name + "|" + plat)}')">Compartir</button></div>`
