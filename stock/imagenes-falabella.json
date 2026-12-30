@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T17:17:22.878Z",
+ "actualizado": "2026-12-30T03:54:01.613Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH"
  ],
@@ -314,7 +314,7 @@
   "SSDM2S880R1TBCONDISIPADOR|FANXIANG": "https://media.falabella.com/falabellaCO/160547206_01",
   "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5": "https://media.falabella.com/falabellaCO/160840658_01",
   "GORRATOMMYHILFIGERCOLORNEGRO|TOMMY": "https://media.falabella.com/falabellaCO/160923791_01",
-  "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://media.falabella.com/falabellaCO/160923793_01",
+  "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://storage.googleapis.com/provider-media-service-production/90c42ce3-52f8-415b-a992-78738827555a",
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": "https://media.falabella.com/falabellaCO/160923795_01",
   "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY": "https://media.falabella.com/falabellaCO/160923797_01",
   "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923799_01",
@@ -332,7 +332,11 @@
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01",
   "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": "https://media.falabella.com/falabellaCO/161791813_01",
-  "UNIDADDEDISCOPARAPS5|PS5": "https://storage.googleapis.com/provider-media-service-production/dfaa415d-56f1-45c6-902e-d3988809063b"
+  "UNIDADDEDISCOPARAPS5|PS5": "https://media.falabella.com/falabellaCO/162205320_01",
+  "LLAVEROAIRTAGNEGRO|APPLE": "https://storage.googleapis.com/provider-media-service-production/d1c123a1-4b2e-4668-986b-67ac5a9c5237",
+  "LLAVEROAIRTAGBLANCO|APPLE": "https://storage.googleapis.com/provider-media-service-production/a61e59d3-06fd-414f-a6ae-27d86d89c395",
+  "LLAVEROAIRTAGROJO|APPLE": "https://storage.googleapis.com/provider-media-service-production/0eeb7f1f-637e-48d2-960b-df18c8c7f7a3",
+  "LLAVEROAIRTAGAZULOSCURO|APPLE": "https://storage.googleapis.com/provider-media-service-production/296271c6-007a-4e94-820f-8eafaacee679"
  },
  "todas": {
   "WATCHDOGSLEGION|PS4": [
@@ -2176,8 +2180,11 @@
    "https://media.falabella.com/falabellaCO/160923791_04"
   ],
   "GORRATOMMYHILFIGERCOLORROJO|TOMMY": [
-   "https://media.falabella.com/falabellaCO/160923793_01",
-   "https://media.falabella.com/falabellaCO/160923793_02"
+   "https://storage.googleapis.com/provider-media-service-production/90c42ce3-52f8-415b-a992-78738827555a",
+   "https://storage.googleapis.com/provider-media-service-production/4a4bc7b0-911a-4219-a44d-8507386e7598",
+   "https://storage.googleapis.com/provider-media-service-production/27a67226-2082-4862-a043-5e7e690a3b39",
+   "https://storage.googleapis.com/provider-media-service-production/e06c7101-0d33-4203-95e7-541bf0b89581",
+   "https://storage.googleapis.com/provider-media-service-production/87e0ca21-26a7-47ee-94a6-dd7c07de4bb2"
   ],
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": [
    "https://media.falabella.com/falabellaCO/160923795_01",
@@ -2301,9 +2308,21 @@
    "https://media.falabella.com/falabellaCO/161791813_05"
   ],
   "UNIDADDEDISCOPARAPS5|PS5": [
-   "https://storage.googleapis.com/provider-media-service-production/dfaa415d-56f1-45c6-902e-d3988809063b",
-   "https://storage.googleapis.com/provider-media-service-production/1c7d9390-bbad-4f2d-abda-600a471d86a0",
-   "https://storage.googleapis.com/provider-media-service-production/61f31a9d-770e-4ab8-a5ad-d164d025c0c2"
+   "https://media.falabella.com/falabellaCO/162205320_01",
+   "https://media.falabella.com/falabellaCO/162205320_02",
+   "https://media.falabella.com/falabellaCO/162205320_03"
+  ],
+  "LLAVEROAIRTAGNEGRO|APPLE": [
+   "https://storage.googleapis.com/provider-media-service-production/d1c123a1-4b2e-4668-986b-67ac5a9c5237"
+  ],
+  "LLAVEROAIRTAGBLANCO|APPLE": [
+   "https://storage.googleapis.com/provider-media-service-production/a61e59d3-06fd-414f-a6ae-27d86d89c395"
+  ],
+  "LLAVEROAIRTAGROJO|APPLE": [
+   "https://storage.googleapis.com/provider-media-service-production/0eeb7f1f-637e-48d2-960b-df18c8c7f7a3"
+  ],
+  "LLAVEROAIRTAGAZULOSCURO|APPLE": [
+   "https://storage.googleapis.com/provider-media-service-production/296271c6-007a-4e94-820f-8eafaacee679"
   ]
  }
 }
