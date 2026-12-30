@@ -1,0 +1,19 @@
+name: Falabella - explorar categorías y atributos (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      categorias: { required: false, default: "llavero" }
+      cat: { required: false, default: "" }
+      marcas: { required: false, default: "gen[eé]ric" }
+      prefijo: { required: false, default: "" }
+permissions: { contents: read }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node marketplaces/explorar-falabella.js
+        env: { FALABELLA_USER_ID: "${{ secrets.FALABELLA_USER_ID }}", FALABELLA_API_KEY: "${{ secrets.FALABELLA_API_KEY }}", CATEGORIAS: "${{ inputs.categorias }}", CAT: "${{ inputs.cat }}", MARCAS: "${{ inputs.marcas }}", PREFIJO: "${{ inputs.prefijo }}" }
