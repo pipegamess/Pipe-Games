@@ -1,0 +1,16 @@
+name: Diagnóstico - control de calidad en Falabella
+on:
+  workflow_dispatch:
+    inputs:
+      skus: { required: true }
+permissions: { contents: read }
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node marketplaces/diag-fa-qc.js
+        env: { FALABELLA_USER_ID: "${{ secrets.FALABELLA_USER_ID }}", FALABELLA_API_KEY: "${{ secrets.FALABELLA_API_KEY }}", SKUS: "${{ inputs.skus }}" }
