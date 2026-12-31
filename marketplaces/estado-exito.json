@@ -118,21 +118,6 @@
    "de": 1,
    "a": 0,
    "f": "2026-12-22"
-  },
-  "0711719571759": {
-   "de": 6,
-   "a": 5,
-   "f": "2026-12-30"
-  },
-  "0711719028307": {
-   "de": 2,
-   "a": 1,
-   "f": "2026-12-30"
-  },
-  "0663293113514": {
-   "de": 12,
-   "a": 11,
-   "f": "2026-12-31"
   }
  },
  "5026555430906": 1,
@@ -205,7 +190,7 @@
   "ANIMALCROSSINGNEWHORIZONS|SWITCH": 0,
   "XENOBLADECHRONICLESXDEFINITIVEEDITION|SWITCH2": 0,
   "SUPERMARIOGALAXYSUPERMARIOGALAXY2|SWITCH": 2,
-  "MARVELSSPIDERMAN2|PS5": 6,
+  "MARVELSSPIDERMAN2|PS5": 5,
   "LOSTSOULASIDE|PS5": 1,
   "MANEATER|PS5": 3,
   "KINGDOMCOMEDELIVERANCEROYALEDITION|PS5": 3,
@@ -241,7 +226,7 @@
   "DEATHSTRANDING2ONTHEBEACH|PS5": 1,
   "FARCRY6|PS4": 0,
   "UFC6|PS5": 0,
-  "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2": 12,
+  "ESTUCHEVIAJEROSWITCH2NEGRO|SWITCH2": 11,
   "THELASTOFUSPARTI|PS5": 0,
   "STREETFIGHTER6|PS5": 0,
   "THECREWMOTORFEST|PS5": 0,
@@ -423,7 +408,7 @@
   "PIKMIN4|SWITCH": 0,
   "LITTLENIGHTMARESII|PS4": 0,
   "REDDEADREDEMPTION|SWITCH": 0,
-  "MARVELSWOLVERINE|PS5": 2,
+  "MARVELSWOLVERINE|PS5": 1,
   "CAPTAINTSUBASA2WORLDFIGHTERS|PS5": 0,
   "CALLOFDUTYMODERNWARFARE4CODEINBOX|SWITCH2": 0,
   "UNCHARTEDTHELOSTLEGACY|PS4": 2,
@@ -469,14 +454,9 @@
  "_sub": {
   "0710425676314": {
    "s": {
-    "n": 51,
-    "c": 0,
-    "t": 1798661440623
-   },
-   "b": {
-    "c": 0,
     "n": 50,
-    "t": 1798661468771
+    "c": 0,
+    "t": 1798681767991
    }
   },
   "IZ20001463382": {
@@ -484,6 +464,11 @@
     "n": 14,
     "c": 0,
     "t": 1798653375116
+   },
+   "b": {
+    "c": 0,
+    "n": 14,
+    "t": 1798681767991
    }
   },
   "IZ20001463086": {
@@ -491,6 +476,11 @@
     "n": 1,
     "c": 0,
     "t": 1798653022544
+   },
+   "b": {
+    "c": 0,
+    "n": 1,
+    "t": 1798681767991
    }
   },
   "IZ20001463083": {
@@ -498,6 +488,11 @@
     "n": 1,
     "c": 0,
     "t": 1798653022544
+   },
+   "b": {
+    "c": 0,
+    "n": 1,
+    "t": 1798681767991
    }
   },
   "IZ20001463084": {
@@ -505,6 +500,11 @@
     "n": 1,
     "c": 0,
     "t": 1798653022544
+   },
+   "b": {
+    "c": 0,
+    "n": 1,
+    "t": 1798681767991
    }
   },
   "IZ20001463087": {
@@ -512,6 +512,11 @@
     "n": 1,
     "c": 0,
     "t": 1798653022544
+   },
+   "b": {
+    "c": 0,
+    "n": 1,
+    "t": 1798681767991
    }
   }
  }
