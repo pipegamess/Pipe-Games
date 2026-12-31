@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T17:01:43.610Z",
+ "actualizado": "2026-12-31T17:14:15.273Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH",
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5"
@@ -198,6 +198,9 @@
   "RESIDENTEVIL3|PS4": "https://media.falabella.com/falabellaCO/155691598_01",
   "THECREW2|PS4": "https://media.falabella.com/falabellaCO/155691600_01",
   "HOGWARTSLEGACY|PS4": "https://media.falabella.com/falabellaCO/155691642_01",
+  "MARIOPARTYSUPERSTARS|SWITCH": "https://media.falabella.com/falabellaCO/155691717_01",
+  "JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/155691787_01",
+  "THECREWMOTORFEST|PS4": "https://media.falabella.com/falabellaCO/155691789_01",
   "CRASHTEAMRUMBLEDELUXE|PS4": "https://media.falabella.com/falabellaCO/155691824_01",
   "SPLATOON3|SWITCH": "https://media.falabella.com/falabellaCO/155691836_01",
   "TEKKEN8|PS5": "https://media.falabella.com/falabellaCO/155691873_01",
@@ -312,7 +315,7 @@
   "SSDM2S880R1TBCONDISIPADOR|FANXIANG": "https://media.falabella.com/falabellaCO/160547206_01",
   "GRANBLUEFANTASYRELINKENDLESSRAGNAROK|PS5": "https://media.falabella.com/falabellaCO/160840658_01",
   "GORRATOMMYHILFIGERCOLORNEGRO|TOMMY": "https://media.falabella.com/falabellaCO/160923791_01",
-  "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://storage.googleapis.com/provider-media-service-production/90c42ce3-52f8-415b-a992-78738827555a",
+  "GORRATOMMYHILFIGERCOLORROJO|TOMMY": "https://media.falabella.com/falabellaCO/160923793_01",
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": "https://media.falabella.com/falabellaCO/160923795_01",
   "GORRATOMMYHILFIGERCOLORAZULOSCURO|TOMMY": "https://media.falabella.com/falabellaCO/160923797_01",
   "GORRATOMMYCOLORAZULOSCUROLETRASOSCURAS|TOMMY": "https://media.falabella.com/falabellaCO/160923799_01",
@@ -325,17 +328,17 @@
   "MALETAVIAJERAPLAYSTATION5|PS5": "https://media.falabella.com/falabellaCO/160924195_01",
   "MEMORIAMICROSDEXPRESSSAMSUNG256GB|SWITCH2": "https://media.falabella.com/falabellaCO/161015339_01",
   "ZELDAOCARINAOFTIME|SWITCH2": "https://media.falabella.com/falabellaCO/161015432_01",
-  "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01",
+  "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://storage.googleapis.com/provider-media-service-production/722ea9a4-88b1-4626-9796-a2fd749a854b",
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/161042207_01",
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01",
   "CONSOLAPLAYSTATION5SLIMDIGITALASTROBOTGT7|PS5": "https://media.falabella.com/falabellaCO/161791813_01",
   "UNIDADDEDISCOPARAPS5|PS5": "https://media.falabella.com/falabellaCO/162205320_01",
-  "LLAVEROAIRTAGNEGRO|APPLE": "https://storage.googleapis.com/provider-media-service-production/d1c123a1-4b2e-4668-986b-67ac5a9c5237",
-  "LLAVEROAIRTAGBLANCO|APPLE": "https://storage.googleapis.com/provider-media-service-production/a61e59d3-06fd-414f-a6ae-27d86d89c395",
-  "LLAVEROAIRTAGROJO|APPLE": "https://storage.googleapis.com/provider-media-service-production/0eeb7f1f-637e-48d2-960b-df18c8c7f7a3",
-  "LLAVEROAIRTAGAZULOSCURO|APPLE": "https://storage.googleapis.com/provider-media-service-production/296271c6-007a-4e94-820f-8eafaacee679",
-  "CONSOLASWITCH2EDICINLIMITADAZELDAOCARINA|SWITCH2": "https://storage.googleapis.com/provider-media-service-production/7e379d91-5400-4a1c-9d94-d5bfcf1f5b1a"
+  "LLAVEROAIRTAGNEGRO|APPLE": "https://media.falabella.com/falabellaCO/162267474_01",
+  "LLAVEROAIRTAGBLANCO|APPLE": "https://media.falabella.com/falabellaCO/162267473_01",
+  "LLAVEROAIRTAGROJO|APPLE": "https://media.falabella.com/falabellaCO/162267472_01",
+  "LLAVEROAIRTAGAZULOSCURO|APPLE": "https://media.falabella.com/falabellaCO/162267471_01",
+  "CONSOLASWITCH2EDICINLIMITADAZELDAOCARINA|SWITCH2": "https://media.falabella.com/falabellaCO/162272908_01"
  },
  "todas": {
   "WATCHDOGSLEGION|PS4": [
@@ -1455,6 +1458,24 @@
    "https://media.falabella.com/falabellaCO/155691642_03",
    "https://media.falabella.com/falabellaCO/155691642_04"
   ],
+  "MARIOPARTYSUPERSTARS|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691717_01",
+   "https://media.falabella.com/falabellaCO/155691717_02",
+   "https://media.falabella.com/falabellaCO/155691717_03",
+   "https://media.falabella.com/falabellaCO/155691717_04"
+  ],
+  "JUSTDANCE2024EDITIONCDIGOENCAJA|SWITCH": [
+   "https://media.falabella.com/falabellaCO/155691787_01",
+   "https://media.falabella.com/falabellaCO/155691787_02",
+   "https://media.falabella.com/falabellaCO/155691787_03",
+   "https://media.falabella.com/falabellaCO/155691787_04"
+  ],
+  "THECREWMOTORFEST|PS4": [
+   "https://media.falabella.com/falabellaCO/155691789_01",
+   "https://media.falabella.com/falabellaCO/155691789_02",
+   "https://media.falabella.com/falabellaCO/155691789_03",
+   "https://media.falabella.com/falabellaCO/155691789_04"
+  ],
   "CRASHTEAMRUMBLEDELUXE|PS4": [
    "https://media.falabella.com/falabellaCO/155691824_01",
    "https://media.falabella.com/falabellaCO/155691824_02",
@@ -2161,11 +2182,11 @@
    "https://media.falabella.com/falabellaCO/160923791_04"
   ],
   "GORRATOMMYHILFIGERCOLORROJO|TOMMY": [
-   "https://storage.googleapis.com/provider-media-service-production/90c42ce3-52f8-415b-a992-78738827555a",
-   "https://storage.googleapis.com/provider-media-service-production/4a4bc7b0-911a-4219-a44d-8507386e7598",
-   "https://storage.googleapis.com/provider-media-service-production/27a67226-2082-4862-a043-5e7e690a3b39",
-   "https://storage.googleapis.com/provider-media-service-production/e06c7101-0d33-4203-95e7-541bf0b89581",
-   "https://storage.googleapis.com/provider-media-service-production/87e0ca21-26a7-47ee-94a6-dd7c07de4bb2"
+   "https://media.falabella.com/falabellaCO/160923793_01",
+   "https://media.falabella.com/falabellaCO/160923793_02",
+   "https://media.falabella.com/falabellaCO/160923793_03",
+   "https://media.falabella.com/falabellaCO/160923793_04",
+   "https://media.falabella.com/falabellaCO/160923793_05"
   ],
   "GORRATOMMYHILFIGERCOLORBEIGE|TOMMY": [
    "https://media.falabella.com/falabellaCO/160923795_01",
@@ -2250,12 +2271,12 @@
    "https://media.falabella.com/falabellaCO/161015432_04"
   ],
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": [
-   "https://media.falabella.com/falabellaCO/161015507_01",
-   "https://media.falabella.com/falabellaCO/161015507_02",
-   "https://media.falabella.com/falabellaCO/161015507_03",
-   "https://media.falabella.com/falabellaCO/161015507_04",
-   "https://media.falabella.com/falabellaCO/161015507_05",
-   "https://media.falabella.com/falabellaCO/161015507_06"
+   "https://storage.googleapis.com/provider-media-service-production/722ea9a4-88b1-4626-9796-a2fd749a854b",
+   "https://storage.googleapis.com/provider-media-service-production/ec6412bb-6e22-4234-b465-db58d658cef7",
+   "https://storage.googleapis.com/provider-media-service-production/31e5a120-6676-4c20-9f25-256793e2af51",
+   "https://storage.googleapis.com/provider-media-service-production/73b698a7-c7e7-491e-84cd-fae3dc43532b",
+   "https://storage.googleapis.com/provider-media-service-production/4e61b55c-e101-4d7f-9d91-a1dbd42ab0e5",
+   "https://storage.googleapis.com/provider-media-service-production/9e80a929-864f-425e-833f-58c80afaf980"
   ],
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": [
    "https://media.falabella.com/falabellaCO/161042207_01"
@@ -2294,25 +2315,25 @@
    "https://media.falabella.com/falabellaCO/162205320_03"
   ],
   "LLAVEROAIRTAGNEGRO|APPLE": [
-   "https://storage.googleapis.com/provider-media-service-production/d1c123a1-4b2e-4668-986b-67ac5a9c5237"
+   "https://media.falabella.com/falabellaCO/162267474_01"
   ],
   "LLAVEROAIRTAGBLANCO|APPLE": [
-   "https://storage.googleapis.com/provider-media-service-production/a61e59d3-06fd-414f-a6ae-27d86d89c395"
+   "https://media.falabella.com/falabellaCO/162267473_01"
   ],
   "LLAVEROAIRTAGROJO|APPLE": [
-   "https://storage.googleapis.com/provider-media-service-production/0eeb7f1f-637e-48d2-960b-df18c8c7f7a3"
+   "https://media.falabella.com/falabellaCO/162267472_01"
   ],
   "LLAVEROAIRTAGAZULOSCURO|APPLE": [
-   "https://storage.googleapis.com/provider-media-service-production/296271c6-007a-4e94-820f-8eafaacee679"
+   "https://media.falabella.com/falabellaCO/162267471_01"
   ],
   "CONSOLASWITCH2EDICINLIMITADAZELDAOCARINA|SWITCH2": [
-   "https://storage.googleapis.com/provider-media-service-production/7e379d91-5400-4a1c-9d94-d5bfcf1f5b1a",
-   "https://storage.googleapis.com/provider-media-service-production/78a89eb1-be6d-46e5-becd-900dfa701804",
-   "https://storage.googleapis.com/provider-media-service-production/1b0b9ced-1d61-4305-bf46-69e2696e8c05",
-   "https://storage.googleapis.com/provider-media-service-production/c754d453-a77c-4d4b-9c87-933fe6fbf49d",
-   "https://storage.googleapis.com/provider-media-service-production/fe4aae1c-50d0-402f-a1d0-989a0f6843fb",
-   "https://storage.googleapis.com/provider-media-service-production/21dda7c2-e273-4c9e-81fa-c2f12f140fb0",
-   "https://storage.googleapis.com/provider-media-service-production/0cff32a0-19ac-4617-bb45-9c4b78fcec3f"
+   "https://media.falabella.com/falabellaCO/162272908_01",
+   "https://media.falabella.com/falabellaCO/162272908_02",
+   "https://media.falabella.com/falabellaCO/162272908_03",
+   "https://media.falabella.com/falabellaCO/162272908_04",
+   "https://media.falabella.com/falabellaCO/162272908_05",
+   "https://media.falabella.com/falabellaCO/162272908_06",
+   "https://media.falabella.com/falabellaCO/162272908_07"
   ]
  }
 }
