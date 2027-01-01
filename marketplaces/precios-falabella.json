@@ -1,4 +1,4 @@
-{"actualizado":"2027-01-01T21:24:50.214Z","productos":{
+{"actualizado":"2027-01-01T21:26:19.017Z","productos":{
 "007FIRSTLIGHT|PS5":[{"sku":"728","publicado":350000,"precio":350000,"oferta":null,"estado":"active","stock":0}],
 "ACECOMBAT8WINGSOFTHEVE|PS5":[{"sku":"0991","publicado":350000,"precio":350000,"oferta":null,"estado":"active","stock":2}],
 "ADINFINITUM|PS5":[{"sku":"0292","publicado":210000,"precio":210000,"oferta":null,"estado":"active","stock":1}],
@@ -38,7 +38,7 @@
 "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5":[{"sku":"01045","publicado":4399990,"precio":4399990,"oferta":null,"estado":"active","stock":0}],
 "CONSOLAPLAYSTATION5SLIMDISCO|PS5":[{"sku":"0985","publicado":3499990,"precio":3499990,"oferta":null,"estado":"active","stock":0}],
 "CONSOLASWITCH2EDICINLIMITADAZELDAOCARINA|SWITCH2":[{"sku":"01056","publicado":2899990,"precio":3159990,"oferta":2899990,"estado":"active","stock":14}],
-"CONSOLASWITCH2MARIOKART3MESESONLINE|SWITCH2":[{"sku":"0901","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":9}],
+"CONSOLASWITCH2MARIOKART3MESESONLINE|SWITCH2":[{"sku":"0901","publicado":2453990,"precio":2999990,"oferta":2453990,"estado":"active","stock":8}],
 "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2":[{"sku":"01048","publicado":2999990,"precio":2999990,"oferta":null,"estado":"active","stock":0}],
 "CONTROLDUALSENSECOBALTBLUE|PS5":[{"sku":"0798","publicado":399000,"precio":399000,"oferta":null,"estado":"active","stock":1}],
 "CONTROLDUALSENSECOSMICRED|PS5":[{"sku":"0277","publicado":305990,"precio":375000,"oferta":305990,"estado":"active","stock":6}],
