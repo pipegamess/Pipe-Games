@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T17:14:15.273Z",
+ "actualizado": "2027-01-01T17:27:32.593Z",
  "omitir": [
   "MORTALKOMBAT1|SWITCH",
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5"
@@ -328,7 +328,7 @@
   "MALETAVIAJERAPLAYSTATION5|PS5": "https://media.falabella.com/falabellaCO/160924195_01",
   "MEMORIAMICROSDEXPRESSSAMSUNG256GB|SWITCH2": "https://media.falabella.com/falabellaCO/161015339_01",
   "ZELDAOCARINAOFTIME|SWITCH2": "https://media.falabella.com/falabellaCO/161015432_01",
-  "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://storage.googleapis.com/provider-media-service-production/722ea9a4-88b1-4626-9796-a2fd749a854b",
+  "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": "https://media.falabella.com/falabellaCO/161015507_01",
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": "https://media.falabella.com/falabellaCO/161042207_01",
   "CONSOLAPLAYSTATION5SLIMDISCOGT7ASTROBOT|PS5": "https://media.falabella.com/falabellaCO/161293439_01",
   "CONSOLASWITCH2SPORTSRESORT3MESESONLINE|SWITCH2": "https://media.falabella.com/falabellaCO/161293594_01",
@@ -2271,12 +2271,12 @@
    "https://media.falabella.com/falabellaCO/161015432_04"
   ],
   "GRANDTHEFTAUTOVICDIGOENCAJA|PS5": [
-   "https://storage.googleapis.com/provider-media-service-production/722ea9a4-88b1-4626-9796-a2fd749a854b",
-   "https://storage.googleapis.com/provider-media-service-production/ec6412bb-6e22-4234-b465-db58d658cef7",
-   "https://storage.googleapis.com/provider-media-service-production/31e5a120-6676-4c20-9f25-256793e2af51",
-   "https://storage.googleapis.com/provider-media-service-production/73b698a7-c7e7-491e-84cd-fae3dc43532b",
-   "https://storage.googleapis.com/provider-media-service-production/4e61b55c-e101-4d7f-9d91-a1dbd42ab0e5",
-   "https://storage.googleapis.com/provider-media-service-production/9e80a929-864f-425e-833f-58c80afaf980"
+   "https://media.falabella.com/falabellaCO/161015507_01",
+   "https://media.falabella.com/falabellaCO/161015507_02",
+   "https://media.falabella.com/falabellaCO/161015507_03",
+   "https://media.falabella.com/falabellaCO/161015507_04",
+   "https://media.falabella.com/falabellaCO/161015507_05",
+   "https://media.falabella.com/falabellaCO/161015507_06"
   ],
   "JUSTDANCE2026LIMITEDEDITIONCDIGOENCAJA|SWITCH": [
    "https://media.falabella.com/falabellaCO/161042207_01"
